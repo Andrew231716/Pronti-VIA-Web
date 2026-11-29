@@ -1,6 +1,6 @@
 /* Pronti? VIA! — offline shell service worker */
 const CACHE_PREFIX = "pv-shell-";
-const CACHE = `${CACHE_PREFIX}20261124b-viaggi-share-lock`;
+const CACHE = `${CACHE_PREFIX}20261129a-money-stats`;
 const PRECACHE = [
   "./",
   "./index.html",
@@ -12,8 +12,8 @@ const PRECACHE = [
   "./logo.png?v=20261111q",
   "./manifest.webmanifest?v=20261111q",
   "./account.css?v=20261118b",
-  "./travel-diary.css?v=20261120e-iacta",
-  "./account.js?v=20261124b",
+  "./travel-diary.css?v=20261129a-money",
+  "./account.js?v=20261129a",
   "./ios-form-fix.js?v=20261029a",
   "./places-suggest.js?v=20261120v",
   "./assets/index-JJ3bX5VS.css",

@@ -1323,7 +1323,30 @@ html[data-pv-theme="dark"] #root .primary-panel > [role="tabpanel"]:not([hidden]
   border-radius: .9rem;
   padding: .75rem .8rem;
   border: 1px solid var(--diary-line);
-  background: var(--diary-wash);
+  background: var(--diary-paper);
+  color: var(--diary-ink);
+}
+#root .primary-panel .money-stats > div :is(strong) {
+  color: var(--diary-ink);
+}
+#root .primary-panel .money-stats > div :is(span, small) {
+  color: var(--diary-muted);
+}
+/*
+ * SPA paints first money card white-on-teal. Diary used to wash the background
+ * to sand/cream while leaving color:#fff → invisible “salsicciotti” under stickers.
+ * Keep the accent card, but lock teal bg + white ink for every destination theme.
+ */
+#root .primary-panel .money-stats > div:first-child {
+  background: var(--pv-dest-teal-deep, var(--diary-action, #073f48)) !important;
+  border-color: var(--pv-dest-teal-deep, var(--diary-action, #073f48)) !important;
+  color: #fff !important;
+}
+#root .primary-panel .money-stats > div:first-child :is(strong, span, small, p) {
+  color: #fff !important;
+}
+#root .primary-panel .money-stats > div:first-child :is(span, small) {
+  color: rgba(255, 255, 255, 0.84) !important;
 }
 #root .primary-panel .notes-paper {
   min-height: 12rem;

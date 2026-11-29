@@ -1694,7 +1694,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261124b";
+const SHELL_VER = "20261129a";
 
 async function ensureFreshShell() {
   try {
