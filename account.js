@@ -977,8 +977,9 @@ function setMode(mode) {
     reset ? "Reimposta la password" : supportReset ? "Ripristino assistito" : register ? "Crea il tuo account" : "Accedi al tuo spazio";
   gate.querySelector("#pv-account-intro").textContent = reset
     ? "Inserisci la tua email verificata, richiedi il codice e scegli una nuova password."
-    : register ? "Scegli un nome. Aggiungeremo @via e ti daremo un codice di recupero."
-      : "Accedi per ritrovare i tuoi viaggi.";
+    : supportReset ? "Inserisci il nome utente, il codice temporaneo e scegli una nuova password. Questa procedura è utilizzabile una sola volta."
+      : register ? "Scegli un nome. Aggiungeremo @via e ti daremo un codice di recupero."
+        : "Accedi per ritrovare i tuoi viaggi.";
   gate.querySelector("form .pv-account-submit").textContent =
     reset || supportReset ? "Reimposta password" : register ? "Crea account" : "Entra";
   const password = gate.querySelector("#pv-password");
@@ -992,7 +993,7 @@ function setMode(mode) {
   gate.querySelector("#pv-username").required = !reset;
   gate.querySelector("#pv-recovery-email").required = reset;
   gate.querySelector("#pv-send-email-code").hidden = !reset;
-  gate.querySelector("#pv-username-recovery").hidden = reset || register;
+  gate.querySelector("#pv-username-recovery").hidden = reset || register || supportReset;
   const code = gate.querySelector("#pv-recovery-code");
   code.disabled = !(reset || supportReset);
   code.required = reset || supportReset;
@@ -1769,7 +1770,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261129a";
+const SHELL_VER = "20261209a";
 
 async function ensureFreshShell() {
   try {
