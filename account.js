@@ -617,7 +617,10 @@ async function api(action, { method = "POST", body, token, timeoutMs = 6000 } = 
       ? AbortSignal.timeout(timeoutMs)
       : undefined;
   if (["email-start", "email-verify", "forgot-request", "forgot-reset", "username-recovery"].includes(action)) {
-    const response = await fetch("https://pronti-via.vercel.app/api/email-recovery", {
+    const emailApiUrl = location.hostname.endsWith(".vercel.app")
+      ? "/api/email-recovery"
+      : "https://pronti-via.vercel.app/api/email-recovery";
+    const response = await fetch(emailApiUrl, {
       method: "POST", headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: JSON.stringify({ action, ...(body || {}) }), cache: "no-store", signal,
     });
