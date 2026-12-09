@@ -7,7 +7,7 @@
   window.__pvUxSuiteBound = true;
 
   const STYLE_ID = "pv-ux-suite-css";
-  const STYLE_VER = "20261124b";
+  const STYLE_VER = "20261209a";
   const ACTIVITY_KEY = "viavia-activity-v1";
   const REVISIONS_KEY = "viavia-trip-revisions-v1";
   const ONBOARD_KEY = "viavia-onboard-v1";
@@ -113,7 +113,7 @@
         --pv-motion:.32s;
         --pv-shadow:0 10px 30px rgba(16,42,48,.08);
       }
-      html{scroll-behavior:smooth}
+      html{scroll-behavior:auto}
       @media (prefers-reduced-motion:reduce){
         html{scroll-behavior:auto}
         *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -724,6 +724,15 @@
       }
       .recent-trips .pv-home-seg button.on{
         background:#fff;color:var(--pv-teal-deep);box-shadow:0 2px 8px rgba(0,80,90,.1)
+      }
+      /* Stable home scrolling on iOS: avoid deferred card layout/scroll anchoring jumps. */
+      .recent-trips .booking-card,
+      .recent-trips .pv-trip-card,
+      .recent-trips .pv-recent-row,
+      .pv-home-resume{
+        content-visibility:visible!important;
+        contain-intrinsic-size:none!important;
+        overflow-anchor:none;
       }
       .recent-trips .pv-trip-card{
         display:flex;gap:12px;align-items:stretch;padding:0;overflow:hidden;
@@ -2982,11 +2991,9 @@
   }
 
   function focusHomeLanding() {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    const createBtn = [...document.querySelectorAll("button, a")].find((el) =>
-      /nuovo viaggio/i.test((el.textContent || "").trim())
-    );
-    createBtn?.scrollIntoView?.({ block: "center", behavior: "smooth" });
+    // One scroll operation only: competing smooth scrollTo + scrollIntoView caused
+    // the page to keep moving after Home was selected, especially on iOS Safari.
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
 
   function navGoHome() {
