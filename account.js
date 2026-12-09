@@ -744,6 +744,7 @@ function ensureUi() {
       </form>
       <button type="button" class="pv-account-recovery-link" data-mode="reset">Password dimenticata?</button>
       <button type="button" class="pv-account-recovery-link" id="pv-username-recovery">Hai dimenticato il nome utente?</button>
+      <button type="button" class="pv-account-recovery-link" id="pv-support-recovery">Hai perso anche il codice? Ripristino assistito</button>
       <button type="button" class="pv-account-recovery-link" id="pv-send-email-code" hidden>Invia codice via email</button>
       <div id="pv-recovery-issued" hidden>
         <p>Salva il nome utente e il codice. Ti serviranno per reimpostare la password.</p>
@@ -837,6 +838,7 @@ function ensureUi() {
       error.textContent = "Se l'indirizzo è associato a un account verificato, riceverai un codice. Controlla anche Spam.";
     } catch (err) { error.textContent = err.message || "Invio non riuscito."; }
   });
+  gate.querySelector("#pv-support-recovery").addEventListener("click", () => setMode("support-reset"));
   gate.querySelector("#pv-username-recovery").addEventListener("click", async () => {
     const email = window.prompt("Inserisci l'email verificata associata al tuo account:");
     if (!email) return;
@@ -964,6 +966,7 @@ function setMode(mode) {
   state.mode = mode;
   const gate = document.getElementById("pv-account-gate");
   const reset = mode === "reset";
+  const supportReset = mode === "support-reset";
   const register = mode === "register";
   gate.querySelectorAll(".pv-account-tabs [data-mode]").forEach((button) => {
     const on = button.dataset.mode === mode;
@@ -971,18 +974,19 @@ function setMode(mode) {
     button.setAttribute("aria-selected", String(on)); // legacy attr kept harmless
   });
   gate.querySelector("#pv-account-title").textContent =
-    reset ? "Reimposta la password" : register ? "Crea il tuo account" : "Accedi al tuo spazio";
+    reset ? "Reimposta la password" : supportReset ? "Ripristino assistito" : register ? "Crea il tuo account" : "Accedi al tuo spazio";
   gate.querySelector("#pv-account-intro").textContent = reset
     ? "Inserisci la tua email verificata, richiedi il codice e scegli una nuova password."
     : register ? "Scegli un nome. Aggiungeremo @via e ti daremo un codice di recupero."
       : "Accedi per ritrovare i tuoi viaggi.";
   gate.querySelector("form .pv-account-submit").textContent =
-    reset ? "Reimposta password" : register ? "Crea account" : "Entra";
+    reset || supportReset ? "Reimposta password" : register ? "Crea account" : "Entra";
   const password = gate.querySelector("#pv-password");
-  password.autocomplete = register || reset ? "new-password" : "current-password";
-  password.labels[0].textContent = reset ? "Nuova password" : "Password";
+  password.autocomplete = register || reset || supportReset ? "new-password" : "current-password";
+  password.labels[0].textContent = reset || supportReset ? "Nuova password" : "Password";
   password.value = "";
-  gate.querySelector("#pv-recovery-field").hidden = !reset;
+  gate.querySelector("#pv-recovery-field").hidden = !(reset || supportReset);
+  gate.querySelector("#pv-recovery-field label").textContent = supportReset ? "Codice temporaneo di ripristino" : "Codice ricevuto via email";
   gate.querySelector("#pv-username-field").hidden = reset;
   gate.querySelector("#pv-email-field").hidden = !reset;
   gate.querySelector("#pv-username").required = !reset;
@@ -990,10 +994,12 @@ function setMode(mode) {
   gate.querySelector("#pv-send-email-code").hidden = !reset;
   gate.querySelector("#pv-username-recovery").hidden = reset || register;
   const code = gate.querySelector("#pv-recovery-code");
-  code.disabled = !reset;
-  code.required = reset;
+  code.disabled = !(reset || supportReset);
+  code.required = reset || supportReset;
+  code.placeholder = supportReset ? "Codice temporaneo" : "";
   code.value = "";
-  gate.querySelector("[data-mode=reset]").hidden = reset;
+  gate.querySelector("[data-mode=reset]").hidden = reset || supportReset;
+  gate.querySelector("#pv-support-recovery").hidden = register || reset || supportReset;
   gate.querySelector("#pv-account-error").textContent = "";
 }
 
@@ -1105,6 +1111,15 @@ async function onSubmit(event) {
   error.textContent = "";
   try {
     const normalized = normalizeUsername(username);
+    if (mode === "support-reset") {
+      const managedName = normalized.endsWith("@via") ? normalized : `${normalized}@via`;
+      const data = await api("support-reset", { body: { username: managedName, password, code: form.recoveryCode.value.trim() } });
+      if (!data.token || data.user?.username !== "andrea@via" || !data.recoveryCode)
+        throw new Error("Ripristino non riuscito. Verifica il nome utente e il codice.");
+      await showRecoveryCode(data);
+      await activateSession(data);
+      return;
+    }
     if (mode === "reset") {
       await api("forgot-reset", { body: { email: form.email.value.trim(), newPassword: password, code: form.recoveryCode.value } });
       error.textContent = "Password aggiornata. Accedi con il tuo nome utente e la nuova password.";
