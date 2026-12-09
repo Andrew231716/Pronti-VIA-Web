@@ -733,7 +733,7 @@ function ensureUi() {
           </div>
         </div>
         <div class="pv-account-field" id="pv-recovery-field" hidden>
-          <label for="pv-recovery-code">Codice di recupero</label>
+          <label for="pv-recovery-code">Codice ricevuto via email</label>
           <input id="pv-recovery-code" name="recoveryCode" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" disabled>
         </div>
         <div class="pv-account-error" id="pv-account-error" aria-live="polite"></div>
@@ -970,7 +970,7 @@ function setMode(mode) {
   gate.querySelector("#pv-account-title").textContent =
     reset ? "Reimposta la password" : register ? "Crea il tuo account" : "Accedi al tuo spazio";
   gate.querySelector("#pv-account-intro").textContent = reset
-    ? "Usa il codice che hai salvato. Al termine riceverai un nuovo codice."
+    ? "Inserisci la tua email verificata, richiedi il codice e scegli una nuova password."
     : register ? "Scegli un nome. Aggiungeremo @via e ti daremo un codice di recupero."
       : "Accedi per ritrovare i tuoi viaggi.";
   gate.querySelector("form .pv-account-submit").textContent =
