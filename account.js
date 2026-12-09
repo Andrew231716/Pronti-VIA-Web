@@ -717,9 +717,13 @@ function ensureUi() {
         <button type="button" data-mode="register" aria-pressed="false">Crea account</button>
       </div>
       <form id="pv-account-form" class="pv-account-form">
-        <div class="pv-account-field">
+        <div class="pv-account-field" id="pv-username-field">
           <label for="pv-username">Nome utente</label>
           <input id="pv-username" name="username" autocomplete="username" required minlength="3" maxlength="32" placeholder="es. anna" enterkeyhint="next">
+        </div>
+        <div class="pv-account-field" id="pv-email-field" hidden>
+          <label for="pv-recovery-email">Email verificata</label>
+          <input id="pv-recovery-email" name="email" type="email" autocomplete="email" placeholder="nome@esempio.it">
         </div>
         <div class="pv-account-field">
           <label for="pv-password">Password</label>
@@ -736,6 +740,8 @@ function ensureUi() {
         <button class="pv-account-submit" type="submit">Entra</button>
       </form>
       <button type="button" class="pv-account-recovery-link" data-mode="reset">Password dimenticata?</button>
+      <button type="button" class="pv-account-recovery-link" id="pv-username-recovery">Hai dimenticato il nome utente?</button>
+      <button type="button" class="pv-account-recovery-link" id="pv-send-email-code" hidden>Invia codice via email</button>
       <div id="pv-recovery-issued" hidden>
         <p>Salva il nome utente e il codice. Ti serviranno per reimpostare la password.</p>
         <div class="pv-account-field">
@@ -819,6 +825,23 @@ function ensureUi() {
   });
 
   gate.querySelector("#pv-account-form").addEventListener("submit", onSubmit);
+  gate.querySelector("#pv-send-email-code").addEventListener("click", async () => {
+    const email = gate.querySelector("#pv-recovery-email").value.trim();
+    const error = gate.querySelector("#pv-account-error");
+    try {
+      if (!email) throw new Error("Inserisci l'indirizzo email.");
+      await api("forgot-request", { body: { email } });
+      error.textContent = "Se l'indirizzo è associato a un account verificato, riceverai un codice. Controlla anche Spam.";
+    } catch (err) { error.textContent = err.message || "Invio non riuscito."; }
+  });
+  gate.querySelector("#pv-username-recovery").addEventListener("click", async () => {
+    const email = window.prompt("Inserisci l'email verificata associata al tuo account:");
+    if (!email) return;
+    try {
+      await api("username-recovery", { body: { email } });
+      window.alert("Se l'email è associata a un account verificato, riceverai il nome utente.");
+    } catch (err) { window.alert(err.message || "Richiesta non riuscita."); }
+  });
 
   function setNavCurrent(which) {
     nav.querySelectorAll(".pv-nav-item").forEach((btn) => {
@@ -957,6 +980,12 @@ function setMode(mode) {
   password.labels[0].textContent = reset ? "Nuova password" : "Password";
   password.value = "";
   gate.querySelector("#pv-recovery-field").hidden = !reset;
+  gate.querySelector("#pv-username-field").hidden = reset;
+  gate.querySelector("#pv-email-field").hidden = !reset;
+  gate.querySelector("#pv-username").required = !reset;
+  gate.querySelector("#pv-recovery-email").required = reset;
+  gate.querySelector("#pv-send-email-code").hidden = !reset;
+  gate.querySelector("#pv-username-recovery").hidden = reset || register;
   const code = gate.querySelector("#pv-recovery-code");
   code.disabled = !reset;
   code.required = reset;
@@ -1073,7 +1102,13 @@ async function onSubmit(event) {
   error.textContent = "";
   try {
     const normalized = normalizeUsername(username);
-    if (mode === "register" || mode === "reset" || normalized.endsWith("@via")) {
+    if (mode === "reset") {
+      await api("forgot-reset", { body: { email: form.email.value.trim(), newPassword: password, code: form.recoveryCode.value } });
+      error.textContent = "Password aggiornata. Accedi con il tuo nome utente e la nuova password.";
+      setMode("login");
+      return;
+    }
+    if (mode === "register" || normalized.endsWith("@via")) {
       const managedName = mode === "register" && !normalized.endsWith("@via") ? `${normalized}@via` : normalized;
       const data = await api(mode, { body: { username: managedName, password, code: form.recoveryCode.value } });
       if (!data.token || !data.user?.username || (mode !== "login" && !data.recoveryCode))
