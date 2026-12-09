@@ -26,6 +26,7 @@ async function sendMail(to, subject, body) {
   const appPassword = String(process.env.GMAIL_APP_PASSWORD || "").replace(/\s/g, "");
   if (!user || !appPassword) throw new Error("Configurazione email non disponibile.");
   const socket = tls.connect({ host: "smtp.gmail.com", port: 465, servername: "smtp.gmail.com" });
+  socket.setTimeout(12_000, () => socket.destroy(new Error("Timeout del server email.")));
   let buffer = "";
   const lines = [];
   let waiter = null;
@@ -176,11 +177,21 @@ export default async function emailRecovery(req, res) {
         if (oldIndex?.data?.username === session.user.username) await writeAccess(emailKey(priorEmail), { deleted: true }, oldIndex);
       }
       const index = await readAccess(emailKey(pending.email));
-      if (!await writeAccess(emailKey(pending.email), { username: session.user.username, verifiedAt: Date.now() }, index))
-        return json(res, 409, { error: "Non è stato possibile associare l'email. Riprova." });
       const next = { ...session.user, email: pending.email, emailVerifiedAt: Date.now() };
       delete next.pendingEmail;
-      if (!await writeAccess(session.key, next, session.previous)) return json(res, 409, { error: "Account aggiornato. Riprova." });
+      if (!await writeAccess(session.key, next, session.previous))
+        return json(res, 409, { error: "Account aggiornato. Riprova." });
+      if (!await writeAccess(emailKey(pending.email), { username: session.user.username, verifiedAt: Date.now() }, index)) {
+        // Keep the account recoverable: roll back the profile association if the index write loses a race.
+        const saved = await readAccess(session.key);
+        if (saved?.data?.username === session.user.username && saved.data.email === pending.email) {
+          const rollback = { ...saved.data };
+          delete rollback.email;
+          delete rollback.emailVerifiedAt;
+          await writeAccess(session.key, rollback, saved);
+        }
+        return json(res, 409, { error: "Non è stato possibile associare l'email. Riprova." });
+      }
       return json(res, 200, { ok: true, email: pending.email });
     }
     if (action === "forgot-request" || action === "username-recovery") {
@@ -230,6 +241,7 @@ export default async function emailRecovery(req, res) {
     }
     return json(res, 400, { error: "Operazione non riconosciuta." });
   } catch (error) {
-    return json(res, 503, { error: error?.message || "Servizio email non disponibile. Riprova." });
+    console.error("[email-recovery]", error);
+    return json(res, 503, { error: "Servizio email non disponibile. Controlla la configurazione Gmail e riprova." });
   }
 }
