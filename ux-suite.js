@@ -2792,6 +2792,10 @@
             /* ignore */
           }
           location.reload();
+        } else if (act === "recovery-email") {
+          if (typeof window.__pvSetRecoveryEmail === "function") {
+            window.__pvSetRecoveryEmail().catch(err => toast(err.message || "Verifica email non riuscita", "warn"));
+          } else toast("Funzione email non disponibile: aggiorna l’app.", "warn");
         } else if (act === "logout") {
           try {
             window.__pvCapturePendingShare?.();
@@ -2863,6 +2867,7 @@
          ${renderAccountInfoBlock()}
          <div class="pv-menu-grid">
            ${accountActions}
+           ${hasOwnAccount ? '<button type="button" data-ux="recovery-email"><strong>Email di recupero</strong><span>Associa e verifica un indirizzo per recuperare l’account</span></button>' : ""}
          </div>
        </div>
        ${passwordSection}
