@@ -67,7 +67,7 @@ export default async function recoveryAccount(req, res) {
     const password = body.password;
     if (!usernamePattern.test(username)) return error(400, "Inserisci un nome utente valido con suffisso @via.");
     const slot = `accounts-v1:${digest(username)}`;
-    const publicAction = req.method === "POST" && ["register", "login", "reset"].includes(action);
+    const publicAction = req.method === "POST" && ["register", "login", "reset", "support-reset"].includes(action);
     if (publicAction) {
       const ip = String(req.headers["x-real-ip"] || req.headers["x-forwarded-for"] || "unknown").split(",")[0];
       if (limited(`ip:${ip}`, 16)) return error(429, "Troppi tentativi. Riprova tra un minuto.");
@@ -89,6 +89,23 @@ export default async function recoveryAccount(req, res) {
       return await save(next) ? send(201, payload(next, { ...login, recoveryCode })) : retry();
     }
     if (!user || user.deleted) return error(401, "Dati di accesso o recupero non validi.");
+    if (publicAction && action === "support-reset") {
+      const [expectedCode, expiresRaw] = String(process.env.PRONTI_SUPPORT_RECOVERY || "").split("|");
+      const expiresAt = Number(expiresRaw);
+      const providedCode = typeof body.code === "string" ? body.code.trim() : "";
+      const validCode = Boolean(expectedCode && Number.isFinite(expiresAt) && expiresAt > Date.now() &&
+        username === "andrea@via" && !user.supportRecoveryUsedAt &&
+        providedCode.length === expectedCode.length &&
+        timingSafeEqual(Buffer.from(providedCode), Buffer.from(expectedCode)));
+      if (!validCode) return error(401, "Codice di ripristino non valido, già utilizzato o scaduto.");
+      const recoveryCode = random();
+      Object.assign(user, await credentials(password), {
+        recovery: digest(recoveryCode),
+        supportRecoveryUsedAt: Date.now(),
+      });
+      const login = session(user, true);
+      return await save(user) ? send(200, payload(user, { ...login, recoveryCode })) : retry();
+    }
     if (publicAction && action === "login") {
       if (!await verify(password, user)) return error(401, "Nome utente o password non corretti.");
       const login = session(user);
