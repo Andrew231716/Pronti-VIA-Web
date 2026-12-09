@@ -172,10 +172,6 @@ export default async function emailRecovery(req, res) {
         return json(res, 400, { error: "Codice non corretto." });
       }
       const priorEmail = session.user.email;
-      if (priorEmail && priorEmail !== pending.email) {
-        const oldIndex = await readAccess(emailKey(priorEmail));
-        if (oldIndex?.data?.username === session.user.username) await writeAccess(emailKey(priorEmail), { deleted: true }, oldIndex);
-      }
       const index = await readAccess(emailKey(pending.email));
       const next = { ...session.user, email: pending.email, emailVerifiedAt: Date.now() };
       delete next.pendingEmail;
@@ -191,6 +187,11 @@ export default async function emailRecovery(req, res) {
           await writeAccess(session.key, rollback, saved);
         }
         return json(res, 409, { error: "Non è stato possibile associare l'email. Riprova." });
+      }
+      if (priorEmail && priorEmail !== pending.email) {
+        const oldIndex = await readAccess(emailKey(priorEmail));
+        if (oldIndex?.data?.username === session.user.username)
+          await writeAccess(emailKey(priorEmail), { deleted: true }, oldIndex);
       }
       return json(res, 200, { ok: true, email: pending.email });
     }
