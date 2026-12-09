@@ -9,6 +9,16 @@ const hash = value => createHash("sha256").update(String(value)).digest("hex");
 const randomCode = () => String(randomBytes(4).readUInt32BE(0) % 1_000_000).padStart(6, "0");
 const emailKey = email => `email-index:${hash(email)}`;
 const accountKey = username => `accounts-v1:${hash(username)}`;
+const rateBuckets = new Map();
+function rateLimited(key, max, windowMs = 10 * 60_000) {
+  const now = Date.now();
+  let bucket = rateBuckets.get(key);
+  if (!bucket || bucket.until <= now) bucket = { count: 0, until: now + windowMs };
+  bucket.count += 1;
+  rateBuckets.set(key, bucket);
+  if (rateBuckets.size > 2000) for (const [k, v] of rateBuckets) if (v.until <= now) rateBuckets.delete(k);
+  return bucket.count > max;
+}
 const validEmail = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && value.length <= 254;
 
 async function sendMail(to, subject, body) {
@@ -129,6 +139,11 @@ export default async function emailRecovery(req, res) {
     const body = (typeof req.body === "string" ? JSON.parse(req.body) : req.body) || {};
     const action = String(body.action || "");
     const email = String(body.email || "").trim().toLowerCase();
+    const ip = String(req.headers["x-real-ip"] || req.headers["x-forwarded-for"] || "unknown").split(",")[0].trim();
+    if (["email-start", "forgot-request", "username-recovery"].includes(action) && rateLimited(`${action}:${ip}`, 4))
+      return json(res, 429, { error: "Troppe richieste. Attendi qualche minuto e riprova." });
+    if (action === "forgot-reset" && rateLimited(`forgot-reset:${ip}`, 10, 60_000))
+      return json(res, 429, { error: "Troppi tentativi. Attendi un minuto e riprova." });
     const code = String(body.code || "").replace(/\D/g, "");
     if (action === "email-start" || action === "email-verify") {
       const session = await authenticatedUser(req);
