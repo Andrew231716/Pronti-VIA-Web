@@ -616,6 +616,15 @@ async function api(action, { method = "POST", body, token, timeoutMs = 6000 } = 
     typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
       ? AbortSignal.timeout(timeoutMs)
       : undefined;
+  if (["email-start", "email-verify", "forgot-request", "forgot-reset", "username-recovery"].includes(action)) {
+    const response = await fetch("https://pronti-via.vercel.app/api/email-recovery", {
+      method: "POST", headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: JSON.stringify({ action, ...(body || {}) }), cache: "no-store", signal,
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) { const err = new Error(data.error || "Operazione email non riuscita."); err.status = response.status; throw err; }
+    return data;
+  }
   if (action === "reset" || String(token || "").startsWith("pvacct:") || body?.username?.endsWith("@via")) {
     const response = await fetch(`https://pronti-via.vercel.app/api/recovery-account${query}`, {
       method, headers, body: payload, cache: "no-store", signal,
@@ -667,6 +676,19 @@ function ensureUi() {
   ensureThemeToggle();
   window.__pvChangePassword = changePassword;
   window.__pvWirePasswordReveal = wirePasswordReveal;
+  window.__pvSetRecoveryEmail = async () => {
+    if (!state.token || !String(state.token).startsWith("pvacct:")) {
+      window.alert("Questa funzione è disponibile per gli account Pronti? VIA! con sincronizzazione cloud.");
+      return;
+    }
+    const email = window.prompt("Inserisci l'indirizzo email da associare all'account:");
+    if (!email) return;
+    await api("email-start", { token: state.token, body: { email } });
+    const code = window.prompt("Ti abbiamo inviato un codice di 6 cifre. Inseriscilo qui:");
+    if (!code) return;
+    await api("email-verify", { token: state.token, body: { code } });
+    window.alert("Email verificata e associata. Ora puoi recuperare password e nome utente tramite email.");
+  };
   const existingGate = document.getElementById("pv-account-gate");
   if (existingGate) {
     wirePasswordReveal(existingGate);
