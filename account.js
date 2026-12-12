@@ -1137,14 +1137,31 @@ async function onSubmit(event) {
       return;
     }
     let data;
+    let managedLoginError = null;
+    // New accounts are stored by the recovery-account service with an automatic @via suffix.
+    // Try that canonical username first even when the user types only the visible name.
+    const managedUsername = normalized.endsWith("@via") ? normalized : `${normalized}@via`;
     try {
-      const cloud = await api("login", { body: { username, password } });
-      if (!cloud?.token || !cloud?.user?.username) throw new Error("Risposta account incompleta.");
-      data = cloud;
-      try { await upsertLocalUser(username, password, data.user.displayName || username); } catch { /* storage unavailable */ }
+      const managed = await api("login", { body: { username: managedUsername, password } });
+      if (!managed?.token || !managed?.user?.username) throw new Error("Risposta account incompleta.");
+      data = managed;
     } catch (err) {
-      // Existing accounts created locally still use the device's credential cache.
-      data = await loginLocal(username, password).catch(() => { throw err; });
+      managedLoginError = err;
+    }
+
+    if (!data) {
+      try {
+        // Backward compatibility: older cloud accounts used the unsuffixed username.
+        const cloud = await api("login", { body: { username, password } });
+        if (!cloud?.token || !cloud?.user?.username) throw new Error("Risposta account incompleta.");
+        data = cloud;
+        try { await upsertLocalUser(username, password, data.user.displayName || username); } catch { /* storage unavailable */ }
+      } catch (legacyErr) {
+        // Accounts created locally on this device still use the credential cache.
+        data = await loginLocal(username, password).catch(() => {
+          throw managedLoginError?.status >= 500 ? managedLoginError : legacyErr;
+        });
+      }
     }
 
     await activateSession(data);
