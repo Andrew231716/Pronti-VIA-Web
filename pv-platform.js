@@ -75,28 +75,21 @@
     return "member"; // edit-key holder without member match: legacy collaborator
   }
 
-  /* ---------- tiny utils (mirrors lib/* for browser IIFE) ---------- */
+  /* ---------- tiny utils: copia canonica in lib/shared-helpers.mjs ---------- */
   function escapeHtml(s) {
-    return String(s ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+    if (window.__pvShared?.escapeHtml) return window.__pvShared.escapeHtml(s);
+    return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   function readJson(key, fallback) {
-    try {
-      const v = JSON.parse(localStorage.getItem(key) || "null");
-      return v == null ? fallback : v;
-    } catch {
-      return fallback;
-    }
+    if (window.__pvShared?.readJson) return window.__pvShared.readJson(localStorage, key, fallback);
+    try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v == null ? fallback : v; }
+    catch { return fallback; }
   }
   function writeJson(key, value) {
     try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch {
-      /* quota */
-    }
+      if (window.__pvShared?.writeJson) window.__pvShared.writeJson(localStorage, key, value);
+      else localStorage.setItem(key, JSON.stringify(value));
+    } catch { /* quota */ }
   }
   function tripAuth() {
     try {
@@ -419,7 +412,7 @@ body.pv-account-ready{
   color: var(--pv-plat-ink);
 }
 #pv-account-chip{
-  background: linear-gradient(180deg, color-mix(in srgb, var(--pv-plat-glass) 92%, transparent), color-mix(in srgb, var(--pv-plat-card) 78%, transparent)) !important;
+  background: var(--pv-plat-card) !important; /* opaca: niente testi sovrapposti */
   border-bottom-color: var(--pv-plat-border) !important;
   color: var(--pv-plat-ink) !important;
   box-shadow: 0 1px 0 var(--pv-plat-panel-edge) inset, 0 8px 22px rgba(16,42,48,.05) !important;
@@ -592,7 +585,7 @@ html[data-pv-theme="dark"] #pv-primary-nav .pv-nav-item.is-active{
   color: var(--pv-plat-accent) !important;
 }
 html[data-pv-theme="dark"] #pv-account-chip{
-  background: linear-gradient(180deg, rgba(22,40,44,.94), rgba(15,28,31,.9)) !important;
+  background: #16282c !important; /* opaca anche in scuro */
   border-bottom-color: rgba(231,242,243,.1) !important;
   box-shadow: 0 1px 0 rgba(255,255,255,.06) inset !important;
 }
@@ -707,6 +700,7 @@ body:not(.pv-primary-nav-ready) #pv-plat-panel {
   }
   #pv-plat-panel.open.pv-plat-entering { transform: translateX(-50%) translateY(18px); }
   #pv-plat-panel .pv-plat-head { gap: 16px; margin-bottom: 16px; padding-bottom: 14px; }
+.pv-plat-mt10{margin-top:10px}.pv-plat-mt8{margin-top:8px}.pv-plat-m0{margin:0}
   #pv-plat-panel .pv-plat-kicker { font-size: .76rem; gap: 9px; }
   #pv-plat-panel .pv-plat-kicker .pv-plat-emo { font-size: 1.3rem; }
   #pv-plat-panel .pv-plat-head strong { font-size: 1.38rem; }
@@ -1099,9 +1093,9 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
     panel.innerHTML = `
       <div class="pv-plat-head">
         <div>
-          <div class="pv-plat-kicker"><span class="pv-plat-emo" aria-hidden="true">🤝</span> Gruppo</div>
-          <strong>Solo ciò che manca altrove</strong>
-          <p class="pv-plat-lead">Compagni, inviti, votazioni, saldi, numeri e ricordi. Le spese si registrano in Viaggio → Spese.</p>
+          <div class="pv-plat-kicker"><span class="pv-plat-emo" aria-hidden="true">🤝</span> Insieme</div>
+          <strong>Gruppo</strong>
+          <p class="pv-plat-lead">Compagni, inviti, votazioni, saldi e rimborsi, numeri e ricordi. Le spese si registrano in Viaggio → Spese.</p>
         </div>
         <button type="button" class="pv-plat-btn" data-plat="close" aria-label="Chiudi Gruppo">Chiudi</button>
       </div>
@@ -1233,7 +1227,9 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
           </div>
           <div class="pv-plat-actions">
             <button type="button" class="pv-plat-btn" data-plat="goto-new">✨ Crea viaggio</button>
+            <button type="button" class="pv-plat-btn" data-plat="goto-section" data-section="expenses" data-phase="trip">Saldi e rimborsi</button>
           </div>
+          <p class="pv-plat-muted">I saldi e i rimborsi del gruppo stanno in Viaggio → Spese: apri un viaggio per vederli.</p>
         </div>`;
       }
       return `<div class="pv-plat-card"><div class="pv-plat-hero"><div class="pv-plat-hero-ico" aria-hidden="true">🧳</div><div><h3>I tuoi viaggi</h3></div></div>
@@ -1292,7 +1288,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
           </div>
         </div>
         ${stickerHtml}
-        <div class="pv-plat-grid" style="margin-top:10px">
+        <div class="pv-plat-grid pv-plat-mt10">
           <div class="pv-plat-stat"><b>${
             dLeft == null ? "—" : dLeft > 0 ? `tra ${dLeft} gg` : dLeft === 0 ? "oggi" : "partito"
           }</b><span>Partenza</span></div>
@@ -1300,7 +1296,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
           <div class="pv-plat-stat"><b>${members.length || 1}</b><span>In gruppo</span></div>
           <div class="pv-plat-stat"><b>${euro(spent)}</b><span>Spese</span></div>
         </div>
-        <p class="pv-plat-muted" style="margin-top:8px">Budget ${euro(budget)} · resta ${euro(Math.max(0, budget - spent))}</p>
+        <p class="pv-plat-muted pv-plat-mt8">Budget ${euro(budget)} · resta ${euro(Math.max(0, budget - spent))}</p>
       </div>`;
     const nextCard = `
       <div class="pv-plat-card">
@@ -1323,7 +1319,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
             <div class="pv-plat-sticker-row">${allStickers
               .map((e) => `<span class="pv-plat-sticker"><span>${e}</span></span>`)
               .join("")}</div>
-            <p class="pv-plat-muted" style="margin:0">Suggerimenti visivi dal paese di destinazione.</p>
+            <p class="pv-plat-muted pv-plat-m0">Suggerimenti visivi dal paese di destinazione.</p>
           </aside>`
         : "";
     return side
@@ -1959,7 +1955,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
         <form id="pv-conflict-form" hidden></form>` : ""}
       <details style="margin-top:14px">
         <summary class="pv-plat-muted" style="cursor:pointer">Chi può fare cosa</summary>
-        <p class="pv-plat-muted" style="margin-top:8px">
+        <p class="pv-plat-muted pv-plat-mt8">
           <strong>Proprietario</strong> gestisce tutto ·
           <strong>Amministratore</strong> invita e modifica ·
           <strong>Collaboratore</strong> modifica contenuti ·

@@ -50,9 +50,9 @@ ok(
   styleVerPresente(ux) &&
     /pv-home-real-only/.test(ux) &&
     /syncHomeDemoVisibility/.test(ux) &&
-    /main\.app-shell\.pv-home-real-only > \.demo-notice/.test(ux) &&
-    /main\.app-shell\.pv-home-real-only > \.trip-cover/.test(ux) &&
-    /main\.app-shell\.pv-home-real-only > \.footer/.test(ux)
+    /main\.app-shell\.pv-home-real-only:not\(\.pv-demo-open\) > \.demo-notice/.test(ux) &&
+    /main\.app-shell\.pv-home-real-only:not\(\.pv-demo-open\) > \.trip-cover/.test(ux) &&
+    /main\.app-shell\.pv-home-real-only:not\(\.pv-demo-open\) > \.footer/.test(ux)
 );
 
 ok(

@@ -888,7 +888,7 @@ function ensureUi() {
   nav.setAttribute("aria-label", "Navigazione principale");
   nav.innerHTML = `
     <div class="pv-primary-nav-inner" role="toolbar">
-      <button type="button" class="pv-nav-item" data-nav="home" id="pv-nav-home" aria-current="page" title="Inizio — panoramica, crea o apri un viaggio (esce dal viaggio aperto)">
+      <button type="button" class="pv-nav-item is-active" data-nav="home" id="pv-nav-home" aria-current="page" title="Inizio — panoramica, crea o apri un viaggio (esce dal viaggio aperto)">
         <span class="pv-nav-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>
         </span>
@@ -980,6 +980,7 @@ function ensureUi() {
     });
   }
   window.__pvSetPrimaryNav = setNavCurrent;
+  setNavCurrent("home"); // attiva corretta fin dalla prima apertura
 
   const morePanel = nav.querySelector("#pv-more-panel");
   const moreBtn = nav.querySelector("#pv-nav-more");
@@ -1632,26 +1633,26 @@ const APP_MODULE = "/assets/index-loadfix-20261120w.js";
    non vengono rieseguiti). */
 const LAZY_STYLES = [
   "/assets/index-JJ3bX5VS.css",
-  "/travel-diary.css?v=20261216i",
+  "/travel-diary.css?v=20261216j",
 ];
 /* Fase 1 fluidita': nucleo leggero prima della SPA (navigazione, strumenti,
    gruppo, tema). Le suite pesanti (Pronty, spese, preventivo, assicurazione,
    app-suite) partono in idle dopo il primo disegno o al primo tocco che le
    richiede: l'avvio non aspetta piu' ~820 KB di codice non ancora usato. */
 const CORE_SCRIPTS = [
-  "/assets/ux-suite-20261216b.js?v=20261216i",
-  "/assets/pv-platform-20261118c.js?v=20261216i",
-  "/assets/destination-theme-20261119u.js?v=20261216i",
+  "/assets/ux-suite-20261216b.js?v=20261216j",
+  "/assets/pv-platform-20261118c.js?v=20261216j",
+  "/assets/destination-theme-20261119u.js?v=20261216j",
 ];
 const EXTRA_SCRIPTS = [
-  "/assets/magic-extras-20261120s.js?v=20261216i",
-  "/assets/expense-suite-20261111m.js?v=20261216i",
-  "/assets/expense-splitwise-20261111o.js?v=20261216i",
-  "/assets/app-suite-20261118h.js?v=20261216i",
-  "/assets/preventivo-islanda-20261117e.js?v=20261216i",
-  "/assets/assicurazione-20261120w.js?v=20261216i",
+  "/assets/magic-extras-20261120s.js?v=20261216j",
+  "/assets/expense-suite-20261111m.js?v=20261216j",
+  "/assets/expense-splitwise-20261111o.js?v=20261216j",
+  "/assets/app-suite-20261118h.js?v=20261216j",
+  "/assets/preventivo-islanda-20261117e.js?v=20261216j",
+  "/assets/assicurazione-20261120w.js?v=20261216j",
   "/places-suggest.js?v=20261120v",
-  "/trip-notifications.js?v=20261111i",
+  "/trip-notifications.js?v=20261216j",
 ];
 const LAZY_SCRIPTS = [...CORE_SCRIPTS, ...EXTRA_SCRIPTS];
 const lazyLoaded = new Set();
@@ -1688,10 +1689,12 @@ function ensureAppSuites() {
       // Logiche pure condivise (home guidata + 3 stati salvataggio):
       // se non caricano, la home resta quella di prima, niente blocco.
       try {
-        const [nextAction, saveState] = await Promise.all([
-          import("./lib/next-action.mjs?v=20261216i"),
-          import("./lib/sync-state.mjs?v=20261216i"),
+        const [nextAction, saveState, shared] = await Promise.all([
+          import("./lib/next-action.mjs?v=20261216j"),
+          import("./lib/sync-state.mjs?v=20261216j"),
+          import("./lib/shared-helpers.mjs?v=20261216j"),
         ]);
+        window.__pvShared = shared;
         window.__pvPickNextAction = nextAction.pickNextAction;
         window.__pvNextActionForTrip = nextAction.nextActionForTrip;
         window.__pvSaveStateFor = saveState.saveStateFor;
@@ -1960,7 +1963,7 @@ async function ensureCurrentUserOnTrip() {
     if (!response.ok || !data?.trip || !isCurrent()) return;
     const onboarding = guest || personal || data.canEdit === false;
     const name = onboarding && window.__pvNotificationName
-      ? await window.__pvNotificationName(auth, data.personalName || (guest ? "" : currentDisplayName()), Boolean(data.personalName))
+      ? await window.__pvNotificationName(auth, data.personalName || (session?.trial || !guest ? currentDisplayName() : ""), Boolean(data.personalName))
       : currentDisplayName();
     if (!name || !isCurrent()) return;
 
@@ -2251,7 +2254,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261216i";
+const SHELL_VER = "20261216j";
 
 async function ensureFreshShell() {
   try {

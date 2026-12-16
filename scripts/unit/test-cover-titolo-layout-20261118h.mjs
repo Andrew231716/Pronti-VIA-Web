@@ -20,7 +20,7 @@ ok(
   "title in meta strip (not absolute overlay)",
   /Title lives in the green meta strip/.test(diary) &&
     /position:\s*static/.test(diary) &&
-    /color:\s*#f4fbf7/.test(diary)
+    /color:\s*#ffffff/.test(diary)
 );
 ok(
   "no title edge clip rules",

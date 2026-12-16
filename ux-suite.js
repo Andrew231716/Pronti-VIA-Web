@@ -7,7 +7,7 @@
   window.__pvUxSuiteBound = true;
 
   const STYLE_ID = "pv-ux-suite-css";
-  const STYLE_VER = "20261216i";
+  const STYLE_VER = "20261216j";
   const ACTIVITY_KEY = "viavia-activity-v1";
   const REVISIONS_KEY = "viavia-trip-revisions-v1";
   const ONBOARD_KEY = "viavia-onboard-v1";
@@ -713,18 +713,26 @@
       .pv-save-chip[data-save-state="local"]{background:rgba(219,166,47,.18);color:#7a5b00}
       .pv-save-chip[data-save-state="waiting"]{background:rgba(180,83,9,.14);color:#9a4a08}
       .pv-save-chip:empty{display:none}
-      /* Prefer-home + real trips: hide Creta demo chrome under the resume card */
-      main.app-shell.pv-home-real-only > .demo-notice,
-      main.app-shell.pv-home-real-only > .trip-cover,
-      main.app-shell.pv-home-real-only > .workspace-tabs,
-      main.app-shell.pv-home-real-only > .main-tabs,
-      main.app-shell.pv-home-real-only > .trip-toolbar,
-      main.app-shell.pv-home-real-only > .travelers,
-      main.app-shell.pv-home-real-only > .error-banner,
-      main.app-shell.pv-home-real-only > .link-reminder,
-      main.app-shell.pv-home-real-only > .workspace-grid,
-      main.app-shell.pv-home-real-only > .primary-panel,
-      main.app-shell.pv-home-real-only > .footer{
+      /* Inizio pulita: prossima cosa, elenco viaggi, Nuovo viaggio.
+         L'esempio Creta resta raggiungibile solo come demo dichiarata. */
+      .pv-home-resume .pv-home-actions-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+      .pv-home-resume .pv-home-demo-btn,.pv-home-resume .pv-home-new-btn{
+        appearance:none;min-height:44px;padding:10px 14px;border-radius:999px;cursor:pointer;
+        border:1px solid var(--pv-line);background:var(--pv-surface);color:var(--pv-ink);
+        font:700 .9rem/1.2 inherit}
+      html[data-pv-theme="dark"] .pv-home-resume .pv-home-demo-btn,
+      html[data-pv-theme="dark"] .pv-home-resume .pv-home-new-btn{background:#1a2d32;color:#edf5f5;border-color:rgba(231,242,243,.2)}
+      main.app-shell.pv-home-real-only:not(.pv-demo-open) > .demo-notice,
+      main.app-shell.pv-home-real-only:not(.pv-demo-open) > .trip-cover,
+      main.app-shell.pv-home-real-only:not(.pv-demo-open) > .workspace-tabs,
+      main.app-shell.pv-home-real-only:not(.pv-demo-open) > .main-tabs,
+      main.app-shell.pv-home-real-only:not(.pv-demo-open) > .trip-toolbar,
+      main.app-shell.pv-home-real-only:not(.pv-demo-open) > .travelers,
+      main.app-shell.pv-home-real-only:not(.pv-demo-open) > .error-banner,
+      main.app-shell.pv-home-real-only:not(.pv-demo-open) > .link-reminder,
+      main.app-shell.pv-home-real-only:not(.pv-demo-open) > .workspace-grid,
+      main.app-shell.pv-home-real-only:not(.pv-demo-open) > .primary-panel,
+      main.app-shell.pv-home-real-only:not(.pv-demo-open) > .footer{
         display:none!important
       }
       .recent-trips.pv-home-cards{
@@ -1210,12 +1218,9 @@
      sta in assets/, quindi il percorso relativo cercava una cartella lib
      dentro assets, inesistente. Prova suite, pagina e radice app. */
   async function pvImportLib(name) {
-    const candidates = [
-      `../lib/${name}?v=20261216i`,
-      `./lib/${name}?v=20261216i`,
-      new URL(`lib/${name}?v=20261216i`, document.baseURI).href,
-      `/lib/${name}?v=20261216i`,
-    ];
+    const candidates = window.__pvShared?.libImportCandidates
+      ? window.__pvShared.libImportCandidates(name, document.baseURI, STYLE_VER)
+      : [`../lib/${name}?v=${STYLE_VER}`, `./lib/${name}?v=${STYLE_VER}`, `/lib/${name}?v=${STYLE_VER}`];
     for (const url of [...new Set(candidates)]) {
       try { return await import(url); } catch { /* prova il prossimo */ }
     }
@@ -1259,14 +1264,12 @@
   window.__pvToast = toast;
 
   function readJson(key, fallback) {
-    try {
-      const v = JSON.parse(localStorage.getItem(key) || "null");
-      return v == null ? fallback : v;
-    } catch {
-      return fallback;
-    }
+    if (window.__pvShared?.readJson) return window.__pvShared.readJson(localStorage, key, fallback);
+    try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v == null ? fallback : v; }
+    catch { return fallback; }
   }
   function writeJson(key, value) {
+    if (window.__pvShared?.writeJson) return window.__pvShared.writeJson(localStorage, key, value);
     localStorage.setItem(key, JSON.stringify(value));
   }
 
@@ -2136,9 +2139,32 @@
 
   let resumeTarget;
 
-  function syncHomeDemoVisibility(host, hasResume) {
+  function syncHomeDemoVisibility(host, _hasResume) {
     if (!host) return;
-    host.classList.toggle("pv-home-real-only", Boolean(hasResume));
+    // Inizio pulita sempre (anche senza viaggi): l'esempio si apre solo
+    // dal pulsante demo dichiarato, mai da solo sotto la prossima cosa.
+    host.classList.add("pv-home-real-only");
+  }
+  function ensureHomeActions(resume, host) {
+    let row = resume.querySelector(".pv-home-actions-row");
+    if (!row) {
+      row = document.createElement("div");
+      row.className = "pv-home-actions-row";
+      row.innerHTML = '<button type="button" class="pv-home-new-btn">+ Nuovo viaggio</button>' +
+        '<button type="button" class="pv-home-demo-btn" aria-expanded="false">Guarda un viaggio di esempio</button>';
+      resume.appendChild(row);
+      row.querySelector(".pv-home-new-btn").addEventListener("click", () => triggerSpaNewTrip());
+      row.querySelector(".pv-home-demo-btn").addEventListener("click", (ev) => {
+        const open = host.classList.toggle("pv-demo-open");
+        ev.currentTarget.setAttribute("aria-expanded", String(open));
+        ev.currentTarget.textContent = open ? "Chiudi l'esempio" : "Guarda un viaggio di esempio";
+        if (open) host.querySelector(".demo-notice, .trip-cover")?.scrollIntoView({ block: "start" });
+      });
+    }
+    const demoBtn = row.querySelector(".pv-home-demo-btn");
+    const open = host.classList.contains("pv-demo-open");
+    if (demoBtn && demoBtn.textContent !== (open ? "Chiudi l'esempio" : "Guarda un viaggio di esempio"))
+      demoBtn.textContent = open ? "Chiudi l'esempio" : "Guarda un viaggio di esempio";
   }
 
   function renderHomeResume() {
@@ -2146,7 +2172,7 @@
     const host = document.querySelector("#root main.app-shell");
     if (tripAuth() || !host) {
       existing?.remove();
-      syncHomeDemoVisibility(host, false);
+      host?.classList.remove("pv-demo-open");
       if (resumeTarget && tripAuth()?.id === resumeTarget.id) {
         if (document.querySelector("#root .trip-cover")) {
           const target = resumeTarget;
@@ -2205,8 +2231,9 @@
     const link = resume.querySelector("a");
 
     if (!picked) {
-      // Nessun viaggio (o solo conclusi): benvenuto semplice.
+      // Nessun viaggio (o solo conclusi): benvenuto semplice, Inizio pulita.
       syncHomeDemoVisibility(host, false);
+      ensureHomeActions(resume, host);
       resume.classList.remove("pv-resume-accra");
       setText(".pv-next-kicker", "Prossima cosa da fare");
       setText(".pv-save-chip", "");
@@ -2220,16 +2247,17 @@
     }
 
     syncHomeDemoVisibility(host, true);
+    ensureHomeActions(resume, host);
     const { entry, action } = picked;
     const trip = entry.trip;
     resume.classList.toggle("pv-resume-accra", /\b(?:accra|ghana)\b/i.test(`${trip.destination || ""} ${trip.title || ""}`));
     const dates = [trip.start, trip.end].filter(Boolean).map(date => date.split("-").reverse().join("/")).join(" – ");
-    const status = entry.overview?.status || "In attesa di connessione";
-    const icon = status === "Salvato online" ? "✓ " : status === "Salvato solo qui" ? "▣ " : "◷ ";
+    const chip = window.__pvShared?.saveStateChip
+      ? window.__pvShared.saveStateChip(entry.overview?.status)
+      : { text: entry.overview?.status || "In attesa di connessione", state: "waiting" };
     setText(".pv-next-kicker", "Prossima cosa da fare");
-    setText(".pv-save-chip", icon + status);
-    resume.querySelector(".pv-save-chip")?.setAttribute("data-save-state",
-      status === "Salvato online" ? "online" : status === "Salvato solo qui" ? "local" : "waiting");
+    setText(".pv-save-chip", chip.text);
+    resume.querySelector(".pv-save-chip")?.setAttribute("data-save-state", chip.state);
     ensureProntyButton(resume, "home");
     setText("h3", action.title);
     setText("p", [action.detail, dates].filter(Boolean).join(" · "));
@@ -3953,22 +3981,24 @@
   const OFFLINE_SUITE_FILES = [
     "index.html",
     "assets/index-JJ3bX5VS.css",
-    "travel-diary.css?v=20261216i",
+    "travel-diary.css?v=20261216j",
     "assets/index-loadfix-20261120w.js",
-    "assets/magic-extras-20261120s.js?v=20261216i",
-    "assets/expense-suite-20261111m.js?v=20261216i",
-    "assets/expense-splitwise-20261111o.js?v=20261216i",
-    "assets/app-suite-20261118h.js?v=20261216i",
-    "assets/preventivo-islanda-20261117e.js?v=20261216i",
-    "assets/ux-suite-20261216b.js?v=20261216i",
-    "assets/assicurazione-20261120w.js?v=20261216i",
-    "assets/pv-platform-20261118c.js?v=20261216i",
-    "assets/destination-theme-20261119u.js?v=20261216i",
+    "assets/magic-extras-20261120s.js?v=20261216j",
+    "assets/expense-suite-20261111m.js?v=20261216j",
+    "assets/expense-splitwise-20261111o.js?v=20261216j",
+    "assets/app-suite-20261118h.js?v=20261216j",
+    "assets/preventivo-islanda-20261117e.js?v=20261216j",
+    "assets/ux-suite-20261216b.js?v=20261216j",
+    "assets/assicurazione-20261120w.js?v=20261216j",
+    "assets/pv-platform-20261118c.js?v=20261216j",
+    "assets/destination-theme-20261119u.js?v=20261216j",
     "places-suggest.js?v=20261120v",
-    "trip-notifications.js?v=20261111i",
-    "lib/next-action.mjs?v=20261216i",
-    "lib/sync-state.mjs?v=20261216i",
-    "lib/offline-ghana.mjs?v=20261216i",
+    "trip-notifications.js?v=20261216j",
+    "lib/next-action.mjs?v=20261216j",
+    "lib/sync-state.mjs?v=20261216j",
+    "lib/offline-ghana.mjs?v=20261216j",
+    "lib/shared-helpers.mjs?v=20261216j",
+    "lib/structure-4aree.mjs?v=20261216j",
     "lib/bugfix-helpers.mjs",
     "vendor/leaflet/leaflet.css",
     "vendor/leaflet/leaflet.js",
@@ -6280,7 +6310,7 @@
     const activeKey = tabSectionKey(active);
     const meta = TRIP_TAB_META[activeKey];
     if (overviewOpen || activeKey === "overview") return;
-    const SECONDARY = ["explore", "places", "preventivo", "insurance", "documents", "notes"];
+    const SECONDARY = window.__pvStructure?.SECONDARY_SECTIONS || ["explore", "places", "preventivo", "insurance", "documents", "notes"];
     if (SECONDARY.includes(activeKey)) return; // aperta da Altri strumenti
     const phaseOff = (phase === "prep" && activeKey === "expenses") || (phase === "trip" && activeKey === "packing");
     if (meta && !phaseOff) return;
@@ -6475,7 +6505,7 @@
         if (tab && tab.dataset.pvTab !== "overview" && overviewOpen) hideOverview();
       }, true);
     }
-    const SECONDARY = ["explore", "places", "preventivo", "insurance", "documents", "notes"];
+    const SECONDARY = window.__pvStructure?.SECONDARY_SECTIONS || ["explore", "places", "preventivo", "insurance", "documents", "notes"];
     let secondaryActive = false;
     tabs.querySelectorAll('[role="tab"]').forEach((tab) => {
       const key = tabSectionKey(tab);
@@ -6798,11 +6828,8 @@
   window.__pvRekindImportItem = rekindImportItem;
 
   function escapeHtml(value) {
-    return String(value || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+    if (window.__pvShared?.escapeHtml) return window.__pvShared.escapeHtml(value);
+    return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
   function formatWhen(iso) {
@@ -6879,10 +6906,11 @@
       return;
     }
     const menuOpen = document.querySelector(".pv-ux-modal.pv-open");
-    if (menuOpen) {
-      window.__pvSetPrimaryNav(menuOpen.dataset.pvMenu === "settings" ? "settings" : "profile");
+    if (menuOpen && (menuOpen.dataset.pvMenu === "settings" || menuOpen.dataset.pvMenu === "profile")) {
+      window.__pvSetPrimaryNav(menuOpen.dataset.pvMenu);
       return;
     }
+    // Modali generiche (guida iniziale, strumenti): l'area resta quella vera.
     window.__pvSetPrimaryNav(tripAuth() ? "trip" : "home");
   }
 
@@ -7167,16 +7195,8 @@
   }
 
   /* === Correzione bug video iPhone: nomi semplici, valigia, preventivo === */
-  const PV_SIMPLE_LABELS = [
-    [/^Esporta KML per Google My Maps$/i, "Scarica luoghi per Google Maps"],
-    [/^Esporta KML$/i, "Scarica luoghi"],
-    [/^Esporta calendario$/i, "Scarica calendario"],
-    [/^MAX\s*€\s*\/\s*PAX\s*\(FILTRO\)$/i, "Prezzo massimo a persona (€)"],
-    [/^MAX\s*SCALI$/i, "Scali massimi"],
-    [/^AEROPORTO PARTENZA$/i, "Aeroporto di partenza"],
-    [/^Risultati live$/i, "Voli trovati"],
-    [/^Cerca voli live$/i, "Cerca voli"],
-  ];
+  // Rinomine semplici: copia canonica in lib/shared-helpers.mjs.
+  const PV_SIMPLE_LABELS = window.__pvShared?.SIMPLE_LABELS || [];
   function fixVideoBugs() {
     // Nomi tecnici residui in italiano semplice (solo testo visibile).
     document.querySelectorAll("button, a, label, th, h2, h3, span").forEach((el) => {
@@ -7192,15 +7212,12 @@
     const rows = [...document.querySelectorAll(".check-row")];
     if (rows.length) {
       const seen = new Set();
-      const cats = new Set(["documenti","abbigliamento","igiene","farmaci","elettronica","altro"]);
       for (const row of rows) {
-        const title = (row.querySelector(".check-title, label, strong")?.textContent || row.textContent || "")
-          .replace(/\s+/g, " ").trim().toLowerCase();
-        if (!title) continue;
-        const section = (row.dataset.pvPackSection || "").toLowerCase();
-        const key = cats.has(title) && (!section || section === title)
-          ? `cat:${title}`
-          : `${title}|${section}|${row.classList.contains("done") ? "done" : "open"}`;
+        const title = row.querySelector(".check-title, label, strong")?.textContent || row.textContent || "";
+        const key = window.__pvShared?.dedupeRowKey
+          ? window.__pvShared.dedupeRowKey(title, row.dataset.pvPackSection, row.classList.contains("done"))
+          : title.replace(/\s+/g, " ").trim().toLowerCase();
+        if (!key) continue;
         if (seen.has(key)) row.dataset.pvDupe = "1";
         else { seen.add(key); delete row.dataset.pvDupe; }
       }
@@ -7255,8 +7272,8 @@
     const plain = raw.replace(/^#/, "").split(/[&=?]/)[0].toLowerCase();
     const params = new URLSearchParams(raw.replace(/^#/, ""));
     const sectionRaw = (params.get("section") || params.get("tab") || params.get("sezione") || "").toLowerCase();
-    const aliases = { valigia: "packing", lista: "packing", panoramica: "overview", itinerario: "itinerary", prenotazioni: "bookings", spese: "expenses", luoghi: "places", documenti: "documents", assicurazione: "insurance", note: "notes" };
-    const section = aliases[sectionRaw] || sectionRaw;
+    const resolved = window.__pvStructure?.resolveSection?.(sectionRaw);
+    const section = resolved === "lista" ? "packing" : resolved === "overview" ? "overview" : (resolved || sectionRaw);
     if (section && tripAuth()) {
       oldHashHandled = raw;
       if (section === "overview") window.__pvShowOverview?.();
@@ -7298,6 +7315,7 @@
     run(injectOfflineChip);
     run(syncPrimaryNavState);
     run(handleOldHash);
+    run(renderHomeResume); // in viaggio rimuove la scheda Inizio; in Inizio la aggiorna subito
     if (inTrip) {
       run(ensureItineraryLayoutPolish);
       run(injectEmptyStates);
@@ -7308,7 +7326,6 @@
       run(polishLocalOnlyBanner);
       run(enhanceDocumentFilePreview);
     } else {
-      run(renderHomeResume);
       run(enhanceHomeTripCards);
       run(enhanceRecentTripsDelete);
       run(injectHomeImportEntry);
@@ -7321,6 +7338,9 @@
     toast(ev?.detail?.message || "Link non pronto", "warn");
   });
 
+  // Mappa struttura 4 aree in parallelo (non blocca l'avvio): quando arriva,
+  // sezioni secondarie e vecchi hash usano la copia canonica in lib/.
+  void pvImportLib("structure-4aree.mjs").then((m) => { window.__pvStructure = m; }).catch(() => {});
   hookSaveToastsAndRevisions();
   hookTripSanitizeFetch();
   sanitizeStoredTrips();

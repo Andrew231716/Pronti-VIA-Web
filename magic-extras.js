@@ -270,21 +270,7 @@
       .pv-pack-cats button[aria-pressed="true"]{background:var(--diary-action,#16564b);border-color:var(--diary-action,#16564b);color:#fff}
       .pv-pack-cat-label{margin:.85rem 0 .4rem;padding:0 .1rem;font:750 .72rem/1.2 inherit;letter-spacing:.06em;text-transform:uppercase;color:var(--diary-muted,#5a727c)}
       .pv-pack-cat-label:first-child{margin-top:.2rem}
-      .pv-cover-countdown{
-        position:absolute;left:.75rem;right:auto;top:.75rem;bottom:auto;z-index:6;pointer-events:none;
-        display:flex;flex-direction:column;gap:.15rem;align-items:flex-start;
-        max-width:min(70%,15.5rem);padding:.45rem .6rem .5rem;border-radius:.9rem;
-        background:rgba(8,24,22,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-        box-shadow:0 8px 24px rgba(0,0,0,.22);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35);
-      }
-      .pv-cover-countdown .pv-cover-count-label{
-        margin:0;padding:0;border-radius:0;background:transparent;
-        font:700 .68rem/1.2 inherit;letter-spacing:.06em;text-transform:uppercase;opacity:.92;
-      }
-      .pv-cover-countdown .pv-cover-count-value{
-        margin:0;font:700 clamp(1.35rem,5.5vw,1.85rem)/1.05 var(--diary-display,Georgia,serif);letter-spacing:-.03em;
-      }
-      .pv-cover-countdown .pv-cover-count-meta{display:none}
+      /* Countdown copertina: stili unici in travel-diary.css (niente duplicato). */
       #root .trip-cover[data-pv-trip-cover]{position:relative;overflow:hidden}
       #root .trip-cover[data-pv-trip-cover] .cover-content h1{
         position:static!important;inset:auto!important;bottom:auto!important;
@@ -5305,11 +5291,8 @@ Regole:
   window.__pvSpeakLocalText = speakLocalText;
 
   function escapeHtml(value) {
-    return String(value || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+    if (window.__pvShared?.escapeHtml) return window.__pvShared.escapeHtml(value);
+    return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
   function injectPackingTemplates() {
