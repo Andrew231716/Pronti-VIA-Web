@@ -389,7 +389,7 @@ html[data-pv-dest="gh"] #root .trip-cover {
    Preventivo resta nella scheda del viaggio e in «Altro», quindi il
    pulsante flottante duplicato resta nascosto. */
 #pv-primary-nav .pv-primary-nav-inner {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 #pv-primary-nav .pv-nav-label {
   font-size: .75rem;

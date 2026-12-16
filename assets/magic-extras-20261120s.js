@@ -695,7 +695,7 @@
     document.body.classList.toggle("pv-magic-open", open);
     if (panel) panel.hidden = !open;
     if (fab) fab.setAttribute("aria-expanded", open ? "true" : "false");
-    document.getElementById("pv-nav-ai")?.setAttribute("aria-expanded", String(open));
+    if (!open) window.__pvProntyReturnFocus?.();
     // Cover the fixed account Menu while Pronty is open (avoids double chrome).
     if (chip) chip.style.visibility = open ? "hidden" : "";
     if (window.matchMedia && window.matchMedia("(max-width:640px)").matches) {
@@ -1714,15 +1714,31 @@
     root.querySelector("#pv-magic-scrim").onclick = () => setMagicOpen(false);
   }
 
-  window.__pvOpenTravelAssistant = () => {
+  window.__pvOpenTravelAssistant = () => window.__pvOpenProntyContextual("chiedi", "");
+  // Fase 2: Pronty contestuale — apre nella scheda giusta, con domanda
+  // pronta se serve, e chiudendo torna il fuoco a dove eri.
+  let prontyReturnFocus = null;
+  window.__pvOpenProntyContextual = (tab = "chiedi", prompt = "") => {
+    prontyReturnFocus = document.activeElement;
     renderFab(true);
     const panel = document.querySelector("#pv-magic-panel");
     if (!panel) return false;
-    if (!panelOpen) {
-      setMagicOpen(true);
-      void showMagicPanel(panel, "chiedi");
-    }
+    const wanted = ["idee", "chiedi", "lingua"].includes(tab) ? tab : "chiedi";
+    setMagicOpen(true);
+    void Promise.resolve(showMagicPanel(panel, wanted)).then(() => {
+      if (prompt) {
+        const input = panel.querySelector("#pv-chat-input, textarea, input[type=text]");
+        if (input) {
+          input.value = prompt;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      }
+    });
     return true;
+  };
+  window.__pvProntyReturnFocus = () => {
+    try { prontyReturnFocus?.focus?.(); } catch { /* ignore */ }
+    prontyReturnFocus = null;
   };
 
   function bindPanelChrome(panel) {

@@ -7,7 +7,7 @@
   window.__pvUxSuiteBound = true;
 
   const STYLE_ID = "pv-ux-suite-css";
-  const STYLE_VER = "20261216h";
+  const STYLE_VER = "20261216i";
   const ACTIVITY_KEY = "viavia-activity-v1";
   const REVISIONS_KEY = "viavia-trip-revisions-v1";
   const ONBOARD_KEY = "viavia-onboard-v1";
@@ -22,17 +22,18 @@
     insurance: { phase: "both", label: "Assicurazione", icon: "insurance" },
     expenses: { phase: "trip", label: "Spese", icon: "spese" },
     documents: { phase: "prep", label: "Documenti", icon: "docs" },
-    packing: { phase: "prep", label: "Valigia", icon: "packing" },
+    packing: { phase: "prep", label: "Lista", icon: "packing" },
+    overview: { phase: "both", label: "Panoramica", icon: "itinerary" },
     notes: { phase: "trip", label: "Note", icon: "notes" },
   };
   const TRIP_PHASE_COPY = {
     prep: {
       title: "Prepara",
-      hint: "Itinerario, budget, prenotazioni, assicurazione, documenti e valigia",
+      hint: "Panoramica, itinerario, prenotazioni e lista. Il resto in Altri strumenti.",
     },
     trip: {
       title: "In viaggio",
-      hint: "Itinerario, assicurazione, spese e note — assistenza mentre sei fuori",
+      hint: "Panoramica, itinerario, prenotazioni e spese. Il resto in Altri strumenti.",
     },
   };
   const SECTION_GUIDE = {
@@ -44,7 +45,8 @@
     insurance: "Assistenza e massimali della polizza di gruppo.",
     expenses: "Spese condivise e saldi tra compagni, in tempo reale.",
     documents: "Passaporti, voucher e PDF utili al check-in.",
-    packing: "Lista valigia personale e condivisa.",
+    packing: "Lista personale e condivisa: valigia e cose da fare.",
+    overview: "Il viaggio in breve: date, salvataggio e prossima cosa da fare.",
     notes: "Appunti rapidi, liste e promemoria durante il viaggio.",
   };
   const ICON_SVG = {
@@ -1183,6 +1185,22 @@
       /* Valigia: duplicati nascosti in lettura, categorie vuote nascoste */
       .check-row[data-pv-dupe="1"]{display:none!important}
       .pv-pack-cat-label[hidden]{display:none!important}
+      /* Fase 2: 5 sezioni viaggio, secondarie in Altri strumenti */
+      #root .main-tabs [role="tab"].pv-tab-secondary{display:none!important}
+      #root .main-tabs [role="tab"].pv-tab-phase-off{display:none!important}
+      #root .main-tabs .pv-tab-tools{flex:0 0 auto!important;min-height:58px!important}
+      #root .main-tabs .pv-tab-tools.is-active{background:#0f5a5e!important;color:#fff!important}
+      .pv-overview{padding:16px;display:grid;gap:12px}
+      .pv-overview h2{margin:0;font-size:1.35rem}
+      .pv-overview .pv-ov-meta{color:inherit;opacity:.85;font-size:.95rem}
+      .pv-overview .pv-ov-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .pv-overview .pv-ov-actions button{min-height:52px;border-radius:14px;font:700 15px inherit;cursor:pointer}
+      .pv-pronty-ctx{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:999px;border:0;background:#0f5a5e;color:#fff;font:700 15px inherit;cursor:pointer;margin:10px 0}
+      html[data-pv-theme="dark"] .pv-pronty-ctx{background:#a7f3ea;color:#0b2c2e}
+      .pv-tools-group h3{margin:16px 0 8px;font-size:1rem}
+      .pv-tools-group:first-child h3{margin-top:0}
+      /* Inizio essenziale: niente filtri/scorciatoie duplicate */
+      body:not(.pv-trip-open) #root .pv-home-seg{display:none!important}
     `;
     style.dataset.pvReady = STYLE_VER;
   }
@@ -1193,10 +1211,10 @@
      dentro assets, inesistente. Prova suite, pagina e radice app. */
   async function pvImportLib(name) {
     const candidates = [
-      `../lib/${name}?v=20261216h`,
-      `./lib/${name}?v=20261216h`,
-      new URL(`lib/${name}?v=20261216h`, document.baseURI).href,
-      `/lib/${name}?v=20261216h`,
+      `../lib/${name}?v=20261216i`,
+      `./lib/${name}?v=20261216i`,
+      new URL(`lib/${name}?v=20261216i`, document.baseURI).href,
+      `/lib/${name}?v=20261216i`,
     ];
     for (const url of [...new Set(candidates)]) {
       try { return await import(url); } catch { /* prova il prossimo */ }
@@ -2194,6 +2212,7 @@
       setText(".pv-save-chip", "");
       setText("h3", "Crea il primo viaggio");
       setText("p", "Itinerario, prenotazioni e spese di gruppo, tutto in un posto.");
+      ensureProntyButton(resume, "home");
       if (link.textContent !== "Crea il primo viaggio") link.textContent = "Crea il primo viaggio";
       link.removeAttribute("href");
       link.onclick = event => { event.preventDefault(); triggerSpaNewTrip(); };
@@ -2211,6 +2230,7 @@
     setText(".pv-save-chip", icon + status);
     resume.querySelector(".pv-save-chip")?.setAttribute("data-save-state",
       status === "Salvato online" ? "online" : status === "Salvato solo qui" ? "local" : "waiting");
+    ensureProntyButton(resume, "home");
     setText("h3", action.title);
     setText("p", [action.detail, dates].filter(Boolean).join(" · "));
     if (link.textContent !== action.cta) link.textContent = action.cta;
@@ -2711,8 +2731,6 @@
                 <button type="button" data-ux="invite"><strong><span class="pv-menu-emo" aria-hidden="true">📨</span>Invita con codice</strong><span>Condividi un codice a 6 caratteri</span></button>
                 <button type="button" data-ux="notifications"><strong>Notifiche del viaggio</strong><span>Aggiornamenti e promemoria spese</span></button>
                 <button type="button" data-ux="sync-settings"><strong>Sincronizzazione e copia di sicurezza</strong><span>${escapeHtml(syncStatus)}</span></button>
-                <button type="button" data-ux="checklist"><strong><span class="pv-menu-emo" aria-hidden="true">✅</span>Lista partenza</strong><span>Cose da fare prima di partire</span></button>
-                <button type="button" data-ux="import-event"><strong><span class="pv-menu-emo" aria-hidden="true">📥</span>Aggiungi da file</strong><span>Incolla e importa più file nelle sezioni del viaggio</span></button>
               </div>
             </div>
             <div class="pv-menu-section">
@@ -2722,12 +2740,7 @@
                   <strong>${escapeHtml(section.title)}</strong>
                   <span>${escapeHtml(section.hint)}</span>
                 </button>
-                <button type="button" data-ux="search"><strong><span class="pv-menu-emo" aria-hidden="true">🔎</span>Cerca nel viaggio</strong><span>Trova tappe, spese e note</span></button>
-                <button type="button" data-ux="compare"><strong><span class="pv-menu-emo" aria-hidden="true">💶</span>Preventivo e spese</strong><span>Confronta stima e spese reali</span></button>
-                <button type="button" data-ux="offline-prep"><strong><span class="pv-menu-emo" aria-hidden="true">📴</span>Prepara per offline</strong><span>Viaggio, documenti e mappa senza connessione</span></button>
-                <button type="button" data-ux="summary-pdf"><strong><span class="pv-menu-emo" aria-hidden="true">🧾</span>Riepilogo stampabile</strong><span>PDF con prenotazioni, tappe e documenti</span></button>
-                <button type="button" data-ux="savings"><strong><span class="pv-menu-emo" aria-hidden="true">🐷</span>Risparmio</strong><span>Quanto hai messo da parte, scritto da te</span></button>
-                <button type="button" data-ux="more"><strong><span class="pv-menu-emo" aria-hidden="true">🧰</span>Altri strumenti</strong><span>Attività, modelli, versioni, scarica</span></button>
+                <button type="button" data-ux="more"><strong><span class="pv-menu-emo" aria-hidden="true">🧰</span>Altri strumenti</strong><span>Esplora, documenti, soldi e strumenti, raggruppati</span></button>
               </div>
             </div>`;
     }
@@ -3173,7 +3186,7 @@
   function navGoHome() {
     // Share recipients: Home would leave the trip (or kick guests to login). Stay put.
     if (isShareLinkSession()) {
-      lockPrimaryNav("trips", 2500);
+      lockPrimaryNav("trip", 2500);
       toast(
         isGuestAccount()
           ? "Sei nel viaggio condiviso. Inizio richiede un account — resta qui o accedi."
@@ -3202,7 +3215,7 @@
         }
         lockPrimaryNav("home", 4000);
         focusHomeLanding();
-        toast("Inizio — qui crei un viaggio o ne apri uno. Per l’itinerario usa Viaggi.", "ok");
+        toast("Inizio — qui crei un viaggio o ne apri uno. Per le sezioni usa Viaggio.", "ok");
       }, 280);
       return;
     }
@@ -3217,21 +3230,13 @@
     } catch {
       /* ignore */
     }
-    if (typeof window.__pvSetPrimaryNav === "function") window.__pvSetPrimaryNav("trips");
+    if (typeof window.__pvSetPrimaryNav === "function") window.__pvSetPrimaryNav("trip");
     document.querySelector("#pv-plat-panel [data-plat=close]")?.click();
     if (tripAuth()) {
-      // In viaggio: workspace (itinerario)
-      const tab = [...document.querySelectorAll("button, [role=tab], a")].find((el) =>
-        /^Itinerario$/i.test((el.textContent || "").trim())
-      );
-      if (tab?.getAttribute("role") === "tab") {
-        tab.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 }));
-      }
-      tab?.click();
-      const stop = [...document.querySelectorAll("h2, h3, button")].find((el) =>
-        /Il nostro itinerario|Aggiungi tappa/i.test(el.textContent || "")
-      );
-      stop?.scrollIntoView?.({ block: "start", behavior: "smooth" });
+      // Viaggio: Panoramica del viaggio aperto.
+      const tabs = document.querySelector("#root .main-tabs");
+      if (tabs) { ensureStructureTabs(tabs, resolveTripPhase(tripAuth())); showOverview(tabs); }
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     // Fuori viaggio: elenco / apri
@@ -3239,7 +3244,7 @@
   }
 
   function navGoAi() {
-    if (typeof window.__pvSetPrimaryNav === "function") window.__pvSetPrimaryNav("ai");
+    // Vecchio aggancio: Pronty ora è contestuale, niente scheda in barra.
     document.querySelector("#pv-plat-panel [data-plat=close]")?.click();
     if (window.__pvOpenTravelAssistant?.()) return;
     toast("Assistente in caricamento. Riprova tra un momento.", "warn");
@@ -3279,32 +3284,103 @@
     );
   }
 
-  function openMoreTools() {
-    openModal(
-      "Altri strumenti",
-      `<div class="pv-menu-grid">
-         <button type="button" data-ux="import-event"><strong><span class="pv-menu-emo" aria-hidden="true">📥</span>Importa da file</strong><span>Crea o aggiorna · testo + più file (.txt .json .ics…)</span></button>
-         <button type="button" data-ux="activity"><strong>Attività recente</strong><span>Cose fatte su questo dispositivo</span></button>
-         <button type="button" data-ux="templates"><strong>Modello viaggio</strong><span>Parti da uno schema pronto</span></button>
-         <button type="button" data-ux="revisions"><strong>Versioni locali</strong><span>Ripristina una copia salvata qui</span></button>
-         <button type="button" data-ux="export"><strong>Scarica testo</strong><span>Scarica un riepilogo .txt</span></button>
-         <button type="button" data-ux="offline-prep"><strong>Prepara per offline</strong><span>Viaggio, documenti e mappa senza connessione</span></button>
-         <button type="button" data-ux="summary-pdf"><strong>Riepilogo stampabile</strong><span>PDF con prenotazioni, tappe e documenti</span></button>
-         <button type="button" data-ux="savings"><strong>Risparmio</strong><span>Quanto hai messo da parte, scritto da te</span></button>
-       </div>`,
-      {
-        onMount: (body) => {
-          body.querySelectorAll("button[data-ux]").forEach((b) => {
-            b.addEventListener("click", () => {
-              const act = b.getAttribute("data-ux");
-              closeModal();
-              if (act === "import-event") void openEventImportWizard();
-              else runUxAction(act);
-            });
-          });
-        },
-      }
+  // Fase 2: Altri strumenti raggruppati per compito, ogni voce una volta.
+  const TOOL_GROUPS_4A = [
+    ["Organizza", [
+      ["section:explore", "Esplora", "Idee e posti da scoprire"],
+      ["section:places", "Luoghi salvati", "I tuoi posti, a portata di mappa"],
+      ["section:notes", "Note", "Appunti rapidi durante il viaggio"],
+      ["ux:search", "Cerca nel viaggio", "Trova tappe, spese e note"],
+      ["ux:import-event", "Aggiungi da file", "Importa testo e file nelle sezioni"],
+      ["ux:templates", "Modello viaggio", "Parti da uno schema pronto"],
+      ["ux:checklist", "Lista partenza", "Cose da fare prima di partire"],
+      ["ux:activity", "Attività recente", "Cose fatte su questo dispositivo"],
+    ]],
+    ["Documenti e sicurezza", [
+      ["section:documents", "Documenti", "Passaporti, voucher e PDF"],
+      ["section:insurance", "Assicurazione", "Assistenza e massimali della polizza"],
+      ["ux:offline-prep", "Prepara per offline", "Viaggio, documenti e mappa senza connessione"],
+      ["ux:summary-pdf", "Riepilogo stampabile", "PDF con prenotazioni, tappe e documenti"],
+    ]],
+    ["Soldi", [
+      ["section:preventivo", "Preventivo del viaggio", "Stima costi prima di prenotare"],
+      ["ux:compare", "Preventivo e spese", "Confronta stima e spese reali"],
+      ["ux:savings", "Risparmio", "Quanto hai messo da parte, scritto da te"],
+    ]],
+    ["Strumenti", [
+      ["ux:revisions", "Versioni locali", "Ripristina una copia salvata qui"],
+      ["ux:export", "Scarica testo", "Scarica un riepilogo .txt"],
+    ]],
+  ];
+
+  function openTripSection(section) {
+    hideOverview();
+    const tab = [...document.querySelectorAll("#root .main-tabs [role=tab]")].find(
+      (el) => tabSectionKey(el) === section
     );
+    if (!tab) { toast("Apri il viaggio per usare questa sezione", "warn"); return false; }
+    if (tab.getAttribute("aria-selected") !== "true") {
+      tab.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 }));
+      tab.click();
+    }
+    tab.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+    return true;
+  }
+  window.__pvOpenTripSection = openTripSection;
+
+  function openMoreTools() {
+    const groups = TOOL_GROUPS_4A.map(([title, items]) => `
+      <div class="pv-tools-group"><h3>${title}</h3><div class="pv-menu-grid">
+        ${items.map(([act, label, hint]) => `<button type="button" data-tool="${act}"><strong>${label}</strong><span>${hint}</span></button>`).join("")}
+      </div></div>`).join("");
+    openModal("Altri strumenti", groups, {
+      onMount: (body) => {
+        body.querySelectorAll("button[data-tool]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const [kind, target] = b.getAttribute("data-tool").split(":");
+            closeModal();
+            if (kind === "section") openTripSection(target);
+            else if (target === "search") openSearchSheet();
+            else runUxAction(target);
+          });
+        });
+      },
+    });
+  }
+  window.__pvOpenMoreTools = openMoreTools;
+
+  // Pronty contestuale: pulsante nella schermata, apre nel contesto giusto.
+  const PRONTY_CTX = {
+    home: ["chiedi", "Aiutami a organizzare il prossimo viaggio: da cosa parto?"],
+    overview: ["chiedi", "Guarda questo viaggio: qual è la prossima cosa da fare?"],
+    itinerary: ["idee", ""],
+    bookings: ["chiedi", "Controlla le mie prenotazioni: manca qualcosa per partire tranquillo?"],
+    packing: ["chiedi", "Aiutami con la lista: cosa manca da mettere in valigia?"],
+    expenses: ["chiedi", "Aiutami a tenere le spese del gruppo in ordine."],
+    hub: ["chiedi", "Proponi qualcosa da votare con il gruppo."],
+  };
+  function prontyButton(screen) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pv-pronty-ctx";
+    btn.dataset.pvProntyCtx = screen;
+    btn.textContent = "✨ Chiedi a Pronty";
+    btn.addEventListener("click", () => {
+      const [tab, prompt] = PRONTY_CTX[screen] || PRONTY_CTX.home;
+      if (typeof window.__pvOpenProntyContextual === "function") {
+        window.__pvOpenProntyContextual(tab, prompt);
+      } else if (typeof window.__pvOpenTravelAssistant === "function") {
+        window.__pvOpenTravelAssistant();
+      } else {
+        toast("Pronty si sta aprendo. Riprova tra un momento.", "warn");
+        setTimeout(() => window.__pvOpenProntyContextual?.(tab, prompt), 1200);
+      }
+    });
+    return btn;
+  }
+  function ensureProntyButton(host, screen) {
+    if (!host || host.querySelector(`[data-pv-pronty-ctx="${screen}"]`)) return;
+    host.appendChild(prontyButton(screen));
   }
 
   async function openCompanionsManager() {
@@ -3877,22 +3953,22 @@
   const OFFLINE_SUITE_FILES = [
     "index.html",
     "assets/index-JJ3bX5VS.css",
-    "travel-diary.css?v=20261216h",
+    "travel-diary.css?v=20261216i",
     "assets/index-loadfix-20261120w.js",
-    "assets/magic-extras-20261120s.js?v=20261216h",
-    "assets/expense-suite-20261111m.js?v=20261216h",
-    "assets/expense-splitwise-20261111o.js?v=20261216h",
-    "assets/app-suite-20261118h.js?v=20261216h",
-    "assets/preventivo-islanda-20261117e.js?v=20261216h",
-    "assets/ux-suite-20261216b.js?v=20261216h",
-    "assets/assicurazione-20261120w.js?v=20261216h",
-    "assets/pv-platform-20261118c.js?v=20261216h",
-    "assets/destination-theme-20261119u.js?v=20261216h",
+    "assets/magic-extras-20261120s.js?v=20261216i",
+    "assets/expense-suite-20261111m.js?v=20261216i",
+    "assets/expense-splitwise-20261111o.js?v=20261216i",
+    "assets/app-suite-20261118h.js?v=20261216i",
+    "assets/preventivo-islanda-20261117e.js?v=20261216i",
+    "assets/ux-suite-20261216b.js?v=20261216i",
+    "assets/assicurazione-20261120w.js?v=20261216i",
+    "assets/pv-platform-20261118c.js?v=20261216i",
+    "assets/destination-theme-20261119u.js?v=20261216i",
     "places-suggest.js?v=20261120v",
     "trip-notifications.js?v=20261111i",
-    "lib/next-action.mjs?v=20261216h",
-    "lib/sync-state.mjs?v=20261216h",
-    "lib/offline-ghana.mjs?v=20261216h",
+    "lib/next-action.mjs?v=20261216i",
+    "lib/sync-state.mjs?v=20261216i",
+    "lib/offline-ghana.mjs?v=20261216i",
     "lib/bugfix-helpers.mjs",
     "vendor/leaflet/leaflet.css",
     "vendor/leaflet/leaflet.js",
@@ -4162,11 +4238,10 @@
     openModal(
       "✨ Come muoverti in Pronti? VIA!",
       `<div class="pv-onboard-steps">
-        <div><span class="pv-onboard-emo" aria-hidden="true">🏠</span><div><strong>Inizio</strong>Panoramica: crea un viaggio o aprine uno. Se sei dentro un viaggio, Inizio ti fa uscire.</div></div>
-        <div><span class="pv-onboard-emo" aria-hidden="true">🧳</span><div><strong>Viaggi</strong>Dentro il viaggio (itinerario, spese…). Senza viaggio aperto: elenco dei tuoi viaggi.</div></div>
-        <div><span class="pv-onboard-emo" aria-hidden="true">✨</span><div><strong>Gruppo</strong>Collabora: voti, preparazione, numeri e copia di sicurezza di gruppo.</div></div>
-        <div><span class="pv-onboard-emo" aria-hidden="true">🪄</span><div><strong>Pronty</strong>Bacchetta magica — suggerimenti e Lingua sul posto.</div></div>
-        <div><span class="pv-onboard-emo" aria-hidden="true">•••</span><div><strong>Altro</strong>Preventivo, impostazioni e profilo.</div></div>
+        <div><span class="pv-onboard-emo" aria-hidden="true">🏠</span><div><strong>Inizio</strong>Prossima cosa da fare e i tuoi viaggi. Crea un viaggio o aprine uno.</div></div>
+        <div><span class="pv-onboard-emo" aria-hidden="true">🧳</span><div><strong>Viaggio</strong>Panoramica, itinerario, prenotazioni, spese e lista. Il resto in Altri strumenti. Qui trovi anche «Chiedi a Pronty».</div></div>
+        <div><span class="pv-onboard-emo" aria-hidden="true">✨</span><div><strong>Gruppo</strong>Compagni, inviti, votazioni, saldi, numeri e ricordi.</div></div>
+        <div><span class="pv-onboard-emo" aria-hidden="true">•••</span><div><strong>Altro</strong>Preventivo, impostazioni, profilo e copia di sicurezza.</div></div>
       </div>
       <div class="pv-ux-actions">
         <button type="button" class="pv-ux-primary" id="pv-ux-onboard-done">🚀 Inizia</button>
@@ -6193,7 +6268,9 @@
 
   function phaseRequiredByActiveTab(tabs) {
     const active = tabs.querySelector('[role="tab"][aria-selected="true"], [role="tab"][data-state="active"]');
-    const meta = TRIP_TAB_META[tabSectionKey(active)];
+    const key = tabSectionKey(active);
+    if (["explore", "places", "preventivo", "insurance", "documents", "notes"].includes(key)) return "";
+    const meta = TRIP_TAB_META[key];
     if (meta?.phase === "prep" || meta?.phase === "trip") return meta.phase;
     return "";
   }
@@ -6202,15 +6279,17 @@
     const active = tabs.querySelector('[role="tab"][aria-selected="true"], [role="tab"][data-state="active"]');
     const activeKey = tabSectionKey(active);
     const meta = TRIP_TAB_META[activeKey];
-    const ok = meta && (meta.phase === "both" || meta.phase === phase);
-    if (ok) return;
-    const preferred =
-      phase === "trip"
-        ? ["itinerary", "expenses", "notes", "explore", "places", "bookings", "insurance"]
-        : ["itinerary", "preventivo", "bookings", "insurance", "documents", "packing", "places", "explore"];
+    if (overviewOpen || activeKey === "overview") return;
+    const SECONDARY = ["explore", "places", "preventivo", "insurance", "documents", "notes"];
+    if (SECONDARY.includes(activeKey)) return; // aperta da Altri strumenti
+    const phaseOff = (phase === "prep" && activeKey === "expenses") || (phase === "trip" && activeKey === "packing");
+    if (meta && !phaseOff) return;
+    const preferred = ["overview", "itinerary", "bookings", phase === "trip" ? "expenses" : "packing"];
     for (const key of preferred) {
       const tab = [...tabs.querySelectorAll('[role="tab"]')].find((el) => tabSectionKey(el) === key);
-      if (!tab || getComputedStyle(tab).display === "none") continue;
+      if (!tab) continue;
+      if (key === "overview") { tab.click(); return; }
+      if (getComputedStyle(tab).display === "none") continue;
       if (tab.getAttribute("aria-selected") === "true" || tab.getAttribute("data-state") === "active") return;
       tab.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 }));
       tab.click();
@@ -6256,6 +6335,9 @@
       guide.dataset.key = key;
       guide.textContent = guideText;
     }
+    if (["itinerary", "bookings", "packing", "expenses"].includes(key)) {
+      ensureProntyButton(panel, key);
+    }
     try {
       window.__pvRefreshSectionStickers?.();
     } catch {
@@ -6291,6 +6373,123 @@
         if (title) btn.setAttribute("aria-label", title);
       }
     });
+  }
+
+
+  // Fase 2: Panoramica sintetica + Altri strumenti nella riga sezioni.
+  let overviewOpen = false;
+  function hideOverview() {
+    overviewOpen = false;
+    document.getElementById("pv-overview-panel")?.remove();
+    document.querySelectorAll('#root .main-tabs [data-pv-tab="overview"]').forEach((t) => {
+      t.setAttribute("aria-selected", "false");
+      t.classList.remove("is-active");
+    });
+    document.querySelectorAll("#root [role=tabpanel][data-pv-ov-hidden]").forEach((panel) => {
+      panel.hidden = panel.dataset.pvOvHidden === "1";
+      delete panel.dataset.pvOvHidden;
+    });
+  }
+  function showOverview(tabs) {
+    const auth = tripAuth();
+    if (!auth || !tabs) return;
+    overviewOpen = true;
+    tabs.querySelectorAll('[role="tab"]').forEach((t) => {
+      const on = t.dataset.pvTab === "overview";
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.classList.toggle("is-active", on);
+    });
+    document.querySelectorAll("#root [role=tabpanel]").forEach((panel) => {
+      if (!("pvOvHidden" in panel.dataset)) panel.dataset.pvOvHidden = panel.hidden ? "1" : "0";
+      panel.hidden = true;
+    });
+    let panel = document.getElementById("pv-overview-panel");
+    if (!panel) {
+      panel = document.createElement("section");
+      panel.id = "pv-overview-panel";
+      panel.className = "pv-overview";
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-label", "Panoramica");
+      const host = tabs.closest(".workspace-tabs") || tabs.parentElement;
+      host?.after(panel);
+    }
+    let trip = {};
+    try {
+      trip = (JSON.parse(localStorage.getItem("viavia-local-trips-v1") || "{}")[auth.id] || {}).trip || {};
+    } catch { /* ignore */ }
+    const ov = window.__pvTripOverview?.(auth.id, auth.key) || {};
+    const title = trip.title || ov.title || "Il tuo viaggio";
+    const dest = trip.destination || ov.destination || "";
+    const start = trip.start || ov.start || "";
+    const end = trip.end || ov.end || "";
+    const save = ov.status || "In attesa di connessione";
+    panel.innerHTML = `
+      <h2>${escapeHtml(title)}</h2>
+      <p class="pv-ov-meta">${escapeHtml([dest, start && end ? `${start} → ${end}` : start].filter(Boolean).join(" · "))}</p>
+      <p class="pv-ov-meta"><strong>${escapeHtml(save)}</strong></p>
+      <div class="pv-ov-actions">
+        <button type="button" data-ov="itinerary">Itinerario</button>
+        <button type="button" data-ov="bookings">Prenotazioni</button>
+        <button type="button" data-ov="expenses">Spese</button>
+        <button type="button" data-ov="packing">Lista</button>
+        <button type="button" data-ov="tools">Altri strumenti</button>
+        <button type="button" data-ov="hub">Gruppo</button>
+      </div>`;
+    panel.querySelectorAll("[data-ov]").forEach((b) => b.addEventListener("click", () => {
+      const target = b.dataset.ov;
+      if (target === "tools") openMoreTools();
+      else if (target === "hub") document.getElementById("pv-hub-nav")?.click();
+      else openTripSection(target);
+    }));
+    ensureProntyButton(panel, "overview");
+  }
+  window.__pvShowOverview = () => showOverview(document.querySelector("#root .main-tabs"));
+
+  function ensureStructureTabs(tabs, phase) {
+    if (!tabs) return;
+    // Panoramica all'inizio, Altri strumenti alla fine.
+    if (!tabs.querySelector('[data-pv-tab="overview"]')) {
+      const ov = document.createElement("button");
+      ov.type = "button";
+      ov.setAttribute("role", "tab");
+      ov.dataset.pvTab = "overview";
+      ov.setAttribute("aria-selected", "false");
+      ov.setAttribute("aria-label", "Panoramica");
+      ov.innerHTML = `${ICON_SVG.itinerary}<span>Panoramica</span>`;
+      ov.addEventListener("click", () => showOverview(tabs));
+      tabs.prepend(ov);
+    }
+    if (!tabs.querySelector(".pv-tab-tools")) {
+      const tools = document.createElement("button");
+      tools.type = "button";
+      tools.className = "pv-tab-tools";
+      tools.setAttribute("aria-label", "Altri strumenti");
+      tools.innerHTML = `<span>Altri strumenti</span>`;
+      tools.addEventListener("click", () => openMoreTools());
+      tabs.appendChild(tools);
+    }
+    if (!tabs.dataset.pvStructureBound) {
+      tabs.dataset.pvStructureBound = "1";
+      tabs.addEventListener("click", (ev) => {
+        const tab = ev.target?.closest?.('[role="tab"]');
+        if (tab && tab.dataset.pvTab !== "overview" && overviewOpen) hideOverview();
+      }, true);
+    }
+    const SECONDARY = ["explore", "places", "preventivo", "insurance", "documents", "notes"];
+    let secondaryActive = false;
+    tabs.querySelectorAll('[role="tab"]').forEach((tab) => {
+      const key = tabSectionKey(tab);
+      if (SECONDARY.includes(key)) {
+        tab.classList.add("pv-tab-secondary");
+        tab.hidden = true;
+        if (tab.getAttribute("aria-selected") === "true") secondaryActive = true;
+      }
+      const phaseOff = (phase === "prep" && key === "expenses") || (phase === "trip" && key === "packing");
+      tab.classList.toggle("pv-tab-phase-off", phaseOff);
+      if (phaseOff) tab.hidden = true;
+      else if (!SECONDARY.includes(key) && key !== "overview") tab.hidden = false;
+    });
+    tabs.querySelector(".pv-tab-tools")?.classList.toggle("is-active", secondaryActive);
   }
 
   function enhanceTripModeNav() {
@@ -6342,6 +6541,7 @@
         });
         const hint = host.querySelector(":scope > .pv-trip-phase-hint");
         if (hint) hint.textContent = TRIP_PHASE_COPY[next].hint;
+        ensureStructureTabs(tabs, next);
         ensureVisiblePhaseTab(tabs, next);
         injectSectionGuide(tabs);
       });
@@ -6379,16 +6579,15 @@
 
     // Stable visual order: prep cluster then trip cluster within the 3-col grid.
     // Itinerario is "both" — first in Prepara so you can plan days before leaving.
-    const order =
-      phase === "trip"
-        ? ["itinerary", "explore", "places", "expenses", "bookings", "insurance", "notes", "preventivo", "documents", "packing"]
-        : ["itinerary", "preventivo", "bookings", "insurance", "documents", "packing", "places", "explore", "expenses", "notes"];
+    const order = ["overview", "itinerary", "bookings", "expenses", "packing",
+      "explore", "places", "preventivo", "insurance", "documents", "notes"];
     [...tabs.querySelectorAll('[role="tab"]')].forEach((tab) => {
       const key = tabSectionKey(tab);
       const idx = order.indexOf(key);
       tab.style.order = idx >= 0 ? String(idx + 1) : "99";
     });
 
+    ensureStructureTabs(tabs, phase);
     ensureVisiblePhaseTab(tabs, phase);
     injectSectionGuide(tabs);
     polishTripToolbar();
@@ -6619,7 +6818,7 @@
 
   function syncPrimaryNavLabels() {
     const home = document.getElementById("pv-nav-home");
-    const trips = document.getElementById("pv-nav-trips");
+    const trips = document.getElementById("pv-nav-trip");
     const inTrip = Boolean(tripAuth());
     const shareLock = isShareLinkSession();
     syncShareLockChrome();
@@ -6638,8 +6837,8 @@
     }
     if (trips) {
       trips.title = inTrip
-        ? "Viaggi — itinerario e schede di questo viaggio"
-        : "Viaggi — elenco dei tuoi viaggi";
+        ? "Viaggio — panoramica e sezioni di questo viaggio"
+        : "Viaggio — scegli o apri un viaggio";
     }
   }
 
@@ -6654,7 +6853,7 @@
           !document.body.classList.contains("pv-magic-open") &&
           !document.getElementById("pv-preventivo-root")?.classList.contains("open") &&
           !document.querySelector(".pv-ux-modal.pv-open")) {
-        window.__pvSetPrimaryNav("trips");
+        window.__pvSetPrimaryNav("trip");
         return;
       }
     }
@@ -6676,17 +6875,15 @@
       return;
     }
     if (document.body.classList.contains("pv-magic-open")) {
-      window.__pvSetPrimaryNav("ai");
-      document.getElementById("pv-nav-ai")?.setAttribute("aria-expanded", "true");
+      // Pronty contestuale: la barra resta sull'area da cui lo hai aperto.
       return;
     }
-    document.getElementById("pv-nav-ai")?.setAttribute("aria-expanded", "false");
     const menuOpen = document.querySelector(".pv-ux-modal.pv-open");
     if (menuOpen) {
       window.__pvSetPrimaryNav(menuOpen.dataset.pvMenu === "settings" ? "settings" : "profile");
       return;
     }
-    window.__pvSetPrimaryNav(tripAuth() ? "trips" : "home");
+    window.__pvSetPrimaryNav(tripAuth() ? "trip" : "home");
   }
 
   /**
@@ -7049,6 +7246,33 @@
     });
   }
 
+
+  // Vecchi link: #ai/#pronty, #trips/#viaggi, #section=valigia ecc.
+  let oldHashHandled = "";
+  function handleOldHash() {
+    const raw = String(location.hash || "");
+    if (!raw || raw === oldHashHandled) return;
+    const plain = raw.replace(/^#/, "").split(/[&=?]/)[0].toLowerCase();
+    const params = new URLSearchParams(raw.replace(/^#/, ""));
+    const sectionRaw = (params.get("section") || params.get("tab") || params.get("sezione") || "").toLowerCase();
+    const aliases = { valigia: "packing", lista: "packing", panoramica: "overview", itinerario: "itinerary", prenotazioni: "bookings", spese: "expenses", luoghi: "places", documenti: "documents", assicurazione: "insurance", note: "notes" };
+    const section = aliases[sectionRaw] || sectionRaw;
+    if (section && tripAuth()) {
+      oldHashHandled = raw;
+      if (section === "overview") window.__pvShowOverview?.();
+      else openTripSection(section);
+      return;
+    }
+    if (plain === "ai" || plain === "pronty") {
+      oldHashHandled = raw;
+      window.__pvOpenProntyContextual?.("chiedi", "");
+      return;
+    }
+    if (plain === "trips" || plain === "viaggi") { oldHashHandled = raw; navGoTrips(); return; }
+    if (plain === "hub" || plain === "gruppo") { oldHashHandled = raw; document.getElementById("pv-hub-nav")?.click(); return; }
+    if (plain === "more" || plain === "altro") { oldHashHandled = raw; document.getElementById("pv-nav-more")?.click(); }
+  }
+
   function tick() {
     if (document.hidden) return;
     const run = (fn) => {
@@ -7073,6 +7297,7 @@
     run(() => document.body.classList.toggle("pv-trip-open", inTrip));
     run(injectOfflineChip);
     run(syncPrimaryNavState);
+    run(handleOldHash);
     if (inTrip) {
       run(ensureItineraryLayoutPolish);
       run(injectEmptyStates);

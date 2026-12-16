@@ -1146,23 +1146,8 @@
     return safe;
   }
 
-  function applyNavIcons(theme) {
-    const map = {
-      "pv-nav-home": theme.icons.home,
-      "pv-nav-trips": theme.icons.trips,
-      "pv-hub-nav": theme.icons.hub,
-      "pv-nav-ai": theme.icons.ai,
-      "pv-account-menu": theme.icons.profile,
-      "pv-nav-budget": theme.icons.budget || ghanaIcon('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 4h2m4 0h2m-8 4h2m4 0h2"/>'),
-      "pv-nav-settings": theme.icons.settings || ICO.settings,
-    };
-    for (const [id, svg] of Object.entries(map)) {
-      const ico = document.querySelector(`#${id} .pv-nav-ico`);
-      if (ico && svg && ico.dataset.pvDestIcon !== theme.id) {
-        ico.innerHTML = svg;
-        ico.dataset.pvDestIcon = theme.id;
-      }
-    }
+  function applyNavIcons() {
+    // Fase 2: icone barra stabili, non cambiano col tema destinazione.
   }
 
   function ensureBadge(theme) {
