@@ -56,7 +56,7 @@ test("Pages retries the newest offline edit with its original server revision", 
 
   navigator.onLine = true;
   const pending = await (await window.fetch(url, { headers })).json();
-  assert.equal(window.__pvTripOverview(id, key).status, "Da sincronizzare");
+  assert.equal(window.__pvTripOverview(id, key).status, "In attesa di connessione");
   assert.equal(pending.trip.title, "Latest edit");
   assert.equal(pending.trip.budget, 12000);
   assert.equal(pending.local, true);
@@ -81,8 +81,8 @@ test("Pages retries the newest offline edit with its original server revision", 
   assert.equal((await window.__pvFlushOutbox()).flushed, 0);
   await window.__pvResolveTripConflict(id, key, conflict, conflict.local);
   assert.equal(window.__pvReadOutbox().length, 0);
-  assert.equal(window.__pvTripOverview(id, key).status, "Sincronizzato");
-  assert.equal(window.__pvTripOverview(id, "altra-chiave").status, "Stato da verificare");
+  assert.equal(window.__pvTripOverview(id, key).status, "Salvato online");
+  assert.equal(window.__pvTripOverview(id, "altra-chiave").status, "");
   assert.equal(JSON.parse(storage.get(localKey))[id].revision, 4);
   assert.equal(events.some(event => event.detail.local === false), true);
 

@@ -109,7 +109,7 @@ test("classifyPersistence honesty", () => {
   assert.equal(classifyPersistence({ source: "memory" }), SaveStatus.LOCAL);
   assert.equal(classifyPersistence({ local: false, source: "blobs" }), SaveStatus.SERVER);
   assert.equal(classifyPersistence({ ok: false }), SaveStatus.ERROR);
-  assert.match(statusLabel(SaveStatus.LOCAL), /locale|dispositivo/i);
+  assert.match(statusLabel(SaveStatus.LOCAL), /solo qui/i);
 });
 
 test("outbox + conflict", () => {

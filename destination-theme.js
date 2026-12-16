@@ -1,7 +1,7 @@
 /**
  * Destination theme engine — Pronti? VIA!
  * Auto-applies palette, nav icons and a soft canvas atmosphere from trip.destination.
- * Orthogonal to Hub light/dark (`data-pv-theme`).
+ * Orthogonal to Gruppo light/dark (`data-pv-theme`).
  */
 (() => {
   const STYLE_ID = "pv-dest-theme-css";
@@ -606,7 +606,7 @@
         --pv-muted: var(--pv-dest-muted);
         --pv-line: var(--pv-dest-line);
         --pv-wash: var(--pv-dest-wash);
-        /* Full Hub palette follows destination */
+        /* Full Gruppo palette follows destination */
         --pv-plat-accent: var(--pv-dest-teal);
         --pv-plat-accent-deep: var(--pv-dest-teal-deep);
         --pv-plat-ink: var(--pv-dest-ink);
@@ -872,7 +872,7 @@
       @media (max-width:767px){
         body.pv-dest-theme-ready .pv-dest-floaters{ display:none!important; }
       }
-      /* Bottom nav + chip follow Hub/destination accents */
+      /* Bottom nav + chip follow Gruppo/destination accents */
       body.pv-dest-theme-ready #pv-primary-nav .pv-nav-item{
         color: var(--pv-plat-muted) !important;
       }
@@ -943,7 +943,7 @@
       html[data-pv-theme="dark"] .pv-dest-floaters span{
         background:rgba(20,36,40,.78); border-color:rgba(255,255,255,.08);
       }
-      /* Keep floaters clear of floating Hub on tablet/desktop */
+      /* Keep floaters clear of floating Gruppo on tablet/desktop */
       body.pv-plat-open .pv-dest-floaters{ opacity:0; transform:translateY(8px); }
       #pv-dest-theme-badge[hidden]{ display:none!important; }
       #pv-primary-nav .pv-nav-ico svg{ transition: transform .22s ease, color .22s ease; }

@@ -1,7 +1,7 @@
 /**
  * Pronti? VIA! — platform hub (dashboard, polls, stats, backup, theme, reminders).
  * Sidecar: does not replace React SPA; stores additive data under trip.meta + localStorage.
- * Hub, itinerary day view and account-scoped backup export.
+ * Gruppo, itinerary day view and account-scoped backup export.
  */
 (() => {
   const VER = "20261118c";
@@ -19,7 +19,7 @@
   const REMINDERS_LOCAL = "viavia-reminders-local-v1";
   const ARCHIVE_KEY = "viavia-archive-index-v1";
   const FX_CACHE_KEY = "viavia-fx-cache-v1";
-  // Visible Hub tabs = group-only tools (no duplicates of trip sections / Impostazioni).
+  // Visible Gruppo tabs = group-only tools (no duplicates of trip sections / Impostazioni).
   const HUB_TABS = [
     ["dash", "Panoramica", "🏠"],
     ["polls", "Votazioni", "🗳️"],
@@ -305,7 +305,7 @@
     }
     root.dataset.pvTheme = dark ? "dark" : "light";
     root.style.colorScheme = dark ? "dark" : "light";
-    // Keep Tailwind `.dark` utilities in sync with Hub theme.
+    // Keep Tailwind `.dark` utilities in sync with Gruppo theme.
     root.classList.toggle("dark", dark);
     root.dataset.pvThemeMode = m;
     try {
@@ -393,7 +393,7 @@
   --pv-plat-wash: rgba(45,212,191,.16);
   --pv-plat-glass: rgba(22,40,44,.88);
 }
-/* Hub tokens drive the whole shell (nav, chip, UX overlays, body) */
+/* Gruppo tokens drive the whole shell (nav, chip, UX overlays, body) */
 :root, [data-pv-theme="light"], [data-pv-theme="dark"] {
   --pv-ink: var(--pv-plat-ink);
   --pv-muted: var(--pv-plat-muted);
@@ -412,7 +412,7 @@
   --pv-account-sand: var(--pv-plat-bg);
   --pv-account-line: var(--pv-plat-border);
 }
-/* App chrome mirrors Hub panel language */
+/* App chrome mirrors Gruppo panel language */
 body.pv-account-ready{
   background: var(--pv-plat-panel-bg) !important;
   background-attachment: fixed !important;
@@ -427,7 +427,7 @@ body.pv-account-ready{
 #pv-account-chip .pv-account-chip-who{ color: var(--pv-plat-muted) !important; }
 #pv-account-chip strong{ color: var(--pv-plat-ink) !important; }
 #pv-account-chip .pv-account-chip-hint{ color: var(--pv-plat-accent) !important; }
-/* Bottom nav = Hub tab-group language (track + active pill) */
+/* Bottom nav = Gruppo tab-group language (track + active pill) */
 #pv-primary-nav .pv-primary-nav-inner{
   background: var(--pv-plat-group-track) !important;
   border: 1px solid var(--pv-plat-border) !important;
@@ -462,7 +462,7 @@ html[data-pv-theme="dark"] #root .link-reminder,
 html[data-pv-theme="dark"] #root .footer,
 html[data-pv-theme="dark"] #root .muted,
 html[data-pv-theme="dark"] #root .explore-links span{ color: var(--pv-plat-muted) !important; }
-/* SPA dialogs/sheets stay light: override Hub ink so titles are readable */
+/* SPA dialogs/sheets stay light: override Gruppo ink so titles are readable */
 html[data-pv-theme="dark"] [data-slot="dialog-content"],
 html[data-pv-theme="dark"] [data-slot="alert-dialog-content"],
 html[data-pv-theme="dark"] .share-content{
@@ -496,7 +496,7 @@ html[data-pv-theme="dark"] #root .share-box input{
   background: #fff !important;
   border-color: #d6e1e6 !important;
 }
-/* Light paper surfaces keep dark ink — workspace inherits Hub light text */
+/* Light paper surfaces keep dark ink — workspace inherits Gruppo light text */
 html[data-pv-theme="dark"] #root .notes-paper,
 html[data-pv-theme="dark"] .notes-paper{
   color: #12343c !important;
@@ -596,7 +596,7 @@ html[data-pv-theme="dark"] #pv-account-chip{
   border-bottom-color: rgba(231,242,243,.1) !important;
   box-shadow: 0 1px 0 rgba(255,255,255,.06) inset !important;
 }
-/* Active icon = Hub tab fill */
+/* Active icon = Gruppo tab fill */
 #pv-primary-nav .pv-nav-item.is-active .pv-nav-ico,
 #pv-primary-nav #pv-hub-nav[aria-expanded="true"] .pv-nav-ico,
 #pv-primary-nav #pv-nav-ai[aria-expanded="true"] .pv-nav-ico,
@@ -607,7 +607,7 @@ html[data-pv-theme="dark"] #pv-account-chip{
   box-shadow: 0 6px 14px color-mix(in srgb, var(--pv-plat-accent) 32%, transparent);
   transform: translateY(-1px);
 }
-/* Trip surfaces pick Hub card look */
+/* Trip surfaces pick Gruppo card look */
 #root .booking-card,
 #root .pv-trip-card,
 #root .workspace > section,
@@ -642,7 +642,7 @@ body.pv-dest-theme-ready.pv-account-ready::before{
   background: linear-gradient(180deg, color-mix(in srgb, var(--pv-plat-accent) 22%, transparent), transparent);
 }
 /*
-  Hub lives in the primary bottom nav (#pv-hub-nav). Floating FAB is fallback only
+  Gruppo lives in the primary bottom nav (#pv-hub-nav). Floating FAB is fallback only
   when the nav is missing (e.g. early boot) — then keep it bottom-left clear of Pronty.
 */
 #pv-plat-fab {
@@ -691,7 +691,7 @@ body:not(.pv-primary-nav-ready) #pv-plat-panel {
   #pv-plat-fab, #pv-plat-panel { transition: none !important; }
   #pv-plat-panel.open.pv-plat-entering { transform: none; opacity: 1; }
 }
-/* Tablet+: floating centered Hub (not phone bottom-sheet) */
+/* Tablet+: floating centered Gruppo (not phone bottom-sheet) */
 @media (min-width: 768px) {
   #pv-plat-panel {
     top: auto;
@@ -871,7 +871,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
   border-radius:10px; border:1px solid var(--pv-plat-border);
   background: var(--pv-plat-card); color: var(--pv-plat-ink); font:400 14px/1.3 system-ui,sans-serif;
 }
-/* Desktop wide: larger Hub panel, still clear of capsule nav */
+/* Desktop wide: larger Gruppo panel, still clear of capsule nav */
 @media (min-width: 1100px) {
   #pv-plat-panel {
     width: min(820px, calc(100vw - 72px));
@@ -943,8 +943,8 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
       (typeof window.__pvSaveToast === "function"
         ? window.__pvSaveToast(detail)
         : detail.local
-          ? "Salvato su questo dispositivo. In attesa di sincronizzazione"
-          : "Salvato e sincronizzato");
+          ? "In attesa di connessione"
+          : "Salvato online");
     showStatus(msg, detail.local ? "local" : "server");
   }
 
@@ -1009,8 +1009,8 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
         typeof window.__pvSaveToast === "function"
           ? window.__pvSaveToast(out)
           : out.local || out.source === "memory"
-            ? "Salvato su questo dispositivo. In attesa di sincronizzazione"
-            : "Salvato e sincronizzato";
+            ? "In attesa di connessione"
+            : "Salvato online";
       showStatus(msg, out.local || out.source === "memory" ? "local" : "server");
       clearTripCache();
       return out;
@@ -1052,7 +1052,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
     return el;
   }
   function ensureFab() {
-    // Preferred: Hub in the primary bottom nav (integrated navigation).
+    // Preferred: Gruppo in the primary bottom nav (integrated navigation).
     const nav = document.getElementById("pv-hub-nav");
     if (nav) {
       document.body.classList.add("pv-hub-nav-ready");
@@ -1066,9 +1066,9 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
     fab = document.createElement("button");
     fab.id = "pv-plat-fab";
     fab.type = "button";
-    fab.title = "Hub di gruppo";
-    fab.setAttribute("aria-label", "Apri Hub di gruppo");
-    fab.textContent = "Hub";
+    fab.title = "Gruppo";
+    fab.setAttribute("aria-label", "Apri Gruppo");
+    fab.textContent = "Gruppo";
     document.body.appendChild(fab);
     return bindHubTrigger(fab);
   }
@@ -1099,13 +1099,13 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
     panel.innerHTML = `
       <div class="pv-plat-head">
         <div>
-          <div class="pv-plat-kicker"><span class="pv-plat-emo" aria-hidden="true">🤝</span> Hub di gruppo</div>
+          <div class="pv-plat-kicker"><span class="pv-plat-emo" aria-hidden="true">🤝</span> Gruppo</div>
           <strong>Solo ciò che manca altrove</strong>
           <p class="pv-plat-lead">Votazioni, inviti, numeri e ricordi. Itinerario, valigia e impostazioni restano nelle sezioni del viaggio.</p>
         </div>
-        <button type="button" class="pv-plat-btn" data-plat="close" aria-label="Chiudi Hub">Chiudi</button>
+        <button type="button" class="pv-plat-btn" data-plat="close" aria-label="Chiudi Gruppo">Chiudi</button>
       </div>
-      <div class="pv-plat-tabs" role="tablist" aria-label="Sezioni Hub">${HUB_TABS
+      <div class="pv-plat-tabs" role="tablist" aria-label="Sezioni del gruppo">${HUB_TABS
         .map(([id, label, emo]) => {
           const icon = emo ? `<span class="pv-plat-tab-emo" aria-hidden="true">${emo}</span>` : "";
           return `<button type="button" role="tab" data-tab="${id}">${icon}<span>${label}</span></button>`;
@@ -1136,7 +1136,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
       panel = document.createElement("div");
       panel.id = "pv-plat-panel";
       panel.setAttribute("role", "dialog");
-      panel.setAttribute("aria-label", "Hub Pronti VIA");
+      panel.setAttribute("aria-label", "Gruppo Pronti VIA");
       document.body.appendChild(panel);
     }
     const open = force == null ? !panel.classList.contains("open") : force;
@@ -1264,12 +1264,12 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
     const todos = [];
     if (openChecks) {
       todos.push(
-        openChecks === 1 ? "1 voce checklist aperta" : `${openChecks} voci checklist aperte`
+        openChecks === 1 ? "1 voce della lista aperta" : `${openChecks} voci della lista aperte`
       );
     }
     if (!bookings.length) todos.push("Nessuna prenotazione registrata");
     if (openPolls) todos.push(`${openPolls} votazioni aperte`);
-    if ((prep.departureChecklist || defaultDeparture()).some((x) => !x.done)) todos.push("Checklist partenza da completare");
+    if ((prep.departureChecklist || defaultDeparture()).some((x) => !x.done)) todos.push("Lista partenza da completare");
     const destTheme = window.__pvDestTheme || {};
     const allStickers = Array.isArray(destTheme.stickers) ? destTheme.stickers : [];
     const destStickers = allStickers.slice(0, 6);
@@ -1316,7 +1316,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
           <button type="button" class="pv-plat-btn" data-plat="tab" data-to="polls">Votazioni</button>
           <button type="button" class="pv-plat-btn" data-plat="tab" data-to="access">Inviti</button>
           <button type="button" class="pv-plat-btn" data-plat="open-app-settings">Impostazioni app</button>
-          <button type="button" class="pv-plat-btn" data-plat="tab" data-to="settings">Backup e sync</button>
+          <button type="button" class="pv-plat-btn" data-plat="tab" data-to="settings">Copia di sicurezza</button>
           <button type="button" class="pv-plat-btn" data-plat="optimize" title="Riordina le tappe per ridurre i tragitti">Riordina tappe</button>
         </div>
       </div>`;
@@ -1413,7 +1413,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
     if (!(trip.bookings || []).length) missing.push("Aggiungi le prenotazioni");
     if (!docs.length) missing.push("Annota i documenti da portare");
     const dep = prep.departureChecklist || defaultDeparture();
-    if (dep.some(item => !item.done)) missing.push("Completa la checklist di partenza");
+    if (dep.some(item => !item.done)) missing.push("Completa la lista di partenza");
     const pack = ["Bagaglio principale", "Bagaglio a mano", "Documenti", "Elettronica", "Abbigliamento", "Igiene", "Farmaci"];
     const notes = trip.meta?.destinationNotes || {};
     return `
@@ -1426,7 +1426,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
           <button type="button" class="pv-plat-btn" data-trip-section="documenti">Documenti del viaggio</button>
           <button type="button" class="pv-plat-btn" data-trip-section="valigia">Valigia</button>
         </div>
-        <ul class="pv-plat-list">${missing.map(item => `<li>${escapeHtml(item)}</li>`).join("") || "<li>Checklist completata.</li>"}</ul>
+        <ul class="pv-plat-list">${missing.map(item => `<li>${escapeHtml(item)}</li>`).join("") || "<li>Lista completata.</li>"}</ul>
         <details>
         <summary>Documenti · ${docs.length}</summary>
         <p class="pv-plat-muted">Link e note (i file restano nella tab Documenti; non finiscono nei link pubblici).</p>
@@ -1448,18 +1448,18 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
         </label>
         <button type="button" class="pv-plat-btn" data-plat="doc-add">Aggiungi</button>
         </details>
-        ${local ? `<details><summary>File offline su questo dispositivo · ${local.files.length}</summary>
+        ${local ? `<details><summary>File senza connessione su questo telefono · ${local.files.length}</summary>
           <label>Salva un file dal dispositivo <input type="file" id="pv-offline-doc"></label>
-          <p class="pv-plat-muted">I file salvati qui sono disponibili offline su questo dispositivo.</p>
+          <p class="pv-plat-muted">I file salvati qui si aprono anche senza connessione.</p>
           <ul class="pv-plat-list">${local.files.map((request, index) => {
             const name = decodeURIComponent(request.url.slice(local.prefix.length));
-            return `<li>${escapeHtml(name)} · Disponibile offline
+            return `<li>${escapeHtml(name)} · Senza connessione
               <button type="button" class="pv-plat-btn" data-offline-file="${index}">Scarica</button>
               <button type="button" class="pv-plat-btn" data-offline-file="${index}" data-remove-file>Rimuovi</button></li>`;
           }).join("")}</ul></details>` : ""}
       </div>
       <div class="pv-plat-card">
-        <h3>Checklist partenza</h3>
+        <h3>Lista partenza</h3>
         <ul class="pv-plat-list">${dep
           .map(
             (c, i) =>
@@ -1470,9 +1470,9 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
           .join("")}</ul>
       </div>
       <div class="pv-plat-card">
-        <h3>Bagagli (modello)</h3>
+        <h3>Bagagli (schema pronto)</h3>
         <p class="pv-plat-muted">${pack.map(escapeHtml).join(" · ")}</p>
-        <button type="button" class="pv-plat-btn" data-plat="pack-seed">Aggiungi al checklist viaggio</button>
+        <button type="button" class="pv-plat-btn" data-plat="pack-seed">Aggiungi alla lista del viaggio</button>
       </div>
       <div class="pv-plat-card">
         <h3>Note destinazione</h3>
@@ -1625,13 +1625,13 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
         <h3 style="margin-top:14px">Attività spese</h3>
         ${actList}
         <div class="pv-plat-actions">
-          <button type="button" class="pv-plat-btn" data-plat="export-json">Export JSON</button>
-          <button type="button" class="pv-plat-btn" data-plat="export-csv">Export CSV spese</button>
+          <button type="button" class="pv-plat-btn" data-plat="export-json">Scarica JSON</button>
+          <button type="button" class="pv-plat-btn" data-plat="export-csv">Scarica CSV spese</button>
         </div>
       </div>`;
     }
     const recent = readJson("viavia-recent-links-v1", []);
-    return `<div class="pv-plat-card"><h3>Portfolio</h3>
+    return `<div class="pv-plat-card"><h3>I tuoi viaggi</h3>
       <p class="pv-plat-muted">${recent.length} viaggi recenti su questo dispositivo. Apri un viaggio per dettagli.</p>
       <ul class="pv-plat-list">${recent
         .slice(0, 12)
@@ -1653,12 +1653,12 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
           .map((b) => `<li>${escapeHtml(b.title || "Prenotazione")} · ${escapeHtml(b.date || b.checkIn || "")}</li>`)
           .join("")}
       </ul>
-      <h3 style="margin-top:12px">Promemoria locali</h3>
-      <p class="pv-plat-muted">Le notifiche locali richiedono il permesso del browser. Per ritrovare i promemoria nel calendario, esporta il file ICS e importalo nella tua app calendario.</p>
+      <h3 style="margin-top:12px">Promemoria</h3>
+      <p class="pv-plat-muted">Le notifiche locali richiedono il permesso del browser. Per ritrovare i promemoria nel calendario, scarica il file del calendario e caricalo nella tua app calendario.</p>
       <input class="pv-plat-input" id="pv-rem-title" placeholder="Titolo" />
       <input class="pv-plat-input" id="pv-rem-date" type="date" />
       <button type="button" class="pv-plat-btn" data-plat="rem-add">Salva promemoria</button>
-      <button type="button" class="pv-plat-btn" data-plat="ics">Esporta nel calendario (.ics)</button>
+      <button type="button" class="pv-plat-btn" data-plat="ics">Scarica per il calendario</button>
       <button type="button" class="pv-plat-btn" data-plat="notify-perm">Attiva notifiche locali</button>
       <ul class="pv-plat-list">${reminders
         .map((r) => `<li>${escapeHtml(r.date)} · ${escapeHtml(r.title)}</li>`)
@@ -1689,7 +1689,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
     }
     return (
       tripBlock +
-      `<div class="pv-plat-card"><h3>Archivio locale</h3>
+      `<div class="pv-plat-card"><h3>Archivio</h3>
         <ul class="pv-plat-list">${index
           .map(
             (a) =>
@@ -1714,7 +1714,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
     const auth = tripAuth();
     return `<div class="pv-plat-card">
       <h3>Copia di sicurezza</h3>
-      <p class="pv-plat-muted">Scegli un viaggio da esportare. Il file contiene il suo link di accesso, quindi conservalo in un posto sicuro.</p>
+      <p class="pv-plat-muted">Scegli un viaggio da scaricare. Il file contiene il suo link di accesso, quindi conservalo in un posto sicuro.</p>
       <label>Viaggio <select class="pv-plat-input" id="pv-backup-trip">
         ${choices.map((r, i) => `<option value="${i}" ${r.id === auth?.id && r.key === auth?.key ? "selected" : ""}>${escapeHtml(r.title || "Viaggio")}</option>`).join("")}
       </select></label>
@@ -1790,7 +1790,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
       <h3>${escapeHtml(trip.title || "Viaggio")}</h3>
       <p>${escapeHtml([day.split("-").reverse().join("/"), trip.destination].filter(Boolean).join(" · "))}</p>
       ${dayNote ? `<p><strong>Nota del giorno</strong><br>${escapeHtml(dayNote)}</p>` : ""}
-      ${syncLabel && syncLabel !== "Sincronizzato" ? `<p class="pv-plat-muted">${escapeHtml(syncLabel)}</p>` : ""}
+      ${syncLabel ? `<p class="pv-plat-muted">${escapeHtml(syncLabel)}</p>` : ""}
       <p><strong>${stops.length}</strong> tappe · <strong>${bookings.length}</strong> prenotazioni</p>
       <h4>Tappe e indicazioni</h4><ol class="pv-plat-list">${rows(stops, true)}</ol>
       <h4>Prenotazioni</h4><ul class="pv-plat-list">${rows(bookings)}</ul>
@@ -1951,9 +1951,9 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
       <p class="pv-plat-muted">${
         navigator.onLine
           ? pending
-            ? `${pending} modifiche in attesa di conferma dal server.`
-            : "Nessuna modifica in coda."
-          : "Offline — le modifiche restano su questo dispositivo finché torni online."
+            ? `${pending} modifiche in attesa di connessione.`
+            : "Nessuna modifica in attesa."
+          : "Senza connessione: le modifiche restano su questo telefono, in attesa di connessione."
       }</p>
       <button type="button" class="pv-plat-btn" data-plat="flush-outbox">Riprova ora</button>
       ${links.length ? `<p>Viaggi con modifiche da confrontare</p><ul>${links.join("")}</ul>` : ""}
@@ -1970,8 +1970,8 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
           <strong>Visualizzatore</strong> legge e vota.
         </p>
       </details>
-      <p class="pv-plat-muted" style="margin-top:10px;font-size:11px">Hub ${VER}</p>
-    </div><details class="pv-plat-card"><summary>Backup e ripristino</summary>${await renderBackup()}</details>`;
+      <p class="pv-plat-muted" style="margin-top:10px;font-size:11px">Gruppo ${VER}</p>
+    </div><details class="pv-plat-card"><summary>Copia di sicurezza e ripristino</summary>${await renderBackup()}</details>`;
   }
 
   function download(filename, text, type = "application/json") {
@@ -2441,12 +2441,12 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
       button.disabled = true;
       try {
         const recent = backupChoices().find(r => r.id === selected.id && r.key === selected.key);
-        if (!recent) throw new Error("Il viaggio non è più nella lista. Riapri il backup.");
+        if (!recent) throw new Error("Il viaggio non è più nella lista. Riapri la copia di sicurezza.");
         const res = await fetch(`/api/trips/${encodeURIComponent(recent.id)}`, {
           headers: { Authorization: `Bearer ${recent.key}` }, cache: "no-store",
         });
         const data = await res.json();
-        if (!res.ok || !data.trip) throw new Error(data.error || "Apri il viaggio prima di esportarlo.");
+        if (!res.ok || !data.trip) throw new Error(data.error || "Apri il viaggio prima di scaricare la copia.");
         const { id, key, title } = recent;
         const backup = {
           kind: "pronti-via-backup", schema: 1, exportedAt: new Date().toISOString(), app: "Pronti? VIA!",
@@ -2502,7 +2502,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
         for (const r of data.localStores.recent) if (r?.id) map.set(r.id, r);
         writeJson("viavia-recent-links-v1", [...map.values()].slice(0, 40));
       }
-      showStatus(`Import: ${added} aggiornati, ${skipped} saltati`, "local");
+      showStatus(`Caricato: ${added} aggiornati, ${skipped} saltati`, "local");
     });
     body.querySelector("[data-plat=theme-save]")?.addEventListener("click", () => {
       const mode = body.querySelector("#pv-theme")?.value || "system";
@@ -2516,25 +2516,25 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
     });
     body.querySelector("[data-plat=flush-outbox]")?.addEventListener("click", async () => {
       if (typeof window.__pvFlushOutbox !== "function") {
-        showStatus("Outbox non disponibile", "error");
+        showStatus("Coda di salvataggio non disponibile. Riprova.", "error");
         return;
       }
-      showStatus("Sincronizzazione in corso…", "pending");
+      showStatus("In attesa di connessione…", "pending");
       const result = await window.__pvFlushOutbox();
       if (result.flushed && !result.left) {
-        showStatus("Sincronizzato", "server");
+        showStatus("Salvato online", "server");
       } else if (result.flushed) {
         showStatus(
-          `Sincronizzati ${result.flushed}, ancora in coda ${result.left}`,
+          `Salvati online ${result.flushed}, ancora in attesa ${result.left}`,
           "local"
         );
       } else if (result.left) {
         showStatus(
-          `Ancora ${result.left} in coda (rete/conflitto). Non dichiarata sincronizzata.`,
+          `Ancora ${result.left} in attesa di connessione. Non hai perso nulla: riprova quando torna la rete.`,
           "local"
         );
       } else {
-        showStatus("Nessuna operazione in coda", "server");
+        showStatus("Nessuna modifica in attesa", "server");
       }
       void renderPanel();
     });
@@ -2599,11 +2599,11 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
     });
     window.addEventListener("hashchange", () => clearTripCache());
     window.addEventListener("online", () => {
-      showStatus("Di nuovo online — sincronizzazione…", "pending");
+      showStatus("Di nuovo online: salvataggio in corso…", "pending");
       if (typeof window.__pvFlushOutbox === "function") void window.__pvFlushOutbox();
     });
     window.addEventListener("offline", () =>
-      showStatus("Offline — le modifiche restano in coda locale", "local")
+      showStatus("In attesa di connessione: le modifiche restano su questo telefono", "local")
     );
     if (window.matchMedia) {
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => applyTheme());

@@ -521,7 +521,7 @@
     }
     writeJson(SYNC_QUEUE_KEY, left);
     refreshSyncChip();
-    if (q.length && !left.length) toast("Sincronizzazione completata", "ok");
+    if (q.length && !left.length) toast("Salvato online", "ok");
   }
 
   function refreshSyncChip() {
@@ -542,8 +542,8 @@
       chip.style.cssText += ";position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:120200;cursor:pointer;border:0";
     }
     chip.textContent = navigator.onLine
-      ? `Sync in coda (${q.length}) · tocca`
-      : `Offline · ${q.length} in coda`;
+      ? `In attesa di connessione (${q.length}) · tocca`
+      : `In attesa di connessione (${q.length})`;
   }
 
   /* ===================== HOME ===================== */
@@ -558,7 +558,7 @@
       `<div class="pv-as-card">
         <strong>I tuoi viaggi</strong>
         <div class="pv-home-filters pv-as-bar" id="pv-as-home-filters"></div>
-        <p class="pv-as-hint" id="pv-as-home-hint">Filtra e vedi sync cloud / spesa senza toccare le card React.</p>
+        <p class="pv-as-hint" id="pv-as-home-hint">Filtra e vedi stato di salvataggio e spesa senza toccare le card React.</p>
         <ul id="pv-as-home-meta" class="pv-as-hint" style="padding-left:18px;margin:0"></ul>
       </div>`
     );
@@ -637,14 +637,14 @@
         (card.querySelector("strong, h3, .title")?.textContent || card.textContent || "Viaggio")
           .trim()
           .slice(0, 48);
-      let tip = localOnly ? "Solo su questo dispositivo" : "Apri per sincronizzare";
+      let tip = localOnly ? "Salvato solo qui" : "Salvato online";
       if (meta) {
         const euro = new Intl.NumberFormat("it-IT", {
           style: "currency",
           currency: "EUR",
         }).format((meta.spent || 0) / 100);
         tip = `${meta.start || "?"} → ${meta.end || "?"} · spese ${euro}${
-          localOnly || meta.local ? " · solo dispositivo" : " · cloud"
+          localOnly || meta.local ? " · Salvato solo qui" : " · Salvato online"
         }`;
       }
       // Prefer title attribute over injecting nodes into React cards.
@@ -812,7 +812,7 @@
         )}</span>
         <strong>${escapeHtml(name)}</strong>
       </div>
-      <p class="pv-as-hint">Avatar iniziale (locale). Login social e recupero password richiedono il cloud account — in arrivo.</p>
+      <p class="pv-as-hint">Avatar iniziale (locale). Login social e recupero password richiedono un account online — in arrivo.</p>
       <div class="pv-as-row">
         <button type="button" class="pv-as-chip" data-av>Cambia iniziale</button>
         <button type="button" class="pv-as-chip" data-export>Esporta dati account</button>
@@ -1492,7 +1492,7 @@
       panel.querySelector("[data-preview]")?.addEventListener("click", () => {
         openSimpleModal(
           "Anteprima ospite",
-          `<p>Chi apre il link vede itinerario, spese, documenti e note del viaggio. Non vede il tuo budget privato né scontrini/FX salvati solo su questo dispositivo.</p>`
+          `<p>Chi apre il link vede itinerario, spese, documenti e note del viaggio. Non vede il tuo budget privato né scontrini e cambi salvati solo su questo dispositivo.</p>`
         );
       });
       panel.querySelector("[data-revoke]")?.addEventListener("click", () => {
@@ -1504,7 +1504,7 @@
             if (k.startsWith(auth.id)) delete db[k];
           });
           writeJson("viavia-share-blobs-v1", db);
-          toast("Snapshot condivisione rimossi da questo dispositivo", "ok");
+          toast("Link di condivisione rimossi da questo telefono", "ok");
         } catch {
           toast("Revoca non riuscita", "err");
         }
@@ -1540,7 +1540,7 @@
         input.dispatchEvent(new Event("input", { bubbles: true }));
         input.focus();
       }
-      toast("Prompt pronto: invia a Pronty", "ok");
+      toast("Testo pronto: invia a Pronty", "ok");
     });
     box.querySelector("[data-morning]")?.addEventListener("click", () => {
       const input = document.querySelector("#pv-chat-input");
@@ -1591,20 +1591,20 @@
     btn.className = "pv-as-chip";
     btn.dataset.esCloud = "1";
     btn.setAttribute("data-es-cloud", "1");
-    btn.textContent = "Sync FX sul viaggio";
+    btn.textContent = "Aggiorna i cambi sul viaggio";
     btn.title = "Salva meta valute/scontrini nelle note del viaggio (condivise)";
     btn.addEventListener("click", async () => {
       try {
         if (!navigator.onLine) {
           const auth = tripAuth();
           enqueueSync({ type: "expense-meta-cloud", tripId: auth?.id, key: auth?.key });
-          toast("Offline: sync messo in coda", "warn");
+          toast("Senza connessione: salvataggio in attesa di connessione", "warn");
           return;
         }
         await pushExpenseMetaToTrip();
         toast("Meta valute salvate nel viaggio condiviso", "ok");
       } catch (err) {
-        toast(err.message || "Sync non riuscita", "err");
+        toast(err.message || "Sincronizzazione non riuscita", "err");
       }
     });
     bar.appendChild(btn);
@@ -1616,11 +1616,11 @@
       ocr.className = "pv-as-chip";
       ocr.dataset.esOcr = "1";
       ocr.setAttribute("data-es-ocr", "1");
-      ocr.textContent = "OCR scontrino";
+      ocr.textContent = "Leggi scontrino";
       ocr.addEventListener("click", () => {
         openSimpleModal(
-          "OCR scontrino",
-          `<p>Carica lo scontrino nel form spesa: l’importo locale resta manuale (OCR automatico completo arriverà con il cloud). Per ora usa la foto come promemoria.</p>`
+          "Leggi scontrino",
+          `<p>Carica lo scontrino nel form spesa: l’importo locale resta manuale (la lettura automatica completa arriverà in seguito). Per ora usa la foto come promemoria.</p>`
         );
       });
       bar.appendChild(ocr);
@@ -1643,7 +1643,7 @@
     });
     window.addEventListener("offline", () => {
       refreshSyncChip();
-      toast("Modalità offline attiva", "warn");
+      toast("Senza connessione: le modifiche restano su questo telefono", "warn");
     });
     injectCacheStatus();
   }
@@ -1666,7 +1666,7 @@
       bar.id = "pv-as-install";
       bar.className = "pv-as-install";
       bar.innerHTML = `
-        <div style="flex:1;font:600 13px/1.35 inherit">Installa Pronti? VIA! per usarla anche offline</div>
+        <div style="flex:1;font:600 13px/1.35 inherit">Installa Pronti? VIA! per usarla anche senza connessione</div>
         <button type="button" class="go">Installa</button>
         <button type="button" class="no">Non ora</button>
       `;
@@ -1715,8 +1715,8 @@
     }
     el.hidden = false;
     el.textContent = keys.length
-      ? `Offline · cache ${keys[0].replace(/^pv-shell-/, "")}`
-      : "Offline · apri online una volta per la cache";
+      ? "Senza connessione · viaggio disponibile su questo telefono"
+      : "Senza connessione · aprila una volta con la rete";
   }
 
   function openSimpleModal(title, html) {

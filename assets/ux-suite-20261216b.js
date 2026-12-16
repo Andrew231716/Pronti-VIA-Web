@@ -44,7 +44,7 @@
     insurance: "Assistenza e massimali della polizza di gruppo.",
     expenses: "Spese condivise e saldi tra compagni, in tempo reale.",
     documents: "Passaporti, voucher e PDF utili al check-in.",
-    packing: "Checklist valigia personale e condivisa.",
+    packing: "Lista valigia personale e condivisa.",
     notes: "Appunti rapidi, liste e promemoria durante il viaggio.",
   };
   const ICON_SVG = {
@@ -77,7 +77,7 @@
       title: "Congresso / evento",
       days: 5,
       notes: "Hotel vicino al venue, trasferimenti, networking.",
-      checklist: ["Badge / biglietto evento", "Biglietti viaggio", "Hotel confermato", "eSIM / roaming"],
+      checklist: ["Badge / biglietto evento", "Biglietti viaggio", "Hotel confermato", "eSIM (SIM digitale) / roaming"],
     },
     {
       id: "weekend",
@@ -91,7 +91,7 @@
       title: "Road trip",
       days: 8,
       notes: "Tappe guida, pause, rifornimenti.",
-      checklist: ["Auto / noleggio", "Assicurazione", "Mappe offline", "Perni di ricarica"],
+      checklist: ["Auto / noleggio", "Assicurazione", "Mappe senza connessione", "Perni di ricarica"],
     },
   ];
 
@@ -105,7 +105,7 @@
     }
     style.textContent = `
       :root{
-        /* Match Hub contrast tokens */
+        /* Match Gruppo contrast tokens */
         --pv-ink:#102f36; --pv-muted:#3a545b; --pv-line:rgba(20,52,58,.14); --pv-teal:#007d82;
         --pv-teal-deep:#00656a; --pv-surface:#ffffff; --pv-wash:#f4f7f8;
         --pv-ease:cubic-bezier(.22,.8,.22,1);
@@ -485,7 +485,7 @@
         font-size:.68rem;font-weight:700;background:#e8f4f4;color:#0f5a5e
       }
       .members-list .pv-role-badge.guest{background:#fff3cd;color:#7a5b00}
-      /* Offline chip: top bar under account chrome (Hub no longer occupies bottom-left). */
+      /* Offline chip: top bar under account chrome (Gruppo no longer occupies bottom-left). */
       #pv-offline-chip{
         position:fixed;
         top:calc(54px + env(safe-area-inset-top,0px));
@@ -696,7 +696,14 @@
       }
       .pv-home-resume .pv-resume-top small{opacity:.75;font-weight:600}
       .pv-home-resume :is(h3,p){margin:0;overflow-wrap:anywhere}
-      .pv-home-resume a{margin-top:4px;min-height:44px}
+      .pv-home-resume a{margin-top:4px;min-height:44px;display:inline-flex;align-items:center}
+      .pv-next-action .pv-next-kicker{font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--pv-teal-deep)}
+      .pv-next-action h3{font-size:1.15rem;line-height:1.3}
+      .pv-next-action p{font-size:.9rem;color:var(--pv-muted)}
+      .pv-save-chip{font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(0,125,130,.1);color:var(--pv-teal-deep)}
+      .pv-save-chip[data-save-state="local"]{background:rgba(219,166,47,.18);color:#7a5b00}
+      .pv-save-chip[data-save-state="waiting"]{background:rgba(180,83,9,.14);color:#9a4a08}
+      .pv-save-chip:empty{display:none}
       /* Prefer-home + real trips: hide Creta demo chrome under the resume card */
       main.app-shell.pv-home-real-only > .demo-notice,
       main.app-shell.pv-home-real-only > .trip-cover,
@@ -1306,8 +1313,8 @@
       ok: true,
       live: false,
       hint: flightIata
-        ? "Salvata offline. Con connessione e chiave AviationStack arricchisco rotta e orari."
-        : "Salvata offline. Aggiungi il numero volo per dettagli più ricchi.",
+        ? "Salvata solo qui. Con la connessione aggiungo rotta e orari del volo."
+        : "Salvata solo qui. Aggiungi il numero volo per dettagli più ricchi.",
       booking: {
         id: `pb-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
         kind: "flight",
@@ -1647,8 +1654,8 @@
       typeof window.__pvSaveToast === "function"
         ? window.__pvSaveToast(data)
         : data.local || data.source === "memory"
-          ? "Salvato su questo dispositivo. In attesa di sincronizzazione"
-          : "Salvato e sincronizzato";
+          ? "In attesa di connessione"
+          : "Salvato online";
     toast(msg, data.local || data.source === "memory" ? "warn" : "ok");
     return data;
   }
@@ -1678,7 +1685,7 @@
     if (!tripId || !tripKey) throw new Error("Viaggio non valido");
     if (!skipConfirm) {
       const ok = confirm(
-        `Eliminare definitivamente «${title}»?\n\nVerrà rimosso da questo dispositivo e, se possibile, anche dal cloud. L’azione non si può annullare.`
+        `Eliminare definitivamente «${title}»?\n\nVerrà rimosso da questo dispositivo e, se possibile, anche online. L’azione non si può annullare.`
       );
       if (!ok) return false;
     }
@@ -1809,7 +1816,7 @@
       btn.click();
       return;
     }
-    toast("Apri «Nuovo viaggio» dalla Home", "warn");
+    toast("Apri «Nuovo viaggio» da Inizio", "warn");
   }
 
   function openManageTrips() {
@@ -1828,13 +1835,13 @@
            </div>
            <div class="pv-ux-actions"><button type="button" class="pv-ux-ghost" data-ux-close>Chiudi</button></div>`
         : `${headerActions}
-           <p style="margin:0 0 10px;color:#5b7380;font-size:.9rem">Apri un viaggio o rimuovilo da questo dispositivo (e dal cloud se disponibile).</p>
+           <p style="margin:0 0 10px;color:#5b7380;font-size:.9rem">Apri un viaggio o rimuovilo da questo dispositivo (e online se disponibile).</p>
            <div class="pv-trip-manage-list">
              ${links
                .map((t, i) => {
                  const dest = t.destination || t.meta?.destination || "";
                  const when = [t.start || t.meta?.start, t.end || t.meta?.end].filter(Boolean).join(" → ");
-                 const meta = [dest, when].filter(Boolean).join(" · ") || "Salvato su questo dispositivo";
+                 const meta = [dest, when].filter(Boolean).join(" · ") || "Salvato solo qui";
                  return `<div class="pv-trip-manage-row" data-idx="${i}">
                    <div class="grow">
                      <strong>${escapeHtml(t.title || "Viaggio")}</strong>
@@ -1963,14 +1970,14 @@
       const when = start > today ? "upcoming" : end && end < today ? "past" : start && end ? "active" : "";
       const row = card.closest(".pv-recent-row") || card;
       row.hidden = mode !== "all" && mode !== when;
-      const label = overview?.status || "Stato da verificare";
+      const label = overview?.status || "In attesa di connessione";
       let badge = card.querySelector(".pv-trip-sync");
       if (!badge && card.querySelector(".pv-trip-body")) {
         badge = document.createElement("span");
         badge.className = "pv-trip-meta pv-trip-sync";
         card.querySelector(".pv-trip-body").append(badge);
       }
-      const badgeText = label === "Sincronizzato" ? "" : label;
+      const badgeText = label;
       if (badge && badge.textContent !== badgeText) badge.textContent = badgeText;
     }
   }
@@ -1989,10 +1996,15 @@
       existing?.remove();
       syncHomeDemoVisibility(host, false);
       if (resumeTarget && tripAuth()?.id === resumeTarget.id) {
-        if (window.ProntiPlatform?.openTravelDay && document.querySelector("#root .trip-cover")) {
-          const preparing = resumeTarget.preparing;
+        if (document.querySelector("#root .trip-cover")) {
+          const target = resumeTarget;
           resumeTarget = null;
-          window.ProntiPlatform.openTravelDay(preparing);
+          // Porta dritto alla sezione giusta del viaggio giusto.
+          if (target.section && window.ProntiPlatform?.jumpToTripSection) {
+            window.ProntiPlatform.jumpToTripSection(target.section, { phase: target.phase });
+          } else if (window.ProntiPlatform?.openTravelDay) {
+            window.ProntiPlatform.openTravelDay(target.preparing);
+          }
         }
       }
       return;
@@ -2000,59 +2012,70 @@
 
     const records = readJson("viavia-local-trips-v1", {}) || {};
     const today = new Date().toLocaleDateString("sv-SE");
-    const featured = readRecentLinks().map(recent => {
+    const entries = readRecentLinks().map(recent => {
       const record = records[recent.id];
       const trip = record?.key === recent.key ? record.trip : null;
       const meta = readJson(`viavia-trip-card-meta:${recent.id}`, null);
       const overview = window.__pvTripOverview?.(recent.id, recent.key);
-      const start = overview?.start || trip?.start || meta?.start || recent.start || "";
-      const end = overview?.end || trip?.end || meta?.end || recent.end || "";
-      return {
-        ...recent, start, end,
-        title: trip?.title || recent.title || "Viaggio",
-        destination: trip?.destination || meta?.destination || recent.destination || "",
-        next: overview?.next,
-        status: overview?.status || "Stato da verificare",
-        priority: start > today ? 1 : end && end < today ? 3 : start && end ? 0 : 2,
-      };
-    }).sort((first, second) => first.priority - second.priority
-      || (first.priority === 1 ? first.start.localeCompare(second.start) : 0))[0];
-    if (!featured) {
-      existing?.remove();
-      syncHomeDemoVisibility(host, false);
-      return;
-    }
+      const merged = trip ? {
+        ...trip,
+        title: trip.title || recent.title || "Viaggio",
+        destination: trip.destination || meta?.destination || recent.destination || "",
+        start: trip.start || overview?.start || meta?.start || recent.start || "",
+        end: trip.end || overview?.end || meta?.end || recent.end || "",
+      } : null;
+      return { ...recent, trip: merged, overview };
+    });
+    const picked = typeof window.__pvPickNextAction === "function"
+      ? window.__pvPickNextAction(entries.filter(e => e.trip), today)
+      : null;
 
     const resume = existing || document.createElement("section");
     if (!existing) {
-      resume.className = "pv-home-resume";
-      resume.innerHTML = '<div class="pv-resume-top"><span></span><small></small></div><h3></h3><p></p><a class="button">Riprendi viaggio</a>';
+      resume.className = "pv-home-resume pv-next-action";
+      resume.innerHTML = '<div class="pv-resume-top"><span class="pv-next-kicker"></span><small class="pv-save-chip"></small></div><h3></h3><p></p><a class="button"></a>';
       host.prepend(resume);
     }
-    syncHomeDemoVisibility(host, true);
-    resume.classList.toggle("pv-resume-accra", /\b(?:accra|ghana)\b/i.test(`${featured.destination} ${featured.title}`));
-    const next = featured.next;
-    const dates = [featured.start, featured.end].filter(Boolean).map(date => date.split("-").reverse().join("/")).join(" – ");
-    const preparing = featured.priority === 1;
-    const active = featured.priority === 0;
-    const action = preparing ? "Prima della partenza · documenti e checklist"
-      : active && next ? [next.date, next.time, next.title].filter(Boolean).join(" · ")
-      : active ? "Viaggio in corso" : "";
-    const detail = [dates, action].filter(Boolean).join(" · ");
-    for (const [selector, value] of [["h3", featured.title], ["p", detail], ["small", featured.status], [".pv-resume-top span", featured.destination || "Viaggio"]]) {
+    const setText = (selector, value) => {
       const node = resume.querySelector(selector);
-      const text = selector === "small" && value === "Sincronizzato" ? "" : value;
-      if (node.textContent !== text) node.textContent = text;
-    }
-    const href = "#" + new URLSearchParams({ trip: featured.id, key: featured.key });
+      if (node && node.textContent !== value) node.textContent = value;
+    };
     const link = resume.querySelector("a");
-    const label = preparing ? "Prepara il viaggio" : active ? "Apri la giornata di oggi" : "Apri viaggio";
-    if (link.textContent !== label) link.textContent = label;
+
+    if (!picked) {
+      // Nessun viaggio (o solo conclusi): benvenuto semplice.
+      syncHomeDemoVisibility(host, false);
+      resume.classList.remove("pv-resume-accra");
+      setText(".pv-next-kicker", "Prossima cosa da fare");
+      setText(".pv-save-chip", "");
+      setText("h3", "Crea il primo viaggio");
+      setText("p", "Itinerario, prenotazioni e spese di gruppo, tutto in un posto.");
+      if (link.textContent !== "Crea il primo viaggio") link.textContent = "Crea il primo viaggio";
+      link.removeAttribute("href");
+      link.onclick = event => { event.preventDefault(); triggerSpaNewTrip(); };
+      return;
+    }
+
+    syncHomeDemoVisibility(host, true);
+    const { entry, action } = picked;
+    const trip = entry.trip;
+    resume.classList.toggle("pv-resume-accra", /\b(?:accra|ghana)\b/i.test(`${trip.destination || ""} ${trip.title || ""}`));
+    const dates = [trip.start, trip.end].filter(Boolean).map(date => date.split("-").reverse().join("/")).join(" – ");
+    const status = entry.overview?.status || "In attesa di connessione";
+    const icon = status === "Salvato online" ? "✓ " : status === "Salvato solo qui" ? "▣ " : "◷ ";
+    setText(".pv-next-kicker", "Prossima cosa da fare");
+    setText(".pv-save-chip", icon + status);
+    resume.querySelector(".pv-save-chip")?.setAttribute("data-save-state",
+      status === "Salvato online" ? "online" : status === "Salvato solo qui" ? "local" : "waiting");
+    setText("h3", action.title);
+    setText("p", [action.detail, dates].filter(Boolean).join(" · "));
+    if (link.textContent !== action.cta) link.textContent = action.cta;
+    const href = "#" + new URLSearchParams({ trip: entry.id, key: entry.key });
+    if (link.getAttribute("href") !== href) link.setAttribute("href", href);
     link.onclick = event => {
       if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey)
-        resumeTarget = preparing || active ? { id: featured.id, preparing } : null;
+        resumeTarget = { id: entry.id, section: action.section, phase: action.phase, preparing: action.phase === "prep" };
     };
-    if (link.getAttribute("href") !== href) link.setAttribute("href", href);
   }
 
   function polishLocalOnlyBanner() {
@@ -2321,7 +2344,7 @@
   }
 
   function activeSectionMeta() {
-    // Prefer SPA trip tabs inside #root (ignore Hub/account chrome).
+    // Prefer SPA trip tabs inside #root (ignore Gruppo/account chrome).
     const raw = (
       document.querySelector(
         '#root [role=tab][data-state=active], #root [role=tab][aria-selected="true"], [role=tab][data-state=active], [role=tab][aria-selected="true"]'
@@ -2371,7 +2394,7 @@
       {
         match: /spese/,
         title: "Strumenti di Spese",
-        hint: "Export CSV, valute compagni, notifiche — solo in Spese di gruppo",
+        hint: "Scarica CSV, valute compagni, notifiche — solo in Spese di gruppo",
         toast: "Strumenti spese aperti in basso",
       },
       {
@@ -2417,7 +2440,7 @@
     const token = String(session.token || "");
     if (token.startsWith("local:")) return "Account locale";
     if (token.startsWith("pvacct:")) return "Account gestito";
-    if (token) return "Account cloud";
+    if (token) return "Account online";
     return "Account";
   }
 
@@ -2536,15 +2559,15 @@
     if (inTrip) {
       const section = activeSectionMeta();
       const syncStatus =
-        window.__pvTripOverview?.(tripAuth().id, tripAuth().key)?.status || "Verifica sincronizzazione";
+        window.__pvTripOverview?.(tripAuth().id, tripAuth().key)?.status || "In attesa di connessione";
       return `${textBlock}<div class="pv-menu-section">
               <h3>⚙️ Impostazioni viaggio</h3>
               <div class="pv-menu-grid">
                 <button type="button" data-ux="companions"><strong><span class="pv-menu-emo" aria-hidden="true">🧑‍🤝‍🧑</span>Compagni di viaggio</strong><span>Chi partecipa e gestione ospiti</span></button>
                 <button type="button" data-ux="invite"><strong><span class="pv-menu-emo" aria-hidden="true">📨</span>Invita con codice</strong><span>Condividi un codice a 6 caratteri</span></button>
                 <button type="button" data-ux="notifications"><strong>Notifiche del viaggio</strong><span>Aggiornamenti e promemoria spese</span></button>
-                <button type="button" data-ux="sync-settings"><strong>Sincronizzazione e backup</strong><span>${escapeHtml(syncStatus)}</span></button>
-                <button type="button" data-ux="checklist"><strong><span class="pv-menu-emo" aria-hidden="true">✅</span>Checklist partenza</strong><span>Cose da fare prima di partire</span></button>
+                <button type="button" data-ux="sync-settings"><strong>Sincronizzazione e copia di sicurezza</strong><span>${escapeHtml(syncStatus)}</span></button>
+                <button type="button" data-ux="checklist"><strong><span class="pv-menu-emo" aria-hidden="true">✅</span>Lista partenza</strong><span>Cose da fare prima di partire</span></button>
                 <button type="button" data-ux="import-event"><strong><span class="pv-menu-emo" aria-hidden="true">📥</span>Aggiungi da file</strong><span>Incolla e importa più file nelle sezioni del viaggio</span></button>
               </div>
             </div>
@@ -2564,12 +2587,12 @@
     return `${textBlock}<div class="pv-menu-section">
               <div class="pv-menu-context">
                 <strong>Impostazioni</strong>
-                <p>Usa «Nuovo viaggio» in Home, oppure apri un viaggio per compagni, inviti, sync e checklist.</p>
+                <p>Usa «Nuovo viaggio» in Home, oppure apri un viaggio per compagni, inviti, sincronizzazione e lista.</p>
               </div>
               <h3>⚙️ Strumenti</h3>
               <div class="pv-menu-grid">
                 <button type="button" data-ux="manage-trips"><strong><span class="pv-menu-emo" aria-hidden="true">🗂️</span>Elenco viaggi</strong><span>Apri o gestisci i viaggi salvati</span></button>
-                <button type="button" data-ux="sync-settings"><strong>Sincronizzazione e backup</strong><span>Tema, sync e backup Hub</span></button>
+                <button type="button" data-ux="sync-settings"><strong>Sincronizzazione e copia di sicurezza</strong><span>Tema, sincronizzazione e copia di sicurezza</span></button>
               </div>
             </div>`;
   }
@@ -2723,7 +2746,7 @@
         if (act === "delete-trip") {
           if (
             !window.confirm(
-              "Eliminare definitivamente questo viaggio?\n\nVerrà rimosso da questo dispositivo e, se possibile, anche dal cloud. L’azione non si può annullare."
+              "Eliminare definitivamente questo viaggio?\n\nVerrà rimosso da questo dispositivo e, se possibile, anche online. L’azione non si può annullare."
             )
           ) {
             return;
@@ -2774,7 +2797,7 @@
         else if (act === "delete-trip") void deleteCurrentTrip({ skipConfirm: true });
         else if (act === "home-hint") {
           if (typeof window.__pvNavHome === "function") window.__pvNavHome();
-          else toast("Usa «Nuovo viaggio» in homepage", "ok");
+          else toast("Usa «Nuovo viaggio» in Inizio", "ok");
         } else if (act === "upgrade-account") {
           try {
             window.__pvCapturePendingShare?.();
@@ -2849,10 +2872,10 @@
     const tripDanger = guest
       ? ""
       : inTrip
-        ? `<button type="button" class="danger" data-ux="delete-trip"><strong>Elimina viaggio</strong><span>Cancellalo da questo dispositivo e dal cloud</span></button>`
+        ? `<button type="button" class="danger" data-ux="delete-trip"><strong>Elimina viaggio</strong><span>Cancellalo da questo dispositivo e online</span></button>`
         : `<button type="button" class="danger" data-ux="manage-trips"><strong>Elimina un viaggio</strong><span>Scegli un viaggio salvato da rimuovere</span></button>`;
     const accountDanger = hasOwnAccount
-      ? `<button type="button" class="danger" data-ux="delete-account"><strong>Elimina account</strong><span>Cancella il login su questo dispositivo/cloud</span></button>`
+      ? `<button type="button" class="danger" data-ux="delete-account"><strong>Elimina account</strong><span>Cancella il login su questo telefono e online</span></button>`
       : "";
     const dangerSection =
       tripDanger || accountDanger
@@ -2957,12 +2980,12 @@
     if (!isShareLinkSession()) return;
     ev.preventDefault();
     ev.stopPropagation();
-    toast("Con il link condiviso resti nel viaggio — Home non è disponibile", "warn");
+    toast("Con il link condiviso resti nel viaggio — Inizio non è disponibile", "warn");
   }
 
   function leaveOpenTripSoft() {
     if (isShareLinkSession()) {
-      toast("Con il link condiviso resti nel viaggio — Home non è disponibile", "warn");
+      toast("Con il link condiviso resti nel viaggio — Inizio non è disponibile", "warn");
       return;
     }
     document.body.classList.remove("pv-trip-open");
@@ -3002,8 +3025,8 @@
       lockPrimaryNav("trips", 2500);
       toast(
         isGuestAccount()
-          ? "Sei nel viaggio condiviso. Home richiede un account — resta qui o accedi."
-          : "Con il link condiviso resti nel viaggio — Home non è disponibile.",
+          ? "Sei nel viaggio condiviso. Inizio richiede un account — resta qui o accedi."
+          : "Con il link condiviso resti nel viaggio — Inizio non è disponibile.",
         "warn"
       );
       return;
@@ -3028,12 +3051,12 @@
         }
         lockPrimaryNav("home", 4000);
         focusHomeLanding();
-        toast("Home — qui crei un viaggio o ne apri uno. Per l’itinerario usa Viaggi.", "ok");
+        toast("Inizio — qui crei un viaggio o ne apri uno. Per l’itinerario usa Viaggi.", "ok");
       }, 280);
       return;
     }
     focusHomeLanding();
-    toast("Sei già in Home — panoramica e nuovo viaggio", "ok");
+    toast("Sei già in Inizio — panoramica e nuovo viaggio", "ok");
   }
 
   function navGoTrips() {
@@ -3111,9 +3134,9 @@
       `<div class="pv-menu-grid">
          <button type="button" data-ux="import-event"><strong><span class="pv-menu-emo" aria-hidden="true">📥</span>Importa da file</strong><span>Crea o aggiorna · testo + più file (.txt .json .ics…)</span></button>
          <button type="button" data-ux="activity"><strong>Attività recente</strong><span>Cose fatte su questo dispositivo</span></button>
-         <button type="button" data-ux="templates"><strong>Template viaggio</strong><span>Parti da uno schema pronto</span></button>
+         <button type="button" data-ux="templates"><strong>Modello viaggio</strong><span>Parti da uno schema pronto</span></button>
          <button type="button" data-ux="revisions"><strong>Versioni locali</strong><span>Ripristina una copia salvata qui</span></button>
-         <button type="button" data-ux="export"><strong>Export testo</strong><span>Scarica un riepilogo .txt</span></button>
+         <button type="button" data-ux="export"><strong>Scarica testo</strong><span>Scarica un riepilogo .txt</span></button>
        </div>`,
       {
         onMount: (body) => {
@@ -3352,12 +3375,12 @@
     if (!chip) {
       chip = document.createElement("div");
       chip.id = "pv-offline-chip";
-      chip.textContent = "Offline";
+      chip.textContent = "In attesa di connessione";
       document.body.appendChild(chip);
       window.addEventListener("offline", () => {
         if (!tripAuth()) return;
         chip.classList.add("show");
-        toast("Sei offline: i salvataggi restano su questo dispositivo", "warn");
+        toast("Senza connessione: salvataggi in attesa di connessione", "warn");
       });
       window.addEventListener("online", () => {
         chip.classList.remove("show");
@@ -3399,7 +3422,7 @@
       const packing = Array.isArray(trip.checklist) ? trip.checklist : [];
       const suggested = [
         { title: `Controlla meteo a ${dest}`, done: false },
-        { title: "eSIM / roaming attivo", done: false },
+        { title: "eSIM (SIM digitale) / roaming attivo", done: false },
         { title: "Documenti e assicurazione", done: false },
         { title: "Conferma alloggi e trasferimenti", done: false },
         { title: "Condividi link aggiornato al gruppo", done: false },
@@ -3407,7 +3430,7 @@
       const existing = new Set(packing.map((c) => String(c.title || "").toLowerCase()));
       const missing = suggested.filter((s) => !existing.has(s.title.toLowerCase()));
       openModal(
-        "Checklist pre-partenza",
+        "Lista pre-partenza",
         `<p>${
           days == null
             ? "Date da definire."
@@ -3435,7 +3458,7 @@
         }
       );
     } catch (err) {
-      toast(err.message || "Checklist non disponibile", "err");
+      toast(err.message || "Lista non disponibile", "err");
     }
   }
 
@@ -3455,7 +3478,7 @@
       await saveTrip(auth, trip, data.revision);
       logActivity(auth.id, `Aggiunte ${items.length} voci pre-partenza`);
       closeModal();
-      toast("Checklist aggiornata", "ok");
+      toast("Lista aggiornata", "ok");
     } catch (err) {
       toast(err.message || "Salvataggio non riuscito", "err");
     }
@@ -3490,7 +3513,7 @@
 
   function showTemplates() {
     openModal(
-      "Template viaggio",
+      "Modello viaggio",
       `<p>Parti da uno schema pronto (gratuito, sul dispositivo).</p>
        <ul class="pv-ux-list">${TEMPLATES.map(
          (t) =>
@@ -3525,11 +3548,11 @@
       }
       trip.checklist = checklist;
       await saveTrip(auth, trip, data.revision);
-      logActivity(auth.id, `Template applicato: ${tpl.title}`);
+      logActivity(auth.id, `Modello applicato: ${tpl.title}`);
       closeModal();
-      toast("Template applicato", "ok");
+      toast("Modello applicato", "ok");
     } catch (err) {
-      toast(err.message || "Template non applicato", "err");
+      toast(err.message || "Modello non applicato", "err");
     }
   }
 
@@ -3669,7 +3692,7 @@
       if (!snap?.trip) throw new Error("Versione non trovata");
       if (
         !window.confirm(
-          "Ripristinare questa versione locale? Le modifiche più recenti in cloud verranno sovrascritte."
+          "Ripristinare questa versione locale? Le modifiche più recenti online verranno sovrascritte."
         )
       ) {
         return;
@@ -3712,9 +3735,9 @@
       a.download = `${(trip.title || "viaggio").replace(/\s+/g, "-").slice(0, 40)}.txt`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      toast("Export scaricato", "ok");
+      toast("File scaricato", "ok");
     } catch (err) {
-      toast(err.message || "Export non riuscito", "err");
+      toast(err.message || "Scaricamento non riuscito", "err");
     }
   }
 
@@ -3729,7 +3752,7 @@
       `<div class="pv-onboard-steps">
         <div><span class="pv-onboard-emo" aria-hidden="true">🏠</span><div><strong>Home</strong>Panoramica: crea un viaggio o aprine uno. Se sei dentro un viaggio, Home ti fa uscire.</div></div>
         <div><span class="pv-onboard-emo" aria-hidden="true">🧳</span><div><strong>Viaggi</strong>Dentro il viaggio (itinerario, spese…). Senza viaggio aperto: elenco dei tuoi viaggi.</div></div>
-        <div><span class="pv-onboard-emo" aria-hidden="true">✨</span><div><strong>HUB</strong>Collabora: voti, preparazione, numeri e backup di gruppo.</div></div>
+        <div><span class="pv-onboard-emo" aria-hidden="true">✨</span><div><strong>Gruppo</strong>Collabora: voti, preparazione, numeri e copia di sicurezza di gruppo.</div></div>
         <div><span class="pv-onboard-emo" aria-hidden="true">🪄</span><div><strong>IA</strong>Bacchetta magica — suggerimenti e Lingua sul posto.</div></div>
         <div><span class="pv-onboard-emo" aria-hidden="true">👤</span><div><strong>Profilo</strong>Strumenti, inviti, account e impostazioni.</div></div>
       </div>
@@ -4707,8 +4730,8 @@
   function kindLabel(kind) {
     if (kind === "stop") return "📍 Tappa → Itinerario";
     if (kind === "booking") return "🎫 Prenotazione → Prenotazioni";
-    if (kind === "checklist") return "✅ Checklist → Lista / Preparazione";
-    if (kind === "doc") return "🔗 Documento → HUB Preparazione";
+    if (kind === "checklist") return "✅ Lista → Lista / Preparazione";
+    if (kind === "doc") return "🔗 Documento → Preparazione in Gruppo";
     if (kind === "note") return "📝 Nota → Note viaggio";
     return kind;
   }
@@ -4716,8 +4739,8 @@
   function sectionForKind(kind) {
     if (kind === "stop") return { id: "stop", title: "Itinerario (tappe)", hint: "Visibili nella tab Itinerario" };
     if (kind === "booking") return { id: "booking", title: "Prenotazioni", hint: "Hotel, voli, transfer…" };
-    if (kind === "checklist") return { id: "checklist", title: "Checklist", hint: "Anche in HUB · Preparazione" };
-    if (kind === "doc") return { id: "doc", title: "Documenti e link", hint: "HUB · Preparazione" };
+    if (kind === "checklist") return { id: "checklist", title: "Lista", hint: "Anche in Gruppo · Preparazione" };
+    if (kind === "doc") return { id: "doc", title: "Documenti e link", hint: "Gruppo · Preparazione" };
     if (kind === "note") return { id: "note", title: "Note", hint: "Note del viaggio" };
     return { id: kind, title: kind, hint: "" };
   }
@@ -4768,8 +4791,8 @@
       ${section ? "" : `<div class="pv-import-map">
         <div><strong>📍 Tappe</strong> → Itinerario</div>
         <div><strong>🎫 Prenotazioni</strong> → Prenotazioni</div>
-        <div><strong>✅ Checklist</strong> → Checklist + HUB Preparazione</div>
-        <div><strong>🔗 Documenti</strong> → HUB · Preparazione</div>
+        <div><strong>✅ Lista</strong> → Lista + Preparazione in Gruppo</div>
+        <div><strong>🔗 Documenti</strong> → Gruppo · Preparazione</div>
         <div><strong>📝 Note</strong> → Note del viaggio</div>
       </div>`}
       <div class="pv-import-toolbar">
@@ -4866,13 +4889,13 @@
     const rows = [
       counts.stop && `📍 <strong>${counts.stop}</strong> tappe in Itinerario`,
       counts.booking && `🎫 <strong>${counts.booking}</strong> prenotazioni`,
-      counts.checklist && `✅ <strong>${counts.checklist}</strong> voci checklist`,
-      counts.doc && `🔗 <strong>${counts.doc}</strong> documenti in HUB Preparazione`,
+      counts.checklist && `✅ <strong>${counts.checklist}</strong> voci della lista`,
+      counts.doc && `🔗 <strong>${counts.doc}</strong> documenti in Preparazione in Gruppo`,
       counts.note && `📝 <strong>${counts.note}</strong> note`,
       counts.skipped && `↷ ${counts.skipped} già presenti (saltate)`,
     ].filter(Boolean);
     openModal(
-      "Import completato",
+      "Caricamento completato",
       `<div class="pv-import-hint"><strong>Pronto da consultare</strong>Apri le sezioni dell’app: i contenuti sono già al posto giusto.</div>
        <ul class="pv-ux-list">${rows.map((r) => `<li>${r}</li>`).join("") || "<li>Nessuna nuova voce.</li>"}</ul>
        <div class="pv-ux-actions">
@@ -4999,7 +5022,7 @@
            .join("")}
        </div>`}
        <h3 style="margin:14px 0 8px;font-size:.95rem">Incolla testo (anche più volte)</h3>
-       <textarea id="pv-imp-paste" class="pv-import-paste" placeholder="Incolla programma, hotel, transfer, checklist, link… poi «Aggiungi testo»"></textarea>
+       <textarea id="pv-imp-paste" class="pv-import-paste" placeholder="Incolla programma, hotel, transfer, lista, link… poi «Aggiungi testo»"></textarea>
        <div class="pv-ux-actions" style="margin-top:8px">
          <button type="button" class="pv-ux-ghost" id="pv-imp-add-paste">➕ Aggiungi testo</button>
        </div>
@@ -5203,7 +5226,7 @@
               const summary = [
                 counts.stop && `${counts.stop} tappe`,
                 counts.booking && `${counts.booking} prenotazioni`,
-                counts.checklist && `${counts.checklist} checklist`,
+                counts.checklist && `${counts.checklist} voci della lista`,
                 counts.doc && `${counts.doc} documenti`,
                 counts.note && `${counts.note} note`,
               ]
@@ -5214,7 +5237,7 @@
               window.dispatchEvent(new CustomEvent("pv-trip-loaded", { detail: { id: auth.id, trip: saved.trip || trip } }));
               setTimeout(() => showImportDoneSummary(counts, auth), 350);
             } catch (err) {
-              toast(err.message || "Import non riuscito", "err");
+              toast(err.message || "Caricamento non riuscito", "err");
             }
           });
         },
@@ -5372,7 +5395,7 @@
     }
 
     if (section === "packing") {
-      // Checklist is personal (api-shim private store); local trip row often has [].
+      // Lista is personal (api-shim private store); local trip row often has [].
       const items = (() => {
         try {
           const db = JSON.parse(localStorage.getItem("viavia-private-packing-v1") || "{}") || {};
@@ -6103,7 +6126,7 @@
         id,
         kind: "checklist",
         title: title.slice(0, 120),
-        detail: "→ Valigia / checklist",
+        detail: "→ Valigia / lista",
         source: item?.source || "",
         payload: { checklist: { id: newImportId("check"), title: title.slice(0, 120), done: false } },
       };
@@ -6194,11 +6217,11 @@
       home.toggleAttribute("disabled", shareLock);
       home.setAttribute("aria-hidden", shareLock ? "true" : "false");
       if (shareLock) {
-        home.title = "Home non disponibile sul link condiviso";
+        home.title = "Inizio non disponibile sul link condiviso";
       } else {
         home.title = inTrip
-          ? "Home — esci dal viaggio e torna alla panoramica"
-          : "Home — panoramica, crea o apri un viaggio";
+          ? "Inizio — esci dal viaggio e torna alla panoramica"
+          : "Inizio — panoramica, crea o apri un viaggio";
       }
     }
     if (trips) {

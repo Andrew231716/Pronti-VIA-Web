@@ -695,7 +695,7 @@ async function api(action, { method = "POST", body, token, timeoutMs = 6000 } = 
       if (err?.status && err.status !== 503 && err.status !== 502 && err.status !== 404) throw err;
     }
   }
-  throw lastErr || new Error("Sync account non disponibile.");
+  throw lastErr || new Error("Sincronizzazione account non disponibile.");
 }
 
 function ensureUi() {
@@ -704,7 +704,7 @@ function ensureUi() {
   window.__pvWirePasswordReveal = wirePasswordReveal;
   window.__pvSetRecoveryEmail = async () => {
     if (!state.token || !String(state.token).startsWith("pvacct:")) {
-      window.alert("Questa funzione è disponibile per gli account Pronti? VIA! con sincronizzazione cloud.");
+      window.alert("Questa funzione è disponibile per gli account Pronti? VIA! con sincronizzazione online.");
       return;
     }
     const email = window.prompt("Inserisci l'indirizzo email da associare all'account:");
@@ -809,7 +809,7 @@ function ensureUi() {
   trialBanner.id = "pv-trial-banner";
   trialBanner.hidden = true;
   trialBanner.innerHTML = `
-    <p id="pv-trial-banner-text">Stai provando senza account: i viaggi sono solo su questo telefono.</p>
+    <p id="pv-trial-banner-text">Stai provando senza account: Salvato solo qui, i viaggi sono solo su questo telefono.</p>
     <div class="pv-trial-banner-actions">
       <button type="button" id="pv-trial-create">Crea account per ritrovarli ovunque</button>
       <button type="button" id="pv-trial-retry" hidden>Riprova a portarli nell'account</button>
@@ -977,7 +977,7 @@ function ensureUi() {
     if (target !== "budget") document.querySelector('#pv-preventivo-root.open .pv-prev-top [data-act="close"]')?.click();
   }, true);
 
-  // Hub open/close is owned by pv-platform (bindHubTrigger). Fallback only if unbound.
+  // Gruppo open/close is owned by pv-platform (bindHubTrigger). Fallback only if unbound.
   nav.querySelector("#pv-hub-nav").addEventListener("click", () => {
     setNavCurrent("hub");
     const hub = document.getElementById("pv-hub-nav");
@@ -1217,7 +1217,7 @@ function updateTrialBanner(notice = "") {
     retry.hidden = false;
     exit.hidden = true;
   } else {
-    text.textContent = "Stai provando senza account: i viaggi sono solo su questo telefono.";
+    text.textContent = "Stai provando senza account: Salvato solo qui, i viaggi sono solo su questo telefono.";
     create.hidden = false;
     retry.hidden = true;
     exit.hidden = false;
@@ -1574,7 +1574,7 @@ async function activateSession(data, { bootApp = true } = {}) {
     } catch {
       // Session is already active — don't bounce back to the login form.
       showAppBootFallback(
-        "Accesso ok, ma la home non si è aperta. Tocca Riprova oppure aggiorna la pagina."
+        "Accesso ok, ma la pagina iniziale non si è aperta. Tocca Riprova oppure aggiorna la pagina."
       );
     }
   }
@@ -1594,18 +1594,18 @@ const APP_MODULE = "/assets/index-loadfix-20261120w.js";
    non vengono rieseguiti). */
 const LAZY_STYLES = [
   "/assets/index-JJ3bX5VS.css",
-  "/travel-diary.css?v=20261216d",
+  "/travel-diary.css?v=20261216e",
 ];
 const LAZY_SCRIPTS = [
-  "/assets/magic-extras-20261120s.js",
-  "/assets/expense-suite-20261111m.js",
-  "/assets/expense-splitwise-20261111o.js",
-  "/assets/app-suite-20261118h.js",
-  "/assets/preventivo-islanda-20261117e.js",
-  "/assets/ux-suite-20261216b.js",
-  "/assets/assicurazione-20261120w.js",
-  "/assets/pv-platform-20261118c.js",
-  "/assets/destination-theme-20261119u.js",
+  "/assets/magic-extras-20261120s.js?v=20261216e",
+  "/assets/expense-suite-20261111m.js?v=20261216e",
+  "/assets/expense-splitwise-20261111o.js?v=20261216e",
+  "/assets/app-suite-20261118h.js?v=20261216e",
+  "/assets/preventivo-islanda-20261117e.js?v=20261216e",
+  "/assets/ux-suite-20261216b.js?v=20261216e",
+  "/assets/assicurazione-20261120w.js?v=20261216e",
+  "/assets/pv-platform-20261118c.js?v=20261216e",
+  "/assets/destination-theme-20261119u.js?v=20261216e",
   "/places-suggest.js?v=20261120v",
   "/trip-notifications.js?v=20261111i",
 ];
@@ -1640,6 +1640,18 @@ function loadLazyScript(src) {
 function ensureAppSuites() {
   if (!lazyPromise) {
     lazyPromise = (async () => {
+      // Logiche pure condivise (home guidata + 3 stati salvataggio):
+      // se non caricano, la home resta quella di prima, niente blocco.
+      try {
+        const [nextAction, saveState] = await Promise.all([
+          import("./lib/next-action.mjs?v=20261216e"),
+          import("./lib/sync-state.mjs?v=20261216e"),
+        ]);
+        window.__pvPickNextAction = nextAction.pickNextAction;
+        window.__pvNextActionForTrip = nextAction.nextActionForTrip;
+        window.__pvSaveStateFor = saveState.saveStateFor;
+        window.__pvSaveStates = saveState.SAVE_STATES;
+      } catch { /* home senza scheda guidata, app utilizzabile */ }
       await Promise.all(LAZY_STYLES.map(loadLazyStyle));
       for (const src of LAZY_SCRIPTS) {
         await loadLazyScript(src);
@@ -1731,7 +1743,7 @@ function watchStuckTripLoad() {
       ticks = 0;
       forceHomeLanding("stuck-trip-load");
       showAppBootFallback(
-        "Il viaggio non si apriva. Sei in Home: apri un viaggio da Viaggi oppure tocca Riprova."
+        "Il viaggio non si apriva. Sei in Inizio: apri un viaggio da Viaggi oppure tocca Riprova."
       );
       try {
         window.dispatchEvent(new HashChangeEvent("hashchange"));
@@ -2156,7 +2168,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261216d";
+const SHELL_VER = "20261216e";
 
 async function ensureFreshShell() {
   try {

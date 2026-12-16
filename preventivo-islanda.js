@@ -606,7 +606,7 @@
         unitCents: unit,
         qty,
         status: "STIMA",
-        source: "Template interno — da sostituire con preventivi ufficiali",
+        source: "Modello interno — da sostituire con preventivi ufficiali",
         url: "",
         verifiedAt: "",
       };
@@ -2903,7 +2903,7 @@
       if (act === "reset-budget") {
         state.lines = defaultBudgetLines(state.params, state.scenario);
         persistState();
-        state.status = "Template budget ricaricato.";
+        state.status = "Modello budget ricaricato.";
         render();
         return;
       }
@@ -3145,7 +3145,7 @@
     const sourceParts = [];
     if (note) sourceParts.push(note);
     if (alt != null) sourceParts.push(`Costo alt: ${fmtMoney(alt)}`);
-    if (sourceName) sourceParts.push(`Import: ${sourceName}`);
+    if (sourceName) sourceParts.push(`Caricato da: ${sourceName}`);
     return {
       id: uid(),
       key: guessPreventivoKey(title),
@@ -3204,7 +3204,7 @@
       score += 2;
       if (Number(l.unitCents) > 0) score += 3;
       if (l.status === "VERIFICATO") score += 1;
-      if (/Import:|OCR foto:|Costo alt:/.test(String(l.source || ""))) score += 0;
+      if (/Import:|Foto letta:|Costo alt:/.test(String(l.source || ""))) score += 0;
     }
     return score;
   }
@@ -3278,7 +3278,7 @@
       const sourceParts = [];
       if (note) sourceParts.push(note);
       if (alt != null) sourceParts.push(`Costo alt: ${fmtMoney(alt)}`);
-      if (sourceName) sourceParts.push(`Import: ${sourceName}`);
+      if (sourceName) sourceParts.push(`Caricato da: ${sourceName}`);
 
       out.push({
         id: uid(),
@@ -3336,7 +3336,7 @@
           unitCents: cents,
           qty: 1,
           status: "DA VERIFICARE",
-          source: [m[3].trim(), sourceName ? `Import: ${sourceName}` : ""].filter(Boolean).join(" · ").slice(0, 400),
+          source: [m[3].trim(), sourceName ? `Caricato da: ${sourceName}` : ""].filter(Boolean).join(" · ").slice(0, 400),
           url: "",
           verifiedAt: "",
         });
@@ -3504,7 +3504,7 @@
   async function extractTextFromImageOcr(file) {
     await loadScriptOnce("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js", "Tesseract");
     if (!window.Tesseract?.createWorker && !window.Tesseract?.recognize) {
-      throw new Error("OCR non disponibile.");
+      throw new Error("Lettura automatica non disponibile: inserisci i dati a mano.");
     }
     const image = await prepareImageBlobForOcr(file);
     // Prefer createWorker so we can force table-friendly page segmentation (PSM 4/6).
@@ -3555,7 +3555,7 @@
       ocrText = await extractTextFromImageOcr(file);
     } catch (err) {
       throw new Error(
-        err?.message?.includes("OCR")
+        err?.message?.includes("Leggi foto")
           ? err.message
           : "Lettura foto non riuscita. Prova CSV/Excel o incolla la tabella."
       );
@@ -3577,7 +3577,7 @@
     }
     return lines.map((l) => ({
       ...l,
-      source: [l.source, `OCR foto: ${name}`].filter(Boolean).join(" · ").slice(0, 400),
+      source: [l.source, `Foto letta: ${name}`].filter(Boolean).join(" · ").slice(0, 400),
     }));
   }
 
@@ -3802,7 +3802,7 @@
               }
             }
           } catch (err) {
-            if (status) status.textContent = err?.message || "Import non riuscito";
+            if (status) status.textContent = err?.message || "Caricamento non riuscito";
           }
         });
       }
