@@ -7,7 +7,7 @@
   window.__pvUxSuiteBound = true;
 
   const STYLE_ID = "pv-ux-suite-css";
-  const STYLE_VER = "20261209a";
+  const STYLE_VER = "20261216g";
   const ACTIVITY_KEY = "viavia-activity-v1";
   const REVISIONS_KEY = "viavia-trip-revisions-v1";
   const ONBOARD_KEY = "viavia-onboard-v1";
@@ -1093,6 +1093,70 @@
       @media (max-width:560px){
         .pv-book-flight-form .pv-book-row{grid-template-columns:1fr}
       }
+      /* === Correzione bug video iPhone 16/12/2026 === */
+      /* 1. Ultimo contenuto sempre sopra la barra inferiore */
+      body.pv-primary-nav-ready #root .app-shell,
+      body.pv-primary-nav-ready #root main{
+        padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))!important;
+        scroll-padding-bottom:calc(128px + env(safe-area-inset-bottom,0px));
+      }
+      #pv-primary-nav .pv-primary-nav-inner{background:rgba(255,255,255,.97)!important}
+      html[data-pv-theme="dark"] #pv-primary-nav .pv-primary-nav-inner{background:rgba(18,32,36,.97)!important}
+      .leaflet-control-attribution{font-size:11px!important;background:rgba(255,255,255,.92)!important}
+      /* 2. Riga sezioni: etichette intere, scorrimento evidente */
+      @media (max-width:720px){
+        #root [role="tablist"]:not(.main-tabs){
+          display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;
+          -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent 100%);
+          mask-image:linear-gradient(90deg,#000 88%,transparent 100%);
+          padding-bottom:6px;scrollbar-width:none;
+        }
+        #root [role="tablist"]:not(.main-tabs) [role="tab"]{
+          flex:0 0 auto!important;min-height:48px!important;min-width:max-content!important;
+          white-space:nowrap!important;font-size:13px!important;padding-inline:14px!important;
+        }
+        #root [role="tablist"]:not(.main-tabs) [role="tab"] *{
+          white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
+        }
+      }
+      /* 3/8. Pannelli: altezza e scroll interni, chiudi raggiungibile, niente tagli */
+      .pv-ux-modal .pv-ux-sheet{
+        max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px))!important;
+        overflow-y:auto!important;overscroll-behavior:contain;
+      }
+      body.pv-primary-nav-ready .pv-ux-modal .pv-ux-sheet{
+        max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px))!important;
+        padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important;
+      }
+      #pv-more-panel{
+        bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;
+        max-height:calc(100dvh - 150px - env(safe-area-inset-bottom,0px))!important;
+        overflow-y:auto!important;
+      }
+      #pv-magic-root .pv-magic-sheet,#pv-plat-root .pv-plat-sheet,
+      [class*="pv-magic-panel"],[class*="pv-plat-panel"]{
+        max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px))!important;
+        overflow-y:auto!important;overscroll-behavior:contain;
+      }
+      /* Tabelle (voli): scorrono in orizzontale dentro il pannello, non tagliate */
+      .pv-ux-sheet table,#pv-magic-root table,#pv-plat-root table{
+        display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+      }
+      /* Testi sovrapposti (Luoghi): flusso normale, interlinea leggibile */
+      #root .pv-section-guide,#root [data-pv-section="places"] p{
+        position:static!important;line-height:1.45!important;height:auto!important;
+      }
+      /* 9. Niente file di emoji in ogni scheda; tema resta accento su copertina */
+      .pv-section-stickers{display:none!important}
+      /* Sfondo beige ridotto: superfici chiare leggibili */
+      html:not([data-pv-theme="dark"]) body.pv-account-ready{background:#f6f8f8!important}
+      html:not([data-pv-theme="dark"]) #root .primary-panel,
+      html:not([data-pv-theme="dark"]) #root .section-card{background:#fff!important}
+      /* Testi secondari leggibili */
+      #root .meta,#root small,#root .pv-tp-muted,#root .section-heading p{font-size:max(13px,.82rem)!important;line-height:1.4!important}
+      /* Valigia: duplicati nascosti in lettura, categorie vuote nascoste */
+      .check-row[data-pv-dupe="1"]{display:none!important}
+      .pv-pack-cat-label[hidden]{display:none!important}
     `;
     style.dataset.pvReady = STYLE_VER;
   }
@@ -2040,6 +2104,8 @@
       const overview = window.__pvTripOverview?.(recent.id, recent.key);
       const merged = trip ? {
         ...trip,
+        // Prenotazioni personali: la home guidata deve contarle (bug video).
+        __personalBookings: readPrivateBookings(recent.id),
         title: trip.title || recent.title || "Viaggio",
         destination: trip.destination || meta?.destination || recent.destination || "",
         start: trip.start || overview?.start || meta?.start || recent.start || "",
@@ -6841,6 +6907,70 @@
     }
   }
 
+  /* === Correzione bug video iPhone: nomi semplici, valigia, preventivo === */
+  const PV_SIMPLE_LABELS = [
+    [/^Esporta KML per Google My Maps$/i, "Scarica luoghi per Google Maps"],
+    [/^Esporta KML$/i, "Scarica luoghi"],
+    [/^Esporta calendario$/i, "Scarica calendario"],
+    [/^MAX\s*€\s*\/\s*PAX\s*\(FILTRO\)$/i, "Prezzo massimo a persona (€)"],
+    [/^MAX\s*SCALI$/i, "Scali massimi"],
+    [/^AEROPORTO PARTENZA$/i, "Aeroporto di partenza"],
+    [/^Risultati live$/i, "Voli trovati"],
+    [/^Cerca voli live$/i, "Cerca voli"],
+  ];
+  function fixVideoBugs() {
+    // Nomi tecnici residui in italiano semplice (solo testo visibile).
+    document.querySelectorAll("button, a, label, th, h2, h3, span").forEach((el) => {
+      if (el.children.length) return;
+      const raw = (el.textContent || "").trim();
+      if (!raw || raw.length > 60) return;
+      for (const [re, label] of PV_SIMPLE_LABELS) {
+        if (re.test(raw)) { el.textContent = label; break; }
+      }
+    });
+    // Valigia: duplicati esatti mostrati una volta (dati non cancellati),
+    // categorie senza voci visibili nascoste.
+    const rows = [...document.querySelectorAll(".check-row")];
+    if (rows.length) {
+      const seen = new Set();
+      const cats = new Set(["documenti","abbigliamento","igiene","farmaci","elettronica","altro"]);
+      for (const row of rows) {
+        const title = (row.querySelector(".check-title, label, strong")?.textContent || row.textContent || "")
+          .replace(/\s+/g, " ").trim().toLowerCase();
+        if (!title) continue;
+        const section = (row.dataset.pvPackSection || "").toLowerCase();
+        const key = cats.has(title) && (!section || section === title)
+          ? `cat:${title}`
+          : `${title}|${section}|${row.classList.contains("done") ? "done" : "open"}`;
+        if (seen.has(key)) row.dataset.pvDupe = "1";
+        else { seen.add(key); delete row.dataset.pvDupe; }
+      }
+      document.querySelectorAll(".pv-pack-cat-label").forEach((label) => {
+        const cat = label.dataset.cat;
+        const visible = rows.some((r) => r.dataset.pvPackSection === cat && !r.hidden && r.dataset.pvDupe !== "1");
+        label.hidden = !visible;
+      });
+    }
+    // Preventivo bloccato su «Caricamento…»: dopo 8s errore semplice + Riprova.
+    document.querySelectorAll("p, div").forEach((el) => {
+      if (el.children.length || (el.textContent || "").trim() !== "Caricamento preventivo…") return;
+      if (el.dataset.pvPrevWatch) return;
+      el.dataset.pvPrevWatch = "1";
+      setTimeout(() => {
+        if (!el.isConnected || (el.textContent || "").trim() !== "Caricamento preventivo…") return;
+        el.innerHTML = "";
+        const msg = document.createElement("span");
+        msg.textContent = "Il preventivo ci mette troppo. Controlla la connessione e riprova. ";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "button secondary";
+        btn.textContent = "Riprova";
+        btn.onclick = () => location.reload();
+        el.append(msg, btn);
+      }, 8000);
+    });
+  }
+
   function tick() {
     if (document.hidden) return;
     const run = (fn) => {
@@ -6860,6 +6990,7 @@
       if (typeof window.__pvPlaceThemeToggle === "function") window.__pvPlaceThemeToggle();
     });
     run(ensureStyles);
+    run(fixVideoBugs);
     run(cleanupLegacyChrome);
     run(() => document.body.classList.toggle("pv-trip-open", inTrip));
     run(injectOfflineChip);

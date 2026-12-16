@@ -8666,7 +8666,7 @@ Regole:
     } else if (plan.months === 0) {
       body = `<p>Ti manca <strong>${formatEuro(plan.due)}</strong>. Sei nel mese della partenza (o oltre): metti da parte subito il residuo.</p>`;
     } else {
-      body = `<p>Ti manca <strong>${formatEuro(plan.due)}</strong>. Per arrivare a posto entro <strong>${escapeTp(
+      body = `<p>Da pagare ancora: <strong>${formatEuro(plan.due)}</strong>. Per finire di pagare entro <strong>${escapeTp(
         plan.deadlineLabel || "il mese prima"
       )}</strong>: <strong>${formatEuro(plan.monthly)} / mese</strong> × ${plan.months} ${
         plan.months === 1 ? "mese" : "mesi"
@@ -8674,9 +8674,10 @@ Regole:
     }
     return `<div class="pv-funding-plan" data-pv-funding="1">
       ${compact ? "" : "<h3>Il tuo piano personale</h3>"}
-      <p class="pv-funding-meta">Quota ${formatEuro(plan.shareTotal)} · Versato ${formatEuro(
+      <p class="pv-funding-meta">La tua quota del preventivo: ${formatEuro(plan.shareTotal)} · Già pagato: ${formatEuro(
       plan.paidTotal
-    )} · Residuo ${formatEuro(plan.due)}</p>
+    )} · Da pagare ancora: ${formatEuro(plan.due)}</p>
+      <p class="pv-funding-meta">Questi sono i pagamenti del preventivo. Il risparmio che scrivi tu in «Risparmio» è una cosa diversa.</p>
       ${body}
     </div>`;
   }
@@ -8939,7 +8940,7 @@ Regole:
           .join("")}</ul>`
       : `<p class="pv-tp-muted">Nessun versamento registrato ancora: segna «Hai già versato» sulle voci sopra.</p>`;
     box.innerHTML = `
-      <h3>Spese personali da preventivo</h3>
+      <h3>Pagamenti personali del preventivo</h3>
       ${personalFundingPlanHtml(plan)}
       <p class="pv-tp-muted">Quote già versate su questo dispositivo · totale ${formatEuro(total)}${
         budget != null
@@ -9100,7 +9101,7 @@ Regole:
     const listHtml = rows.length
       ? `<ul>${rows.join("")}</ul>`
       : `<p>Nessun versamento ancora: apri Preventivo e segna quanto hai già pagato.</p>`;
-    const html = `<h3>Spese personali</h3><p>Dal preventivo su questo dispositivo</p>${personalFundingPlanHtml(
+    const html = `<h3>Pagamenti personali del preventivo</h3><p>Quanto hai già pagato delle voci del preventivo, su questo dispositivo. Diverso dal risparmio scritto a mano.</p>${personalFundingPlanHtml(
       plan
     )}${budgetLine}${listHtml}`;
     if (box.innerHTML !== html) box.innerHTML = html;
@@ -9111,7 +9112,16 @@ Regole:
     if (!body) return;
     body.innerHTML = `<p class="pv-tp-muted">Caricamento preventivo…</p>`;
     try {
-      const { auth, data } = await loadTrip({ force: true });
+      // Mai bloccato su «Caricamento…» (bug video): timeout 8s, poi Riprova.
+      const { auth, data } = await Promise.race([
+        loadTrip({ force: true }),
+        new Promise((_, reject) =>
+          setTimeout(
+            () => reject(new Error("Il preventivo ci mette troppo. Controlla la connessione e tocca Riprova.")),
+            8000
+          )
+        ),
+      ]);
       const trip = data.trip || {};
       const pv = trip.meta?.preventivo || { scenario: "economico", lines: [], totals: {} };
       const lines = Array.isArray(pv.lines) ? pv.lines : [];
@@ -9336,7 +9346,9 @@ Regole:
       }
       refreshPersonalBudgetUi(auth.id);
     } catch (err) {
-      body.innerHTML = `<p class="pv-tp-status" style="color:#7a2e28">${escapeTp(err.message || "Preventivo non disponibile")}</p>`;
+      body.innerHTML = `<p class="pv-tp-status" style="color:#7a2e28">${escapeTp(err.message || "Preventivo non disponibile")}</p>
+        <button type="button" class="pv-tp-ghost" id="pv-tp-retry" style="min-height:48px">Riprova</button>`;
+      body.querySelector("#pv-tp-retry")?.addEventListener("click", () => void renderTripPreventivoSection());
     }
   }
 
