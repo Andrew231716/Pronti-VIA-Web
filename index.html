@@ -22,23 +22,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/pronti-via-apple-180.png?v=20261111q">
   <link rel="manifest" href="/manifest.webmanifest?v=20261111q">
   <title>Pronti? VIA! — Il viaggio, organizzato insieme</title>
-  <link rel="stylesheet" crossorigin href="/assets/index-JJ3bX5VS.css">
-  <link rel="stylesheet" href="/account.css?v=20261216a">
-  <link rel="stylesheet" href="/travel-diary.css?v=20261216a">
-  <script src="/assets/api-shim-20261119f.js"></script>
-  <script src="/assets/magic-extras-20261120s.js"></script>
-  <script src="/assets/expense-suite-20261111m.js"></script>
-  <script src="/assets/expense-splitwise-20261111o.js"></script>
-  <script src="/assets/app-suite-20261118h.js"></script>
-  <script src="/assets/preventivo-islanda-20261117e.js"></script>
-  <script src="/assets/ux-suite-20261216b.js"></script>
-  <script src="/assets/assicurazione-20261120w.js"></script>
-  <script src="/assets/pv-platform-20261118c.js"></script>
-  <script src="/assets/destination-theme-20261119u.js"></script>
-  <script src="/ios-form-fix.js?v=20261029a"></script>
-  <script src="/places-suggest.js?v=20261120v" defer></script>
-  <script src="/trip-notifications.js?v=20261111i"></script>
-  <script type="module" src="/account.js?v=20261216b"></script>
+  <link rel="stylesheet" href="/account.css?v=20261216c">
+  <!-- Guscio essenziale: le suite pesanti partono dopo l'accesso (account.js),
+       cosi' la schermata di login resta leggera anche con rete lenta. -->
+  <script src="/assets/api-shim-20261119f.js" defer></script>
+  <script src="/ios-form-fix.js?v=20261029a" defer></script>
+  <script type="module" src="/account.js?v=20261216c"></script>
 </head>
 <body>
   <div id="root"></div>

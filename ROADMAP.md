@@ -28,7 +28,7 @@ Ordine vincolante: stabilità → sicurezza → manutenibilità → UX → funzi
 ## Residuo consapevole (non bloccante)
 
 1. **Split fisico** di `magic-extras.js` (~6k LOC) in file multipli: rischio alto di regressione; deferred. Logica nuova vive in `lib/` + `pv-platform.js`.
-2. **Pulizia massiva** stamp `assets/*` storici: rimossi solo dopo verifica riferimenti; stamp live + SPA mantenuti.
+2. ~~**Pulizia massiva** stamp `assets/*` storici~~ — fatta il 2026-12-16 (pacchetto velocità e pulizia): tenuti live + precedente per modulo, precache leggera, suite caricate dopo l'accesso; guardie in `test-velocita-pulizia-20261216c`.
 3. **Supabase RLS**: policy lato progetto Supabase non versionate nel repo; hardening applicato sul proxy Netlify/share.
 4. **OCR scontrini / chat realtime**: esclusi (costi o complessità); stub documentato.
 5. **Sync bidirezionale Google/Apple Calendar**: escluso (servizi account); ICS locale sufficiente.

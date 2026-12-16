@@ -927,7 +927,11 @@ function ensureUi() {
       window.ProntiPlatform.open();
       return;
     }
-    document.getElementById("pv-plat-fab")?.click();
+    if (document.getElementById("pv-plat-fab")) {
+      document.getElementById("pv-plat-fab").click();
+      return;
+    }
+    whenSuitesReady(() => window.ProntiPlatform?.open?.());
   });
 
   nav.querySelector("#pv-nav-home").addEventListener("click", () => {
@@ -981,12 +985,20 @@ function ensureUi() {
       window.__pvNavAi();
       return;
     }
-    document.getElementById("pv-magic-open")?.click();
+    if (document.getElementById("pv-magic-open")) {
+      document.getElementById("pv-magic-open").click();
+      return;
+    }
+    whenSuitesReady(() => {
+      if (typeof window.__pvNavAi === "function") window.__pvNavAi();
+      else document.getElementById("pv-magic-open")?.click();
+    });
   });
 
   nav.querySelector("#pv-nav-budget").addEventListener("click", () => {
     setNavCurrent("budget");
-    window.__pvOpenPreventivo?.();
+    if (typeof window.__pvOpenPreventivo === "function") window.__pvOpenPreventivo();
+    else whenSuitesReady(() => window.__pvOpenPreventivo?.());
   });
   nav.querySelector("#pv-nav-settings").addEventListener("click", () => {
     setNavCurrent("settings");
@@ -994,7 +1006,14 @@ function ensureUi() {
       window.__pvOpenSettingsMenu();
       return;
     }
-    window.ProntiPlatform?.openSettings?.();
+    if (typeof window.ProntiPlatform?.openSettings === "function") {
+      window.ProntiPlatform.openSettings();
+      return;
+    }
+    whenSuitesReady(() => {
+      if (typeof window.__pvOpenSettingsMenu === "function") window.__pvOpenSettingsMenu();
+      else window.ProntiPlatform?.openSettings?.();
+    });
   });
   nav.querySelector("#pv-account-menu").addEventListener("click", () => {
     setNavCurrent("profile");
@@ -1002,8 +1021,11 @@ function ensureUi() {
       window.__pvOpenAccountMenu();
       return;
     }
-    const choice = window.confirm("Esci dall’account?");
-    if (choice) onLogout();
+    // Suite non ancora pronte: aspetta e apri il profilo vero, niente
+    // scorciatoia "Esci" che confonde.
+    whenSuitesReady(() => {
+      if (typeof window.__pvOpenAccountMenu === "function") window.__pvOpenAccountMenu();
+    });
   });
 
   // Kept for programmatic use / older hooks.
@@ -1395,6 +1417,90 @@ async function activateSession(data, { bootApp = true } = {}) {
 let appLoaded = false;
 let appLoadPromise = null;
 const APP_MODULE = "/assets/index-loadfix-20261120w.js";
+/* ---- Caricamento pigro delle suite (velocita' e pulizia, 2026-12-16) ----
+   La schermata di accesso carica solo il guscio essenziale (account.css,
+   api-shim, ios-form-fix, account.js). Le suite pesanti e gli stili della
+   home/viaggio partono dopo l'accesso, nello stesso ordine di prima e
+   prima della SPA, cosi' ogni aggancio (MutationObserver, pulsanti,
+   preventivo, spese) trova le stesse condizioni di quando erano in <head>.
+   Se un file non carica, l'errore risale a loadApp: messaggio in italiano
+   semplice e pulsante Riprova che riprova davvero (i file gia' caricati
+   non vengono rieseguiti). */
+const LAZY_STYLES = [
+  "/assets/index-JJ3bX5VS.css",
+  "/travel-diary.css?v=20261216c",
+];
+const LAZY_SCRIPTS = [
+  "/assets/magic-extras-20261120s.js",
+  "/assets/expense-suite-20261111m.js",
+  "/assets/expense-splitwise-20261111o.js",
+  "/assets/app-suite-20261118h.js",
+  "/assets/preventivo-islanda-20261117e.js",
+  "/assets/ux-suite-20261216b.js",
+  "/assets/assicurazione-20261120w.js",
+  "/assets/pv-platform-20261118c.js",
+  "/assets/destination-theme-20261119u.js",
+  "/places-suggest.js?v=20261120v",
+  "/trip-notifications.js?v=20261111i",
+];
+const lazyLoaded = new Set();
+let lazyPromise = null;
+
+function loadLazyStyle(href) {
+  if (lazyLoaded.has(href)) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.dataset.pvLazy = "1";
+    link.onload = () => { lazyLoaded.add(href); resolve(); };
+    link.onerror = () => { link.remove(); reject(new Error(href)); };
+    document.head.appendChild(link);
+  });
+}
+
+function loadLazyScript(src) {
+  if (lazyLoaded.has(src)) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.dataset.pvLazy = "1";
+    script.onload = () => { lazyLoaded.add(src); resolve(); };
+    script.onerror = () => { script.remove(); reject(new Error(src)); };
+    document.head.appendChild(script);
+  });
+}
+
+function ensureAppSuites() {
+  if (!lazyPromise) {
+    lazyPromise = (async () => {
+      await Promise.all(LAZY_STYLES.map(loadLazyStyle));
+      for (const src of LAZY_SCRIPTS) {
+        await loadLazyScript(src);
+      }
+      // Le suite appena caricate possono aver definito tema/dimensione:
+      // riallinea i controlli gia' in pagina senza cambiare le scelte.
+      try { applyThemeMode(readThemeMode()); } catch { /* ignore */ }
+      try { applyTextSize(readTextSize()); } catch { /* ignore */ }
+    })().catch((err) => {
+      lazyPromise = null;
+      throw err;
+    });
+  }
+  return lazyPromise;
+}
+window.__pvEnsureSuites = ensureAppSuites;
+
+/* Se Andrea tocca una voce prima che le suite siano pronte, aspetta il
+   caricamento e poi esegue davvero l'azione, invece di non fare nulla. */
+function whenSuitesReady(action) {
+  void ensureAppSuites().then(action).catch(() => {
+    showAppBootFallback(
+      "Non sono riuscito a caricare questa parte. Controlla la connessione e tocca Riprova."
+    );
+  });
+}
+
 
 function rootHasApp() {
   const root = document.getElementById("root");
@@ -1501,6 +1607,7 @@ async function loadApp({ force = false } = {}) {
   appLoadPromise = (async () => {
     try {
       if (force) appLoaded = false;
+      await ensureAppSuites();
       const online = typeof navigator === "undefined" || navigator.onLine !== false;
       // Never cache-bust offline: `?t=` misses the SW precache and blanks the home.
       const url = force && online ? `${APP_MODULE}?t=${Date.now()}` : APP_MODULE;
@@ -1520,7 +1627,7 @@ async function loadApp({ force = false } = {}) {
       appLoaded = false;
       console.error("[pv] loadApp failed", err);
       showAppBootFallback(
-        "Qualcosa non ha caricato la home. Tocca Riprova, oppure chiudi e riapri l’app (senza cache)."
+        "Non sono riuscito a caricare questa parte. Controlla la connessione e tocca Riprova."
       );
       throw err;
     } finally {
@@ -1822,7 +1929,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261216b";
+const SHELL_VER = "20261216c";
 
 async function ensureFreshShell() {
   try {

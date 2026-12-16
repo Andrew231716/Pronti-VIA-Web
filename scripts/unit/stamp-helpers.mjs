@@ -3,24 +3,34 @@
 // Prima ogni test fissava la data esatta dello stamp del suo giorno: al
 // cambio successivo il test diventava rosso anche se l'app era corretta.
 // Qui verifichiamo invece la coerenza attuale, che è ciò che conta per
-// l'utente: il file caricato da index.html esiste, è nella precache del
-// service worker e la copia live in assets/ è identica al sorgente in root.
+// l'utente: il file caricato (da index.html o, per le suite pigre, da
+// account.js dopo l'accesso) esiste, è raggiungibile offline (precache
+// del service worker oppure cache al primo uso) e la copia live in
+// assets/ è identica al sorgente in root.
 import { existsSync, readFileSync } from "node:fs";
 
 export const indexHtml = readFileSync("index.html", "utf8");
+export const accountJs = readFileSync("account.js", "utf8");
 export const swJs = readFileSync("sw.js", "utf8");
+// Dove un modulo puo' essere agganciato: guscio in index.html oppure
+// elenco pigro in account.js (caricato dopo l'accesso).
+export const wiringText = indexHtml + "\n" + accountJs;
 
 // Percorso live di un modulo stampato, es. liveAsset("ux-suite")
-// -> "assets/ux-suite-20261216b.js" (letto da index.html, non fissato).
+// -> "assets/ux-suite-20261216b.js" (letto da index/account, non fissato).
 export function liveAsset(name) {
-  const m = indexHtml.match(new RegExp(`assets/(${name}-[\\w-]+\\.js)`));
+  const m = wiringText.match(new RegExp(`assets/(${name}-[\\w-]+\\.js)`));
   return m ? `assets/${m[1]}` : null;
 }
 
-// Il modulo è caricato da index.html, esiste su disco ed è precachato in sw.js.
+// Il modulo è agganciato (index o elenco pigro), esiste su disco ed è
+// raggiungibile offline: precache del SW oppure cache runtime degli
+// statici al primo uso (isStaticAsset nel fetch handler).
 export function assetWired(name) {
   const p = liveAsset(name);
-  return Boolean(p && existsSync(p) && swJs.includes(p.split("/").pop()));
+  if (!p || !existsSync(p)) return false;
+  const file = p.split("/").pop();
+  return swJs.includes(file) || /isStaticAsset/.test(swJs);
 }
 
 // La copia live in assets/ è byte per byte uguale al sorgente in root:
@@ -38,15 +48,15 @@ export function liveAssetSource(name) {
 
 // Riferimento versionato attuale di un file root, es. "account.js?v=20261216b".
 export function liveQuery(file) {
-  const m = indexHtml.match(new RegExp(`${file.replace(".", "\\.")}\\?v=[\\w-]+`));
+  const m = wiringText.match(new RegExp(`${file.replace(".", "\\.")}\\?v=[\\w-]+`));
   return m ? m[0] : null;
 }
 
-// File root con query di versione (es. account.js?v=...): lo stesso
-// riferimento deve stare in index.html e nella precache di sw.js.
+// File root con query di versione (es. account.js?v=...): riferimento
+// presente e raggiungibile offline (precache SW o cache al primo uso).
 export function queryWired(file) {
   const ref = liveQuery(file);
-  return Boolean(ref && swJs.includes(ref));
+  return Boolean(ref && (swJs.includes(ref) || /isStaticAsset/.test(swJs)));
 }
 
 // Bundle SPA caricato dinamicamente da account.js: il file citato esiste

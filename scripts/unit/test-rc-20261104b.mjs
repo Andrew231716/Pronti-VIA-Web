@@ -97,7 +97,10 @@ test("permissionForMutation roles change", () => {
 });
 
 test("SPA bundle no longer hardcodes Salvato per tutti", () => {
-  const p = "assets/index-loadfix-20261104b.js";
+  // Bundle live letto da account.js: le copie storiche sono state
+  // pulite (2026-12-16), il controllo vale sulla SPA davvero caricata.
+  const account = readFileSync("account.js", "utf8");
+  const p = account.match(/assets\/index-loadfix-[\w-]+\.js/)?.[0];
   assert.equal(existsSync(p), true);
   const spa = readFileSync(p, "utf8");
   assert.equal(spa.includes("Salvato per tutti"), false);

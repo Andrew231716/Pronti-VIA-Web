@@ -21,9 +21,11 @@ function test(name, fn) {
 
 const magic = readFileSync("magic-extras.js", "utf8");
 const index = readFileSync("index.html", "utf8");
+// Suite pigre: agganciate in account.js dopo l'accesso, non piu' in index.html.
+const wiring = index + readFileSync("account.js", "utf8");
 
 test("Lingua stamp wired", () => {
-  assert.match(index, /magic-extras-20261120s\.js/);
+  assert.match(wiring, /magic-extras-20261120s\.js/);
 });
 
 test("Lingua UI is speak-on-the-ground oriented", () => {

@@ -13,6 +13,8 @@ function ok(name, cond, detail = "") {
 const prev = readFileSync("preventivo-islanda.js", "utf8");
 const stamped = "assets/preventivo-islanda-20261117e.js";
 const index = readFileSync("index.html", "utf8");
+// Suite pigre: agganciate in account.js dopo l'accesso, non piu' in index.html.
+const wiring = index + readFileSync("account.js", "utf8");
 const sw = readFileSync("sw.js", "utf8");
 const stampSrc = existsSync(stamped) ? readFileSync(stamped, "utf8") : "";
 
@@ -25,9 +27,9 @@ ok("soft budget totals", /function refreshBudgetHeroDom/.test(prev) && /function
 ok("secondary actions collapsed", /pv-prev-more/.test(prev) && /Altre azioni/.test(prev));
 ok(
   "stamp wired",
-  /preventivo-islanda-20261117e\.js/.test(index) &&
-    /preventivo-islanda-20261117e\.js/.test(sw) &&
-    /20261118h/.test(sw) &&    existsSync(stamped) &&
+  /preventivo-islanda-20261117e\.js/.test(wiring) &&
+    !/preventivo-islanda/.test(sw.split("const NETWORK_MS")[0]) &&
+    /isStaticAsset/.test(sw) &&    existsSync(stamped) &&
     stampSrc.includes('const VERSION = "20261117e"') &&
     stampSrc.includes("NAV_GROUPS")
 );
