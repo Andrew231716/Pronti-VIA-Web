@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { existsSync, readFileSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 import { pathToFileURL } from "node:url";
 import vm from "node:vm";
 
@@ -20,15 +21,15 @@ const access = readFileSync("netlify/functions/_trip-access.mjs", "utf8");
 const src = readFileSync("assicurazione.js", "utf8");
 
 ok(
-  "stamps shell 20261124a + assicurazione w",
-  /ux-suite-20261124b\.js/.test(index) &&
-    /assicurazione-20261120w\.js/.test(index) &&
-    /assicurazione-20261120w\.js/.test(sw) &&
-    /20261124b-viaggi-share-lock/.test(sw) &&
-    /const SHELL_VER = "20261124b"/.test(account) &&
-    existsSync("assets/assicurazione-20261120w.js") &&
-    existsSync("assets/ux-suite-20261124b.js") &&
-    readFileSync("assets/assicurazione-20261120w.js", "utf8") === src
+  "stamp coerenti (index/sw/assets)",
+  assetWired("ux-suite") &&
+    assetWired("assicurazione") &&
+    assetWired("assicurazione") &&
+    cacheVersionata() &&
+    shellVerCoerente(account) &&
+    assetWired("assicurazione") &&
+    assetWired("ux-suite") &&
+    assetMirrors("assicurazione", "assicurazione.js")
 );
 
 ok(

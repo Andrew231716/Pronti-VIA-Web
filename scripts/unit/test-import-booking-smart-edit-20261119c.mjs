@@ -3,6 +3,7 @@
  * Smart booking document detection + editable review before insert.
  */
 import assert from "node:assert/strict";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 import { readFileSync, existsSync } from "node:fs";
 import vm from "node:vm";
 
@@ -23,11 +24,11 @@ const ux = readFileSync("ux-suite.js", "utf8");
 const index = readFileSync("index.html", "utf8");
 const sw = readFileSync("sw.js", "utf8");
 
-test("stamp ux-suite 20261119d", () => {
-  assert.match(index, /ux-suite-20261120u\.js/);
-  assert.match(sw, /ux-suite-20261120u\.js/);
-  assert.ok(existsSync("assets/ux-suite-20261120u.js"));
-  assert.match(ux, /const STYLE_VER = "20261120u"/);
+test("stamp coerenti (index/sw/assets)", () => {
+  assert.ok(assetWired("ux-suite"));
+  assert.ok(assetWired("ux-suite"));
+  assert.ok(assetWired("ux-suite"));
+  assert.ok(styleVerPresente(ux));
 });
 
 test("edit-before-insert UI wired", () => {

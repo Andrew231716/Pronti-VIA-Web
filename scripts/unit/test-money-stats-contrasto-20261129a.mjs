@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 
 let failed = 0;
 function ok(name, cond, detail = "") {
@@ -35,12 +36,12 @@ ok(
     !/background: var\(--diary-wash\)/.test(moneyBlock)
 );
 ok(
-  "stamps",
-  /travel-diary\.css\?v=20261129a-money/.test(index) &&
-    /travel-diary\.css\?v=20261129a-money/.test(sw) &&
-    /20261129a-money-stats/.test(sw) &&
-    /const SHELL_VER = "20261129a"/.test(account) &&
-    /account\.js\?v=20261129a/.test(index)
+  "stamp coerenti (index/sw/assets)",
+  queryWired("travel-diary.css") &&
+    queryWired("travel-diary.css") &&
+    cacheVersionata() &&
+    shellVerCoerente(account) &&
+    queryWired("account.js")
 );
 
 if (failed) {

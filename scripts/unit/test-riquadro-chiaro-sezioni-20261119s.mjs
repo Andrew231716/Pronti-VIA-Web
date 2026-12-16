@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, existsSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 let failed = 0;
 function ok(n, c, d = "") {
   if (c) console.log(`PASS  ${n}${d ? ` — ${d}` : ""}`);
@@ -47,15 +48,15 @@ ok(
   /drop the redundant Prima\/Dopo row/.test(magic) && !/up\.textContent = "↑ Prima"/.test(magic)
 );
 ok(
-  "stamps",
-  /destination-theme-20261119u\.js/.test(index) &&
-    /magic-extras-20261120s\.js/.test(index) &&
-    /ux-suite-20261120u\.js/.test(index) &&
-    /20261120v-homefix/.test(sw) &&
-    /SHELL_VER = "20261120t"/.test(account) &&
-    existsSync("assets/destination-theme-20261119u.js")
+  "stamp coerenti (index/sw/assets)",
+  assetWired("destination-theme") &&
+    assetWired("magic-extras") &&
+    assetWired("ux-suite") &&
+    cacheVersionata() &&
+    shellVerCoerente(account) &&
+    assetWired("destination-theme")
 );
-ok("assets mirror", readFileSync("assets/destination-theme-20261119u.js", "utf8") === dest);
+ok("assets mirror", assetMirrors("destination-theme", "destination-theme.js"));
 
 if (failed) {
   console.log(`\n${failed} FAIL`);

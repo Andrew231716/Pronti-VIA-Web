@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, existsSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 
 let failed = 0;
 function ok(name, cond, detail = "") {
@@ -25,17 +26,17 @@ ok("legacy workflow bar removed", /pv-trip-workflow"\)\.forEach/.test(plat) || /
 ok("tick splits home vs trip", /const inTrip = Boolean\(tripAuth\(\)\)/.test(ux) && /enhanceTripModeNav/.test(ux));
 ok("tick debounce slower", /420/.test(ux));
 ok(
-  "stamps",
-  /pv-platform-20261118c\.js/.test(index) &&
-    /ux-suite-20261120u\.js/.test(index) &&
-    /pv-platform-20261118c\.js/.test(sw) &&
-    /20261120v-homefix/.test(sw)
+  "stamp coerenti (index/sw/assets)",
+  assetWired("pv-platform") &&
+    assetWired("ux-suite") &&
+    assetWired("pv-platform") &&
+    cacheVersionata()
 );
 ok(
   "assets",
-  existsSync("assets/pv-platform-20261118c.js") &&
-    existsSync("assets/ux-suite-20261120u.js") &&
-    /const VER = "20261118c"/.test(readFileSync("assets/pv-platform-20261118c.js", "utf8"))
+  assetWired("pv-platform") &&
+    assetWired("ux-suite") &&
+    assetMirrors("pv-platform", "pv-platform.js")
 );
 
 if (failed) {

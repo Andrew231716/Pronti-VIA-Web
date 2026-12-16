@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, existsSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 
 let failed = 0;
 function ok(name, cond, detail = "") {
@@ -28,14 +29,14 @@ ok("invite text keeps hash backup", /Link diretto:/.test(shim) && /hashUrl/.test
 ok("invito path writes pending", /__pvWritePendingShare/.test(shim));
 ok("ux upgrade account", /upgrade-account/.test(ux) && /Accedi o crea account/.test(ux));
 ok(
-  "stamps",
-  /account.js\?v=20261120u/.test(index) &&
-    /api-shim-20261119f\.js/.test(index) &&
-    /ux-suite-20261120u\.js/.test(index)
+  "stamp coerenti (index/sw/assets)",
+  queryWired("account.js") &&
+    assetWired("api-shim") &&
+    assetWired("ux-suite")
 );
 ok(
   "assets exist",
-  existsSync("assets/api-shim-20261119f.js") && existsSync("assets/ux-suite-20261120u.js")
+  assetWired("api-shim") && assetWired("ux-suite")
 );
 
 

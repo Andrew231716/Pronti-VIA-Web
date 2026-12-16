@@ -3,6 +3,7 @@
  * FAB / Hub layout: Hub integrated in top nav; bacchetta stays on the right.
  */
 import assert from "node:assert/strict";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 import { readFileSync } from "node:fs";
 
 let passed = 0;
@@ -52,7 +53,7 @@ test("bacchetta still rendered by magic-extras", () => {
   assert.match(magic, /Bacchetta magica/);
   assert.match(magic, /id="pv-magic-open"/);
   assert.match(magic, /function renderFab/);
-  assert.match(index, /magic-extras-20261120s\.js/);
+  assert.ok(assetWired("magic-extras"));
 });
 
 test("renderFab only skips spinner, not trip-error main.loading", () => {
@@ -60,11 +61,11 @@ test("renderFab only skips spinner, not trip-error main.loading", () => {
   assert.doesNotMatch(magic, /if \(document\.querySelector\("main\.loading"\)\) return/);
 });
 
-test("stamp shell wired (platform 20261110b + magic 20261107l)", () => {
-  assert.match(index, /pv-platform-20261118c\.js/);
-  assert.match(index, /magic-extras-20261120s\.js/);
-  assert.match(index, /ux-suite-20261120u\.js/);
-  assert.match(index, /expense-splitwise-20261111o\.js/);
+test("stamp coerenti (index/sw/assets)", () => {
+  assert.ok(assetWired("pv-platform"));
+  assert.ok(assetWired("magic-extras"));
+  assert.ok(assetWired("ux-suite"));
+  assert.ok(assetWired("expense-splitwise"));
 
 });
 

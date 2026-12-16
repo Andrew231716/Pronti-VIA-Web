@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, existsSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 let failed = 0;
 function ok(n, c, d = "") {
   if (c) console.log(`PASS  ${n}${d ? ` — ${d}` : ""}`);
@@ -17,10 +18,10 @@ ok("sposta-al day control", /pv-stop-move/.test(magic) && /Sposta al/.test(magic
 ok("no redundant Prima/Dopo extras", /drop the redundant Prima\/Dopo row/.test(magic) && !/↑ Prima/.test(magic));
 ok("sort by time kept", /sortDayStopsByTime/.test(magic) && /Ordina per orario/.test(magic));
 ok(
-  "stamps",
-  /magic-extras-20261120s\.js/.test(index) &&
-    /20261120v-homefix/.test(sw) &&
-    existsSync("assets/magic-extras-20261120s.js") &&
+  "stamp coerenti (index/sw/assets)",
+  assetWired("magic-extras") &&
+    cacheVersionata() &&
+    assetWired("magic-extras") &&
     /dataset\.pvReady = "20261120s"/.test(magic)
 );
 if (failed) {

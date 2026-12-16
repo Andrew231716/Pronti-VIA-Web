@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, existsSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 let failed = 0;
 function ok(n, c, d = "") {
   if (c) console.log(`PASS  ${n}${d ? ` — ${d}` : ""}`);
@@ -51,16 +52,16 @@ ok(
   )
 );
 ok(
-  "stamps",
-  /destination-theme-20261119u\.js/.test(index) &&
-    /20261120v-homefix/.test(sw) &&
-    /account\.js\?v=20261120t/.test(index) &&
-    /const SHELL_VER = "20261120v"/.test(account) &&
-    existsSync("assets/destination-theme-20261119u.js")
+  "stamp coerenti (index/sw/assets)",
+  assetWired("destination-theme") &&
+    cacheVersionata() &&
+    queryWired("account.js") &&
+    shellVerCoerente(account) &&
+    assetWired("destination-theme")
 );
 ok(
   "asset mirrors source",
-  readFileSync("assets/destination-theme-20261119u.js", "utf8") === dest
+  assetMirrors("destination-theme", "destination-theme.js")
 );
 
 if (failed) {

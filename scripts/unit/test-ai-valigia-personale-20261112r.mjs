@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, existsSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 
 let failed = 0;
 function ok(name, cond, detail = "") {
@@ -30,19 +31,19 @@ ok("privacy banner", /Valigia personale/.test(magic) && /pv-pack-privacy/.test(m
 ok("app-suite personal packing", /Valigia personale/.test(app) && /data-pronty/.test(app));
 ok("ux checklist note", /personali/.test(ux));
 ok(
-  "stamps wired",
-  /api-shim-20261119f\.js/.test(index) &&
-    /magic-extras-20261120s\.js/.test(index) &&
-    /app-suite-20261118h\.js/.test(index) &&
-    /ux-suite-20261120u\.js/.test(index)
+  "stamp coerenti (index/sw/assets)",
+  assetWired("api-shim") &&
+    assetWired("magic-extras") &&
+    assetWired("app-suite") &&
+    assetWired("ux-suite")
 );
 ok(
   "sw + assets",
-  /20261120v-homefix/.test(sw) &&
-    existsSync("assets/api-shim-20261119f.js") &&
-    existsSync("assets/magic-extras-20261120s.js") &&
-    existsSync("assets/app-suite-20261118h.js") &&
-    existsSync("assets/ux-suite-20261120u.js")
+  cacheVersionata() &&
+    assetWired("api-shim") &&
+    assetWired("magic-extras") &&
+    assetWired("app-suite") &&
+    assetWired("ux-suite")
 );
 
 

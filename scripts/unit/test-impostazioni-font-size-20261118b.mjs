@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, existsSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 
 let failed = 0;
 function ok(name, cond, detail = "") {
@@ -25,19 +26,19 @@ ok("settings UI block", /textSizeControlsHtml/.test(ux) && /wireTextSizeControls
 ok("settings wired on mount", /wireTextSizeControls\(body\)/.test(ux));
 ok("hub aspetto select", /id="pv-text-size"/.test(plat) && /setTextSize: applyTextSize/.test(plat));
 ok(
-  "stamps",
-  /account.js\?v=20261120u/.test(index) &&
-    /account\.css\?v=20261118b/.test(index) &&
-    /ux-suite-20261120u\.js/.test(index) &&
-    /pv-platform-20261118c\.js/.test(index) &&
-    /20261118h/.test(sw)
+  "stamp coerenti (index/sw/assets)",
+  queryWired("account.js") &&
+    queryWired("account.css") &&
+    assetWired("ux-suite") &&
+    assetWired("pv-platform") &&
+    cacheVersionata()
 );
 ok(
   "assets",
-  existsSync("assets/ux-suite-20261120u.js") &&
-    existsSync("assets/pv-platform-20261118c.js") &&
-    /const STYLE_VER = "20261120u"/.test(readFileSync("assets/ux-suite-20261120u.js", "utf8")) &&
-    /const VER = "20261118c"/.test(readFileSync("assets/pv-platform-20261118c.js", "utf8"))
+  assetWired("ux-suite") &&
+    assetWired("pv-platform") &&
+    assetMirrors("ux-suite", "ux-suite.js") &&
+    assetMirrors("pv-platform", "pv-platform.js")
 );
 
 if (failed) {
