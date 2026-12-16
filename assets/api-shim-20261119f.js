@@ -1144,9 +1144,10 @@
   setTimeout(() => {
     void ensureHashSharePayload();
   }, 0);
+  window.addEventListener("hashchange", () => { void ensureHashSharePayload(); });
   setInterval(() => {
-    void ensureHashSharePayload();
-  }, 5000);
+    if (!document.hidden) void ensureHashSharePayload();
+  }, 15000);
 
   // Sync helper used by the React share-link builder (patched Ye).
   window.__pvGetShareRef = function getShareRef(tripId, shareKey) {

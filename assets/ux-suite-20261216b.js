@@ -7,7 +7,7 @@
   window.__pvUxSuiteBound = true;
 
   const STYLE_ID = "pv-ux-suite-css";
-  const STYLE_VER = "20261216g";
+  const STYLE_VER = "20261216h";
   const ACTIVITY_KEY = "viavia-activity-v1";
   const REVISIONS_KEY = "viavia-trip-revisions-v1";
   const ONBOARD_KEY = "viavia-onboard-v1";
@@ -1193,10 +1193,10 @@
      dentro assets, inesistente. Prova suite, pagina e radice app. */
   async function pvImportLib(name) {
     const candidates = [
-      `../lib/${name}?v=20261216g`,
-      `./lib/${name}?v=20261216g`,
-      new URL(`lib/${name}?v=20261216g`, document.baseURI).href,
-      `/lib/${name}?v=20261216g`,
+      `../lib/${name}?v=20261216h`,
+      `./lib/${name}?v=20261216h`,
+      new URL(`lib/${name}?v=20261216h`, document.baseURI).href,
+      `/lib/${name}?v=20261216h`,
     ];
     for (const url of [...new Set(candidates)]) {
       try { return await import(url); } catch { /* prova il prossimo */ }
@@ -3877,22 +3877,22 @@
   const OFFLINE_SUITE_FILES = [
     "index.html",
     "assets/index-JJ3bX5VS.css",
-    "travel-diary.css?v=20261216g",
+    "travel-diary.css?v=20261216h",
     "assets/index-loadfix-20261120w.js",
-    "assets/magic-extras-20261120s.js?v=20261216g",
-    "assets/expense-suite-20261111m.js?v=20261216g",
-    "assets/expense-splitwise-20261111o.js?v=20261216g",
-    "assets/app-suite-20261118h.js?v=20261216g",
-    "assets/preventivo-islanda-20261117e.js?v=20261216g",
-    "assets/ux-suite-20261216b.js?v=20261216g",
-    "assets/assicurazione-20261120w.js?v=20261216g",
-    "assets/pv-platform-20261118c.js?v=20261216g",
-    "assets/destination-theme-20261119u.js?v=20261216g",
+    "assets/magic-extras-20261120s.js?v=20261216h",
+    "assets/expense-suite-20261111m.js?v=20261216h",
+    "assets/expense-splitwise-20261111o.js?v=20261216h",
+    "assets/app-suite-20261118h.js?v=20261216h",
+    "assets/preventivo-islanda-20261117e.js?v=20261216h",
+    "assets/ux-suite-20261216b.js?v=20261216h",
+    "assets/assicurazione-20261120w.js?v=20261216h",
+    "assets/pv-platform-20261118c.js?v=20261216h",
+    "assets/destination-theme-20261119u.js?v=20261216h",
     "places-suggest.js?v=20261120v",
     "trip-notifications.js?v=20261111i",
-    "lib/next-action.mjs?v=20261216g",
-    "lib/sync-state.mjs?v=20261216g",
-    "lib/offline-ghana.mjs?v=20261216g",
+    "lib/next-action.mjs?v=20261216h",
+    "lib/sync-state.mjs?v=20261216h",
+    "lib/offline-ghana.mjs?v=20261216h",
     "lib/bugfix-helpers.mjs",
     "vendor/leaflet/leaflet.css",
     "vendor/leaflet/leaflet.js",
