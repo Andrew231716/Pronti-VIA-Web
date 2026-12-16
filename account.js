@@ -4,6 +4,7 @@ const TRIPS_KEY = "viavia-recent-links-v1";
 const THEME_KEY = "viavia-theme-v1";
 const TEXT_KEY = "viavia-text-size-v1";
 const PENDING_SHARE_KEY = "pv-pending-share-v1";
+const TRIAL_KEY = "pv-trial-v1";
 const THEME_CYCLE = ["system", "light", "dark"];
 const TEXT_SIZES = {
   sm: { label: "Piccolo", zoom: "0.9" },
@@ -19,6 +20,7 @@ const state = {
   token: null,
   user: null,
   mode: "login",
+  trial: false,
 };
 
 function readJson(key, fallback) {
@@ -33,6 +35,25 @@ function readJson(key, fallback) {
 function writeJson(key, value) {
   if (value == null) localStorage.removeItem(key);
   else localStorage.setItem(key, JSON.stringify(value));
+}
+
+/* ---- Prova senza account (ospite locale) ----
+   Distinta dall'ospite del link condiviso: la prova crea viaggi solo su
+   questo telefono, senza nessuna chiamata cloud autenticata. Il flag
+   resta finche' i viaggi non sono stati portati in un account vero. */
+function readTrial() {
+  const trial = readJson(TRIAL_KEY, null);
+  return trial && trial.active ? trial : null;
+}
+function writeTrial(trial) {
+  writeJson(TRIAL_KEY, trial);
+}
+function isTrialSession(session = readSession()) {
+  return Boolean(session?.guest && session?.trial);
+}
+function hideSplash() {
+  try { clearTimeout(window.__pvSplashTimer); } catch { /* ignore */ }
+  document.getElementById("pv-splash")?.remove();
 }
 
 function readThemeMode() {
@@ -60,6 +81,8 @@ function applyThemeMode(mode) {
   root.dataset.pvThemeMode = m;
   root.style.colorScheme = dark ? "dark" : "light";
   root.classList.toggle("dark", dark);
+  document.querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", dark ? "#10262c" : "#007d82");
   syncThemeToggleUi();
 }
 
@@ -722,7 +745,10 @@ function ensureUi() {
       <form id="pv-account-form" class="pv-account-form">
         <div class="pv-account-field" id="pv-username-field">
           <label for="pv-username">Nome utente</label>
-          <input id="pv-username" name="username" autocomplete="username" required minlength="3" maxlength="32" placeholder="es. anna" enterkeyhint="next">
+          <div class="pv-user-wrap">
+            <input id="pv-username" name="username" autocomplete="username" required minlength="3" maxlength="32" placeholder="es. anna" enterkeyhint="next">
+            <span class="pv-username-suffix" id="pv-username-suffix" hidden aria-hidden="true">@via</span>
+          </div>
         </div>
         <div class="pv-account-field" id="pv-email-field" hidden>
           <label for="pv-recovery-email">Email verificata</label>
@@ -742,10 +768,16 @@ function ensureUi() {
         <div class="pv-account-error" id="pv-account-error" aria-live="polite"></div>
         <button class="pv-account-submit" type="submit">Entra</button>
       </form>
-      <button type="button" class="pv-account-recovery-link" data-mode="reset">Password dimenticata?</button>
-      <button type="button" class="pv-account-recovery-link" id="pv-username-recovery">Hai dimenticato il nome utente?</button>
-      <button type="button" class="pv-account-recovery-link" id="pv-support-recovery">Hai perso anche il codice? Ripristino assistito</button>
-      <button type="button" class="pv-account-recovery-link" id="pv-send-email-code" hidden>Invia codice via email</button>
+      <div class="pv-trial-box" id="pv-trial-box">
+        <button type="button" class="pv-trial-start" id="pv-trial-start">Prova senza account</button>
+        <p>Crea un viaggio subito, senza registrarti. Resta solo su questo telefono: se poi crei un account, lo portiamo nel tuo spazio.</p>
+      </div>
+      <nav class="pv-account-recovery" aria-label="Recupero accesso">
+        <button type="button" class="pv-account-recovery-link" data-mode="reset">Password dimenticata?</button>
+        <button type="button" class="pv-account-recovery-link" id="pv-username-recovery">Hai dimenticato il nome utente?</button>
+        <button type="button" class="pv-account-recovery-link" id="pv-support-recovery">Hai perso anche il codice? Ripristino assistito</button>
+        <button type="button" class="pv-account-recovery-link" id="pv-send-email-code" hidden>Invia codice via email</button>
+      </nav>
       <div id="pv-recovery-issued" hidden>
         <p>Salva il nome utente e il codice. Ti serviranno per reimpostare la password.</p>
         <div class="pv-account-field">
@@ -772,6 +804,30 @@ function ensureUi() {
     </div>
   `;
   document.body.appendChild(chip);
+
+  const trialBanner = document.createElement("div");
+  trialBanner.id = "pv-trial-banner";
+  trialBanner.hidden = true;
+  trialBanner.innerHTML = `
+    <p id="pv-trial-banner-text">Stai provando senza account: i viaggi sono solo su questo telefono.</p>
+    <div class="pv-trial-banner-actions">
+      <button type="button" id="pv-trial-create">Crea account per ritrovarli ovunque</button>
+      <button type="button" id="pv-trial-retry" hidden>Riprova a portarli nell'account</button>
+      <button type="button" id="pv-trial-exit">Esci dalla prova</button>
+    </div>
+  `;
+  document.body.appendChild(trialBanner);
+  trialBanner.querySelector("#pv-trial-create").addEventListener("click", () => {
+    setPreferAccountGate(true);
+    setMode("register");
+    showGate("");
+  });
+  trialBanner.querySelector("#pv-trial-retry").addEventListener("click", () => {
+    void retryTrialMigration();
+  });
+  trialBanner.querySelector("#pv-trial-exit").addEventListener("click", () => {
+    void onLogout();
+  });
 
   // Primary nav — Inizio · Viaggi · Gruppo · Pronty · Altro (Preventivo/Impostazioni/Profilo in Altro)
   const nav = document.createElement("nav");
@@ -841,6 +897,9 @@ function ensureUi() {
   });
 
   gate.querySelector("#pv-account-form").addEventListener("submit", onSubmit);
+  gate.querySelector("#pv-trial-start")?.addEventListener("click", () => {
+    void enterTrial();
+  });
   gate.querySelector("#pv-send-email-code").addEventListener("click", async () => {
     const email = gate.querySelector("#pv-recovery-email").value.trim();
     const error = gate.querySelector("#pv-account-error");
@@ -941,7 +1000,7 @@ function ensureUi() {
       const hash = new URLSearchParams(String(location.hash || "").replace(/^#/, ""));
       const tripId = hash.get("trip");
       const key = hash.get("key");
-      let shareLock = Boolean(session?.guest);
+      let shareLock = Boolean(session?.guest && !session?.trial);
       if (!shareLock && tripId && key) {
         const db = JSON.parse(localStorage.getItem("viavia-local-trips-v1") || "{}") || {};
         const rec = db[tripId];
@@ -1073,7 +1132,11 @@ function setMode(mode) {
   code.required = reset || supportReset;
   code.placeholder = supportReset ? "Codice temporaneo" : "";
   code.value = "";
-  gate.querySelector("[data-mode=reset]").hidden = reset || supportReset;
+  gate.querySelector("[data-mode=reset]").hidden = reset || supportReset || register;
+  const suffix = gate.querySelector("#pv-username-suffix");
+  if (suffix) suffix.hidden = !register;
+  const trialBox = gate.querySelector("#pv-trial-box");
+  if (trialBox) trialBox.hidden = reset || supportReset;
   gate.querySelector("#pv-support-recovery").hidden = register || reset || supportReset;
   gate.querySelector("#pv-account-error").textContent = "";
 }
@@ -1083,7 +1146,7 @@ async function showRecoveryCode(data) {
   const panel = gate.querySelector("#pv-recovery-issued");
   const code = panel.querySelector("#pv-recovery-issued-code");
   gate.querySelector("#pv-account-title").textContent = "Salva il codice di recupero";
-  const temporarilyHidden = gate.querySelectorAll("#pv-account-intro, .pv-account-tabs, #pv-account-form, [data-mode=reset]");
+  const temporarilyHidden = gate.querySelectorAll("#pv-account-intro, .pv-account-tabs, #pv-account-form, #pv-trial-box, .pv-account-recovery");
   temporarilyHidden.forEach(element => { element.hidden = true; });
   panel.querySelector("#pv-recovery-issued-user").value = data.user.username;
   code.value = data.recoveryCode.match(/.{1,8}/g).join("-");
@@ -1101,6 +1164,13 @@ async function showRecoveryCode(data) {
 
 function showGate(message = "") {
   ensureUi();
+  hideSplash();
+  const trialStart = document.getElementById("pv-trial-start");
+  if (trialStart) {
+    trialStart.textContent = readTrial()
+      ? "Continua la prova senza account"
+      : "Prova senza account";
+  }
   const gate = document.getElementById("pv-account-gate");
   gate.hidden = false;
   document.getElementById("pv-account-chip").hidden = true;
@@ -1113,10 +1183,78 @@ function showGate(message = "") {
 }
 
 function hideGate() {
+  hideSplash();
   const gate = document.getElementById("pv-account-gate");
   if (gate) gate.hidden = true;
   document.documentElement.style.overflow = "";
   placeThemeToggle();
+}
+
+let trialBannerTimer = null;
+function updateTrialBanner(notice = "") {
+  const banner = document.getElementById("pv-trial-banner");
+  if (!banner) return;
+  const trial = readTrial();
+  const pendingMigration = Boolean(trial && !state.trial && state.user);
+  if (!state.trial && !pendingMigration && !notice) {
+    banner.hidden = true;
+    document.body.classList.remove("pv-trial-ready");
+    return;
+  }
+  const text = banner.querySelector("#pv-trial-banner-text");
+  const create = banner.querySelector("#pv-trial-create");
+  const retry = banner.querySelector("#pv-trial-retry");
+  const exit = banner.querySelector("#pv-trial-exit");
+  if (notice) {
+    text.textContent = notice;
+    create.hidden = !state.trial;
+    retry.hidden = true;
+    exit.hidden = !state.trial;
+  } else if (pendingMigration) {
+    text.textContent =
+      "I viaggi della prova sono ancora solo su questo telefono: non sono riuscito a portarli nel tuo account. Non hai perso nulla.";
+    create.hidden = true;
+    retry.hidden = false;
+    exit.hidden = true;
+  } else {
+    text.textContent = "Stai provando senza account: i viaggi sono solo su questo telefono.";
+    create.hidden = false;
+    retry.hidden = true;
+    exit.hidden = false;
+  }
+  banner.hidden = false;
+  document.body.classList.add("pv-trial-ready");
+}
+function showTrialNotice(message) {
+  updateTrialBanner(message);
+  clearTimeout(trialBannerTimer);
+  trialBannerTimer = setTimeout(() => updateTrialBanner(), 9000);
+  document.getElementById("pv-trial-create")?.focus?.();
+}
+async function retryTrialMigration() {
+  const banner = document.getElementById("pv-trial-banner");
+  const retry = banner?.querySelector("#pv-trial-retry");
+  if (retry) retry.disabled = true;
+  try {
+    if (!state.token || String(state.token).startsWith("local:")) {
+      throw new Error("local");
+    }
+    await api("save-trips", {
+      method: "PUT",
+      token: state.token,
+      body: { trips: readLocalTrips() },
+    });
+    writeTrial(null);
+    showTrialNotice("Fatto: i viaggi della prova sono nel tuo account.");
+    setTimeout(() => updateTrialBanner(), 6000);
+  } catch {
+    showTrialNotice(
+      "Non ci sono riuscito neppure ora. I viaggi restano su questo telefono: riprova quando hai connessione."
+    );
+    setTimeout(() => updateTrialBanner(), 6000);
+  } finally {
+    if (retry) retry.disabled = false;
+  }
 }
 
 function showChip() {
@@ -1128,6 +1266,7 @@ function showChip() {
   const nav = document.getElementById("pv-primary-nav");
   if (nav) nav.hidden = false;
   document.body.classList.add("pv-account-ready", "pv-primary-nav-ready");
+  updateTrialBanner();
   placeThemeToggle();
 }
 
@@ -1230,6 +1369,7 @@ async function onSubmit(event) {
 }
 
 async function onLogout() {
+  const wasTrial = state.trial || isTrialSession();
   capturePendingShareFromLocation();
   try {
     if (state.token && !String(state.token).startsWith("local:")) {
@@ -1240,7 +1380,11 @@ async function onLogout() {
   }
   state.token = null;
   state.user = null;
+  state.trial = false;
   writeSession(null);
+  // Uscire dalla prova non cancella nulla: viaggi e flag restano sul
+  // telefono, rientrando con «Continua la prova» li ritrova.
+  if (wasTrial) setPreferAccountGate(false);
   showGate();
   // Keep pending share in sessionStorage; clear visible hash so gate shows cleanly.
   location.hash = "";
@@ -1257,6 +1401,10 @@ function wipeLocalUser(username) {
 }
 
 async function onDeleteAccount(opts = {}) {
+  if (state.trial || isTrialSession()) {
+    window.alert("Stai provando senza account: non c'è un account da eliminare. I viaggi restano su questo telefono.");
+    return;
+  }
   if (state.user && readJson(SESSION_KEY, null)?.guest) {
     window.alert("Gli ospiti del link condiviso non possono eliminare un account da qui.");
     return;
@@ -1317,9 +1465,11 @@ async function onDeleteAccount(opts = {}) {
 async function activateSession(data, { bootApp = true } = {}) {
   capturePendingShareFromLocation();
   // Real account (not guest) completes the upgrade flow from a shared link.
-  if (!data.guest) setPreferAccountGate(false);
+  if (!data.guest || data.trial) setPreferAccountGate(false);
+  const wasTrial = Boolean(readTrial() && !data.guest);
   state.token = data.token;
   state.user = data.user;
+  state.trial = Boolean(data.trial);
   const expiresAt =
     Number(data.expiresAt) ||
     Date.now() + (Number(data.sessionTtlMs) || CLIENT_SESSION_TTL_MS);
@@ -1327,6 +1477,7 @@ async function activateSession(data, { bootApp = true } = {}) {
     token: data.token,
     user: data.user,
     guest: Boolean(data.guest),
+    trial: Boolean(data.trial),
     remembered: true,
     savedAt: new Date().toISOString(),
     expiresAt,
@@ -1349,8 +1500,9 @@ async function activateSession(data, { bootApp = true } = {}) {
       });
     }
     // Guest/anon → real account: keep recent so the SPA can reopen the shared trip
-    // instead of falling back to the Creta sample.
-    if (!previousOwner) carry.push(...prevTrips);
+    // instead of falling back to the Creta sample. Prova → account: porta
+    // sempre tutti i viaggi locali, anche se prima c'era un altro account.
+    if (!previousOwner || wasTrial) carry.push(...prevTrips);
     writeLocalTrips(mergeTrips(storedNext, carry));
     writeJson(ownerKey, nextOwner);
   }
@@ -1365,6 +1517,7 @@ async function activateSession(data, { bootApp = true } = {}) {
     writeLocalTrips(merged);
   }
 
+  let migrationFailed = false;
   if (state.token && !String(state.token).startsWith("local:")) {
     try {
       await api("save-trips", {
@@ -1374,7 +1527,16 @@ async function activateSession(data, { bootApp = true } = {}) {
       });
     } catch {
       /* offline / blobs unavailable */
+      if (wasTrial) migrationFailed = true;
     }
+  }
+  if (wasTrial && !migrationFailed) {
+    // Viaggi della prova portati nell'account (dedupe per id in
+    // mergeTrips): solo ora il flag prova puo' sparire.
+    writeTrial(null);
+  } else if (wasTrial && migrationFailed) {
+    // Niente perdite: flag e viaggi restano sul telefono, banner con Riprova.
+    writeTrial({ ...readTrial(), active: true, pendingFor: data.user?.username || "" });
   }
 
   // Shared-link flow: reopen that trip. Normal login: prefer Home so we don't
@@ -1399,6 +1561,10 @@ async function activateSession(data, { bootApp = true } = {}) {
 
   hideGate();
   showChip();
+  if (wasTrial && !migrationFailed) {
+    showTrialNotice("Fatto: i viaggi della prova sono nel tuo account.");
+    setTimeout(() => updateTrialBanner(), 6000);
+  }
   startTripSync();
   if (bootApp) {
     try {
@@ -1428,7 +1594,7 @@ const APP_MODULE = "/assets/index-loadfix-20261120w.js";
    non vengono rieseguiti). */
 const LAZY_STYLES = [
   "/assets/index-JJ3bX5VS.css",
-  "/travel-diary.css?v=20261216c",
+  "/travel-diary.css?v=20261216d",
 ];
 const LAZY_SCRIPTS = [
   "/assets/magic-extras-20261120s.js",
@@ -1748,7 +1914,7 @@ function startMemberJoinSync() {
     // Leaving a shared link while guest → back to login gate (free, no sticky ospite).
     if (!hashHasSharedTrip()) {
       const session = readSession();
-      if (session?.guest) {
+      if (session?.guest && !session?.trial) {
         // If we still have a pending share (e.g. mid signup), keep gate but don't wipe pending.
         clearGuestSession();
         showGate();
@@ -1822,12 +1988,62 @@ function makeGuestSession() {
   };
 }
 
+function makeTrialSession() {
+  const existing = readSession();
+  if (isTrialSession(existing)) {
+    return {
+      token: existing.token,
+      user: existing.user,
+      trips: readLocalTrips(),
+      guest: true,
+      trial: true,
+    };
+  }
+  const suffix = Date.now().toString(36).slice(-5);
+  const username = `prova-${suffix}`;
+  return {
+    token: `local:${username}`,
+    user: { username, displayName: "Prova" },
+    trips: readLocalTrips(),
+    guest: true,
+    trial: true,
+  };
+}
+
+async function enterTrial() {
+  if (!readTrial()) {
+    writeTrial({ active: true, startedAt: new Date().toISOString() });
+  }
+  setPreferAccountGate(false);
+  await activateSession(makeTrialSession(), { bootApp: true });
+}
+window.__pvEnterTrial = enterTrial;
+
+/* In prova niente funzioni cloud finte: condividere/invitare/notifiche
+   caricherebbero dati fuori dal telefono, contro la promessa della prova. */
+document.addEventListener(
+  "click",
+  (event) => {
+    if (!state.trial) return;
+    const btn = event.target.closest?.("button, a");
+    if (!btn || btn.closest("#pv-trial-banner, #pv-account-gate, #pv-primary-nav")) return;
+    const label = `${btn.textContent || ""} ${btn.getAttribute?.("aria-label") || ""}`;
+    if (/condividi viaggio|copia link|invita|inviti personali|attiva le notifiche|notifiche push/i.test(label)) {
+      event.preventDefault();
+      event.stopPropagation();
+      showTrialNotice("Per condividere serve un account. I viaggi della prova restano su questo telefono finché non lo crei.");
+    }
+  },
+  true
+);
+
 function clearGuestSession() {
   const session = readSession();
   if (!session?.guest) return false;
   writeSession(null);
   state.token = null;
   state.user = null;
+  state.trial = false;
   try {
     document.getElementById("pv-account-chip").hidden = true;
     const nav = document.getElementById("pv-primary-nav");
@@ -1847,7 +2063,11 @@ async function boot() {
   if (!session?.user?.username) {
     // User asked to upgrade from ospite → show gate but keep the shared trip hash.
     if (preferAccountGate()) {
-      showGate("Accedi o crea un account: riapriremo il viaggio condiviso subito dopo.");
+      showGate(
+        readTrial()
+          ? "Crea un account o accedi: porteremo i viaggi della prova nel tuo spazio."
+          : "Accedi o crea un account: riapriremo il viaggio condiviso subito dopo."
+      );
       return;
     }
     // Shared trip links should open without forcing registration.
@@ -1861,12 +2081,18 @@ async function boot() {
   }
 
   // Guest sessions are only for shared links — do not stick around on the home page.
+  // La prova invece resta: chiudi e riapri, ritrovi i viaggi sul telefono.
   if (session.guest && preferAccountGate()) {
+    const wasTrial = Boolean(session.trial);
     clearGuestSession();
-    showGate("Accedi o crea un account: riapriremo il viaggio condiviso subito dopo.");
+    showGate(
+      wasTrial
+        ? "Crea un account o accedi: porteremo i viaggi della prova nel tuo spazio."
+        : "Accedi o crea un account: riapriremo il viaggio condiviso subito dopo."
+    );
     return;
   }
-  if (session.guest && !hashHasSharedTrip()) {
+  if (session.guest && !session.trial && !hashHasSharedTrip()) {
     clearGuestSession();
     showGate();
     return;
@@ -1900,6 +2126,7 @@ async function boot() {
       user: session.user,
       trips: readLocalTrips(),
       guest: Boolean(session.guest),
+      trial: Boolean(session.trial),
     },
     { bootApp: true }
   );
@@ -1929,7 +2156,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261216c";
+const SHELL_VER = "20261216d";
 
 async function ensureFreshShell() {
   try {

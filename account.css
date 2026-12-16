@@ -6,7 +6,7 @@
   --pv-account-teal-deep: #00656a;
   --pv-account-teal-soft: rgba(0, 125, 130, 0.12);
   --pv-account-sand: #f4f7f8;
-  --pv-account-line: rgba(20, 52, 58, 0.14);
+  --pv-account-line: rgba(20, 52, 58, 0.32);
   --pv-account-danger: #b42318;
   --pv-ease: cubic-bezier(0.22, 0.8, 0.22, 1);
   --pv-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -1239,3 +1239,97 @@ html[data-pv-theme="dark"] #pv-more-panel .pv-more-close {
 #pv-account-gate [hidden] { display: none !important; }
 #pv-recovery-issued .pv-account-field { margin-bottom: 10px; }
 #pv-recovery-issued-code { font-family: ui-monospace, monospace; font-size: 13px; }
+
+/* ---- Avvio e prova senza account (2026-12-16) ---- */
+/* Campi allineati a selettore e pulsante: bordi destri in linea. */
+#pv-account-gate .pv-account-form,
+#pv-account-gate .pv-account-field,
+#pv-account-gate .pv-pass-wrap,
+#pv-account-gate .pv-user-wrap {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#pv-account-gate .pv-account-field input { min-width: 0; }
+#pv-account-gate input::placeholder { color: #4d666f; opacity: 1; }
+html[data-pv-theme="dark"] #pv-account-gate input::placeholder { color: #a9bfc5; }
+#pv-account-gate .pv-user-wrap { position: relative; display: block; }
+#pv-account-gate .pv-user-wrap input { padding-right: 4.2rem !important; }
+#pv-account-gate .pv-username-suffix {
+  position: absolute; top: 50%; right: 14px; transform: translateY(-50%);
+  color: var(--pv-account-muted); font: 700 0.95rem/1 inherit; pointer-events: none;
+}
+#pv-account-gate .pv-username-suffix[hidden] { display: none; }
+
+/* Prova senza account: visibile ma secondaria rispetto a Entra. */
+#pv-account-gate .pv-trial-box {
+  margin: 18px 0 4px; padding: 14px; border-radius: 16px;
+  border: 1px dashed rgba(0, 125, 130, 0.45);
+  background: rgba(0, 125, 130, 0.06); text-align: center;
+}
+#pv-account-gate .pv-trial-box[hidden] { display: none; }
+#pv-account-gate .pv-trial-start {
+  appearance: none; width: 100%; min-height: 48px; box-sizing: border-box;
+  border: 2px solid var(--pv-account-teal); border-radius: 999px;
+  background: #fff; color: var(--pv-account-teal-deep);
+  font: 800 1rem/1.2 inherit; cursor: pointer; padding: 12px 16px;
+}
+#pv-account-gate .pv-trial-box p {
+  margin: 10px 2px 0; font-size: 0.88rem; line-height: 1.45;
+  color: var(--pv-account-muted);
+}
+html[data-pv-theme="dark"] #pv-account-gate .pv-trial-box {
+  border-color: rgba(45, 212, 191, 0.5); background: rgba(45, 212, 191, 0.08);
+}
+html[data-pv-theme="dark"] #pv-account-gate .pv-trial-start {
+  background: rgba(36, 56, 61, 0.92); color: #5eead4; border-color: #2dd4bf;
+}
+html[data-pv-theme="dark"] #pv-account-gate .pv-trial-box p { color: #b7c9cd; }
+
+/* Link di recupero: ordinati e secondari. */
+#pv-account-gate .pv-account-recovery {
+  display: grid; gap: 2px; margin-top: 14px;
+  border-top: 1px solid rgba(20, 52, 58, 0.1); padding-top: 8px;
+}
+#pv-account-gate .pv-account-recovery .pv-account-recovery-link {
+  margin: 0; padding: 9px 8px; min-height: 44px;
+  font-size: 0.86rem; font-weight: 600; color: var(--pv-account-muted);
+}
+html[data-pv-theme="dark"] #pv-account-gate .pv-account-recovery { border-top-color: rgba(231,242,243,0.14); }
+html[data-pv-theme="dark"] #pv-account-gate .pv-account-recovery .pv-account-recovery-link { color: #b7c9cd; }
+
+/* Pulsante tema in accesso: bersaglio pieno e visibile. */
+#pv-theme-toggle.pv-theme-toggle--float { min-height: 44px; z-index: 100001; }
+@media (max-width: 380px) {
+  #pv-theme-toggle.pv-theme-toggle--float { width: auto; height: auto; min-height: 44px; padding: 6px 10px; }
+  #pv-theme-toggle.pv-theme-toggle--float .pv-theme-toggle-label { display: inline; }
+}
+
+/* Avviso prova dentro l'app: chiaro, non invadente, sopra il contenuto. */
+#pv-trial-banner {
+  position: fixed; z-index: 99994;
+  top: calc(48px + env(safe-area-inset-top, 0px));
+  left: max(12px, env(safe-area-inset-left, 0px));
+  right: max(12px, env(safe-area-inset-right, 0px));
+  max-width: 680px; margin: 8px auto 0; box-sizing: border-box;
+  padding: 12px 14px; border-radius: 16px;
+  background: #fff8e6; border: 1px solid #e3c878; color: #5c4300;
+  font: 600 0.9rem/1.4 "Segoe UI", "Helvetica Neue", sans-serif;
+  box-shadow: 0 10px 28px rgba(16, 42, 48, 0.14);
+}
+#pv-trial-banner[hidden] { display: none !important; }
+#pv-trial-banner p { margin: 0 0 10px; }
+#pv-trial-banner .pv-trial-banner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#pv-trial-banner button {
+  appearance: none; min-height: 44px; border-radius: 999px; cursor: pointer;
+  padding: 10px 14px; font: 750 0.88rem/1.2 inherit;
+  border: 1px solid #c9a227; background: #fff; color: #5c4300;
+}
+#pv-trial-banner #pv-trial-create { background: var(--pv-account-teal); border-color: var(--pv-account-teal); color: #fff; }
+#pv-trial-banner button[hidden] { display: none; }
+body.pv-trial-ready { padding-top: calc(48px + 118px + env(safe-area-inset-top, 0px)); }
+html[data-pv-theme="dark"] #pv-trial-banner {
+  background: #2c2a18; border-color: #8a7422; color: #f3e2a7;
+}
+html[data-pv-theme="dark"] #pv-trial-banner button { background: #24383d; color: #f3e2a7; border-color: #8a7422; }
+html[data-pv-theme="dark"] #pv-trial-banner #pv-trial-create { background: #007d82; color: #fff; }
