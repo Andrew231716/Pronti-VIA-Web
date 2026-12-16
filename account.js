@@ -773,18 +773,18 @@ function ensureUi() {
   `;
   document.body.appendChild(chip);
 
-  // Primary nav — Home · Viaggi · HUB · IA · Preventivo · Impostazioni · Profilo
+  // Primary nav — Inizio · Viaggi · Gruppo · Pronty · Altro (Preventivo/Impostazioni/Profilo in Altro)
   const nav = document.createElement("nav");
   nav.id = "pv-primary-nav";
   nav.hidden = true;
   nav.setAttribute("aria-label", "Navigazione principale");
   nav.innerHTML = `
     <div class="pv-primary-nav-inner" role="toolbar">
-      <button type="button" class="pv-nav-item" data-nav="home" id="pv-nav-home" aria-current="page" title="Home — panoramica, crea o apri un viaggio (esce dal viaggio aperto)">
+      <button type="button" class="pv-nav-item" data-nav="home" id="pv-nav-home" aria-current="page" title="Inizio — panoramica, crea o apri un viaggio (esce dal viaggio aperto)">
         <span class="pv-nav-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>
         </span>
-        <span class="pv-nav-label">Home</span>
+        <span class="pv-nav-label">Inizio</span>
       </button>
       <button type="button" class="pv-nav-item" data-nav="trips" id="pv-nav-trips" title="Viaggi — itinerario del viaggio aperto, oppure elenco">
         <span class="pv-nav-ico" aria-hidden="true">
@@ -792,34 +792,46 @@ function ensureUi() {
         </span>
         <span class="pv-nav-label">Viaggi</span>
       </button>
-      <button type="button" class="pv-nav-item pv-nav-hub" data-nav="hub" id="pv-hub-nav" aria-haspopup="dialog" aria-expanded="false" title="HUB — collabora con il gruppo">
+      <button type="button" class="pv-nav-item pv-nav-hub" data-nav="hub" id="pv-hub-nav" aria-haspopup="dialog" aria-expanded="false" title="Gruppo — collabora con i compagni di viaggio">
         <span class="pv-nav-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.5 19"/><path d="M14 14.2c1.5-.7 3.2-.5 4.8.8.6.5 1 1.2 1.2 2"/></svg>
         </span>
-        <span class="pv-nav-label">HUB</span>
+        <span class="pv-nav-label">Gruppo</span>
       </button>
-      <button type="button" class="pv-nav-item pv-nav-ai" data-nav="ai" id="pv-nav-ai" aria-haspopup="dialog" aria-expanded="false" title="Assistente IA — bacchetta magica">
+      <button type="button" class="pv-nav-item pv-nav-ai" data-nav="ai" id="pv-nav-ai" aria-haspopup="dialog" aria-expanded="false" title="Pronty — assistente del viaggio">
         <span class="pv-nav-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.2 4.2L17.5 8.5 13.2 9.8 12 14l-1.2-4.2L6.5 8.5l4.3-1.3L12 3z"/><path d="M18.5 14.5 19 16l1.5.5L19 17l-.5 1.5L18 17l-1.5-.5L18 16l.5-1.5z"/></svg>
         </span>
-        <span class="pv-nav-label">IA</span>
+        <span class="pv-nav-label">Pronty</span>
       </button>
-      <button type="button" class="pv-nav-item" id="pv-nav-budget" data-nav="budget" aria-expanded="false" aria-haspopup="dialog" aria-label="Preventivo intelligente">
-        <span class="pv-nav-ico" aria-hidden="true"></span>
-        <span class="pv-nav-label">Preventivo</span>
+      <button type="button" class="pv-nav-item" data-nav="more" id="pv-nav-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="pv-more-panel" title="Altro — Preventivo, Impostazioni e Profilo">
+        <span class="pv-nav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>
+        </span>
+        <span class="pv-nav-label">Altro</span>
       </button>
-      <button type="button" class="pv-nav-item" data-nav="settings" id="pv-nav-settings" aria-haspopup="dialog" aria-expanded="false" title="Impostazioni — compagni, inviti, sync e checklist">
+    </div>
+    <div class="pv-more-panel" id="pv-more-panel" role="dialog" aria-label="Altro" hidden>
+      <p class="pv-more-title">Altro</p>
+      <button type="button" class="pv-more-item" id="pv-nav-budget" data-more="budget" aria-expanded="false" aria-haspopup="dialog">
+        <span class="pv-nav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 4h2m4 0h2m-8 4h2m4 0h2"/></svg>
+        </span>
+        <span class="pv-more-text"><strong>Preventivo</strong><small>Stima costi e budget del viaggio</small></span>
+      </button>
+      <button type="button" class="pv-more-item" id="pv-nav-settings" data-more="settings" aria-haspopup="dialog" aria-expanded="false">
         <span class="pv-nav-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.86l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.86-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.86.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.86 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.86l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.86.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.86-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.86V9c.14.65.7 1.12 1.55 1.12H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
         </span>
-        <span class="pv-nav-label">Impostaz.</span>
+        <span class="pv-more-text"><strong>Impostazioni</strong><small>Compagni, inviti e preferenze</small></span>
       </button>
-      <button type="button" class="pv-nav-item" data-nav="profile" id="pv-account-menu" aria-haspopup="dialog" aria-expanded="false" title="Profilo e account">
+      <button type="button" class="pv-more-item" id="pv-account-menu" data-more="profile" aria-haspopup="dialog" aria-expanded="false">
         <span class="pv-nav-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 19.2c1.2-3.2 3.6-4.7 7-4.7s5.8 1.5 7 4.7"/></svg>
         </span>
-        <span class="pv-nav-label">Profilo</span>
+        <span class="pv-more-text"><strong>Profilo</strong><small>Il tuo account</small></span>
       </button>
+      <button type="button" class="pv-more-close" data-more-close>Chiudi</button>
     </div>
   `;
   document.body.appendChild(nav);
@@ -848,9 +860,15 @@ function ensureUi() {
     } catch (err) { window.alert(err.message || "Richiesta non riuscita."); }
   });
 
+  // Preventivo/Impostazioni/Profilo live in «Altro»: highlight Altro for them.
+  const NAV_ALIAS = { budget: "more", settings: "more", profile: "more" };
+  let navBeforeMore = "home";
   function setNavCurrent(which) {
+    const target = NAV_ALIAS[which] || which;
+    if (NAV_ALIAS[which]) navBeforeMore = "more";
+    else if (target !== "more") navBeforeMore = target;
     nav.querySelectorAll(".pv-nav-item").forEach((btn) => {
-      const on = btn.dataset.nav === which;
+      const on = btn.dataset.nav === target;
       btn.classList.toggle("is-active", on);
       if (on) btn.setAttribute("aria-current", "page");
       else btn.removeAttribute("aria-current");
@@ -858,9 +876,40 @@ function ensureUi() {
   }
   window.__pvSetPrimaryNav = setNavCurrent;
 
+  const morePanel = nav.querySelector("#pv-more-panel");
+  const moreBtn = nav.querySelector("#pv-nav-more");
+  function setMoreOpen(open, { restore = false } = {}) {
+    if (!morePanel || !moreBtn) return;
+    morePanel.hidden = !open;
+    moreBtn.setAttribute("aria-expanded", String(open));
+    if (open) setNavCurrent("more");
+    else if (restore) setNavCurrent(navBeforeMore || "home");
+  }
+  window.__pvCloseMorePanel = () => setMoreOpen(false);
+  moreBtn?.addEventListener("click", () => {
+    setMoreOpen(morePanel.hidden, { restore: !morePanel.hidden });
+  });
+  morePanel?.querySelector("[data-more-close]")?.addEventListener("click", () => {
+    setMoreOpen(false, { restore: true });
+    moreBtn?.focus();
+  });
+  document.addEventListener("click", (event) => {
+    if (!morePanel || morePanel.hidden) return;
+    if (!nav.contains(event.target)) setMoreOpen(false, { restore: true });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && morePanel && !morePanel.hidden) {
+      setMoreOpen(false, { restore: true });
+      moreBtn?.focus();
+    }
+  });
+
   nav.addEventListener("click", event => {
-    const target = event.target.closest(".pv-nav-item")?.dataset.nav;
+    const target =
+      event.target.closest(".pv-nav-item")?.dataset.nav ||
+      event.target.closest("[data-more]")?.dataset.more;
     if (!target) return;
+    if (target !== "more") setMoreOpen(false);
     if (target !== "profile" && target !== "settings") {
       document.querySelector("#pv-ux-modal.pv-open .pv-ux-close")?.click();
     }
@@ -935,7 +984,10 @@ function ensureUi() {
     document.getElementById("pv-magic-open")?.click();
   });
 
-  nav.querySelector("#pv-nav-budget").addEventListener("click", () => window.__pvOpenPreventivo?.());
+  nav.querySelector("#pv-nav-budget").addEventListener("click", () => {
+    setNavCurrent("budget");
+    window.__pvOpenPreventivo?.();
+  });
   nav.querySelector("#pv-nav-settings").addEventListener("click", () => {
     setNavCurrent("settings");
     if (typeof window.__pvOpenSettingsMenu === "function") {
@@ -1770,7 +1822,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261209a";
+const SHELL_VER = "20261216a";
 
 async function ensureFreshShell() {
   try {
@@ -1789,7 +1841,43 @@ async function ensureFreshShell() {
 
 }
 
+// Compact section row on phones: keep the active trip section in view
+// by scrolling only the row itself (never the page).
+function watchActiveTripTab() {
+  let queued = false;
+  const reveal = () => {
+    queued = false;
+    if (window.innerWidth > 640) return;
+    const row = document.querySelector("#root .main-tabs");
+    const active = row?.querySelector('[role="tab"][aria-selected="true"], [role="tab"][data-state="active"]');
+    if (!row || !active || active.hidden || active.offsetParent === null) return;
+    const rowBox = row.getBoundingClientRect();
+    const tabBox = active.getBoundingClientRect();
+    if (typeof row.scrollTo === "function" && (tabBox.left < rowBox.left + 6 || tabBox.right > rowBox.right - 6)) {
+      row.scrollTo({
+        left: row.scrollLeft + (tabBox.left - rowBox.left) - 12,
+        behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ? "auto" : "smooth",
+      });
+    }
+  };
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(reveal);
+  };
+  new MutationObserver(queue).observe(document.documentElement, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["aria-selected", "data-state", "data-pv-trip-phase"],
+  });
+  document.addEventListener("click", (event) => {
+    if (event.target.closest?.("#root .main-tabs [role='tab']")) setTimeout(queue, 60);
+  });
+  queue();
+}
+
 boot().finally(() => {
+  watchActiveTripTab();
   watchAppMount();
   watchStuckTripLoad();
   void ensureFreshShell();

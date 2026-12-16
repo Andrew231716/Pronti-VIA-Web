@@ -385,17 +385,16 @@ html[data-pv-dest="gh"] #root .trip-cover {
   border-block-start: 4px solid #dba62f;
   border-block-end: 3px solid #b84132;
 }
-#pv-primary-nav:has(#pv-nav-budget) .pv-primary-nav-inner {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+/* Barra a 5 voci: Inizio · Viaggi · Gruppo · Pronty · Altro.
+   Preventivo resta nella scheda del viaggio e in «Altro», quindi il
+   pulsante flottante duplicato resta nascosto. */
+#pv-primary-nav .pv-primary-nav-inner {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
-#pv-primary-nav:has(#pv-nav-settings) .pv-primary-nav-inner {
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+#pv-primary-nav .pv-nav-label {
+  font-size: .75rem;
 }
-#pv-primary-nav:has(#pv-nav-budget) .pv-nav-label,
-#pv-primary-nav:has(#pv-nav-settings) .pv-nav-label {
-  font-size: clamp(.52rem, 2.2vw, .72rem);
-}
-body.pv-primary-nav-ready:has(#pv-nav-budget) .pv-prev-launch { display: none !important; }
+body.pv-primary-nav-ready:has(#pv-nav-more) .pv-prev-launch { display: none !important; }
 
 #root .workspace-tabs, #root .workspace-grid, #root .primary-panel {
   min-width: 0;
@@ -481,7 +480,7 @@ body.pv-primary-nav-ready:has(#pv-nav-budget) .pv-prev-launch { display: none !i
 }
 
 html {
-  scroll-padding-top: calc(62px + env(safe-area-inset-top, 0px));
+  scroll-padding-top: calc(48px + env(safe-area-inset-top, 0px));
   scroll-padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
 }
 #root :is(.section-heading, .day-heading) { scroll-margin-top: .65rem; }
@@ -496,7 +495,7 @@ html {
 #pv-magic-panel .pv-chat-form > input { min-width: 0; font-size: 16px; }
 #pv-magic-panel .pv-panel-foot { padding-bottom: max(14px, env(safe-area-inset-bottom, 0px)); }
 #pv-primary-nav .pv-nav-item { min-width: 0; }
-#pv-primary-nav #pv-nav-budget .pv-nav-label { text-overflow: clip; }
+#pv-primary-nav .pv-nav-label { text-overflow: ellipsis; }
 @media (max-width: 640px) {
   html[data-pv-dest] body.pv-account-ready { background-attachment: scroll; }
   #pv-primary-nav .pv-primary-nav-inner { gap: 2px; padding-inline: 4px; }
@@ -670,11 +669,10 @@ html[data-pv-theme="dark"] { --diary-status: #b9dfd2; }
 /* Keep labels and form controls usable on compact mobile viewports. */
 @media (max-width: 380px) {
   #pv-primary-nav { padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); }
-  #pv-primary-nav:has(#pv-nav-budget) .pv-nav-label {
-    font-size: .625rem;
+  #pv-primary-nav .pv-nav-label {
+    font-size: .72rem;
     letter-spacing: 0;
-    white-space: normal;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
     text-align: center;
   }
   #root .pv-itinerary-timeline [data-pv-planning="days"] label {
@@ -778,7 +776,7 @@ body.pv-primary-nav-ready {
   --pv-panel-nav-space: calc(82px + env(safe-area-inset-bottom, 0px));
 }
 body.pv-primary-nav-ready #pv-plat-status {
-  top: calc(54px + env(safe-area-inset-top, 0px));
+  top: calc(40px + env(safe-area-inset-top, 0px));
   pointer-events: none;
 }
 body.pv-primary-nav-ready:not(:has([role="dialog"][data-state="open"], [role="listbox"])):is(
@@ -1682,4 +1680,145 @@ html[data-pv-dest="gh"]:not([data-pv-theme="dark"]) #root .primary-panel > [role
 html[data-pv-dest="gh"]:not([data-pv-theme="dark"]) #root :is(.eyebrow, .pv-section-guide, .address, .hint) {
   color: #3a4630 !important;
   opacity: 1 !important;
+}
+
+/* ============================================================
+   Navigazione e spazio su iPhone (20261216a)
+   Barra a 5 voci, schede sezioni in riga scorrevole, copertina
+   compatta e barre in alto più basse. Solo telefono (<=640px):
+   su schermi più grandi il layout resta quello di prima.
+   ============================================================ */
+@media (max-width: 640px) {
+  /* Una sola altezza in alto più bassa: barra account 34px (account.css)
+     + topbar 48px + margine 8px = 90px, prima 48 + 64 + 18 = 130px. */
+  #root .topbar {
+    min-height: 48px !important;
+    height: auto !important;
+    padding: 2px 12px !important;
+    gap: 8px !important;
+    flex-wrap: nowrap;
+  }
+  #root .topbar .brand {
+    font-size: 20px;
+    gap: 4px;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  #root .topbar .brand .pv-account-mark {
+    width: 28px;
+    height: 28px;
+  }
+  #root .app-shell {
+    margin-top: 8px;
+  }
+
+  /* Schede sezioni del viaggio: una riga scorrevole con anteprima
+     della scheda successiva, invece della griglia 3x3 (~240px). */
+  #root .app-shell .workspace-tabs .main-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    grid-template-columns: none !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    height: auto !important;
+    padding: 6px !important;
+    border-radius: 16px !important;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  #root .app-shell .workspace-tabs .main-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  #root .app-shell .workspace-tabs .main-tabs [role="tab"] {
+    flex: 0 0 29% !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 58px !important;
+    height: auto !important;
+    padding: .45rem .3rem !important;
+    gap: .3rem !important;
+    font-size: 12.5px !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
+    overflow-wrap: normal;
+    scroll-snap-align: start;
+  }
+  #root .app-shell .workspace-tabs .main-tabs [role="tab"] svg {
+    width: 19px !important;
+    height: 19px !important;
+  }
+
+  /* Copertina viaggio compatta: foto a tutta altezza (184px) con
+     titolo e date sopra la foto, leggibili e senza tagli. */
+  #root .trip-cover[data-pv-trip-cover] {
+    height: 184px !important;
+    min-height: 184px !important;
+    position: relative;
+    overflow: hidden;
+  }
+  #root .trip-cover[data-pv-trip-cover]::before,
+  #root .trip-cover[data-pv-accra-cover]::before {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+    max-height: none !important;
+  }
+  #root .trip-cover[data-pv-trip-cover] > img,
+  #root .trip-cover[data-pv-trip-cover] > .pv-diary-cover,
+  #root .trip-cover[data-pv-trip-cover] .pv-destination-collage {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+    max-height: none !important;
+    object-fit: cover;
+  }
+  #root .trip-cover[data-pv-trip-cover] .cover-content {
+    position: absolute !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    inset-inline: 0;
+    padding: 22px 14px 9px !important;
+    gap: .2rem .8rem;
+    font-size: .78rem;
+    color: #eaf6f1;
+    background: linear-gradient(180deg, transparent, rgba(9, 23, 29, .82) 46%);
+    z-index: 3;
+  }
+  #root .trip-cover[data-pv-trip-cover] .cover-content h1 {
+    padding-bottom: .1rem;
+    text-shadow: 0 1px 4px rgba(9, 23, 29, .55);
+  }
+  #root .trip-cover[data-pv-trip-cover] .cover-meta > button {
+    min-height: 40px;
+    padding: .35rem .6rem;
+  }
+  #root .trip-cover[data-pv-trip-cover] .photo-credit {
+    position: absolute !important;
+    top: 8px;
+    right: 10px;
+    z-index: 4;
+    margin: 0 !important;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(9, 23, 29, .5);
+    color: #fff;
+    font-size: .62rem;
+  }
+  #root .pv-cover-countdown {
+    top: .55rem;
+    left: .55rem;
+    padding: .35rem .55rem .4rem;
+    border-radius: .75rem;
+  }
+  #root .pv-cover-countdown .pv-cover-count-value {
+    font-size: 1.15rem;
+  }
 }
