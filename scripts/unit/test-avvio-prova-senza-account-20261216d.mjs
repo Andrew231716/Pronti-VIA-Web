@@ -108,7 +108,7 @@ ok(
 );
 ok(
   "avviso prova con crea account ed esci, senza cancellare",
-  account.includes("Stai provando senza account: i viaggi sono solo su questo telefono.") &&
+  account.includes("Stai provando senza account: Salvato solo qui, i viaggi sono solo su questo telefono.") &&
     account.includes("Crea account per ritrovarli ovunque") &&
     account.includes("Continua la prova senza account") &&
     /Uscire dalla prova non cancella nulla/.test(account)

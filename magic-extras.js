@@ -76,7 +76,7 @@
       { title: "Medicinali e termometro", section: "Farmaci" },
       { title: "Crema solare", section: "Igiene" },
       { title: "Caricabatterie", section: "Elettronica" },
-      { title: "Prenotazioni stampate / offline", section: "Documenti" },
+      { title: "Prenotazioni stampate / senza connessione", section: "Documenti" },
     ],
   };
   const PACKING_SECTION_ORDER = [
@@ -98,7 +98,7 @@
     }
     style.dataset.pvReady = "20261120s";
     style.textContent = `
-      /* z-index must clear trip chrome and sit with other FABs (Hub is 120100 on the left). */
+      /* z-index must clear trip chrome and sit with other FABs (Gruppo is 120100 on the left). */
       #${ROOT_ID}{position:fixed;inset:0;z-index:120040;pointer-events:none;font-family:inherit}
       #${ROOT_ID}.pv-open{z-index:120200;pointer-events:auto}
       #${ROOT_ID} > *{pointer-events:auto}
@@ -2825,7 +2825,7 @@
       const existing = document.querySelector('script[data-pv-tesseract="1"]');
       if (existing) {
         existing.addEventListener("load", () => resolve());
-        existing.addEventListener("error", () => reject(new Error("OCR non disponibile")));
+        existing.addEventListener("error", () => reject(new Error("Lettura automatica non disponibile: inserisci i dati a mano.")));
         if (window.Tesseract) resolve();
         return;
       }
@@ -2834,10 +2834,10 @@
       script.async = true;
       script.dataset.pvTesseract = "1";
       script.onload = () => resolve();
-      script.onerror = () => reject(new Error("OCR non disponibile"));
+      script.onerror = () => reject(new Error("Lettura automatica non disponibile: inserisci i dati a mano."));
       document.head.appendChild(script);
     });
-    if (!window.Tesseract) throw new Error("OCR non disponibile");
+    if (!window.Tesseract) throw new Error("Lettura automatica non disponibile: inserisci i dati a mano.");
   }
 
   async function ocrImageToText(file) {
@@ -2919,7 +2919,7 @@
       };
     }
     if (typeof window.__pvReadImportFile !== "function") {
-      return { items: [], rawText, error: "Import non ancora pronto: ricarica la pagina." };
+      return { items: [], rawText, error: "Caricamento non ancora pronto: ricarica la pagina." };
     }
     try {
       const parsed = await window.__pvReadImportFile(file);
@@ -3001,7 +3001,7 @@
             kind: "note",
             title,
             detail: String(row.detail || row.notes || "").slice(0, 200),
-            source: "IA",
+            source: "Pronty",
             payload: { note: String(row.notes || row.detail || title).slice(0, 1500) },
           };
           if (!rekind) return base;
@@ -3098,7 +3098,7 @@ Non inventare date/PNR assenti.`,
     return [
       counts.stop && `${counts.stop} tappa/e → Itinerario`,
       counts.booking && `${counts.booking} prenotazione/i → Prenotazioni`,
-      counts.checklist && `${counts.checklist} checklist → Valigia`,
+      counts.checklist && `${counts.checklist} voci della lista → Valigia`,
       counts.doc && `${counts.doc} documento/i → Documenti`,
       counts.note && `${counts.note} nota/e → Note`,
     ]
@@ -3147,7 +3147,7 @@ Non inventare date/PNR assenti.`,
         ["booking:Treno", "🚆 Treno → Prenotazioni"],
         ["booking:Trasporto", "🚌 Trasporto → Prenotazioni"],
         ["booking:Altro", "🎫 Prenotazione → Prenotazioni"],
-        ["checklist", "✅ Checklist → Valigia"],
+        ["checklist", "✅ Lista → Valigia"],
         ["doc", "🔗 Documento → Documenti"],
         ["note", "📝 Nota → Note"],
       ]
@@ -3329,8 +3329,8 @@ Non inventare date/PNR assenti.`,
       let usedAi = false;
       const rawBlob = rawChunks.join("\n\n").trim();
       if ((!merged.length || merged.every((it) => importItemGaps(it).length >= 2)) && rawBlob.length >= 40) {
-        thinking.textContent = "Classificazione debole: chiedo una seconda lettura all’IA…";
-        if (status) status.textContent = "Seconda lettura IA…";
+        thinking.textContent = "Classificazione debole: chiedo una seconda lettura a Pronty…";
+        if (status) status.textContent = "Seconda lettura di Pronty…";
         const aiItems = await askAiToClassifyImport(rawBlob, sources);
         if (aiItems.length) {
           merged =
@@ -3363,7 +3363,7 @@ Non inventare date/PNR assenti.`,
           errors[0] ||
           "Non ho riconosciuto voci utili. Invia un file più chiaro oppure dimmi di cosa si tratta (volo, hotel, tappa…).";
       } else if (uncertain && usedAi) {
-        reply = `Seconda lettura IA: ${merged.length} voci (${summary}). Alcuni dati possono mancare — correggimi o completa i campi evidenziati, poi «Invia alle sezioni».`;
+        reply = `Seconda lettura di Pronty: ${merged.length} voci (${summary}). Alcuni dati possono mancare — correggimi o completa i campi evidenziati, poi «Invia alle sezioni».`;
       } else if (uncertain) {
         reply = `Non ho capito bene il tipo: ho preparato una bozza nota da «${sources[0] || "file"}». Dimmi se è un volo, hotel o tappa, oppure salva come nota.`;
       } else if (incomplete) {
@@ -3494,7 +3494,7 @@ Non inventare date/PNR assenti.`,
       return;
     }
     if (typeof window.__pvApplyImportItemsToTrip !== "function") {
-      throw new Error("Import non disponibile");
+      throw new Error("Caricamento non disponibile");
     }
     const incomplete = selected.filter((it) => importItemGaps(it).length);
     try {
@@ -3510,7 +3510,7 @@ Non inventare date/PNR assenti.`,
       const summary = [
         counts.stop && `${counts.stop} tappe`,
         counts.booking && `${counts.booking} prenotazioni`,
-        counts.checklist && `${counts.checklist} checklist`,
+        counts.checklist && `${counts.checklist} voci della lista`,
         counts.doc && `${counts.doc} documenti`,
         counts.note && `${counts.note} note`,
       ]
@@ -3555,7 +3555,7 @@ Non inventare date/PNR assenti.`,
           <button type="button" data-q="Idee per una giornata con natura e panorami">Natura</button>
           <button type="button" data-q="Cosa mettere in valigia per questa destinazione?">Valigia</button>
           <button type="button" data-q="Consigli pratici per gestire il viaggio oggi (soldi, trasporti, orari)">Gestisci oggi</button>
-          <button type="button" data-q="Come organizzare bagagli, budget e checklist prima di partire?">Prima di partire</button>
+          <button type="button" data-q="Come organizzare bagagli, budget e lista prima di partire?">Prima di partire</button>
         </div>
       </div>
       <div class="pv-panel-body">
@@ -3676,8 +3676,8 @@ Non inventare date/PNR assenti.`,
       { title: "Documento d’identità / passaporto", section: "Documenti" },
       { title: "Caricabatterie e cavi", section: "Elettronica" },
       { title: "Medicine di base", section: "Farmaci" },
-      { title: "Assicurazione viaggio (offline)", section: "Documenti" },
-      { title: "Copia prenotazioni offline", section: "Documenti" },
+      { title: "Assicurazione viaggio (senza connessione)", section: "Documenti" },
+      { title: "Copia prenotazioni senza connessione", section: "Documenti" },
       { title: "Power bank", section: "Elettronica" },
       { title: "Adattatore prese", section: "Elettronica" },
       { title: "Borraccia", section: "Altro" },
@@ -4359,7 +4359,7 @@ Regole:
         if (signal.aborted) break;
       }
     }
-    throw new Error("Assistente IA temporaneamente non disponibile.");
+    throw new Error("Pronty temporaneamente non disponibile.");
   }
 
   async function resolveAiPlaces(aiPlaces, destination, title, lat, lng) {
@@ -4649,7 +4649,7 @@ Regole:
 
       if (!reply) {
         reply =
-          "Il servizio IA è temporaneamente non disponibile. Riprova oppure scegli una domanda su itinerario, ristoranti o budget.";
+          "Il servizio Pronty è temporaneamente non disponibile. Riprova oppure scegli una domanda su itinerario, ristoranti o budget.";
         addRetry();
       }
 
@@ -4755,7 +4755,7 @@ Regole:
         : combined.some((c) => !c.webOnly)
           ? `${combined.filter((c) => !c.webOnly).length} luoghi trovati su mappe e guide · verifica orari e disponibilità`
           : aiText
-            ? "Suggerimento IA · verifica orari e disponibilità"
+            ? "Suggerimento di Pronty · verifica orari e disponibilità"
             : usedLocal
               ? "Suggerimento generico · dati dal viaggio o stima locale"
               : "Prova un chip o riformula la domanda";
@@ -5316,12 +5316,12 @@ Regole:
     if (host.querySelector(".pv-extras-bar")) return;
     const bar = document.createElement("div");
     bar.className = "pv-extras-bar";
-    bar.innerHTML = `<span style="width:100%;font-size:.8rem;color:#5b7076;margin-bottom:2px">Template valigia personale</span>`;
+    bar.innerHTML = `<span style="width:100%;font-size:.8rem;color:#5b7076;margin-bottom:2px">Modello valigia personale</span>`;
     for (const name of Object.keys(PACKING_TEMPLATES)) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = name;
-      btn.setAttribute("aria-label", `Aggiungi template valigia ${name}`);
+      btn.setAttribute("aria-label", `Aggiungi modello valigia ${name}`);
       btn.onclick = (ev) => {
         ev.preventDefault();
         ev.stopPropagation();
@@ -5408,7 +5408,7 @@ Regole:
         const saved = await saveTrip(auth, trip, data.revision);
         softRefreshTrip(auth, saved?.trip || trip);
         if (typeof window.__pvToast === "function") {
-          window.__pvToast(`Template «${name}»: +${added} voci in Valigia`, "ok");
+          window.__pvToast(`Modello «${name}»: +${added} voci in Valigia`, "ok");
         }
         remountTripSection(auth, "packing");
         return;
@@ -5418,9 +5418,9 @@ Regole:
       }
     } catch (err) {
       if (typeof window.__pvToast === "function") {
-        window.__pvToast(err instanceof Error ? err.message : "Template non applicato", "err");
+        window.__pvToast(err instanceof Error ? err.message : "Modello non applicato", "err");
       } else {
-        alert(err instanceof Error ? err.message : "Non riesco ad applicare il template");
+        alert(err instanceof Error ? err.message : "Non riesco ad applicare il modello");
       }
     } finally {
       if (button) button.removeAttribute("aria-busy");
@@ -8258,7 +8258,7 @@ Regole:
         document.body.prepend(el);
       }
       el.textContent =
-        "Cloud temporaneamente non raggiungibile: i viaggi restano su questo dispositivo. Condividi solo dopo aver ottenuto un link con snapshot (s=…).";
+        "Connessione non disponibile ora: i viaggi restano su questo telefono. Condividi solo quando il link è pronto.";
     };
     void run();
     setInterval(run, 120000);
@@ -9124,7 +9124,7 @@ Regole:
       const esimHtml =
         typeof window.__pvEsimBlockHtml === "function"
           ? window.__pvEsimBlockHtml(dest, start, end, { compact: true })
-          : `<p class="pv-tp-muted">Modulo eSIM non ancora caricato. Ricarica la pagina.</p>`;
+          : `<p class="pv-tp-muted">Parte eSIM (SIM digitale) non ancora pronta. Ricarica la pagina e riprova.</p>`;
       const fundingPlan = buildPersonalFundingPlan(auth.id, trip, pv);
       const foodHtml = foodPlanCardHtml(
         auth.id,

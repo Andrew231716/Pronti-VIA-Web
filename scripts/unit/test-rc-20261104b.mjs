@@ -112,7 +112,7 @@ test("api-shim exposes toast helpers", () => {
   const shim = readFileSync("api-shim.js", "utf8");
   assert.match(shim, /__pvSaveToast/);
   assert.match(shim, /__pvFlushOutbox/);
-  assert.match(shim, /Sincronizzato/);
+  assert.match(shim, /Salvato online/);
 });
 
 test("CORS allowlist: Pages/Netlify/localhost; reject open vercel/netlify", () => {

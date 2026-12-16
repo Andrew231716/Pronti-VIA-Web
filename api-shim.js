@@ -35,14 +35,16 @@
   /* ---- Shared persistence honesty (mirrors lib/sync-state.mjs) ---- */
   const OUTBOX_KEY = "viavia-platform-outbox-v1";
   const replayedRevisions = new Map();
+  // Tre soli stati, stesse parole ovunque (lib/sync-state.mjs).
   const SAVE_MSG = {
-    SERVER: "Sincronizzato",
-    LOCAL: "Salvato sul dispositivo",
-    ERROR: "Salvataggio non riuscito",
-    CONFLICT: "Versione non aggiornata. Confronta le versioni in Hub, Impostazioni.",
-    CREATE_SERVER: "Viaggio creato e sincronizzato. Conserva il link per ritrovarlo.",
-    CREATE_LOCAL: "Viaggio creato su questo dispositivo. Conserva il link.",
-    CREATE_PENDING: "Viaggio creato su questo dispositivo. Pubblicazione in attesa.",
+    SERVER: "Salvato online",
+    LOCAL: "Salvato solo qui",
+    PENDING: "In attesa di connessione",
+    ERROR: "Salvataggio non riuscito. Riprova.",
+    CONFLICT: "Versione non aggiornata. Confronta le versioni in Gruppo, Impostazioni.",
+    CREATE_SERVER: "Viaggio creato. Salvato online: conserva il link per ritrovarlo.",
+    CREATE_LOCAL: "Viaggio creato. Salvato solo qui: conserva il link.",
+    CREATE_PENDING: "Viaggio creato. In attesa di connessione: conserva il link.",
   };
 
   function classifyPersistence(data = {}) {
@@ -62,7 +64,7 @@
       if (status === "server") return SAVE_MSG.CREATE_SERVER;
       return data.id?.startsWith("pv-") ? SAVE_MSG.CREATE_PENDING : SAVE_MSG.CREATE_LOCAL;
     }
-    if (status === "pending" || data.pending || (data.id && readOutbox().some(item => item.tripId === data.id))) return "Da sincronizzare";
+    if (status === "pending" || data.pending || (data.id && readOutbox().some(item => item.tripId === data.id))) return SAVE_MSG.PENDING;
     if (status === "local") return SAVE_MSG.LOCAL;
     if (status === "error") return SAVE_MSG.ERROR;
     return SAVE_MSG.SERVER;
@@ -550,7 +552,7 @@
     return next;
   }
 
-  /** Valigia / checklist is personal (on-device); shared trip always stores []. */
+  /** Valigia / lista is personal (on-device); shared trip always stores []. */
   function applyPrivatePackingView(tripId, trip) {
     if (!trip || !tripId) return trip;
     const next = { ...trip };
@@ -1081,10 +1083,11 @@
     const queued = window.__pvReadOutbox().find(item => item.tripId === id && item.key === key);
     const sameTrip = record?.key === key;
     const status = queued?.lastError === "conflict" ? "Conflitto da risolvere"
-      : queued ? "Da sincronizzare"
-      : !sameTrip ? "Stato da verificare"
-      : record.local ? "Salvato sul dispositivo"
-      : record.local === false ? "Sincronizzato" : "Stato da verificare";
+      : queued || !navigator.onLine ? "In attesa di connessione"
+      // Chiave diversa: nessuno stato da mostrare (non e' uno dei 3 stati).
+      : !sameTrip ? ""
+      : record.local ? "Salvato solo qui"
+      : record.local === false ? "Salvato online" : "In attesa di connessione";
     const trip = sameTrip ? record.trip : null;
     const now = new Date();
     const day = now.toLocaleDateString("sv-SE");
@@ -1310,7 +1313,7 @@
             const ref = await resolveShareRef(tripId, key);
             if (!ref) {
               const msg =
-                "Link non pronto: lo snapshot di condivisione non è riuscito. Riprova tra qualche secondo.";
+                "Link non pronto: non sono riuscito a prepararlo. Controlla la connessione e riprova tra qualche secondo.";
               notifyShareBlocked(msg);
               throw new Error(msg);
             }
@@ -1321,7 +1324,7 @@
         const enriched = enrichShareUrl(raw);
         if (!shareUrlHasSnapshot(enriched)) {
           const msg =
-            "Link incompleto: manca lo snapshot (s=). Non condividerlo finché non è pronto.";
+            "Link non ancora pronto: aspetta qualche secondo e riprova a copiarlo.";
           notifyShareBlocked(msg);
           throw new Error(msg);
         }
@@ -1347,13 +1350,13 @@
           const ref = await resolveShareRef(tripId, key);
           if (!ref) {
             const msg =
-              "Condivisione non pronta: impossibile creare lo snapshot. Riprova tra poco.";
+              "Condivisione non pronta: non sono riuscito a preparare il link. Riprova tra poco.";
             notifyShareBlocked(msg);
             throw new Error(msg);
           }
           const enriched = enrichShareUrl(next.url || url.toString());
           if (!shareUrlHasSnapshot(enriched)) {
-            const msg = "Link incompleto senza snapshot. Condivisione annullata.";
+            const msg = "Link non pronto: condivisione annullata. Riprova tra poco.";
             notifyShareBlocked(msg);
             throw new Error(msg);
           }
@@ -2056,7 +2059,7 @@
       try {
         return await remoteTrips(suffix, init);
       } catch {
-        return jsonResponse(503, { error: "Sync account non disponibile. Controlla la rete e riprova." });
+        return jsonResponse(503, { error: "Sincronizzazione account non disponibile. Controlla la rete e riprova." });
       }
     }
 
@@ -2416,7 +2419,7 @@
       if (method === "GET" && shareId) {
         const hit = readInviteShares()[shareId.replace(/^n:/, "")];
         if (hit) return jsonResponse(200, hit);
-        return remoteRes || jsonResponse(404, { error: "Snapshot non trovato o scaduto." });
+        return remoteRes || jsonResponse(404, { error: "Link non trovato o scaduto. Chiedi un nuovo link a chi te lo ha mandato." });
       }
       if (remoteRes) return remoteRes;
     }

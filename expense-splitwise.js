@@ -773,7 +773,7 @@
       </div>
       <p class="pv-sw-muted" style="margin-top:10px">
         Divisione equa, %, quote e importi personalizzati restano nel modulo sotto
-        («Come dividiamo?»). Qui trovi saldi, settle semplificato, note e cronologia.
+        («Come dividiamo?»). Qui trovi saldi, saldi semplificati, note e cronologia.
       </p>
     `;
   }
@@ -823,7 +823,7 @@
     scheduleRender._t = setTimeout(() => void renderBoard(force), 280);
   }
 
-  // Expose helpers for Hub Numeri / tests
+  // Expose helpers for Gruppo Numeri / tests
   window.__pvSplitwise = {
     ASSET_VER,
     computeShareBalances,
