@@ -22,14 +22,69 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/pronti-via-apple-180.png?v=20261111q">
   <link rel="manifest" href="/manifest.webmanifest?v=20261111q">
   <title>Pronti? VIA! — Il viaggio, organizzato insieme</title>
-  <link rel="stylesheet" href="/account.css?v=20261216c">
+  <script>
+    /* Tema subito, prima del primo disegno: niente lampo chiaro in scuro. */
+    (function () {
+      try {
+        var mode = (JSON.parse(localStorage.getItem("viavia-theme-v1") || "null") || {}).mode || "system";
+        var dark = mode === "dark" || (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        var root = document.documentElement;
+        root.dataset.pvTheme = dark ? "dark" : "light";
+        root.dataset.pvThemeMode = mode;
+        root.style.colorScheme = dark ? "dark" : "light";
+        root.classList.toggle("dark", dark);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", dark ? "#10262c" : "#007d82");
+      } catch (e) { /* tema di sistema */ }
+    })();
+  </script>
+  <style>
+    #pv-splash{position:fixed;inset:0;z-index:200000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(24px,env(safe-area-inset-top,0px)) 24px max(24px,env(safe-area-inset-bottom,0px));box-sizing:border-box;text-align:center;background:linear-gradient(160deg,#eef6f6,#f7fafb 55%,#e8f1f2);color:#102f36;font-family:-apple-system,"Segoe UI","Helvetica Neue",sans-serif}
+    html[data-pv-theme="dark"] #pv-splash{background:linear-gradient(160deg,#10262c,#17272c 55%,#0d2026);color:#edf5f5}
+    #pv-splash .pv-splash-mark{width:72px;height:72px}
+    #pv-splash .pv-splash-pin{fill:rgba(255,179,110,.55);stroke:#00656a;stroke-width:1.5}
+    html[data-pv-theme="dark"] #pv-splash .pv-splash-pin{stroke:#2dd4bf}
+    #pv-splash .pv-splash-case{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+    #pv-splash strong{font-size:1.7rem;letter-spacing:-.03em;line-height:1.1}
+    #pv-splash .pv-splash-wait{margin:0;font-size:.95rem;opacity:.75}
+    #pv-splash .pv-splash-spin{width:30px;height:30px;border-radius:50%;border:3px solid rgba(0,125,130,.25);border-top-color:#007d82;animation:pv-splash-spin .8s linear infinite}
+    html[data-pv-theme="dark"] #pv-splash .pv-splash-spin{border-color:rgba(45,212,191,.25);border-top-color:#2dd4bf}
+    @keyframes pv-splash-spin{to{transform:rotate(360deg)}}
+    @media (prefers-reduced-motion:reduce){#pv-splash .pv-splash-spin{animation:none}}
+    #pv-splash .pv-splash-error{display:none;max-width:320px}
+    #pv-splash.pv-splash-failed .pv-splash-spin,#pv-splash.pv-splash-failed .pv-splash-wait{display:none}
+    #pv-splash.pv-splash-failed .pv-splash-error{display:block}
+    #pv-splash .pv-splash-error p{margin:0 0 14px;line-height:1.45}
+    #pv-splash .pv-splash-error button{appearance:none;border:0;border-radius:999px;padding:12px 22px;background:#007d82;color:#fff;font:700 1rem inherit;cursor:pointer;min-height:48px}
+  </style>
+  <link rel="stylesheet" href="/account.css?v=20261216d">
   <!-- Guscio essenziale: le suite pesanti partono dopo l'accesso (account.js),
        cosi' la schermata di login resta leggera anche con rete lenta. -->
   <script src="/assets/api-shim-20261119f.js" defer></script>
   <script src="/ios-form-fix.js?v=20261029a" defer></script>
-  <script type="module" src="/account.js?v=20261216c"></script>
+  <script type="module" src="/account.js?v=20261216d"></script>
 </head>
 <body>
+  <div id="pv-splash" role="status" aria-label="Pronti? VIA! si sta aprendo">
+    <svg class="pv-splash-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      <path class="pv-splash-pin" d="M20 3a13 13 0 0 0-13 13c0 8 8 15 12 19a1.4 1.4 0 0 0 2 0c4-4 12-11 12-19A13 13 0 0 0 20 3Z"/>
+      <path class="pv-splash-case" d="M17 15v-2a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-8 0h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z"/>
+    </svg>
+    <strong>Pronti? VIA!</strong>
+    <div class="pv-splash-spin" aria-hidden="true"></div>
+    <p class="pv-splash-wait">Un attimo, stiamo aprendo i tuoi viaggi…</p>
+    <div class="pv-splash-error">
+      <p>Qualcosa non si è aperto. Controlla la connessione e riprova: i tuoi viaggi sono al sicuro.</p>
+      <button type="button" onclick="location.reload()">Riprova</button>
+    </div>
+  </div>
+  <script>
+    /* Se l'app non parte, mai schermata bloccata: messaggio e Riprova. */
+    window.__pvSplashTimer = setTimeout(function () {
+      var s = document.getElementById("pv-splash");
+      if (s) s.classList.add("pv-splash-failed");
+    }, 12000);
+  </script>
   <div id="root"></div>
 </body>
 </html>

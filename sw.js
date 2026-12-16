@@ -1,6 +1,6 @@
 /* Pronti? VIA! — offline shell service worker */
 const CACHE_PREFIX = "pv-shell-";
-const CACHE = `${CACHE_PREFIX}20261216c-veloce`;
+const CACHE = `${CACHE_PREFIX}20261216d-avvio`;
 /* Precache leggera (velocita' e pulizia, 2026-12-16): solo il guscio
    essenziale + SPA, sotto 1,5 MB. Suite pesanti, PDF, mappa e foto
    grandi NON stanno qui: entrano nella cache al primo uso vero
@@ -17,12 +17,12 @@ const PRECACHE = [
   "./logo.png",
   "./logo.png?v=20261111q",
   "./manifest.webmanifest?v=20261111q",
-  "./account.css?v=20261216c",
-  "./account.js?v=20261216c",
+  "./account.css?v=20261216d",
+  "./account.js?v=20261216d",
   "./assets/api-shim-20261119f.js",
   "./ios-form-fix.js?v=20261029a",
   "./assets/index-JJ3bX5VS.css",
-  "./travel-diary.css?v=20261216c",
+  "./travel-diary.css?v=20261216d",
   // Must match the case-sensitive dynamic import in account.js.
   "./assets/index-loadfix-20261120w.js",
   "./iceland.svg",

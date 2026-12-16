@@ -56,10 +56,16 @@ ok("assets sotto 5 MB", assetsBytes < 5 * 1048576, `${(assetsBytes / 1048576).to
 // 3) Schermata di accesso leggera: script iniziali defer/modulo,
 //    nessuna suite pesante in index.html, JS+CSS gzip sotto 250 KB.
 const scriptTags = [...index.matchAll(/<script[^>]*>/g)].map((m) => m[0]);
+// Script esterni: defer o modulo. Inline ammessi solo piccoli (tema/splash),
+// senza src: servono prima del primo disegno e non pesano in rete.
+const inlineScripts = [...index.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
 ok(
   "script iniziali tutti defer o modulo",
   scriptTags.length > 0 &&
-    scriptTags.every((tag) => /\bdefer\b/.test(tag) || /type="module"/.test(tag)),
+    scriptTags.every(
+      (tag) => /\bdefer\b/.test(tag) || /type="module"/.test(tag) || !/\bsrc=/.test(tag)
+    ) &&
+    inlineScripts.every((code) => code.length < 3000),
   scriptTags.join(" ")
 );
 const heavy = [
