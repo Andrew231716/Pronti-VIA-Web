@@ -1313,7 +1313,8 @@ html[data-pv-theme="dark"] #pv-account-gate .pv-account-recovery .pv-account-rec
 
 /* Avviso prova dentro l'app: chiaro, non invadente, sopra il contenuto. */
 #pv-trial-banner {
-  position: fixed; z-index: 99994;
+  /* Compatto e chiudibile, non copre il contenuto (bug audit 5). */
+  position: sticky; z-index: 900;
   top: calc(48px + env(safe-area-inset-top, 0px));
   left: max(12px, env(safe-area-inset-left, 0px));
   right: max(12px, env(safe-area-inset-right, 0px));
@@ -1324,7 +1325,7 @@ html[data-pv-theme="dark"] #pv-account-gate .pv-account-recovery .pv-account-rec
   box-shadow: 0 10px 28px rgba(16, 42, 48, 0.14);
 }
 #pv-trial-banner[hidden] { display: none !important; }
-#pv-trial-banner p { margin: 0 0 10px; }
+#pv-trial-banner p { margin: 0 0 6px; font-size: .85rem; }
 #pv-trial-banner .pv-trial-banner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 #pv-trial-banner button {
   appearance: none; min-height: 44px; border-radius: 999px; cursor: pointer;
@@ -1333,7 +1334,7 @@ html[data-pv-theme="dark"] #pv-account-gate .pv-account-recovery .pv-account-rec
 }
 #pv-trial-banner #pv-trial-create { background: var(--pv-account-teal); border-color: var(--pv-account-teal); color: #fff; }
 #pv-trial-banner button[hidden] { display: none; }
-body.pv-trial-ready { padding-top: calc(48px + 118px + env(safe-area-inset-top, 0px)); }
+body.pv-trial-ready { padding-top: calc(48px + env(safe-area-inset-top, 0px)); }
 html[data-pv-theme="dark"] #pv-trial-banner {
   background: #2c2a18; border-color: #8a7422; color: #f3e2a7;
 }

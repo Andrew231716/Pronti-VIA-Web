@@ -61,4 +61,26 @@ ok(read("assets/ux-suite-20261216b.js") === ux, "copia live ux identica");
 ok(read("assets/magic-extras-20261120s.js") === magic, "copia live magic identica");
 ok(read("assets/destination-theme-20261119u.js") === dest, "copia live dest identica");
 
+
+// Audit 2-16 guardie
+const appSuite = read("app-suite.js");
+const notif = read("trip-notifications.js");
+ok(!ux.includes('import("./lib/offline-ghana'), "niente import lib rotto da assets");
+ok(ux.includes("pvImportLib") && ux.includes("../lib/${name}"), "import lib con fallback assets");
+ok(read("assets/ux-suite-20261216b.js").includes("../lib/${name}"), "copia assets import corretto");
+ok(appSuite.includes('role="dialog"') && appSuite.includes("dock chiuso"), "dock non copre crea viaggio");
+ok(ux.includes("Prova senza account NON"), "prova non share-lock");
+ok(account.includes("pv-trial-dismiss"), "banner prova chiudibile");
+ok(css.includes("position: sticky") && css.includes("#pv-trial-banner"), "banner prova in flusso");
+ok(ux.includes("recentLinks.push"), "home si aggiorna coi viaggi locali");
+ok(notif.includes("nome gia") || notif.includes("Nome gia"), "nome non richiesto due volte");
+ok(!notif.includes("su Vercel"), "niente testo tecnico Vercel");
+ok(ux.includes("<strong>Altro</strong>Preventivo"), "guida cita Altro");
+ok(ux.includes("Connessione non riuscita"), "Failed to fetch tradotto");
+ok(ux.includes("#pv-more-panel{background:#fff!important}"), "Altro opaco");
+ok(ux.includes("pv-nav-item.is-active{color:#0b2c2e"), "scuro etichetta attiva leggibile");
+ok(!magic.includes("AI del viaggio") && !ux.includes("Road trip") && !ux.includes("networking"), "vecchi nomi rimossi");
+ok(ux.includes("Scrivi a Pronty"), "placeholder Pronty corto");
+ok(ux.includes("Rimuovi viaggio"), "cestino con etichetta");
+
 console.log(`PASS test-bug-video-iphone-20261216g (${n} controlli)`);

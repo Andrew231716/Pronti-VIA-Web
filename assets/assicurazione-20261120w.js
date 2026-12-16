@@ -380,7 +380,7 @@
   window.__pvParseInsuranceCertificate = parseInsuranceCertificate;
 
   async function readPdfText(file) {
-    const mod = await import(`/assets/event-pdf.mjs?v=${STYLE_VER}`);
+    const mod = await import(`./event-pdf.mjs?v=${STYLE_VER}`).catch(() => import(`./assets/event-pdf.mjs?v=${STYLE_VER}`));
     return mod.readEventPdf(file);
   }
 

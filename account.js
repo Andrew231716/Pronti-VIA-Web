@@ -860,6 +860,7 @@ function ensureUi() {
       <button type="button" id="pv-trial-create">Crea account per ritrovarli ovunque</button>
       <button type="button" id="pv-trial-retry" hidden>Riprova a portarli nell'account</button>
       <button type="button" id="pv-trial-exit">Esci dalla prova</button>
+      <button type="button" id="pv-trial-dismiss" aria-label="Chiudi avviso prova">Chiudi</button>
     </div>
   `;
   document.body.appendChild(trialBanner);
@@ -873,6 +874,11 @@ function ensureUi() {
   });
   trialBanner.querySelector("#pv-trial-exit").addEventListener("click", () => {
     void onLogout();
+  });
+  trialBanner.querySelector("#pv-trial-dismiss").addEventListener("click", () => {
+    try { sessionStorage.setItem("pv-trial-banner-dismissed", "1"); } catch { /* ignore */ }
+    trialBanner.hidden = true;
+    document.body.classList.remove("pv-trial-ready");
   });
 
   // Primary nav — Inizio · Viaggi · Gruppo · Pronty · Altro (Preventivo/Impostazioni/Profilo in Altro)
@@ -1267,6 +1273,13 @@ function updateTrialBanner(notice = "") {
     create.hidden = false;
     retry.hidden = true;
     exit.hidden = false;
+  }
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem("pv-trial-banner-dismissed") === "1"; } catch { /* ignore */ }
+  if (dismissed && !notice && !pendingMigration) {
+    banner.hidden = true;
+    document.body.classList.remove("pv-trial-ready");
+    return;
   }
   banner.hidden = false;
   document.body.classList.add("pv-trial-ready");

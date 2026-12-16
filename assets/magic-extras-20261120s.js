@@ -2867,7 +2867,7 @@
     }
     if (lower.endsWith(".pdf") || file.type === "application/pdf") {
       try {
-        const { readEventPdf } = await import("/assets/event-pdf.mjs");
+        const { readEventPdf } = await import("./event-pdf.mjs").catch(() => import("./assets/event-pdf.mjs")).catch(() => import(new URL("assets/event-pdf.mjs", document.baseURI).href));
         const text = await readEventPdf(file);
         if (!String(text || "").trim()) {
           throw new Error(
@@ -3547,7 +3547,7 @@ Non inventare date/PNR assenti.`,
       <div class="pv-panel-head pv-drag-handle">
         ${magicTabsHtml("chiedi")}
         <h3>${AI_NAME}</h3>
-        <p class="pv-lead">La tua Bacchetta magica: AI del viaggio ${duringTrip ? "in corso" : "in preparazione"} — domande, file e gestione pratica.</p>
+        <p class="pv-lead">La tua Bacchetta magica: Pronty, il tuo aiuto per il viaggio ${duringTrip ? "in corso" : "in preparazione"} — domande, file e gestione pratica.</p>
         <div class="pv-chips" id="pv-chat-chips">
           <button type="button" data-q="Posti da vedere e cose da fare con itinerario giorno per giorno">Itinerario</button>
           <button type="button" data-q="Dove mangiare di tipico e buono?">Dove mangiare</button>

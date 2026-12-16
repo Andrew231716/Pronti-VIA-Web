@@ -1223,7 +1223,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
             <div class="pv-plat-hero-ico" aria-hidden="true">👋</div>
             <div>
               <h3>Benvenuto</h3>
-              <p class="pv-plat-muted">Non hai ancora viaggi. Crea il primo dalla home: destinazione, date e compagni.</p>
+              <p class="pv-plat-muted">Non hai ancora viaggi. Crea il primo da Inizio: destinazione, date e compagni.</p>
             </div>
           </div>
           <div class="pv-plat-sticker-row" aria-hidden="true">

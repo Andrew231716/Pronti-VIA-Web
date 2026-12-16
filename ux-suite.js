@@ -83,7 +83,7 @@
       id: "congresso",
       title: "Congresso / evento",
       days: 5,
-      notes: "Hotel vicino al venue, trasferimenti, networking.",
+      notes: "Hotel vicino alla sede, trasferimenti e compagni.",
       checklist: ["Badge / biglietto evento", "Biglietti viaggio", "Hotel confermato", "eSIM (SIM digitale) / roaming"],
     },
     {
@@ -95,7 +95,7 @@
     },
     {
       id: "road",
-      title: "Road trip",
+      title: "Viaggio in auto",
       days: 8,
       notes: "Tappe guida, pause, rifornimenti.",
       checklist: ["Auto / noleggio", "Assicurazione", "Mappe senza connessione", "Perni di ricarica"],
@@ -1154,11 +1154,62 @@
       html:not([data-pv-theme="dark"]) #root .section-card{background:#fff!important}
       /* Testi secondari leggibili */
       #root .meta,#root small,#root .pv-tp-muted,#root .section-heading p{font-size:max(13px,.82rem)!important;line-height:1.4!important}
+
+      /* Audit 3: dock strumenti mai sopra moduli/dialoghi aperti */
+      body:has([role="dialog"][data-state="open"]) #pv-as-portal,
+      body:has(dialog[open]) #pv-as-portal,
+      body:has(.pv-ux-modal.pv-open) #pv-as-portal{display:none!important}
+      /* Audit 10: foglio Altro opaco */
+      #pv-more-panel{background:#fff!important}
+      html[data-pv-theme="dark"] #pv-more-panel{background:#16262a!important;color:#eef6f7!important}
+      /* Audit 11: scuro leggibile */
+      html[data-pv-theme="dark"] #pv-primary-nav .pv-nav-item.is-active{color:#0b2c2e!important;background:#a7f3ea!important}
+      html[data-pv-theme="dark"] #pv-primary-nav .pv-nav-label{color:inherit!important}
+      #pv-primary-nav .pv-nav-label{line-height:1.15!important;padding-bottom:2px}
+      html[data-pv-theme="dark"] #pv-magic-root h2,html[data-pv-theme="dark"] #pv-magic-root h3{color:#eef6f7!important}
+      /* Audit 8: guida, pulsante sempre visibile */
+      .pv-ux-sheet .pv-ux-actions{position:sticky;bottom:0;background:inherit;padding:10px 0 calc(6px + env(safe-area-inset-bottom,0px))}
+      /* Audit 13: grandezza testo senza sbordi */
+      [data-text-size],.pv-text-size button{white-space:normal!important;overflow-wrap:anywhere;min-height:48px}
+      /* Audit 14: copertina contrasto + barra superiore senza sovrapposizioni */
+      #root .trip-cover h1,#root .trip-cover h2{text-shadow:0 2px 14px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.8)!important;color:#fff!important}
+      #pv-account-chip .pv-account-chip-main{flex-wrap:nowrap!important;overflow:hidden}
+      #pv-account-chip .pv-account-chip-who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+      /* Audit 15: placeholder Pronty intero */
+      #pv-magic-root input::placeholder,#pv-magic-root textarea::placeholder{white-space:normal}
+      #pv-magic-root input,#pv-magic-root textarea{min-height:52px}
+      /* Audit 16: messaggio preventivo senza viaggio non rosso nella demo */
+      .pv-tp-status{color:inherit}
       /* Valigia: duplicati nascosti in lettura, categorie vuote nascoste */
       .check-row[data-pv-dupe="1"]{display:none!important}
       .pv-pack-cat-label[hidden]{display:none!important}
     `;
     style.dataset.pvReady = STYLE_VER;
+  }
+
+
+  /* Import lib robusto da root E da assets/ (bug audit 2): la copia servita
+     sta in assets/, quindi il percorso relativo cercava una cartella lib
+     dentro assets, inesistente. Prova suite, pagina e radice app. */
+  async function pvImportLib(name) {
+    const candidates = [
+      `../lib/${name}?v=20261216g`,
+      `./lib/${name}?v=20261216g`,
+      new URL(`lib/${name}?v=20261216g`, document.baseURI).href,
+      `/lib/${name}?v=20261216g`,
+    ];
+    for (const url of [...new Set(candidates)]) {
+      try { return await import(url); } catch { /* prova il prossimo */ }
+    }
+    throw new Error("Questa parte non si è aperta. Controlla la connessione e tocca Riprova.");
+  }
+  async function pvImportEventPdf() {
+    const candidates = ["./event-pdf.mjs", "./assets/event-pdf.mjs",
+      new URL("assets/event-pdf.mjs", document.baseURI).href, "/assets/event-pdf.mjs"];
+    for (const url of [...new Set(candidates)]) {
+      try { return await import(url); } catch { /* prova il prossimo */ }
+    }
+    throw new Error("Lettura PDF non disponibile ora. Riprova tra poco.");
   }
 
   function tripAuth() {
@@ -2097,7 +2148,13 @@
 
     const records = readJson("viavia-local-trips-v1", {}) || {};
     const today = new Date().toLocaleDateString("sv-SE");
-    const entries = readRecentLinks().map(recent => {
+    const recentLinks = readRecentLinks();
+    for (const [id, record] of Object.entries(records)) {
+      if (record?.trip && record?.key && !recentLinks.some((r) => r.id === id)) {
+        recentLinks.push({ id, key: record.key, title: record.trip.title || "Viaggio" });
+      }
+    }
+    const entries = recentLinks.map(recent => {
       const record = records[recent.id];
       const trip = record?.key === recent.key ? record.trip : null;
       const meta = readJson(`viavia-trip-card-meta:${recent.id}`, null);
@@ -2978,7 +3035,7 @@
        </div>`
         : "";
     const accountActions = guest
-      ? `<button type="button" data-ux="upgrade-account"><strong>Accedi o crea account</strong><span>Tieni aperto questo viaggio e passa al tuo login</span></button>
+      ? `<button type="button" data-ux="upgrade-account"><strong>Accedi o crea account</strong><span>Tieni aperto questo viaggio e passa al tuo account</span></button>
            <button type="button" data-ux="logout"><strong>Esci da ospite</strong><span>Chiudi la sessione ospite (il viaggio resta in memoria)</span></button>`
       : `<button type="button" data-ux="logout"><strong>Esci</strong><span>Torna alla schermata di accesso</span></button>`;
     const passwordSection = hasOwnAccount ? renderPasswordChangeBlock() : "";
@@ -3025,6 +3082,10 @@
   function isGuestAccount() {
     try {
       const s = JSON.parse(localStorage.getItem("viavia-account-v1") || "null");
+      // Prova senza account NON e' ospite link condiviso (bug audit 4).
+      if (s?.trial) return false;
+      const trial = JSON.parse(localStorage.getItem("pv-trial-v1") || "null");
+      if (trial?.active) return false;
       return Boolean(s?.guest);
     } catch {
       return false;
@@ -3277,7 +3338,7 @@
         "Gestione compagni",
         `<p style="margin:0 0 10px;color:#3d5a62;font-size:.9rem">
           Qui gestisci chi è <strong>nel viaggio</strong> e i relativi <strong>permessi</strong> (incluso Ospite dal link).<br>
-          Il tuo login personale si gestisce in alto con <strong>Esci</strong> / <strong>Elimina account</strong>.
+          Il tuo account personale si gestisce in alto con <strong>Esci</strong> / <strong>Elimina account</strong>.
          </p>
          <ul class="pv-ux-list">${
            members
@@ -3632,7 +3693,7 @@
     try {
       const { auth, data } = await loadTrip();
       if (id === "congresso-ghana") {
-        const lib = await import("./lib/offline-ghana.mjs?v=20261216f");
+        const lib = await pvImportLib("offline-ghana.mjs");
         const trip = lib.applyGhanaTemplate(data.trip || {}, () => crypto.randomUUID());
         await saveTrip(auth, trip, data.revision);
         logActivity(auth.id, "Modello applicato: Congresso Ghana");
@@ -3816,22 +3877,23 @@
   const OFFLINE_SUITE_FILES = [
     "index.html",
     "assets/index-JJ3bX5VS.css",
-    "travel-diary.css?v=20261216f",
+    "travel-diary.css?v=20261216g",
     "assets/index-loadfix-20261120w.js",
-    "assets/magic-extras-20261120s.js?v=20261216f",
-    "assets/expense-suite-20261111m.js?v=20261216f",
-    "assets/expense-splitwise-20261111o.js?v=20261216f",
-    "assets/app-suite-20261118h.js?v=20261216f",
-    "assets/preventivo-islanda-20261117e.js?v=20261216f",
-    "assets/ux-suite-20261216b.js?v=20261216f",
-    "assets/assicurazione-20261120w.js?v=20261216f",
-    "assets/pv-platform-20261118c.js?v=20261216f",
-    "assets/destination-theme-20261119u.js?v=20261216f",
+    "assets/magic-extras-20261120s.js?v=20261216g",
+    "assets/expense-suite-20261111m.js?v=20261216g",
+    "assets/expense-splitwise-20261111o.js?v=20261216g",
+    "assets/app-suite-20261118h.js?v=20261216g",
+    "assets/preventivo-islanda-20261117e.js?v=20261216g",
+    "assets/ux-suite-20261216b.js?v=20261216g",
+    "assets/assicurazione-20261120w.js?v=20261216g",
+    "assets/pv-platform-20261118c.js?v=20261216g",
+    "assets/destination-theme-20261119u.js?v=20261216g",
     "places-suggest.js?v=20261120v",
     "trip-notifications.js?v=20261111i",
-    "lib/next-action.mjs?v=20261216f",
-    "lib/sync-state.mjs?v=20261216f",
-    "lib/offline-ghana.mjs?v=20261216f",
+    "lib/next-action.mjs?v=20261216g",
+    "lib/sync-state.mjs?v=20261216g",
+    "lib/offline-ghana.mjs?v=20261216g",
+    "lib/bugfix-helpers.mjs",
     "vendor/leaflet/leaflet.css",
     "vendor/leaflet/leaflet.js",
   ];
@@ -3906,7 +3968,7 @@
               const host = body.querySelector("#pv-offline-body");
               host.innerHTML = renderState(saved, true);
               try {
-                const lib = await import("./lib/offline-ghana.mjs?v=20261216f");
+                const lib = await pvImportLib("offline-ghana.mjs");
                 const fresh = await loadTrip();
                 const current = fresh.data.trip || {};
                 const checks = [];
@@ -3977,7 +4039,7 @@
     try {
       const { data } = await loadTrip();
       const trip = data.trip || {};
-      const lib = await import("./lib/offline-ghana.mjs?v=20261216f");
+      const lib = await pvImportLib("offline-ghana.mjs");
       const bytes = lib.buildSimplePdf(lib.summaryLines(trip));
       const name = lib.summaryFileName(trip);
       const file = new File([bytes], name, { type: "application/pdf" });
@@ -4003,7 +4065,7 @@
     try {
       const { auth, data } = await loadTrip();
       const trip = data.trip || {};
-      const lib = await import("./lib/offline-ghana.mjs?v=20261216f");
+      const lib = await pvImportLib("offline-ghana.mjs");
       const current = trip.meta?.savings || { savedEur: 0, goalEur: trip.meta?.template === "congresso-ghana" ? 2250 : 0, deadline: trip.start || "" };
       const today = new Date().toLocaleDateString("sv-SE");
       const render = (savings) => {
@@ -4104,7 +4166,7 @@
         <div><span class="pv-onboard-emo" aria-hidden="true">🧳</span><div><strong>Viaggi</strong>Dentro il viaggio (itinerario, spese…). Senza viaggio aperto: elenco dei tuoi viaggi.</div></div>
         <div><span class="pv-onboard-emo" aria-hidden="true">✨</span><div><strong>Gruppo</strong>Collabora: voti, preparazione, numeri e copia di sicurezza di gruppo.</div></div>
         <div><span class="pv-onboard-emo" aria-hidden="true">🪄</span><div><strong>Pronty</strong>Bacchetta magica — suggerimenti e Lingua sul posto.</div></div>
-        <div><span class="pv-onboard-emo" aria-hidden="true">👤</span><div><strong>Profilo</strong>Strumenti, inviti, account e impostazioni.</div></div>
+        <div><span class="pv-onboard-emo" aria-hidden="true">•••</span><div><strong>Altro</strong>Preventivo, impostazioni e profilo.</div></div>
       </div>
       <div class="pv-ux-actions">
         <button type="button" class="pv-ux-primary" id="pv-ux-onboard-done">🚀 Inizia</button>
@@ -4846,7 +4908,7 @@
     const name = String(file?.name || "file");
     const lower = name.toLowerCase();
     if (lower.endsWith(".pdf") || file.type === "application/pdf") {
-      const { readEventPdf } = await import("/assets/event-pdf.mjs");
+      const { readEventPdf } = await pvImportEventPdf();
       const text = await readEventPdf(file);
       return summarizeBookingDocument(text, kind) || parseEventImportText(text, { sourceName: name });
     }
@@ -6951,6 +7013,22 @@
         label.hidden = !visible;
       });
     }
+    // Errori tecnici grezzi -> italiano semplice (bug audit 9).
+    document.querySelectorAll("p, span, div, li").forEach((el) => {
+      if (el.children.length) return;
+      const t = (el.textContent || "").trim();
+      if (/failed to fetch|networkerror|load failed/i.test(t) && t.length < 160) {
+        el.textContent = "Connessione non riuscita. Controlla internet e tocca Riprova.";
+      }
+    });
+    document.querySelectorAll('[aria-label="Close"]').forEach((el) => el.setAttribute("aria-label", "Chiudi"));
+    document.querySelectorAll(".pv-recent-trash, .pv-delete-trip").forEach((el) => {
+      if (!el.getAttribute("aria-label")) el.setAttribute("aria-label", "Rimuovi viaggio");
+      if (!el.textContent.trim()) el.title = "Rimuovi viaggio";
+    });
+    document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
+      if (/Scrivi o allega un file/.test(el.placeholder)) el.placeholder = "Scrivi a Pronty…";
+    });
     // Preventivo bloccato su «Caricamento…»: dopo 8s errore semplice + Riprova.
     document.querySelectorAll("p, div").forEach((el) => {
       if (el.children.length || (el.textContent || "").trim() !== "Caricamento preventivo…") return;

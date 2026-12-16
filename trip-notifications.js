@@ -42,7 +42,7 @@
   openNotificationTrip();
 
   async function request(auth, body) {
-    if (location.origin !== host) throw new Error("Apri il viaggio su Pronti? VIA! su Vercel.");
+    if (location.origin !== host) throw new Error("Notifiche non disponibili qui. Puoi continuare senza.");
     const res = await fetch(endpoint, {
       method: "POST", keepalive: true,
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${auth.key}` },
@@ -54,7 +54,7 @@
   }
 
   function availability() {
-    if (location.origin !== host) return "Apri il viaggio su Pronti? VIA! su Vercel per attivare le notifiche.";
+    if (location.origin !== host) return "Le notifiche si attivano dall'app installata sul telefono. Puoi continuare senza.";
     if (!("Notification" in window) || !("PushManager" in window) || !navigator.serviceWorker) {
       if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
         return "Su iPhone e iPad, aggiungi l’app alla schermata Home e riaprila da lì per attivare le notifiche.";
@@ -94,6 +94,11 @@
   async function chooseName(auth, suggested = "", fixed = false) {
     const previous = read()[auth.id];
     if (previous?.key === auth.key && previous.name) return previous.name;
+    // Nome gia' noto (account/prova): niente modale a cascata (bug audit 7).
+    if (suggested && String(suggested).trim()) {
+      save(auth, { name: String(suggested).trim() });
+      return String(suggested).trim();
+    }
     if (!active(auth)) return "";
     const modal = dialog("Entra nel viaggio", `
       <p>Scrivi il nome che vedranno gli altri viaggiatori.</p>
