@@ -45,10 +45,14 @@ ok(
     cacheVersionata()
 );
 ok(
-  "SW precaches pdfjs + leaflet images",
-  /event-pdf\.mjs/.test(sw) &&
-    /pdf\.min\.mjs/.test(sw) &&
-    /marker-icon\.png/.test(sw)
+  "SW: pdf/mappa fuori precache, cache al primo uso",
+  // Precache leggera: PDF e mappa non pesano sull'installazione, ma il
+  // fetch handler mette in cache gli statici al primo uso vero, cosi'
+  // offline restano disponibili dopo la prima apertura.
+  !/pdf\.worker\.min\.mjs/.test(sw.split("const NETWORK_MS")[0]) &&
+    !/leaflet/.test(sw.split("const NETWORK_MS")[0]) &&
+    /isStaticAsset/.test(sw) &&
+    /cache\.put/.test(sw)
 );
 ok(
   "map offline message",

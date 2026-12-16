@@ -13,6 +13,8 @@ function ok(name, cond, detail = "") {
 const prev = readFileSync("preventivo-islanda.js", "utf8");
 const magic = readFileSync("magic-extras.js", "utf8");
 const index = readFileSync("index.html", "utf8");
+// Suite pigre: agganciate in account.js dopo l'accesso, non piu' in index.html.
+const wiring = index + readFileSync("account.js", "utf8");
 const sw = readFileSync("sw.js", "utf8");
 
 ok("parse table helper", /function parsePreventivoTableText/.test(prev));
@@ -44,12 +46,12 @@ ok("open after hydrate/render", /async function openPreventivoImportWizard/.test
 ok("per-file errors isolated", /fileErrors\.push/.test(prev) && /File saltati/.test(prev));
 ok(
   "stamps",
-  /preventivo-islanda-20261117e\.js/.test(index) &&
-    /magic-extras-20261120s\.js/.test(index) &&
+  /preventivo-islanda-20261117e\.js/.test(wiring) &&
+    /magic-extras-20261120s\.js/.test(wiring) &&
     existsSync("assets/preventivo-islanda-20261117e.js") &&
     existsSync("assets/magic-extras-20261120s.js")
 );
-ok("sw cache", /20261118h/.test(sw) && /preventivo-islanda-20261117e\.js/.test(sw));
+ok("sw cache leggera", /const CACHE =/.test(sw) && !/preventivo-islanda/.test(sw.split("const NETWORK_MS")[0]) && /isStaticAsset/.test(sw));
 // Runtime parse of the user's sheet shape
 const start = prev.indexOf("function guessPreventivoKey");
 const end = prev.indexOf("function loadScriptOnce");

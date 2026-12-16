@@ -42,7 +42,8 @@ Apri `http://127.0.0.1:3000`. Le API `/api/*` su host statico passano da `api-sh
 - Suite sidecar: `api-shim`, `magic-extras`, `expense-suite`, `app-suite`, `preventivo-islanda`, `ux-suite`, `pv-platform`
 - `lib/*` — logica pura testabile
 - `netlify/functions/*` — account, trips, share, places, search
-- Stamp asset live: `20261104a`
+- Avvio leggero: la schermata di accesso carica solo il guscio essenziale; le suite partono dopo l'accesso (elenco pigro in `account.js`)
+- `assets/` contiene solo copia live + precedente per modulo (guardia: `scripts/unit/test-velocita-pulizia-20261216c.mjs`; pulizia: `scripts/pulisci-assets-storici.mjs`)
 
 ## Principi
 

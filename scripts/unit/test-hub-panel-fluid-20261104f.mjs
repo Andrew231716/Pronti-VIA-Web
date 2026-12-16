@@ -20,10 +20,12 @@ function test(name, fn) {
 
 const plat = readFileSync("pv-platform.js", "utf8");
 const index = readFileSync("index.html", "utf8");
+// Suite pigre: agganciate in account.js dopo l'accesso, non piu' in index.html.
+const wiring = index + readFileSync("account.js", "utf8");
 const ux = readFileSync("ux-suite.js", "utf8");
 
 test("stamp pv-platform wired", () => {
-  assert.match(index, /pv-platform-20261118c\.js/);});
+  assert.match(wiring, /pv-platform-20261118c\.js/);});
 
 test("enter animation is opt-in (pv-plat-entering)", () => {
   assert.match(plat, /pv-plat-entering/);
