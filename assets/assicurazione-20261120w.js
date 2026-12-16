@@ -763,6 +763,6 @@
     }, 80);
   });
   mo.observe(document.documentElement, { childList: true, subtree: true });
-  setInterval(tick, 1200);
+  /* niente polling: il MutationObserver sopra basta (fase 1 fluidita) */
   tick();
 })();

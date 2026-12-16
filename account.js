@@ -1653,21 +1653,28 @@ const APP_MODULE = "/assets/index-loadfix-20261120w.js";
    non vengono rieseguiti). */
 const LAZY_STYLES = [
   "/assets/index-JJ3bX5VS.css",
-  "/travel-diary.css?v=20261216g",
+  "/travel-diary.css?v=20261216h",
 ];
-const LAZY_SCRIPTS = [
-  "/assets/magic-extras-20261120s.js?v=20261216g",
-  "/assets/expense-suite-20261111m.js?v=20261216g",
-  "/assets/expense-splitwise-20261111o.js?v=20261216g",
-  "/assets/app-suite-20261118h.js?v=20261216g",
-  "/assets/preventivo-islanda-20261117e.js?v=20261216g",
-  "/assets/ux-suite-20261216b.js?v=20261216g",
-  "/assets/assicurazione-20261120w.js?v=20261216g",
-  "/assets/pv-platform-20261118c.js?v=20261216g",
-  "/assets/destination-theme-20261119u.js?v=20261216g",
+/* Fase 1 fluidita': nucleo leggero prima della SPA (navigazione, strumenti,
+   gruppo, tema). Le suite pesanti (Pronty, spese, preventivo, assicurazione,
+   app-suite) partono in idle dopo il primo disegno o al primo tocco che le
+   richiede: l'avvio non aspetta piu' ~820 KB di codice non ancora usato. */
+const CORE_SCRIPTS = [
+  "/assets/ux-suite-20261216b.js?v=20261216h",
+  "/assets/pv-platform-20261118c.js?v=20261216h",
+  "/assets/destination-theme-20261119u.js?v=20261216h",
+];
+const EXTRA_SCRIPTS = [
+  "/assets/magic-extras-20261120s.js?v=20261216h",
+  "/assets/expense-suite-20261111m.js?v=20261216h",
+  "/assets/expense-splitwise-20261111o.js?v=20261216h",
+  "/assets/app-suite-20261118h.js?v=20261216h",
+  "/assets/preventivo-islanda-20261117e.js?v=20261216h",
+  "/assets/assicurazione-20261120w.js?v=20261216h",
   "/places-suggest.js?v=20261120v",
   "/trip-notifications.js?v=20261111i",
 ];
+const LAZY_SCRIPTS = [...CORE_SCRIPTS, ...EXTRA_SCRIPTS];
 const lazyLoaded = new Set();
 let lazyPromise = null;
 
@@ -1703,8 +1710,8 @@ function ensureAppSuites() {
       // se non caricano, la home resta quella di prima, niente blocco.
       try {
         const [nextAction, saveState] = await Promise.all([
-          import("./lib/next-action.mjs?v=20261216g"),
-          import("./lib/sync-state.mjs?v=20261216g"),
+          import("./lib/next-action.mjs?v=20261216h"),
+          import("./lib/sync-state.mjs?v=20261216h"),
         ]);
         window.__pvPickNextAction = nextAction.pickNextAction;
         window.__pvNextActionForTrip = nextAction.nextActionForTrip;
@@ -1712,7 +1719,7 @@ function ensureAppSuites() {
         window.__pvSaveStates = saveState.SAVE_STATES;
       } catch { /* home senza scheda guidata, app utilizzabile */ }
       await Promise.all(LAZY_STYLES.map(loadLazyStyle));
-      for (const src of LAZY_SCRIPTS) {
+      for (const src of CORE_SCRIPTS) {
         await loadLazyScript(src);
       }
       // Le suite appena caricate possono aver definito tema/dimensione:
@@ -1728,10 +1735,47 @@ function ensureAppSuites() {
 }
 window.__pvEnsureSuites = ensureAppSuites;
 
+let extraPromise = null;
+function ensureExtraSuites() {
+  if (!extraPromise) {
+    extraPromise = (async () => {
+      await ensureAppSuites();
+      for (const src of EXTRA_SCRIPTS) {
+        await loadLazyScript(src);
+      }
+      try { applyThemeMode(readThemeMode()); } catch { /* ignore */ }
+      try { applyTextSize(readTextSize()); } catch { /* ignore */ }
+    })().catch((err) => { extraPromise = null; throw err; });
+  }
+  return extraPromise;
+}
+window.__pvEnsureExtraSuites = ensureExtraSuites;
+
+/* Suite pesanti in idle dopo il primo disegno: niente blocco dell'avvio,
+   funzioni comunque pronte prima dell'uso normale. */
+function scheduleExtraSuites() {
+  const run = () => { void ensureExtraSuites().catch(() => {}); };
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(run, { timeout: 2500 });
+  } else {
+    setTimeout(run, 1200);
+  }
+}
+window.__pvScheduleExtraSuites = scheduleExtraSuites;
+
+/* Primo tocco che richiede una suite pesante: caricala subito, in parallelo
+   al tocco, senza far aspettare schermate che non la usano. */
+document.addEventListener("click", (event) => {
+  const label = event.target.closest?.("button, a, [role='tab']")?.textContent || "";
+  if (/pronty|preventivo|spese|assicurazione|valigia|altri strumenti|modello viaggio|offline|riepilogo|risparmio|esplora|luoghi/i.test(label)) {
+    void ensureExtraSuites().catch(() => {});
+  }
+}, true);
+
 /* Se Andrea tocca una voce prima che le suite siano pronte, aspetta il
    caricamento e poi esegue davvero l'azione, invece di non fare nulla. */
 function whenSuitesReady(action) {
-  void ensureAppSuites().then(action).catch(() => {
+  void ensureExtraSuites().then(action).catch(() => {
     showAppBootFallback(
       "Non sono riuscito a caricare questa parte. Controlla la connessione e tocca Riprova."
     );
@@ -1860,6 +1904,7 @@ async function loadApp({ force = false } = {}) {
         throw new Error("L’app non è comparsa dopo il login.");
       }
       document.querySelector("[data-pv-boot-fallback]")?.remove();
+      scheduleExtraSuites();
     } catch (err) {
       appLoaded = false;
       console.error("[pv] loadApp failed", err);
@@ -2022,7 +2067,7 @@ function startTripSync() {
       lastPayload = "";
     }
   };
-  syncTimer = setInterval(push, 4000);
+  syncTimer = setInterval(() => { if (!document.hidden) push(); }, 8000);
   window.addEventListener("hashchange", () => setTimeout(push, 800));
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") push();
@@ -2227,7 +2272,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261216g";
+const SHELL_VER = "20261216h";
 
 async function ensureFreshShell() {
   try {
@@ -2268,7 +2313,7 @@ function watchActiveTripTab() {
   const queue = () => {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(reveal);
+    requestAnimationFrame(() => { reveal(); pvEssentialScreens(); });
   };
   new MutationObserver(queue).observe(document.documentElement, {
     subtree: true,
@@ -2280,6 +2325,56 @@ function watchActiveTripTab() {
   });
   queue();
 }
+
+
+/* Schermate essenziali: liste lunghe a blocchi, immagini pigre, doppie
+   entrate nascoste. Gira con lo stesso observer delle schede, niente
+   polling nuovo e niente scansioni a ogni mutazione (debounce rAF). */
+const PV_LIST_PAGE = 30;
+function pvCapLongLists(root = document) {
+  root.querySelectorAll("#root ul, #root ol").forEach((list) => {
+    const items = [...list.children].filter((el) => el.tagName === "LI");
+    if (items.length <= PV_LIST_PAGE || list.dataset.pvCapped === "1") return;
+    list.dataset.pvCapped = "1";
+    const key = `pv-mostra-tutti-${items.length}-${(items[0]?.textContent || "").trim().slice(0, 24)}`;
+    let expanded = false;
+    try { expanded = sessionStorage.getItem(key) === "1"; } catch { /* ignore */ }
+    const apply = () => items.forEach((li, i) => {
+      if (i >= PV_LIST_PAGE && !expanded) li.dataset.pvCappedHidden = "1";
+      else delete li.dataset.pvCappedHidden;
+    });
+    apply();
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pv-show-all";
+    const label = () => { btn.textContent = expanded ? "Mostra meno" : `Mostra tutti (${items.length})`; };
+    label();
+    btn.addEventListener("click", () => {
+      expanded = !expanded;
+      try { sessionStorage.setItem(key, expanded ? "1" : "0"); } catch { /* ignore */ }
+      apply(); label();
+    });
+    list.after(btn);
+  });
+}
+function pvEssentialScreens(root = document) {
+  root.querySelectorAll("#root img:not([loading])").forEach((img) => {
+    img.loading = "lazy"; img.decoding = "async";
+  });
+  // Doppie entrate: stesso pulsante visibile due volte nella stessa scheda.
+  const seen = new Map();
+  root.querySelectorAll("#root button").forEach((btn) => {
+    const text = (btn.textContent || "").trim().replace(/\s+/g, " ").toLowerCase();
+    // Solo entrate doppie note: mai pulsanti ripetuti legittimi (Salva, Rimuovi...).
+    if (!/^(condividi viaggio|aggiungi da file|altri strumenti|ordina per orario)$/.test(text)) return;
+    const scope = btn.closest("section, article, [role='tabpanel']") || document.body;
+    const id = `${scope.dataset?.pvScope || scope.className || "pagina"}|${text}`;
+    if (seen.has(id) && seen.get(id) !== btn) btn.dataset.pvDuplicateEntrance = "1";
+    else seen.set(id, btn);
+  });
+  pvCapLongLists(root);
+}
+window.__pvEssentialScreens = pvEssentialScreens;
 
 boot().finally(() => {
   watchActiveTripTab();

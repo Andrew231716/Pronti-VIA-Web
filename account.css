@@ -1340,3 +1340,27 @@ html[data-pv-theme="dark"] #pv-trial-banner {
 }
 html[data-pv-theme="dark"] #pv-trial-banner button { background: #24383d; color: #f3e2a7; border-color: #8a7422; }
 html[data-pv-theme="dark"] #pv-trial-banner #pv-trial-create { background: #007d82; color: #fff; }
+
+/* Fase 1 fluidita' e schermate essenziali (2026-12-16) */
+#root img { max-width: 100%; }
+#root img:not([width]) { aspect-ratio: 4 / 3; object-fit: cover; }
+.pv-show-all, .pv-mostra-altro {
+  appearance: none; min-height: 48px; width: 100%; margin: 10px 0;
+  border-radius: 14px; border: 1px solid rgba(0,125,130,.35);
+  background: transparent; color: inherit; font: 700 14px/1.2 inherit; cursor: pointer;
+}
+[data-pv-duplicate-entrance="1"] { display: none !important; }
+[data-pv-capped-hidden="1"] { display: none !important; }
+[role="dialog"], .pv-ux-modal, #pv-more-panel { overscroll-behavior: contain; }
+@media (max-width: 640px) {
+  /* Niente blur pesanti su grandi superfici mentre si scorre su iPhone. */
+  #root .topbar, #pv-bottom-nav, .pv-nav-bar {
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+}

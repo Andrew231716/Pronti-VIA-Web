@@ -56,7 +56,7 @@ ok(magic.includes("Il preventivo ci mette troppo") && magic.includes('id="pv-tp-
 ok(magic.includes("La tua quota del preventivo") && magic.includes("Diverso dal risparmio") || magic.includes("una cosa diversa"), "numeri chiariti");
 ok(ux.includes("__personalBookings: readPrivateBookings"), "home legge personali");
 ok(ux.includes("data-pv-dupe") || ux.includes("pvDupe"), "dedupe valigia DOM");
-ok(read("index.html").includes("20261216g"), "stamp g");
+ok(read("index.html").includes("20261216h"), "stamp g");
 ok(read("assets/ux-suite-20261216b.js") === ux, "copia live ux identica");
 ok(read("assets/magic-extras-20261120s.js") === magic, "copia live magic identica");
 ok(read("assets/destination-theme-20261119u.js") === dest, "copia live dest identica");
@@ -83,4 +83,4 @@ ok(!magic.includes("AI del viaggio") && !ux.includes("Road trip") && !ux.include
 ok(ux.includes("Scrivi a Pronty"), "placeholder Pronty corto");
 ok(ux.includes("Rimuovi viaggio"), "cestino con etichetta");
 
-console.log(`PASS test-bug-video-iphone-20261216g (${n} controlli)`);
+console.log(`PASS test-bug-video-iphone-20261216h (${n} controlli)`);
