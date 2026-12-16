@@ -98,8 +98,8 @@ ok("home: risparmio presente proposto", nextActionForTrip(savingTrip, "2026-12-1
 // Collegamenti UI e termini semplici.
 const ux = readFileSync("ux-suite.js", "utf8");
 const sw = readFileSync("sw.js", "utf8");
-ok("menu Prepara per offline", /data-ux="offline-prep"/.test(ux) && /Prepara per offline/.test(ux));
-ok("menu riepilogo e risparmio", /data-ux="summary-pdf"/.test(ux) && /data-ux="savings"/.test(ux));
+ok("menu Prepara per offline", /ux:offline-prep/.test(ux) /* fase 2: Altri strumenti */ && /Prepara per offline/.test(ux));
+ok("menu riepilogo e risparmio", /ux:summary-pdf/.test(ux) && /ux:savings/.test(ux));
 ok("modello Ghana in lista", /Congresso Ghana/.test(ux) && /applyGhanaTemplate/.test(ux));
 ok("condivisione sistema PDF", /navigator\.canShare/.test(ux) && /navigator\.share/.test(ux));
 ok("SW serve tessere preparate", /tile\.openstreetmap\.org/.test(sw) && /pv-offline-tiles-v1/.test(sw));

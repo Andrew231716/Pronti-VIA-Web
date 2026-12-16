@@ -445,7 +445,7 @@ body.pv-account-ready{
 }
 #pv-primary-nav .pv-nav-item.is-active,
 #pv-primary-nav #pv-hub-nav[aria-expanded="true"],
-#pv-primary-nav #pv-nav-ai[aria-expanded="true"]{
+{
   color: var(--pv-plat-accent-deep) !important;
   background: var(--pv-plat-group-on-bg) !important;
   box-shadow: 0 4px 14px rgba(16,42,48,.1);
@@ -599,9 +599,9 @@ html[data-pv-theme="dark"] #pv-account-chip{
 /* Active icon = Gruppo tab fill */
 #pv-primary-nav .pv-nav-item.is-active .pv-nav-ico,
 #pv-primary-nav #pv-hub-nav[aria-expanded="true"] .pv-nav-ico,
-#pv-primary-nav #pv-nav-ai[aria-expanded="true"] .pv-nav-ico,
+ .pv-nav-ico,
 #pv-primary-nav .pv-nav-hub.is-active .pv-nav-ico,
-#pv-primary-nav .pv-nav-ai.is-active .pv-nav-ico{
+{
   background: var(--pv-plat-accent) !important;
   color: #fff !important;
   box-shadow: 0 6px 14px color-mix(in srgb, var(--pv-plat-accent) 32%, transparent);
@@ -1101,7 +1101,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
         <div>
           <div class="pv-plat-kicker"><span class="pv-plat-emo" aria-hidden="true">🤝</span> Gruppo</div>
           <strong>Solo ciò che manca altrove</strong>
-          <p class="pv-plat-lead">Votazioni, inviti, numeri e ricordi. Itinerario, valigia e impostazioni restano nelle sezioni del viaggio.</p>
+          <p class="pv-plat-lead">Compagni, inviti, votazioni, saldi, numeri e ricordi. Le spese si registrano in Viaggio → Spese.</p>
         </div>
         <button type="button" class="pv-plat-btn" data-plat="close" aria-label="Chiudi Gruppo">Chiudi</button>
       </div>
@@ -1308,16 +1308,12 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
         <ul class="pv-plat-list">${(todos.length ? todos : ["Niente di urgente — puoi esplorare le sezioni qui sotto."])
           .map((t) => `<li>${escapeHtml(t)}</li>`)
           .join("")}</ul>
+        <p class="pv-plat-muted">Compagni: ${members.length || 1} · Le spese si registrano in Viaggio → Spese, qui vedi saldi e rimborsi.</p>
         <div class="pv-plat-actions">
-          <button type="button" class="pv-plat-btn" data-plat="goto-section" data-section="itinerary" data-phase="trip">Itinerario</button>
-          <button type="button" class="pv-plat-btn" data-plat="goto-section" data-section="packing" data-phase="prep">Valigia</button>
-          <button type="button" class="pv-plat-btn" data-plat="goto-section" data-section="preventivo" data-phase="prep">Preventivo</button>
-          <button type="button" class="pv-plat-btn" data-plat="goto-section" data-section="expenses" data-phase="trip">Spese</button>
           <button type="button" class="pv-plat-btn" data-plat="tab" data-to="polls">Votazioni</button>
           <button type="button" class="pv-plat-btn" data-plat="tab" data-to="access">Inviti</button>
-          <button type="button" class="pv-plat-btn" data-plat="open-app-settings">Impostazioni app</button>
-          <button type="button" class="pv-plat-btn" data-plat="tab" data-to="settings">Copia di sicurezza</button>
-          <button type="button" class="pv-plat-btn" data-plat="optimize" title="Riordina le tappe per ridurre i tragitti">Riordina tappe</button>
+          <button type="button" class="pv-plat-btn" data-plat="goto-section" data-section="expenses" data-phase="trip">Saldi e rimborsi</button>
+          <button type="button" class="pv-plat-btn" data-plat="pronty">✨ Chiedi a Pronty</button>
         </div>
       </div>`;
     const side =
@@ -2196,6 +2192,10 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
         jumpToTripSection(b.dataset.section, { phase: b.dataset.phase });
       })
     );
+    body.querySelector("[data-plat=pronty]")?.addEventListener("click", () => {
+      if (typeof window.__pvOpenProntyContextual === "function") window.__pvOpenProntyContextual("chiedi", "Proponi qualcosa da votare con il gruppo.");
+      else window.__pvOpenTravelAssistant?.();
+    });
     body.querySelector("[data-plat=open-app-settings]")?.addEventListener("click", () => {
       togglePanel(false);
       if (typeof window.__pvOpenSettingsMenu === "function") window.__pvOpenSettingsMenu();

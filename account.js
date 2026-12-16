@@ -881,7 +881,7 @@ function ensureUi() {
     document.body.classList.remove("pv-trial-ready");
   });
 
-  // Primary nav — Inizio · Viaggi · Gruppo · Pronty · Altro (Preventivo/Impostazioni/Profilo in Altro)
+  // Primary nav — 4 aree: Inizio · Viaggio · Gruppo · Altro (Pronty contestuale nelle schermate)
   const nav = document.createElement("nav");
   nav.id = "pv-primary-nav";
   nav.hidden = true;
@@ -894,23 +894,17 @@ function ensureUi() {
         </span>
         <span class="pv-nav-label">Inizio</span>
       </button>
-      <button type="button" class="pv-nav-item" data-nav="trips" id="pv-nav-trips" title="Viaggi — itinerario del viaggio aperto, oppure elenco">
+      <button type="button" class="pv-nav-item" data-nav="trip" id="pv-nav-trip" title="Viaggio — il viaggio aperto, oppure elenco viaggi">
         <span class="pv-nav-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h9l2 4H7l2-4z"/><path d="M7 8v11a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg>
         </span>
-        <span class="pv-nav-label">Viaggi</span>
+        <span class="pv-nav-label">Viaggio</span>
       </button>
       <button type="button" class="pv-nav-item pv-nav-hub" data-nav="hub" id="pv-hub-nav" aria-haspopup="dialog" aria-expanded="false" title="Gruppo — collabora con i compagni di viaggio">
         <span class="pv-nav-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.5 19"/><path d="M14 14.2c1.5-.7 3.2-.5 4.8.8.6.5 1 1.2 1.2 2"/></svg>
         </span>
         <span class="pv-nav-label">Gruppo</span>
-      </button>
-      <button type="button" class="pv-nav-item pv-nav-ai" data-nav="ai" id="pv-nav-ai" aria-haspopup="dialog" aria-expanded="false" title="Pronty — assistente del viaggio">
-        <span class="pv-nav-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.2 4.2L17.5 8.5 13.2 9.8 12 14l-1.2-4.2L6.5 8.5l4.3-1.3L12 3z"/><path d="M18.5 14.5 19 16l1.5.5L19 17l-.5 1.5L18 17l-1.5-.5L18 16l.5-1.5z"/></svg>
-        </span>
-        <span class="pv-nav-label">Pronty</span>
       </button>
       <button type="button" class="pv-nav-item" data-nav="more" id="pv-nav-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="pv-more-panel" title="Altro — Preventivo, Impostazioni e Profilo">
         <span class="pv-nav-ico" aria-hidden="true">
@@ -931,7 +925,7 @@ function ensureUi() {
         <span class="pv-nav-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.86l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.86-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.86.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.86 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.86l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.86.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.86-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.86V9c.14.65.7 1.12 1.55 1.12H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
         </span>
-        <span class="pv-more-text"><strong>Impostazioni</strong><small>Compagni, inviti e preferenze</small></span>
+        <span class="pv-more-text"><strong>Impostazioni</strong><small>Aspetto, testo, copia di sicurezza e dati</small></span>
       </button>
       <button type="button" class="pv-more-item" id="pv-account-menu" data-more="profile" aria-haspopup="dialog" aria-expanded="false">
         <span class="pv-nav-ico" aria-hidden="true">
@@ -972,7 +966,7 @@ function ensureUi() {
   });
 
   // Preventivo/Impostazioni/Profilo live in «Altro»: highlight Altro for them.
-  const NAV_ALIAS = { budget: "more", settings: "more", profile: "more" };
+  const NAV_ALIAS = { budget: "more", settings: "more", profile: "more", trips: "trip", viaggi: "trip", ai: "trip", pronty: "trip" };
   let navBeforeMore = "home";
   function setNavCurrent(which) {
     const target = NAV_ALIAS[which] || which;
@@ -1062,7 +1056,7 @@ function ensureUi() {
         }
       }
       if (shareLock) {
-        setNavCurrent("trips");
+        setNavCurrent("trip");
         if (typeof window.__pvNavHome === "function") window.__pvNavHome();
         return;
       }
@@ -1081,8 +1075,8 @@ function ensureUi() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  nav.querySelector("#pv-nav-trips").addEventListener("click", () => {
-    setNavCurrent("trips");
+  nav.querySelector("#pv-nav-trip").addEventListener("click", () => {
+    setNavCurrent("trip");
     if (typeof window.__pvNavTrips === "function") {
       window.__pvNavTrips();
       return;
@@ -1090,21 +1084,6 @@ function ensureUi() {
     document.querySelector('a[href*="I tuoi"], button, a')?.blur();
   });
 
-  nav.querySelector("#pv-nav-ai").addEventListener("click", () => {
-    setNavCurrent("ai");
-    if (typeof window.__pvNavAi === "function") {
-      window.__pvNavAi();
-      return;
-    }
-    if (document.getElementById("pv-magic-open")) {
-      document.getElementById("pv-magic-open").click();
-      return;
-    }
-    whenSuitesReady(() => {
-      if (typeof window.__pvNavAi === "function") window.__pvNavAi();
-      else document.getElementById("pv-magic-open")?.click();
-    });
-  });
 
   nav.querySelector("#pv-nav-budget").addEventListener("click", () => {
     setNavCurrent("budget");
@@ -1653,24 +1632,24 @@ const APP_MODULE = "/assets/index-loadfix-20261120w.js";
    non vengono rieseguiti). */
 const LAZY_STYLES = [
   "/assets/index-JJ3bX5VS.css",
-  "/travel-diary.css?v=20261216h",
+  "/travel-diary.css?v=20261216i",
 ];
 /* Fase 1 fluidita': nucleo leggero prima della SPA (navigazione, strumenti,
    gruppo, tema). Le suite pesanti (Pronty, spese, preventivo, assicurazione,
    app-suite) partono in idle dopo il primo disegno o al primo tocco che le
    richiede: l'avvio non aspetta piu' ~820 KB di codice non ancora usato. */
 const CORE_SCRIPTS = [
-  "/assets/ux-suite-20261216b.js?v=20261216h",
-  "/assets/pv-platform-20261118c.js?v=20261216h",
-  "/assets/destination-theme-20261119u.js?v=20261216h",
+  "/assets/ux-suite-20261216b.js?v=20261216i",
+  "/assets/pv-platform-20261118c.js?v=20261216i",
+  "/assets/destination-theme-20261119u.js?v=20261216i",
 ];
 const EXTRA_SCRIPTS = [
-  "/assets/magic-extras-20261120s.js?v=20261216h",
-  "/assets/expense-suite-20261111m.js?v=20261216h",
-  "/assets/expense-splitwise-20261111o.js?v=20261216h",
-  "/assets/app-suite-20261118h.js?v=20261216h",
-  "/assets/preventivo-islanda-20261117e.js?v=20261216h",
-  "/assets/assicurazione-20261120w.js?v=20261216h",
+  "/assets/magic-extras-20261120s.js?v=20261216i",
+  "/assets/expense-suite-20261111m.js?v=20261216i",
+  "/assets/expense-splitwise-20261111o.js?v=20261216i",
+  "/assets/app-suite-20261118h.js?v=20261216i",
+  "/assets/preventivo-islanda-20261117e.js?v=20261216i",
+  "/assets/assicurazione-20261120w.js?v=20261216i",
   "/places-suggest.js?v=20261120v",
   "/trip-notifications.js?v=20261111i",
 ];
@@ -1710,8 +1689,8 @@ function ensureAppSuites() {
       // se non caricano, la home resta quella di prima, niente blocco.
       try {
         const [nextAction, saveState] = await Promise.all([
-          import("./lib/next-action.mjs?v=20261216h"),
-          import("./lib/sync-state.mjs?v=20261216h"),
+          import("./lib/next-action.mjs?v=20261216i"),
+          import("./lib/sync-state.mjs?v=20261216i"),
         ]);
         window.__pvPickNextAction = nextAction.pickNextAction;
         window.__pvNextActionForTrip = nextAction.nextActionForTrip;
@@ -2272,7 +2251,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261216h";
+const SHELL_VER = "20261216i";
 
 async function ensureFreshShell() {
   try {

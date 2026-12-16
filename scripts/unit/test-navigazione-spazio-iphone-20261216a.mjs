@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Navigazione e spazio su iPhone: barra a 5 voci, «Altro», schede
+// Navigazione e spazio su iPhone: barra a 4 aree, «Altro», schede
 // sezioni compatte, copertina compatta, barre in alto più basse.
 import { readFileSync } from "node:fs";
 import { queryWired, liveQuery, shellVerCoerente, cacheVersionata, assetMirrors } from "./stamp-helpers.mjs";
@@ -20,12 +20,12 @@ const index = readFileSync("index.html", "utf8");
 const notFound = readFileSync("404.html", "utf8");
 const sw = readFileSync("sw.js", "utf8");
 
-// --- Barra in basso: esattamente 5 voci con etichette intere ---
+// --- Barra in basso: esattamente 4 aree con etichette intere ---
 const navInner = account.match(/pv-primary-nav-inner[\s\S]*?id="pv-more-panel"/)?.[0] || "";
 const labels = [...navInner.matchAll(/pv-nav-label">([^<]+)</g)].map((m) => m[1]);
 ok(
-  "barra con 5 voci: Inizio, Viaggi, Gruppo, Pronty, Altro",
-  JSON.stringify(labels) === JSON.stringify(["Inizio", "Viaggi", "Gruppo", "Pronty", "Altro"]),
+  "barra con 4 aree: Inizio, Viaggio, Gruppo, Altro",
+  JSON.stringify(labels) === JSON.stringify(["Inizio", "Viaggio", "Gruppo", "Altro"]),
   labels.join(" · ")
 );
 ok(
@@ -33,9 +33,9 @@ ok(
   !/Impostaz\.|>HUB<|>IA<|>Home</.test(navInner)
 );
 ok(
-  "griglia barra a 5 colonne, etichette 12px, bersagli >= 56px",
-  /grid-template-columns: repeat\(5, minmax\(0, 1fr\)\)/.test(accountCss) &&
-    /grid-template-columns: repeat\(5, minmax\(0, 1fr\)\)/.test(diary) &&
+  "griglia barra a 4 colonne, etichette 12px, bersagli >= 56px",
+  /grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/.test(accountCss) &&
+    /grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/.test(diary) &&
     !/repeat\(7, minmax\(0, 1fr\)\)/.test(accountCss + diary) &&
     /font: 650 0\.75rem\/1\.1 inherit/.test(accountCss) &&
     /#pv-primary-nav \.pv-nav-item \{[^}]*min-height: 56px/.test(accountCss)
@@ -61,7 +61,7 @@ ok(
 );
 ok(
   "stato attivo: Preventivo/Impostazioni/Profilo evidenziano Altro",
-  /NAV_ALIAS = \{ budget: "more", settings: "more", profile: "more" \}/.test(account) &&
+  /NAV_ALIAS = \{ budget: "more", settings: "more", profile: "more", trips: "trip"/.test(account) &&
     /setNavCurrent\("budget"\)/.test(account)
 );
 ok(

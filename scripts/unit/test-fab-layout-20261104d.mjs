@@ -29,7 +29,7 @@ test("Hub integrated in primary nav (#pv-hub-nav)", () => {
   assert.match(account, /id="pv-hub-nav"/);
   assert.match(account, /pv-primary-nav/);
   assert.match(account, /data-nav="home"/);
-  assert.match(account, /data-nav="ai"/);
+  assert.match(account, /data-nav="trip"/); // fase 2: Pronty contestuale, niente scheda
   assert.match(plat, /pv-hub-nav-ready/);
   assert.match(plat, /body\.pv-hub-nav-ready #pv-plat-fab/);
 });

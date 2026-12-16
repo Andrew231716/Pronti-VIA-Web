@@ -51,7 +51,7 @@ ok(
   /insurance:\s*\{\s*phase:\s*"both"/.test(ux) &&
     /SECTION_GUIDE[\s\S]*insurance:/.test(ux) &&
     /ICON_SVG[\s\S]*insurance:/.test(ux) &&
-    /\["itinerary".*"insurance"/.test(ux)
+    /\["overview"[\s\S]*?"insurance"/.test(ux) // fase 2: secondaria in Altri strumenti
 );
 
 ok(
