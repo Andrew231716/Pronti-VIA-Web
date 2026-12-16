@@ -73,6 +73,13 @@
 
   const TEMPLATES = [
     {
+      id: "congresso-ghana",
+      title: "Congresso Ghana",
+      days: 14,
+      notes: "Accra, 31/07/2027 – 13/08/2027. Lista con scadenze, cedi (GHS) e risparmio verso 2.250 €. Date modificabili.",
+      checklist: [],
+    },
+    {
       id: "congresso",
       title: "Congresso / evento",
       days: 5,
@@ -888,6 +895,18 @@
       .pv-compare-bar{height:10px;border-radius:999px;background:#e8f0f0;overflow:hidden;margin:8px 0}
       .pv-compare-bar > span{display:block;height:100%;background:linear-gradient(90deg,#007d82,#2aa3a8)}
       .pv-compare-bar.warn > span{background:linear-gradient(90deg,#b45309,#d97706)}
+      .pv-offline-list{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+      .pv-offline-list li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;line-height:1.35}
+      .pv-offline-list .pv-off-ico{flex:0 0 auto;width:26px;height:26px;display:grid;place-items:center;border-radius:999px;background:rgba(0,125,130,.12);font-weight:800}
+      .pv-offline-list li[data-state="missing"] .pv-off-ico{background:rgba(180,83,9,.16)}
+      .pv-savings-bar{height:14px;border-radius:999px;background:#e8f0f0;overflow:hidden;margin:10px 0}
+      .pv-savings-bar > span{display:block;height:100%;background:linear-gradient(90deg,#007d82,#dba62f);transition:width .3s ease}
+      .pv-savings-form{display:grid;gap:12px}
+      .pv-savings-form label{display:grid;gap:6px;font-weight:650;font-size:.92rem}
+      .pv-savings-form input{min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid #c5d4da;font-size:16px;background:#fff;color:#12343c}
+      html[data-pv-theme="dark"] .pv-savings-form input{background:#17272c;color:#edf5f5;border-color:rgba(231,242,243,.25)}
+      html[data-pv-theme="dark"] .pv-savings-bar,html[data-pv-theme="dark"] .pv-compare-bar{background:rgba(231,242,243,.14)}
+      .pv-offline-note{color:var(--pv-muted);font-size:.88rem;line-height:1.4}
       .pv-onboard-steps{display:grid;gap:10px;margin:12px 0}
       .pv-onboard-steps > div{
         display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:14px;
@@ -2000,7 +2019,9 @@
           const target = resumeTarget;
           resumeTarget = null;
           // Porta dritto alla sezione giusta del viaggio giusto.
-          if (target.section && window.ProntiPlatform?.jumpToTripSection) {
+          if (target.kind === "offline-prep") {
+            setTimeout(() => void showOfflinePrep(), 350);
+          } else if (target.section && window.ProntiPlatform?.jumpToTripSection) {
             window.ProntiPlatform.jumpToTripSection(target.section, { phase: target.phase });
           } else if (window.ProntiPlatform?.openTravelDay) {
             window.ProntiPlatform.openTravelDay(target.preparing);
@@ -2074,7 +2095,7 @@
     if (link.getAttribute("href") !== href) link.setAttribute("href", href);
     link.onclick = event => {
       if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey)
-        resumeTarget = { id: entry.id, section: action.section, phase: action.phase, preparing: action.phase === "prep" };
+        resumeTarget = { id: entry.id, section: action.section, phase: action.phase, preparing: action.phase === "prep", kind: action.kind };
     };
   }
 
@@ -2580,14 +2601,17 @@
                 </button>
                 <button type="button" data-ux="search"><strong><span class="pv-menu-emo" aria-hidden="true">🔎</span>Cerca nel viaggio</strong><span>Trova tappe, spese e note</span></button>
                 <button type="button" data-ux="compare"><strong><span class="pv-menu-emo" aria-hidden="true">💶</span>Preventivo e spese</strong><span>Confronta stima e spese reali</span></button>
-                <button type="button" data-ux="more"><strong><span class="pv-menu-emo" aria-hidden="true">🧰</span>Altri strumenti</strong><span>Attività, template, versioni, export</span></button>
+                <button type="button" data-ux="offline-prep"><strong><span class="pv-menu-emo" aria-hidden="true">📴</span>Prepara per offline</strong><span>Viaggio, documenti e mappa senza connessione</span></button>
+                <button type="button" data-ux="summary-pdf"><strong><span class="pv-menu-emo" aria-hidden="true">🧾</span>Riepilogo stampabile</strong><span>PDF con prenotazioni, tappe e documenti</span></button>
+                <button type="button" data-ux="savings"><strong><span class="pv-menu-emo" aria-hidden="true">🐷</span>Risparmio</strong><span>Quanto hai messo da parte, scritto da te</span></button>
+                <button type="button" data-ux="more"><strong><span class="pv-menu-emo" aria-hidden="true">🧰</span>Altri strumenti</strong><span>Attività, modelli, versioni, scarica</span></button>
               </div>
             </div>`;
     }
     return `${textBlock}<div class="pv-menu-section">
               <div class="pv-menu-context">
                 <strong>Impostazioni</strong>
-                <p>Usa «Nuovo viaggio» in Home, oppure apri un viaggio per compagni, inviti, sincronizzazione e lista.</p>
+                <p>Usa «Nuovo viaggio» in Inizio, oppure apri un viaggio per compagni, inviti, sincronizzazione e lista.</p>
               </div>
               <h3>⚙️ Strumenti</h3>
               <div class="pv-menu-grid">
@@ -3137,6 +3161,9 @@
          <button type="button" data-ux="templates"><strong>Modello viaggio</strong><span>Parti da uno schema pronto</span></button>
          <button type="button" data-ux="revisions"><strong>Versioni locali</strong><span>Ripristina una copia salvata qui</span></button>
          <button type="button" data-ux="export"><strong>Scarica testo</strong><span>Scarica un riepilogo .txt</span></button>
+         <button type="button" data-ux="offline-prep"><strong>Prepara per offline</strong><span>Viaggio, documenti e mappa senza connessione</span></button>
+         <button type="button" data-ux="summary-pdf"><strong>Riepilogo stampabile</strong><span>PDF con prenotazioni, tappe e documenti</span></button>
+         <button type="button" data-ux="savings"><strong>Risparmio</strong><span>Quanto hai messo da parte, scritto da te</span></button>
        </div>`,
       {
         onMount: (body) => {
@@ -3327,6 +3354,9 @@
     if (act === "invite") void showInvite();
     if (act === "revisions") void showRevisions();
     if (act === "export") void exportTripText();
+    if (act === "offline-prep") void showOfflinePrep();
+    if (act === "summary-pdf") void downloadSummaryPdf();
+    if (act === "savings") void showSavings();
     if (act === "import-event") void openEventImportWizard();
   }
 
@@ -3514,11 +3544,11 @@
   function showTemplates() {
     openModal(
       "Modello viaggio",
-      `<p>Parti da uno schema pronto (gratuito, sul dispositivo).</p>
+      `<p>Parti da uno schema pronto. Il modello si applica a questo viaggio: date e voci restano modificabili, niente viene cancellato.</p>
        <ul class="pv-ux-list">${TEMPLATES.map(
          (t) =>
            `<li><strong>${escapeHtml(t.title)}</strong><div>${escapeHtml(t.notes)}</div>
-            <div class="pv-ux-actions"><button type="button" class="pv-ux-primary" data-tpl="${t.id}">Usa template</button></div></li>`
+            <div class="pv-ux-actions"><button type="button" class="pv-ux-primary" data-tpl="${t.id}">Usa modello</button></div></li>`
        ).join("")}</ul>`,
       {
         onMount: (body) => {
@@ -3535,6 +3565,16 @@
     if (!tpl) return;
     try {
       const { auth, data } = await loadTrip();
+      if (id === "congresso-ghana") {
+        const lib = await import("./lib/offline-ghana.mjs?v=20261216f");
+        const trip = lib.applyGhanaTemplate(data.trip || {}, () => crypto.randomUUID());
+        await saveTrip(auth, trip, data.revision);
+        logActivity(auth.id, "Modello applicato: Congresso Ghana");
+        closeModal();
+        toast("Modello Congresso Ghana applicato", "ok");
+        setTimeout(() => location.reload(), 500);
+        return;
+      }
       const trip = { ...data.trip };
       const start = trip.start || new Date().toISOString().slice(0, 10);
       const endDate = new Date(Date.parse(start) + (tpl.days - 1) * 86400000);
@@ -3707,6 +3747,250 @@
     }
   }
 
+  const OFFLINE_SUITE_FILES = [
+    "index.html",
+    "assets/index-JJ3bX5VS.css",
+    "travel-diary.css?v=20261216f",
+    "assets/index-loadfix-20261120w.js",
+    "assets/magic-extras-20261120s.js?v=20261216f",
+    "assets/expense-suite-20261111m.js?v=20261216f",
+    "assets/expense-splitwise-20261111o.js?v=20261216f",
+    "assets/app-suite-20261118h.js?v=20261216f",
+    "assets/preventivo-islanda-20261117e.js?v=20261216f",
+    "assets/ux-suite-20261216b.js?v=20261216f",
+    "assets/assicurazione-20261120w.js?v=20261216f",
+    "assets/pv-platform-20261118c.js?v=20261216f",
+    "assets/destination-theme-20261119u.js?v=20261216f",
+    "places-suggest.js?v=20261120v",
+    "trip-notifications.js?v=20261111i",
+    "lib/next-action.mjs?v=20261216f",
+    "lib/sync-state.mjs?v=20261216f",
+    "lib/offline-ghana.mjs?v=20261216f",
+    "vendor/leaflet/leaflet.css",
+    "vendor/leaflet/leaflet.js",
+  ];
+
+  async function cacheUrls(urls, cacheName) {
+    if (!("caches" in window)) return { ok: 0, failed: urls.length };
+    const cache = await caches.open(cacheName);
+    let ok = 0;
+    let failed = 0;
+    for (const url of urls) {
+      try {
+        const res = await fetch(url, { mode: url.startsWith("http") && !url.startsWith(location.origin) ? "no-cors" : "same-origin" });
+        if (res && (res.ok || res.type === "opaque")) {
+          await cache.put(url, res.clone());
+          ok += 1;
+        } else failed += 1;
+      } catch {
+        failed += 1;
+      }
+    }
+    return { ok, failed };
+  }
+
+  function offlineDocUrls(trip) {
+    const urls = new Set();
+    for (const d of trip?.meta?.preparation?.docs || []) {
+      if (/^https?:\/\//i.test(d?.url || "")) urls.add(d.url);
+    }
+    const linked = trip?.meta?.bookingDocuments || {};
+    for (const list of Object.values(linked)) {
+      for (const item of Array.isArray(list) ? list : []) {
+        if (/^https?:\/\//i.test(item?.url || "")) urls.add(item.url);
+      }
+    }
+    for (const b of trip?.bookings || []) {
+      if (/^https?:\/\//i.test(b?.url || "")) urls.add(b.url);
+    }
+    return [...urls].slice(0, 40);
+  }
+
+  function offlinePoints(trip) {
+    const points = [];
+    for (const s of trip?.stops || []) points.push({ lat: s?.lat, lng: s?.lng });
+    for (const b of trip?.bookings || []) points.push({ lat: b?.lat, lng: b?.lng });
+    for (const p of trip?.places || trip?.meta?.places || []) points.push({ lat: p?.lat, lng: p?.lng });
+    return points;
+  }
+
+  async function showOfflinePrep() {
+    try {
+      const { auth, data } = await loadTrip();
+      const trip = data.trip || {};
+      const saved = readJson(`pv-offline-prep:${auth.id}`, null) || trip.meta?.offlinePrep || null;
+      const renderState = (state, busy) => {
+        const rows = (state?.checks || []).map((c) =>
+          `<li data-state="${c.ok ? "ok" : "missing"}"><span class="pv-off-ico" aria-hidden="true">${c.ok ? "✓" : "!"}</span><span>${escapeHtml(c.label)}${c.detail ? `<br><span class="pv-offline-note">${escapeHtml(c.detail)}</span>` : ""}</span></li>`
+        ).join("");
+        return `
+          <p class="pv-offline-note">Un tocco scarica su questo telefono il viaggio, le sezioni, i documenti collegati e una piccola area di mappa attorno alle tappe (massimo 96 tessere, così non consuma troppi dati).</p>
+          ${state?.at ? `<p><strong>${state.ready ? "Pronto: puoi partire senza connessione." : "Non è ancora tutto pronto."}</strong><br><span class="pv-offline-note">Ultima preparazione: ${escapeHtml(formatWhen(state.at))}</span></p>` : `<p><strong>Non ancora preparato su questo telefono.</strong></p>`}
+          ${rows ? `<ul class="pv-offline-list">${rows}</ul>` : ""}
+          ${state && !state.ready && state.missing?.length ? `<p>Manca: ${escapeHtml(state.missing.join(", "))}. Controlla la connessione e riprova.</p>` : ""}
+          <div class="pv-ux-actions">
+            <button type="button" class="pv-ux-primary" id="pv-offline-run" ${busy ? "disabled" : ""}>${busy ? "Preparazione in corso…" : state ? "Prepara di nuovo" : "Prepara per offline"}</button>
+            <button type="button" class="pv-ux-ghost" data-ux-close>Chiudi</button>
+          </div>`;
+      };
+      openModal("Prepara per offline", `<div id="pv-offline-body">${renderState(saved, false)}</div>`, {
+        onMount: (body) => {
+          const wire = () => {
+            body.querySelector("#pv-offline-run")?.addEventListener("click", async () => {
+              const host = body.querySelector("#pv-offline-body");
+              host.innerHTML = renderState(saved, true);
+              try {
+                const lib = await import("./lib/offline-ghana.mjs?v=20261216f");
+                const fresh = await loadTrip();
+                const current = fresh.data.trip || {};
+                const checks = [];
+                checks.push({ label: "Dati del viaggio aggiornati", ok: true, required: true });
+                const suiteUrls = OFFLINE_SUITE_FILES.map((f) => new URL(f, location.href).href);
+                const suites = await cacheUrls(suiteUrls, "pv-offline-trip-v1");
+                checks.push({
+                  label: "Sezioni del viaggio sul telefono",
+                  ok: suites.failed === 0,
+                  required: true,
+                  detail: suites.failed ? `${suites.failed} parti non scaricate` : "Itinerario, documenti, spese e le altre sezioni si aprono senza connessione.",
+                });
+                const docUrls = offlineDocUrls(current);
+                if (docUrls.length) {
+                  const docs = await cacheUrls(docUrls, "pv-offline-docs-v1");
+                  checks.push({
+                    label: "Documenti collegati",
+                    ok: docs.failed === 0,
+                    required: true,
+                    detail: docs.failed ? `${docs.failed} documenti non scaricati: alcuni siti non lo permettono.` : `${docs.ok} documenti pronti senza connessione.`,
+                  });
+                } else {
+                  checks.push({ label: "Documenti collegati", ok: true, required: false, detail: "Nessun documento collegato da scaricare." });
+                }
+                const plan = lib.tilePlan(offlinePoints(current));
+                if (plan.points) {
+                  const tiles = await cacheUrls(plan.urls, "pv-offline-tiles-v1");
+                  checks.push({
+                    label: "Mappa attorno alle tappe",
+                    ok: tiles.failed === 0,
+                    required: true,
+                    detail: `${tiles.ok} tessere di mappa salvate${plan.capped ? " (area limitata per non consumare troppi dati)" : ""}. Fuori da quest'area la mappa può restare vuota senza connessione.`,
+                  });
+                } else {
+                  checks.push({
+                    label: "Mappa attorno alle tappe",
+                    ok: false,
+                    required: false,
+                    detail: "Nessuna tappa con posizione: apri la mappa una volta con la connessione per salvare le zone che guardi.",
+                  });
+                }
+                const verdict = lib.offlineReadiness(checks);
+                const state = { at: new Date().toISOString(), ready: verdict.ready, missing: verdict.missing, checks, tiles: plan.urls.length };
+                writeJson(`pv-offline-prep:${auth.id}`, state);
+                if (fresh.data.canEdit !== false) {
+                  const next = { ...current, meta: { ...(current.meta || {}), offlinePrep: { at: state.at, ready: state.ready, missing: state.missing } } };
+                  await saveTrip(fresh.auth, next, fresh.data.revision).catch(() => {});
+                }
+                host.innerHTML = renderState(state, false);
+                wire();
+                toast(state.ready ? "Pronto: puoi partire senza connessione" : "Preparazione incompleta: guarda cosa manca", state.ready ? "ok" : "warn");
+              } catch (err) {
+                host.innerHTML = renderState(saved, false) +
+                  `<p>Preparazione non riuscita: ${escapeHtml(err.message || "controlla la connessione")}.</p>`;
+                wire();
+              }
+            });
+          };
+          wire();
+        },
+      });
+    } catch (err) {
+      toast(err.message || "Preparazione non disponibile", "err");
+    }
+  }
+
+  async function downloadSummaryPdf() {
+    try {
+      const { data } = await loadTrip();
+      const trip = data.trip || {};
+      const lib = await import("./lib/offline-ghana.mjs?v=20261216f");
+      const bytes = lib.buildSimplePdf(lib.summaryLines(trip));
+      const name = lib.summaryFileName(trip);
+      const file = new File([bytes], name, { type: "application/pdf" });
+      if (navigator.canShare?.({ files: [file] }) && navigator.share) {
+        await navigator.share({ files: [file], title: name });
+        toast("Riepilogo pronto da salvare o inviare", "ok");
+        return;
+      }
+      const url = URL.createObjectURL(file);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast("Riepilogo scaricato: lo trovi in File, nei Download", "ok");
+    } catch (err) {
+      if (err?.name === "AbortError") return;
+      toast(err.message || "Riepilogo non riuscito", "err");
+    }
+  }
+
+  async function showSavings() {
+    try {
+      const { auth, data } = await loadTrip();
+      const trip = data.trip || {};
+      const lib = await import("./lib/offline-ghana.mjs?v=20261216f");
+      const current = trip.meta?.savings || { savedEur: 0, goalEur: trip.meta?.template === "congresso-ghana" ? 2250 : 0, deadline: trip.start || "" };
+      const today = new Date().toLocaleDateString("sv-SE");
+      const render = (savings) => {
+        const p = lib.savingsProgress(savings, today);
+        const fmt = (v) => new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(v);
+        return `
+          <p class="pv-offline-note">L'importo lo scrivi tu: nessun collegamento con la banca.</p>
+          <div class="pv-savings-bar" role="progressbar" aria-valuenow="${p.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Avanzamento risparmio"><span style="width:${p.pct}%"></span></div>
+          <p><strong>${fmt(p.saved)} su ${fmt(p.goal)} (${p.pct}%)</strong><br>
+          ${p.done ? "Obiettivo raggiunto. 🎉" : `Mancano ${fmt(p.remaining)}${p.weeksLeft ? ` · circa ${fmt(p.perWeek)} a settimana per ${p.weeksLeft} settimane` : ""}.`}</p>
+          <form class="pv-savings-form" id="pv-savings-form">
+            <label>Quanto hai messo da parte (€)
+              <input name="saved" type="number" inputmode="decimal" min="0" step="1" value="${escapeHtml(String(savings.savedEur ?? 0))}" />
+            </label>
+            <label>Obiettivo (€)
+              <input name="goal" type="number" inputmode="decimal" min="0" step="1" value="${escapeHtml(String(savings.goalEur ?? 0))}" />
+            </label>
+            <div class="pv-ux-actions">
+              <button type="submit" class="pv-ux-primary">Salva</button>
+              <button type="button" class="pv-ux-ghost" data-ux-close>Chiudi</button>
+            </div>
+          </form>`;
+      };
+      openModal("Risparmio", `<div id="pv-savings-body">${render(current)}</div>`, {
+        onMount: (body) => {
+          const wire = () => {
+            body.querySelector("#pv-savings-form")?.addEventListener("submit", async (ev) => {
+              ev.preventDefault();
+              const form = new FormData(ev.target);
+              const savings = {
+                savedEur: Math.max(0, Number(form.get("saved")) || 0),
+                goalEur: Math.max(0, Number(form.get("goal")) || 0),
+                deadline: current.deadline || trip.start || "",
+              };
+              try {
+                const fresh = await loadTrip();
+                const next = { ...fresh.data.trip, meta: { ...(fresh.data.trip.meta || {}), savings } };
+                await saveTrip(fresh.auth, next, fresh.data.revision);
+                body.querySelector("#pv-savings-body").innerHTML = render(savings);
+                wire();
+              } catch (err) {
+                toast(err.message || "Salvataggio non riuscito", "err");
+              }
+            });
+          };
+          wire();
+        },
+      });
+    } catch (err) {
+      toast(err.message || "Risparmio non disponibile", "err");
+    }
+  }
+
   async function exportTripText() {
     try {
       const { data } = await loadTrip();
@@ -3750,10 +4034,10 @@
     openModal(
       "✨ Come muoverti in Pronti? VIA!",
       `<div class="pv-onboard-steps">
-        <div><span class="pv-onboard-emo" aria-hidden="true">🏠</span><div><strong>Home</strong>Panoramica: crea un viaggio o aprine uno. Se sei dentro un viaggio, Home ti fa uscire.</div></div>
+        <div><span class="pv-onboard-emo" aria-hidden="true">🏠</span><div><strong>Inizio</strong>Panoramica: crea un viaggio o aprine uno. Se sei dentro un viaggio, Inizio ti fa uscire.</div></div>
         <div><span class="pv-onboard-emo" aria-hidden="true">🧳</span><div><strong>Viaggi</strong>Dentro il viaggio (itinerario, spese…). Senza viaggio aperto: elenco dei tuoi viaggi.</div></div>
         <div><span class="pv-onboard-emo" aria-hidden="true">✨</span><div><strong>Gruppo</strong>Collabora: voti, preparazione, numeri e copia di sicurezza di gruppo.</div></div>
-        <div><span class="pv-onboard-emo" aria-hidden="true">🪄</span><div><strong>IA</strong>Bacchetta magica — suggerimenti e Lingua sul posto.</div></div>
+        <div><span class="pv-onboard-emo" aria-hidden="true">🪄</span><div><strong>Pronty</strong>Bacchetta magica — suggerimenti e Lingua sul posto.</div></div>
         <div><span class="pv-onboard-emo" aria-hidden="true">👤</span><div><strong>Profilo</strong>Strumenti, inviti, account e impostazioni.</div></div>
       </div>
       <div class="pv-ux-actions">
