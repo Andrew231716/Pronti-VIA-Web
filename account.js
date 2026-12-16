@@ -1594,18 +1594,18 @@ const APP_MODULE = "/assets/index-loadfix-20261120w.js";
    non vengono rieseguiti). */
 const LAZY_STYLES = [
   "/assets/index-JJ3bX5VS.css",
-  "/travel-diary.css?v=20261216e",
+  "/travel-diary.css?v=20261216f",
 ];
 const LAZY_SCRIPTS = [
-  "/assets/magic-extras-20261120s.js?v=20261216e",
-  "/assets/expense-suite-20261111m.js?v=20261216e",
-  "/assets/expense-splitwise-20261111o.js?v=20261216e",
-  "/assets/app-suite-20261118h.js?v=20261216e",
-  "/assets/preventivo-islanda-20261117e.js?v=20261216e",
-  "/assets/ux-suite-20261216b.js?v=20261216e",
-  "/assets/assicurazione-20261120w.js?v=20261216e",
-  "/assets/pv-platform-20261118c.js?v=20261216e",
-  "/assets/destination-theme-20261119u.js?v=20261216e",
+  "/assets/magic-extras-20261120s.js?v=20261216f",
+  "/assets/expense-suite-20261111m.js?v=20261216f",
+  "/assets/expense-splitwise-20261111o.js?v=20261216f",
+  "/assets/app-suite-20261118h.js?v=20261216f",
+  "/assets/preventivo-islanda-20261117e.js?v=20261216f",
+  "/assets/ux-suite-20261216b.js?v=20261216f",
+  "/assets/assicurazione-20261120w.js?v=20261216f",
+  "/assets/pv-platform-20261118c.js?v=20261216f",
+  "/assets/destination-theme-20261119u.js?v=20261216f",
   "/places-suggest.js?v=20261120v",
   "/trip-notifications.js?v=20261111i",
 ];
@@ -1644,8 +1644,8 @@ function ensureAppSuites() {
       // se non caricano, la home resta quella di prima, niente blocco.
       try {
         const [nextAction, saveState] = await Promise.all([
-          import("./lib/next-action.mjs?v=20261216e"),
-          import("./lib/sync-state.mjs?v=20261216e"),
+          import("./lib/next-action.mjs?v=20261216f"),
+          import("./lib/sync-state.mjs?v=20261216f"),
         ]);
         window.__pvPickNextAction = nextAction.pickNextAction;
         window.__pvNextActionForTrip = nextAction.nextActionForTrip;
@@ -2168,7 +2168,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261216e";
+const SHELL_VER = "20261216f";
 
 async function ensureFreshShell() {
   try {

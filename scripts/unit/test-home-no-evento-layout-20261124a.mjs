@@ -43,7 +43,7 @@ ok(
 ok(
   "home Sistema menu without event create",
   !/Crea \/ importa da evento/.test(ux) &&
-    /Usa «Nuovo viaggio» in Home/.test(ux)
+    /Usa «Nuovo viaggio» in Inizio/.test(ux)
 );
 
 if (process.exitCode) process.exit(1);
