@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, existsSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 
 let failed = 0;
 function ok(name, cond, detail = "") {
@@ -41,7 +42,7 @@ ok(
   /precacheAll/.test(sw) &&
     /preferCache/.test(sw) &&
     /NETWORK_MS/.test(sw) &&
-    /20261120v-homefix/.test(sw)
+    cacheVersionata()
 );
 ok(
   "SW precaches pdfjs + leaflet images",
@@ -55,11 +56,11 @@ ok(
     /navigator\.onLine === false/.test(map)
 );
 ok(
-  "stamps wired",
-  /account.js\?v=20261120u/.test(index) &&
-    /api-shim-20261119f\.js/.test(index) &&
-    existsSync("assets/api-shim-20261119f.js") &&
-    /const SHELL_VER = "20261120v"/.test(account)
+  "stamp coerenti (index/sw/assets)",
+  queryWired("account.js") &&
+    assetWired("api-shim") &&
+    assetWired("api-shim") &&
+    shellVerCoerente(account)
 );
 
 if (failed) {

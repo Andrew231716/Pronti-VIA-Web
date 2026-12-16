@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata, spaBundleWired } from "./stamp-helpers.mjs";
 
 function ok(label, cond) {
   if (!cond) {
@@ -15,13 +16,13 @@ const index = readFileSync("index.html", "utf8");
 const sw = readFileSync("sw.js", "utf8");
 
 ok(
-  "stamps 20261124b (prefer-home still wired)",
-  /const SHELL_VER = "20261124b"/.test(account) &&
-    /account\.js\?v=20261124b/.test(index) &&
-    /20261124b-viaggi-share-lock/.test(sw) &&
-    /index-loadfix-20261120w\.js/.test(account) &&
-    /index-loadfix-20261120w\.js/.test(sw) &&
-    existsSync("assets/index-loadfix-20261120w.js")
+  "stamp coerenti (index/sw/assets)",
+  shellVerCoerente(account) &&
+    queryWired("account.js") &&
+    cacheVersionata() &&
+    spaBundleWired(account) &&
+    spaBundleWired(account) &&
+    spaBundleWired(account)
 );
 
 ok(

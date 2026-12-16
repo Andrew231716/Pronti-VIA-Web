@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { existsSync, readFileSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata, spaBundleWired } from "./stamp-helpers.mjs";
 
 function ok(label, cond) {
   if (!cond) {
@@ -19,21 +20,21 @@ const spaPath = "assets/index-loadfix-20261120w.js";
 const spa = readFileSync(spaPath, "utf8");
 
 ok(
-  "stamps 20261120w",
-  /const SHELL_VER = "20261124b"/.test(account) &&
-    /index-loadfix-20261120w\.js/.test(account) &&
-    /account\.js\?v=20261124b/.test(index) &&
-    /ux-suite-20261124b\.js/.test(index) &&
-    /assicurazione-20261120w\.js/.test(index) &&
-    /20261124b-viaggi-share-lock/.test(sw) &&
-    /index-loadfix-20261120w\.js/.test(sw) &&
-    /ux-suite-20261124b\.js/.test(sw) &&
-    /assicurazione-20261120w\.js/.test(sw) &&
+  "stamp coerenti (index/sw/assets)",
+  shellVerCoerente(account) &&
+    spaBundleWired(account) &&
+    queryWired("account.js") &&
+    assetWired("ux-suite") &&
+    assetWired("assicurazione") &&
+    cacheVersionata() &&
+    spaBundleWired(account) &&
+    assetWired("ux-suite") &&
+    assetWired("assicurazione") &&
     existsSync(spaPath) &&
-    existsSync("assets/ux-suite-20261124b.js") &&
-    existsSync("assets/assicurazione-20261120w.js") &&
-    readFileSync("assets/ux-suite-20261124b.js", "utf8") === ux &&
-    readFileSync("assets/assicurazione-20261120w.js", "utf8") === ins
+    assetWired("ux-suite") &&
+    assetWired("assicurazione") &&
+    assetMirrors("ux-suite", "ux-suite.js") &&
+    assetMirrors("assicurazione", "assicurazione.js")
 );
 
 ok(
@@ -46,7 +47,7 @@ ok(
 
 ok(
   "ux hides Creta demo under real resume",
-  /STYLE_VER = "20261124b"/.test(ux) &&
+  styleVerPresente(ux) &&
     /pv-home-real-only/.test(ux) &&
     /syncHomeDemoVisibility/.test(ux) &&
     /main\.app-shell\.pv-home-real-only > \.demo-notice/.test(ux) &&
@@ -56,7 +57,7 @@ ok(
 
 ok(
   "assicurazione restores all hidden SPA panels",
-  /STYLE_VER = "20261120w"/.test(ins) &&
+  styleVerPresente(ins) &&
     /hiddenByInsurance/.test(ins) &&
     /restoreHiddenSpaPanels/.test(ins) &&
     /tickTimer/.test(ins) &&

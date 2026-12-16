@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, existsSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 
 let failed = 0;
 function ok(name, cond, detail = "") {
@@ -22,13 +23,13 @@ ok("gate still floats", /setMode\("float"\)/.test(accountJs));
 ok("home row css", /pv-home-nuovo/.test(accountCss) && /pv-theme-toggle--home/.test(accountCss));
 ok("home toggle static", /pv-theme-toggle--home[\s\S]*position:\s*static/.test(accountCss));
 ok(
-  "stamps",
-  /account.js\?v=20261120u/.test(index) &&
-    /account\.css\?v=20261118b/.test(index) &&
-    /account.js\?v=20261120u/.test(sw) &&
-    /20261120v-homefix/.test(sw)
+  "stamp coerenti (index/sw/assets)",
+  queryWired("account.js") &&
+    queryWired("account.css") &&
+    queryWired("account.js") &&
+    cacheVersionata()
 );
-ok("shell ver", /const SHELL_VER = "20261120v"/.test(accountJs));
+ok("shell ver coerente", shellVerCoerente(accountJs));
 ok("files exist", existsSync("account.js") && existsSync("account.css"));
 
 if (failed) {

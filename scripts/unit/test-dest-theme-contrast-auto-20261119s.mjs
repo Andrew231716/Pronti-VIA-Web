@@ -4,6 +4,7 @@
  * Adding a new entry to THEMES without readable light/dark contrast fails CI.
  */
 import { readFileSync, existsSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 import {
   parseThemesFromSource,
   auditAllThemes,
@@ -65,17 +66,17 @@ ok(
   CONTRAST_SURFACES.AA_NORMAL === 4.5 && CONTRAST_SURFACES.AA_LARGE === 3
 );
 ok(
-  "stamps",
-  /destination-theme-20261119u\.js/.test(index) &&
-    /20261120v-homefix/.test(sw) &&
-    /account\.js\?v=20261120t/.test(index) &&
-    /const SHELL_VER = "20261120v"/.test(account) &&
-    existsSync("assets/destination-theme-20261119u.js")
+  "stamp coerenti (index/sw/assets)",
+  assetWired("destination-theme") &&
+    cacheVersionata() &&
+    queryWired("account.js") &&
+    shellVerCoerente(account) &&
+    assetWired("destination-theme")
 );
 ok(
   "asset mirrors source",
-  existsSync("assets/destination-theme-20261119u.js") &&
-    readFileSync("assets/destination-theme-20261119u.js", "utf8") === dest
+  assetWired("destination-theme") &&
+    assetMirrors("destination-theme", "destination-theme.js")
 );
 
 if (failed) {

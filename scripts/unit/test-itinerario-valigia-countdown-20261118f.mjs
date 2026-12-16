@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, existsSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 
 let failed = 0;
 function ok(name, cond, detail = "") {
@@ -60,20 +61,20 @@ ok(
 ok("smoother panel animation", /animation: pv-panel-in \.18s/.test(diary) && /from \{ opacity: \.72; \}/.test(diary));
 ok("tick debounce softened", /}, 480\);/.test(ux) && /setTimeout\(tick, 380\)/.test(app));
 ok(
-  "stamps",
-  /magic-extras-20261120s\.js/.test(index) &&
-    /ux-suite-20261120u\.js/.test(index) &&
-    /app-suite-20261118h\.js/.test(index) &&
-    /travel-diary\.css\?v=20261120e-iacta/.test(index) &&
-    /20261120v-homefix/.test(sw)
+  "stamp coerenti (index/sw/assets)",
+  assetWired("magic-extras") &&
+    assetWired("ux-suite") &&
+    assetWired("app-suite") &&
+    queryWired("travel-diary.css") &&
+    cacheVersionata()
 );
 ok(
   "assets",
-  existsSync("assets/magic-extras-20261120s.js") &&
-    existsSync("assets/ux-suite-20261120u.js") &&
-    existsSync("assets/app-suite-20261118h.js") &&
-    readFileSync("assets/magic-extras-20261120s.js", "utf8").includes('dataset.pvReady = "20261120s"') &&
-    readFileSync("assets/ux-suite-20261120u.js", "utf8").includes('const STYLE_VER = "20261120u"')
+  assetWired("magic-extras") &&
+    assetWired("ux-suite") &&
+    assetWired("app-suite") &&
+    liveAssetSource("magic-extras").includes('dataset.pvReady = "20261120s"') &&
+    styleVerPresente(liveAssetSource("ux-suite"))
 );
 ok(
   "cover countdown clear of title",

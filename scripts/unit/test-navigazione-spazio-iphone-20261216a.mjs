@@ -2,6 +2,7 @@
 // Navigazione e spazio su iPhone: barra a 5 voci, «Altro», schede
 // sezioni compatte, copertina compatta, barre in alto più basse.
 import { readFileSync } from "node:fs";
+import { queryWired, liveQuery, shellVerCoerente, cacheVersionata, assetMirrors } from "./stamp-helpers.mjs";
 
 let failed = 0;
 function ok(name, cond, detail = "") {
@@ -116,15 +117,15 @@ ok(
 
 // --- Stamp coerenti: iPhone non resta sulla cache vecchia ---
 ok(
-  "stamp 20261216a in index, 404, service worker e account",
-  /account\.css\?v=20261216a/.test(index) &&
-    /travel-diary\.css\?v=20261216a/.test(index) &&
-    /account\.js\?v=20261216a/.test(index) &&
-    /account\.js\?v=20261216a/.test(notFound) &&
-    /account\.css\?v=20261216a/.test(sw) &&
-    /travel-diary\.css\?v=20261216a/.test(sw) &&
-    /20261216a-nav5/.test(sw) &&
-    /const SHELL_VER = "20261216a"/.test(account)
+  "stamp coerenti in index, 404, service worker e account",
+  queryWired("account.css") &&
+    queryWired("travel-diary.css") &&
+    queryWired("account.js") &&
+    notFound.includes(liveQuery("account.js")) &&
+    notFound.includes(liveQuery("account.css")) &&
+    cacheVersionata() &&
+    shellVerCoerente(account) &&
+    assetMirrors("ux-suite", "ux-suite.js")
 );
 
 if (failed) {

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, existsSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 
 let failed = 0;
 function ok(name, cond, detail = "") {
@@ -27,23 +28,23 @@ ok("companions wires __pvSetMemberRole", /__pvSetMemberRole/.test(ux));
 ok("soft canEdit from roles", /applySoftMemberCanEdit/.test(shim) && /softRoleBlocksEdit/.test(shim));
 ok("soft readonly blocks PUT", /sola lettura su questo viaggio/.test(shim));
 ok(
-  "stamps wired",
-  /api-shim-20261119f\.js/.test(index) &&
-    /magic-extras-20261120s\.js/.test(index) &&
-    /ux-suite-20261120u\.js/.test(index)
+  "stamp coerenti (index/sw/assets)",
+  assetWired("api-shim") &&
+    assetWired("magic-extras") &&
+    assetWired("ux-suite")
 );
 ok(
   "sw precache matches",
-  /api-shim-20261119f\.js/.test(sw) &&
-    /magic-extras-20261120s\.js/.test(sw) &&
-    /ux-suite-20261120u\.js/.test(sw) &&
-    /20261120v-homefix/.test(sw)
+  assetWired("api-shim") &&
+    assetWired("magic-extras") &&
+    assetWired("ux-suite") &&
+    cacheVersionata()
 );
 ok(
   "assets exist",
-  existsSync("assets/api-shim-20261119f.js") &&
-    existsSync("assets/magic-extras-20261120s.js") &&
-    existsSync("assets/ux-suite-20261120u.js")
+  assetWired("api-shim") &&
+    assetWired("magic-extras") &&
+    assetWired("ux-suite")
 );
 
 

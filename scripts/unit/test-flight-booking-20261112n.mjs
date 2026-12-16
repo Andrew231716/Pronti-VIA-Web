@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, existsSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 import assert from "node:assert/strict";
 import { resolveAirline, normalizePnr, normalizeFlightNumber, manageBookingUrl } from "../../lib/airlines.mjs";
 import { lookupFlightBooking, validateLookupInput } from "../../lib/flight-booking-lookup.mjs";
@@ -47,8 +48,8 @@ ok("ux personal scope", /Personali/.test(ux) && /viavia-private-bookings-v1/.tes
 ok("ux shared label", /Condivise/.test(ux) && /pv-book-shared-label/.test(ux));
 ok("ux flight form", /Cerca e carica/.test(ux) && /lookupPersonalFlight/.test(ux));
 ok("netlify route", /\/api\/flight-booking/.test(toml) && existsSync("netlify/functions/flight-booking.mjs"));
-ok("stamp ux n", /ux-suite-20261120u\.js/.test(index));
-ok("asset exists", existsSync("assets/ux-suite-20261120u.js"));
+ok("stamp coerenti (index/sw/assets)", assetWired("ux-suite"));
+ok("asset exists", assetWired("ux-suite"));
 
 
 assert.equal(failed, 0, `${failed} failed`);

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, existsSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 
 let failed = 0;
 function ok(name, cond, detail = "") {
@@ -47,15 +48,15 @@ ok(
 );
 
 ok(
-  "stamps",
-  /destination-theme-20261119u\.js/.test(index) &&
-    /ux-suite-20261120u\.js/.test(index) &&
-    /magic-extras-20261120s\.js/.test(index) &&
-    /travel-diary\.css\?v=20261120e-iacta/.test(index) &&
-    /20261120v-homefix/.test(sw) &&
-    existsSync("assets/destination-theme-20261119u.js") &&
-    existsSync("assets/ux-suite-20261120u.js") &&
-    existsSync("assets/magic-extras-20261120s.js")
+  "stamp coerenti (index/sw/assets)",
+  assetWired("destination-theme") &&
+    assetWired("ux-suite") &&
+    assetWired("magic-extras") &&
+    queryWired("travel-diary.css") &&
+    cacheVersionata() &&
+    assetWired("destination-theme") &&
+    assetWired("ux-suite") &&
+    assetWired("magic-extras")
 );
 
 if (failed) {

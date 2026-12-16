@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { existsSync, readFileSync } from "node:fs";
+import { assetWired, assetMirrors, liveAssetSource, queryWired, shellVerCoerente, styleVerPresente, cacheVersionata } from "./stamp-helpers.mjs";
 
 function ok(label, cond) {
   if (!cond) {
@@ -16,13 +17,13 @@ const sw = readFileSync("sw.js", "utf8");
 const account = readFileSync("account.js", "utf8");
 
 ok(
-  "stamps 20261124b",
-  /STYLE_VER = "20261124b"/.test(ux) &&
-    /ux-suite-20261124b\.js/.test(index) &&
-    /ux-suite-20261124b\.js/.test(sw) &&
-    /const SHELL_VER = "20261124b"/.test(account) &&
-    existsSync("assets/ux-suite-20261124b.js") &&
-    readFileSync("assets/ux-suite-20261124b.js", "utf8") === ux
+  "stamp coerenti (index/sw/assets)",
+  styleVerPresente(ux) &&
+    assetWired("ux-suite") &&
+    assetWired("ux-suite") &&
+    shellVerCoerente(account) &&
+    assetWired("ux-suite") &&
+    assetMirrors("ux-suite", "ux-suite.js")
 );
 
 ok(
