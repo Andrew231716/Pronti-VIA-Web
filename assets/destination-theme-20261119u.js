@@ -1187,36 +1187,8 @@
   }
 
   function ensureSectionStickers(theme) {
-    const panels = document.querySelectorAll(
-      '#root .primary-panel > [role="tabpanel"][data-pv-section]'
-    );
-    if (!theme || theme.id === DEFAULT_ID || !tripAuth()) {
-      document.querySelectorAll(".pv-section-stickers").forEach((el) => el.remove());
-      return;
-    }
-    const stickers = [theme.flag, ...(theme.stickers || [])].filter(Boolean).slice(0, 6);
-    const key = `${theme.id}:${stickers.join("")}`;
-    for (const panel of panels) {
-      if (panel.hidden) {
-        panel.querySelector(":scope > .pv-section-stickers")?.remove();
-        continue;
-      }
-      let rail = panel.querySelector(":scope > .pv-section-stickers");
-      if (!rail) {
-        rail = document.createElement("div");
-        rail.className = "pv-section-stickers";
-        rail.setAttribute("aria-hidden", "true");
-        const heading = panel.querySelector(":scope > .section-heading");
-        const guide = panel.querySelector(":scope > .pv-section-guide");
-        const anchor = guide || heading;
-        if (anchor?.parentElement === panel) anchor.after(rail);
-        else panel.prepend(rail);
-      }
-      if (rail.dataset.pvDest !== key) {
-        rail.dataset.pvDest = key;
-        rail.innerHTML = stickers.map((emoji) => `<span>${emoji}</span>`).join("");
-      }
-    }
+    // Bug video: niente file di emoji ripetute in ogni scheda.
+    document.querySelectorAll(".pv-section-stickers").forEach((el) => el.remove());
   }
 
   function ensureFloaters(theme) {

@@ -327,6 +327,8 @@
   }
 
   function desiredPanelId() {
+    // Modulo crea viaggio / dialogo aperto: dock chiuso, non copre i campi (bug audit 3).
+    if (document.querySelector('[role="dialog"][data-state="open"], dialog[open]')) return null;
     if (!tripAuth()) {
       if (document.getElementById("pv-as-panel-newtrip")) return "pv-as-panel-newtrip";
       if (document.getElementById("pv-as-panel-home")) return "pv-as-panel-home";

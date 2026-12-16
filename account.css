@@ -10,7 +10,7 @@
   --pv-account-danger: #b42318;
   --pv-ease: cubic-bezier(0.22, 0.8, 0.22, 1);
   --pv-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --pv-nav-h: 66px;
+  --pv-nav-h: 96px;
   --pv-nav-gap: 10px;
   --pv-glass: rgba(255, 255, 255, 0.86);
   --pv-shadow-soft: 0 10px 30px rgba(16, 42, 48, 0.08);
@@ -26,7 +26,13 @@ body.pv-account-ready {
 }
 
 body.pv-primary-nav-ready {
-  padding-bottom: calc(var(--pv-nav-h) + var(--pv-nav-gap) + env(safe-area-inset-bottom, 0px));
+  /* Bug video: il padding era piu' corto della barra reale (56+12+10):
+     ultimo contenuto sempre sopra la barra, safe-area inclusa. */
+  padding-bottom: calc(var(--pv-nav-h) + var(--pv-nav-gap) + 24px + env(safe-area-inset-bottom, 0px));
+}
+body.pv-primary-nav-ready #root main,
+body.pv-primary-nav-ready #root .app-shell {
+  padding-bottom: calc(var(--pv-nav-h) + 32px + env(safe-area-inset-bottom, 0px));
 }
 
 #pv-account-chip,
@@ -665,7 +671,7 @@ html[data-pv-theme="dark"] #pv-theme-toggle.pv-theme-toggle--home {
   gap: 2px;
   padding: 6px;
   border-radius: 22px;
-  background: rgba(16, 47, 54, 0.08);
+  background: rgba(255, 255, 255, 0.97);
   border: 1px solid var(--pv-account-line);
   box-shadow:
     0 12px 32px rgba(16, 42, 48, 0.12),
@@ -1307,7 +1313,8 @@ html[data-pv-theme="dark"] #pv-account-gate .pv-account-recovery .pv-account-rec
 
 /* Avviso prova dentro l'app: chiaro, non invadente, sopra il contenuto. */
 #pv-trial-banner {
-  position: fixed; z-index: 99994;
+  /* Compatto e chiudibile, non copre il contenuto (bug audit 5). */
+  position: sticky; z-index: 900;
   top: calc(48px + env(safe-area-inset-top, 0px));
   left: max(12px, env(safe-area-inset-left, 0px));
   right: max(12px, env(safe-area-inset-right, 0px));
@@ -1318,7 +1325,7 @@ html[data-pv-theme="dark"] #pv-account-gate .pv-account-recovery .pv-account-rec
   box-shadow: 0 10px 28px rgba(16, 42, 48, 0.14);
 }
 #pv-trial-banner[hidden] { display: none !important; }
-#pv-trial-banner p { margin: 0 0 10px; }
+#pv-trial-banner p { margin: 0 0 6px; font-size: .85rem; }
 #pv-trial-banner .pv-trial-banner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 #pv-trial-banner button {
   appearance: none; min-height: 44px; border-radius: 999px; cursor: pointer;
@@ -1327,7 +1334,7 @@ html[data-pv-theme="dark"] #pv-account-gate .pv-account-recovery .pv-account-rec
 }
 #pv-trial-banner #pv-trial-create { background: var(--pv-account-teal); border-color: var(--pv-account-teal); color: #fff; }
 #pv-trial-banner button[hidden] { display: none; }
-body.pv-trial-ready { padding-top: calc(48px + 118px + env(safe-area-inset-top, 0px)); }
+body.pv-trial-ready { padding-top: calc(48px + env(safe-area-inset-top, 0px)); }
 html[data-pv-theme="dark"] #pv-trial-banner {
   background: #2c2a18; border-color: #8a7422; color: #f3e2a7;
 }

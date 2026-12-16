@@ -698,6 +698,52 @@ async function api(action, { method = "POST", body, token, timeoutMs = 6000 } = 
   throw lastErr || new Error("Sincronizzazione account non disponibile.");
 }
 
+
+/* Pannello in-app semplice al posto di prompt() nativo (bug video):
+   titolo chiaro, campo, Annulla/Salva, validazione con messaggio. */
+function pvAskInApp({ title, label, type = "text", placeholder = "", validate }) {
+  return new Promise((resolve) => {
+    document.getElementById("pv-ask-panel")?.remove();
+    const wrap = document.createElement("div");
+    wrap.id = "pv-ask-panel";
+    wrap.setAttribute("role", "dialog");
+    wrap.setAttribute("aria-modal", "true");
+    wrap.style.cssText = "position:fixed;inset:0;z-index:140000;display:grid;place-items:end center;background:rgba(12,32,40,.48);padding:16px";
+    wrap.innerHTML = `
+      <form style="width:min(520px,100%);background:#fff;color:#102f36;border-radius:22px;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 20px 56px rgba(12,40,48,.25);max-height:calc(100dvh - 40px);overflow:auto">
+        <h2 style="margin:0 0 12px;font-size:1.2rem"></h2>
+        <label style="display:grid;gap:6px;font-weight:650"></label>
+        <p data-ask-error role="alert" style="color:#b42318;min-height:1.2em;margin:8px 0"></p>
+        <div style="display:flex;gap:10px">
+          <button type="button" data-ask-cancel style="flex:1;min-height:50px;border-radius:14px;border:1px solid rgba(20,52,58,.25);background:#fff;font-weight:700">Annulla</button>
+          <button type="submit" style="flex:1;min-height:50px;border-radius:14px;border:0;background:#007d82;color:#fff;font-weight:800">Salva</button>
+        </div>
+      </form>`;
+    wrap.querySelector("h2").textContent = title;
+    const labelEl = wrap.querySelector("label");
+    labelEl.append(document.createTextNode(label));
+    const input = document.createElement("input");
+    input.type = type;
+    input.placeholder = placeholder;
+    input.autocomplete = type === "email" ? "email" : type === "password" ? "current-password" : "off";
+    input.style.cssText = "min-height:52px;border:1px solid rgba(20,52,58,.3);border-radius:14px;padding:10px 14px;font-size:1rem;width:100%;box-sizing:border-box";
+    labelEl.append(input);
+    const close = (value) => { wrap.remove(); resolve(value); };
+    wrap.querySelector("[data-ask-cancel]").onclick = () => close(null);
+    wrap.addEventListener("click", (ev) => { if (ev.target === wrap) close(null); });
+    wrap.querySelector("form").onsubmit = (ev) => {
+      ev.preventDefault();
+      const value = input.value.trim();
+      const problem = validate ? validate(value) : value ? "" : "Compila il campo per continuare.";
+      if (problem) { wrap.querySelector("[data-ask-error]").textContent = problem; input.focus(); return; }
+      close(value);
+    };
+    document.body.append(wrap);
+    setTimeout(() => input.focus(), 50);
+  });
+}
+const pvValidEmail = (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "Scrivi un indirizzo email valido, es. nome@esempio.it");
+
 function ensureUi() {
   ensureThemeToggle();
   window.__pvChangePassword = changePassword;
@@ -707,10 +753,10 @@ function ensureUi() {
       window.alert("Questa funzione è disponibile per gli account Pronti? VIA! con sincronizzazione online.");
       return;
     }
-    const email = window.prompt("Inserisci l'indirizzo email da associare all'account:");
+    const email = await pvAskInApp({ title: "Email di recupero", label: "Indirizzo email da associare all'account", type: "email", placeholder: "nome@esempio.it", validate: pvValidEmail });
     if (!email) return;
     await api("email-start", { token: state.token, body: { email } });
-    const code = window.prompt("Ti abbiamo inviato un codice di 6 cifre. Inseriscilo qui:");
+    const code = await pvAskInApp({ title: "Codice di verifica", label: "Codice di 6 cifre che ti abbiamo inviato", placeholder: "123456", validate: (v) => (/^\d{6}$/.test(v) ? "" : "Il codice è di 6 cifre.") });
     if (!code) return;
     await api("email-verify", { token: state.token, body: { code } });
     window.alert("Email verificata e associata. Ora puoi recuperare password e nome utente tramite email.");
@@ -814,6 +860,7 @@ function ensureUi() {
       <button type="button" id="pv-trial-create">Crea account per ritrovarli ovunque</button>
       <button type="button" id="pv-trial-retry" hidden>Riprova a portarli nell'account</button>
       <button type="button" id="pv-trial-exit">Esci dalla prova</button>
+      <button type="button" id="pv-trial-dismiss" aria-label="Chiudi avviso prova">Chiudi</button>
     </div>
   `;
   document.body.appendChild(trialBanner);
@@ -827,6 +874,11 @@ function ensureUi() {
   });
   trialBanner.querySelector("#pv-trial-exit").addEventListener("click", () => {
     void onLogout();
+  });
+  trialBanner.querySelector("#pv-trial-dismiss").addEventListener("click", () => {
+    try { sessionStorage.setItem("pv-trial-banner-dismissed", "1"); } catch { /* ignore */ }
+    trialBanner.hidden = true;
+    document.body.classList.remove("pv-trial-ready");
   });
 
   // Primary nav — Inizio · Viaggi · Gruppo · Pronty · Altro (Preventivo/Impostazioni/Profilo in Altro)
@@ -911,7 +963,7 @@ function ensureUi() {
   });
   gate.querySelector("#pv-support-recovery").addEventListener("click", () => setMode("support-reset"));
   gate.querySelector("#pv-username-recovery").addEventListener("click", async () => {
-    const email = window.prompt("Inserisci l'email verificata associata al tuo account:");
+    const email = await pvAskInApp({ title: "Recupera nome utente", label: "Email verificata associata al tuo account", type: "email", placeholder: "nome@esempio.it", validate: pvValidEmail });
     if (!email) return;
     try {
       await api("username-recovery", { body: { email } });
@@ -1222,6 +1274,13 @@ function updateTrialBanner(notice = "") {
     retry.hidden = true;
     exit.hidden = false;
   }
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem("pv-trial-banner-dismissed") === "1"; } catch { /* ignore */ }
+  if (dismissed && !notice && !pendingMigration) {
+    banner.hidden = true;
+    document.body.classList.remove("pv-trial-ready");
+    return;
+  }
   banner.hidden = false;
   document.body.classList.add("pv-trial-ready");
 }
@@ -1417,7 +1476,7 @@ async function onDeleteAccount(opts = {}) {
     );
     if (!ok) return;
   }
-  const password = window.prompt("Conferma con la password dell’account:");
+  const password = await pvAskInApp({ title: "Elimina account", label: "Conferma con la password dell'account", type: "password", validate: (v) => (v ? "" : "Password obbligatoria per eliminare l'account.") });
   if (password == null) return;
   if (!String(password).trim()) {
     window.alert("Password obbligatoria per eliminare l’account.");
@@ -1594,18 +1653,18 @@ const APP_MODULE = "/assets/index-loadfix-20261120w.js";
    non vengono rieseguiti). */
 const LAZY_STYLES = [
   "/assets/index-JJ3bX5VS.css",
-  "/travel-diary.css?v=20261216f",
+  "/travel-diary.css?v=20261216g",
 ];
 const LAZY_SCRIPTS = [
-  "/assets/magic-extras-20261120s.js?v=20261216f",
-  "/assets/expense-suite-20261111m.js?v=20261216f",
-  "/assets/expense-splitwise-20261111o.js?v=20261216f",
-  "/assets/app-suite-20261118h.js?v=20261216f",
-  "/assets/preventivo-islanda-20261117e.js?v=20261216f",
-  "/assets/ux-suite-20261216b.js?v=20261216f",
-  "/assets/assicurazione-20261120w.js?v=20261216f",
-  "/assets/pv-platform-20261118c.js?v=20261216f",
-  "/assets/destination-theme-20261119u.js?v=20261216f",
+  "/assets/magic-extras-20261120s.js?v=20261216g",
+  "/assets/expense-suite-20261111m.js?v=20261216g",
+  "/assets/expense-splitwise-20261111o.js?v=20261216g",
+  "/assets/app-suite-20261118h.js?v=20261216g",
+  "/assets/preventivo-islanda-20261117e.js?v=20261216g",
+  "/assets/ux-suite-20261216b.js?v=20261216g",
+  "/assets/assicurazione-20261120w.js?v=20261216g",
+  "/assets/pv-platform-20261118c.js?v=20261216g",
+  "/assets/destination-theme-20261119u.js?v=20261216g",
   "/places-suggest.js?v=20261120v",
   "/trip-notifications.js?v=20261111i",
 ];
@@ -1644,8 +1703,8 @@ function ensureAppSuites() {
       // se non caricano, la home resta quella di prima, niente blocco.
       try {
         const [nextAction, saveState] = await Promise.all([
-          import("./lib/next-action.mjs?v=20261216f"),
-          import("./lib/sync-state.mjs?v=20261216f"),
+          import("./lib/next-action.mjs?v=20261216g"),
+          import("./lib/sync-state.mjs?v=20261216g"),
         ]);
         window.__pvPickNextAction = nextAction.pickNextAction;
         window.__pvNextActionForTrip = nextAction.nextActionForTrip;
@@ -2168,7 +2227,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261216f";
+const SHELL_VER = "20261216g";
 
 async function ensureFreshShell() {
   try {
