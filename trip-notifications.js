@@ -131,7 +131,7 @@
       <p>Scegli quali avvisi ricevere anche quando l’app è chiusa.</p>
       <label><input name="updates" type="checkbox"> Aggiunte e modifiche al viaggio</label>
       <label><input name="expenses" type="checkbox"> Promemoria per le spese da saldare</label>
-      <p>Puoi cambiare la scelta in Gruppo → Impostazioni.</p>
+      <p>Puoi cambiare la scelta in Altro → Impostazioni.</p>
       <div><button class="pv-trip-push-primary" type="submit">${first ? "Accetta" : "Salva preferenze"}</button>
       <button type="button" data-push-cancel>${first ? "No, grazie" : "Chiudi"}</button></div>`);
     const form = modal.querySelector("form");
@@ -195,9 +195,11 @@
 
   window.__pvNotificationName = chooseName;
   window.__pvNotificationJoined = (auth, name) => {
+    // Niente modale a cascata dopo creazione/ingresso: le notifiche si
+    // attivano quando vuoi da Altro → Impostazioni (o Gruppo).
     joinedAuth = auth;
     joinedName = name;
-    openPreferences(auth, name, true);
+    if (name) save(auth, { name });
   };
   window.__pvOpenTripNotifications = () => {
     const auth = authForPage();

@@ -46,7 +46,7 @@ test("same-tab click is ignored", () => {
 });
 
 test("Hub labels are speakable (Collaborazione / Panoramica)", () => {
-  assert.match(plat, /Hub di gruppo|Solo ciò che manca altrove|Hub · Collabora/);
+  assert.match(plat, /<strong>Gruppo<\/strong>/);
   assert.match(plat, /\["dash", "Panoramica"(?:,\s*"[^"]+")?\]/);
   const account = readFileSync("account.js", "utf8");
   assert.match(account, /id="pv-hub-nav"/);
