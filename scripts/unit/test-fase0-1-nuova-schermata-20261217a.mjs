@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fase 0 + Fase 1 nuova schermata viaggio (2026-12-17, stamp 20261217e).
+// Fase 0 + Fase 1 nuova schermata viaggio (2026-12-17, stamp 20261217f).
 // Guardie: dati esistenti mai cancellati, conteggi prima/dopo, duplicati
 // conservati in lettura, campi sconosciuti preservati, interruttore con
 // ripiego, copia assets identica, import lib da assets, italiano semplice.
@@ -102,11 +102,11 @@ ok("import lib robusto da assets", /libImportCandidates\("nuovo-viaggio\.mjs"/.t
 ok("lista personale non svuotata da checklist vuota", /Array\.isArray\(next\.checklist\) && next\.checklist\.length/.test(read("api-shim.js")) && read("api-shim.js") === read("assets/api-shim-20261119f.js"));
 
 // Collegamento e copia servita
-ok("suite collegata in account core", account.includes("/assets/nuovo-viaggio-20261217e.js?v=20261217e"));
+ok("suite collegata in account core", account.includes("/assets/nuovo-viaggio-20261217f.js?v=20261217f"));
 ok("copia assets identica al sorgente", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("suite raggiungibile offline", assetWired("nuovo-viaggio"));
-ok("lib in precache", sw.includes("lib/nuovo-viaggio.mjs?v=20261217e"));
-ok("stamp coerenti", shellVerCoerente(account) && read("index.html").includes("20261217e") && sw.includes("20261217e"));
+ok("lib in precache", sw.includes("lib/nuovo-viaggio.mjs?v=20261217f"));
+ok("stamp coerenti", shellVerCoerente(account) && read("index.html").includes("20261217f") && sw.includes("20261217f"));
 ok("niente polling fitto nuovo", !/setInterval\([^,]+,\s*[0-9]{1,3}\)/.test(suite));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
