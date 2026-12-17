@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261217n";
+  const STAMP = "20261217o";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -51,6 +51,11 @@
     window.__pvShared?.escapeHtml
       ? window.__pvShared.escapeHtml(v)
       : String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  const ICON_PATHS={itinerario:'<path d="M4 19c5-1 4-7 8-8s3-5 8-6"/><circle cx="4" cy="19" r="2"/><path d="M20 5l-1 4-3-2z"/>',lista:'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',spese:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/>',gruppo:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-4 4-6 6.5-6s5.5 2 6.5 6M16 5a3.5 3.5 0 0 1 0 7M18 14.5c2 .8 3.2 2.6 3.7 5.5"/>',soldi:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.7-1-1.8-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.2 0 2.3-.5 3-1.5M6 10.5h6M6 13.5h6"/>',documenti:'<path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',ricordi:'<rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2.5h5L16 6"/>',strumenti:'<path d="M14.5 6.5a4.5 4.5 0 0 1 6-4l-3 3 1 3 3-1a4.5 4.5 0 0 1-6 4L7 20a2.1 2.1 0 0 1-3-3l8.5-8.5a4.5 4.5 0 0 1 2-2z"/>',pronty:'<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',mappa:'<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/>'};
+  const icon=(n)=>`<svg class="pv-nv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${ICON_PATHS[n]||ICON_PATHS.itinerario}</svg>`;
+  const initials=(name)=>String(name||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+  const avatar=(name)=>`<span class="pv-nv-avatar" aria-hidden="true">${esc(initials(name))}</span>`;
 
   function enabled() {
     try {
@@ -219,7 +224,7 @@
       .pv-nv-amount{font-size:1.7em!important;font-weight:800!important;text-align:center;min-height:68px!important}
       .pv-nv-pin{flex:none;min-height:48px;padding:10px 14px;border-radius:999px;border:1px solid rgba(20,52,58,.3);background:transparent;color:inherit;font:700 .85em inherit;cursor:pointer}
       .pv-nv-pin[aria-pressed="true"]{background:#007d82;border-color:#007d82;color:#fff}
-      .pv-nv-docrow{display:flex;gap:8px;align-items:stretch;margin:0 0 10px}
+      .pv-nv-docrow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:0 0 10px}
       .pv-nv-docrow .pv-nv-card{flex:1;margin:0;min-width:0}
 
       /* --- Revisione immersiva: dentro il viaggio --- */
@@ -302,6 +307,9 @@
       .pv-nv-phrase{border:1px solid rgba(20,52,58,.14);border-radius:18px;background:#fff;color:#102f36;padding:14px 16px;margin:0 0 10px}
       html[data-pv-theme="dark"] .pv-nv-phrase{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.18)}
       .pv-nv-phrase strong{display:block;font-size:1.12em;line-height:1.35;overflow-wrap:anywhere}
+      /*C*/
+.pv-nv :focus-visible{outline:3px solid #e07a3f;outline-offset:3px;border-radius:8px}.pv-nv h1{margin:6px 0 4px;font-size:2.05em;line-height:1.12;overflow-wrap:anywhere}.pv-nv-icon{width:22px;height:22px;flex:none;display:block}.pv-nv-bottomnav .pv-nv-sections button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;min-width:72px;padding:8px 12px;font-size:.82em}.pv-nv-mode button{font-size:.95em}.pv-nv-meta,.pv-nv-note{opacity:1;color:#33545c}html[data-pv-theme="dark"] .pv-nv-meta,html[data-pv-theme="dark"] .pv-nv-note{color:#c9dde1}.pv-nv-stat strong,.pv-nv-card strong,.pv-nv-sheet strong{font-variant-numeric:tabular-nums}.pv-nv-avatar{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#007d82;color:#fff;font-weight:800;flex:none}.pv-nv-person{display:flex;gap:12px;align-items:center}.pv-nv-votebar{height:10px;border-radius:99px;background:rgba(20,52,58,.14);overflow:hidden;margin-top:6px}html[data-pv-theme="dark"] .pv-nv-votebar{background:rgba(237,245,245,.18)}.pv-nv-votebar i{display:block;height:100%;background:linear-gradient(90deg,#007d82,#e07a3f)}.pv-nv-voters .pv-nv-avatar{width:28px;height:28px;font-size:.72em}.pv-nv-tl{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:stretch;margin:0 0 10px}.pv-nv-tl-time{font-weight:800;font-variant-numeric:tabular-nums;padding-top:16px;text-align:right;color:#00656a}html[data-pv-theme="dark"] .pv-nv-tl-time{color:#7fe3da}.pv-nv-tl .pv-nv-card{margin:0}.pv-nv-card .pv-nv-thumb{width:72px;height:72px;object-fit:cover;border-radius:14px;float:right;margin:0 0 8px 12px}html[data-pv-theme="dark"] .pv-nv-card[data-kind="booking"]{background:#2c2118}.pv-nv-map-legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.pv-nv-map-legend span{display:inline-flex;gap:7px;align-items:center;min-height:36px;padding:6px 11px;border-radius:999px;background:#fff;color:#102f36;font-weight:700;font-size:.85em}html[data-pv-theme="dark"] .pv-nv-map-legend span{background:#16282c;color:#edf5f5}.pv-nv-memory-photo{width:100%;height:190px;object-fit:cover;border-radius:16px;display:block;margin-bottom:10px}
+
         `;
   }
 
@@ -560,7 +568,7 @@
     }
   }
   function compactHeaderHtml(trip) {
-    return `<div class="pv-nv-compact"><h2>${esc(trip.title || "Il tuo viaggio")}</h2>
+    return `<div class="pv-nv-compact"><h1>${esc(trip.title || "Il tuo viaggio")}</h1>
       <span>${esc([trip.destination, datesLabel(trip)].filter(Boolean).join(" · "))}</span></div>`;
   }
 
@@ -591,6 +599,10 @@
       } else mapNode = fresh;
     };
     const oldNavScroll = root.querySelector(".pv-nv-sections")?.scrollLeft || 0;
+    const activeEl = document.activeElement;
+    const focusKey = activeEl && root.contains(activeEl)
+      ? (activeEl.dataset.nvSection ? `section:${activeEl.dataset.nvSection}`
+        : activeEl.dataset.nv ? `nv:${activeEl.dataset.nv}` : "") : "";
     const trip = state.data?.trip;
     if (!trip) {
       root.innerHTML = `<div class="pv-nv-inner">
@@ -638,7 +650,7 @@
         <button type="button" data-nv="add-booking">+ Prenotazione</button>` : ""}
         ${state.view === "mappa"
           ? `<button type="button" data-nv="view-elenco">Elenco tappe</button>`
-          : `<button type="button" data-nv="view-mappa">🗺 Mappa</button>`}
+          : `<button type="button" data-nv="view-mappa">${icon("mappa")} Mappa</button>`}
       </div>
       ${selected ? sheetHtml(selected, timeline) : ""}
       ${selectedBooking ? bookingSheetHtml(selectedBooking) : ""}
@@ -657,12 +669,17 @@
     <nav class="pv-nv-bottomnav" aria-label="Menù sezioni del viaggio">
       <div class="pv-nv-sections" aria-label="Sezioni, scorri col dito per altre sezioni">
         ${navOrder().map(([id,label]) =>
-          `<button type="button" data-nv-section="${id}" aria-pressed="${state.section === id}">${label}</button>`).join("")}
+          `<button type="button" data-nv-section="${id}" aria-pressed="${state.section === id}">${icon(id)}<span>${label}</span></button>`).join("")}
       </div>
     </nav>`;
     restoreCover();
     restoreMap();
     bind();
+    if (focusKey && !state.form) {
+      const [fk, fv] = focusKey.split(":");
+      const sel = fk === "section" ? `[data-nv-section="${fv}"]` : `[data-nv="${fv}"]`;
+      root.querySelector(sel)?.focus({ preventScroll: true });
+    }
     const freshNav = root.querySelector(".pv-nv-sections");
     if (freshNav) freshNav.scrollLeft = oldNavScroll;
     if (state._lastNavSection !== state.section) {
@@ -749,13 +766,13 @@
         onerror="if(this.dataset.fallback){this.classList.add('pv-nv-loaded')}else{this.dataset.fallback='1';this.src='${esc(reserve)}'}">
       <div class="pv-nv-hero-txt">
         <small>${esc(trip.destination || "Il tuo viaggio")} · sei dentro il viaggio</small>
-        <h2>${esc(trip.title || "Il tuo viaggio")}</h2>
+        <h1>${esc(trip.title || "Il tuo viaggio")}</h1>
         <p>${esc([trip.destination, datesLabel(trip)].filter(Boolean).join(" · "))}</p>
         ${(() => { const pr = lib.tripProgress(trip, todayIso()); const nx = lib.nextUpView(trip, todayIso()).next;
-          return `<div class="pv-nv-chips"><span class="pv-nv-chip">⏳ ${esc(pr.label)}</span>
-          ${state.weather ? `<span class="pv-nv-chip">🌤 ${esc(state.weather.place || "")} ${state.weather.temp}° ${esc(state.weather.label || "")}</span>` : ""}
-          <span class="pv-nv-chip">📍 ${esc(lib.countLabel(counts.stops, "tappa", "tappe"))}</span>
-          <span class="pv-nv-chip">🎫 ${esc(lib.countLabel(counts.bookings, "prenotazione", "prenotazioni"))}</span></div>
+          return `<div class="pv-nv-chips"><span class="pv-nv-chip">${esc(pr.label)}</span>
+          ${state.weather ? `<span class="pv-nv-chip">${esc(state.weather.place || "")} ${state.weather.temp}° ${esc(state.weather.label || "")}</span>` : ""}
+          <span class="pv-nv-chip">${esc(lib.countLabel(counts.stops, "tappa", "tappe"))}</span>
+          <span class="pv-nv-chip">${esc(lib.countLabel(counts.bookings, "prenotazione", "prenotazioni"))}</span></div>
           ${pr.known && pr.pct > 0 ? `<div class="pv-nv-progress" role="progressbar" aria-valuenow="${pr.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso del viaggio"><i style="width:${pr.pct}%"></i></div>` : ""}
           ${nx ? `<p style="margin-top:12px"><strong>Prossima cosa:</strong> ${esc(nx.title)} · ${esc(dayLabel(nx.day))}${nx.time ? ` alle ${esc(nx.time)}` : ""}</p>` : ""}`; })()}
         ${coverCreditHtml(trip)}
@@ -826,7 +843,7 @@
       if (state.open && !state.form) render();
     }
   }
-  const NAV_LABELS = { itinerario: "Itinerario", spese: "Spese", gruppo: "Gruppo", lista: "Lista", soldi: "Soldi", documenti: "Documenti", ricordi: "Ricordi", strumenti: "Strumenti", pronty: "✨ Pronty" };
+  const NAV_LABELS = { itinerario: "Itinerario", spese: "Spese", gruppo: "Gruppo", lista: "Lista", soldi: "Soldi", documenti: "Documenti", ricordi: "Ricordi", strumenti: "Strumenti", pronty: "Pronty" };
   function navOrder() {
     // Ordine fisso: Prima/Durante non riordina mai il menu.
     return (lib.NAV_ORDER || lib.PHASE_NAV.prepara).map((id) => [id, NAV_LABELS[id]]);
@@ -1231,9 +1248,9 @@
       ${searchHtml(trip)}
       <section class="pv-nv-sheet"><h3>🧭 Esplora</h3>
         <p>Idee per ${esc(trip.destination || "la destinazione")} dai tuoi dati: ${counts.stops} tappe già in programma. Chiedi a Pronty cosa aggiungere, senza uscire dal viaggio.</p>
-        <div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="pronty">✨ Chiedi a Pronty</button>
+        <div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="pronty">${icon("pronty")} Chiedi a Pronty</button>
         <button type="button" data-nv="view-mappa">Vedi sulla mappa</button></div></section>
-      <h3 class="pv-nv-h2">📍 Luoghi salvati</h3>
+      <h3 class="pv-nv-h2">Luoghi salvati</h3>
       ${v.places.length ? v.places.map((pl) => `<div class="pv-nv-card${highlightClass("luogo", pl.id)}" role="article"${anchor("luogo", pl.id)}><strong>${esc(pl.title)}</strong>
         ${pl.detail ? `<span class="pv-nv-meta">${esc(pl.detail)}</span>` : ""}
         ${pl.url ? `<span class="pv-nv-meta"><a href="${esc(pl.url)}" target="_blank" rel="noopener">Apri luogo</a></span>` : ""}
@@ -1443,20 +1460,20 @@
       const title = item.title || item.name || [item.from, item.to].filter(Boolean).join(" → ") || item.type || "Prenotazione";
       const meta = [time, item.type, item.address || item.location, item.reference || item.confirmation]
         .filter(Boolean).join(" · ");
-      return `<button type="button" class="pv-nv-card${highlightClass("prenotazione", item.id)}" style="border-left-color:${color}" data-nv-booking="${esc(item.id)}"${anchor("prenotazione", item.id)} aria-label="Apri prenotazione ${esc(title)}">
+      return `<div class="pv-nv-tl"><span class="pv-nv-tl-time">${esc(time || "—")}</span><button type="button" class="pv-nv-card${highlightClass("prenotazione", item.id)}" data-kind="booking" style="border-left-color:${color}" data-nv-booking="${esc(item.id)}"${anchor("prenotazione", item.id)} aria-label="Apri prenotazione ${esc(title)}">
         <span class="pv-nv-kind">Prenotazione · ${esc(item.type || "Altro")}</span>
         <strong>${esc(title)}</strong>
         ${meta ? `<span class="pv-nv-meta">${esc(meta)}</span>` : ""}
-      </button>`;
+      </button></div>`;
     }
     const photo = lib.stopPhoto(item);
     const meta = [time, item.category, item.address, lib.stopHours(item)].filter(Boolean).join(" · ");
-    return `<button type="button" class="pv-nv-card${highlightClass("tappa", item.id)}" style="border-left-color:${color}" data-nv-stop="${esc(item.id)}"${anchor("tappa", item.id)} aria-label="Apri tappa ${esc(item.title || "Tappa")}">
-      ${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : ""}
+    return `<div class="pv-nv-tl"><span class="pv-nv-tl-time">${esc(time || "—")}</span><button type="button" class="pv-nv-card${highlightClass("tappa", item.id)}" style="border-left-color:${color}" data-nv-stop="${esc(item.id)}"${anchor("tappa", item.id)} aria-label="Apri tappa ${esc(item.title || "Tappa")}">
+      ${photo ? `<img class="pv-nv-thumb" src="${esc(photo)}" alt="" loading="lazy">` : ""}
       <span class="pv-nv-kind">Tappa</span>
       <strong>${esc(item.title || "Tappa")}</strong>
       ${meta ? `<span class="pv-nv-meta">${esc(meta)}</span>` : ""}
-    </button>`;
+    </button></div>`;
   }
 
   function sheetHtml(stop, timeline) {
@@ -1469,7 +1486,7 @@
       ${photo ? `<img src="${esc(photo)}" alt="">` : ""}
       <h3>${esc(stop.title || "Tappa")}</h3>
       <p>${esc([dayLabel(day?.key || ""), lib.itemTime(stop), stop.category].filter(Boolean).join(" · "))}</p>
-      ${stop.address ? `<p>📍 ${esc(stop.address)}</p>` : ""}
+      ${stop.address ? `<p>${esc(stop.address)}</p>` : ""}
       ${lib.stopHours(stop) ? `<p>🕐 ${esc(lib.stopHours(stop))}</p>` : ""}
       ${notes ? `<p>${esc(notes)}</p>` : ""}
       <div class="pv-nv-row">
@@ -1857,7 +1874,7 @@
       ${(trip.members || []).map((m) => {
         const v = balances[String(m.id)] || 0;
         const label = v > 0 ? `deve ricevere ${lib.formatEuroCents(v)}` : v < 0 ? `deve dare ${lib.formatEuroCents(-v)}` : "in pari";
-        return `<div class="pv-nv-card" role="article"><strong>${esc(m.name || m.username || "Compagno")}</strong><span class="pv-nv-meta">${esc(label)}</span></div>`;
+        return `<div class="pv-nv-card" role="article"><div class="pv-nv-person">${avatar(m.name || m.username)}<div class="grow"><strong>${esc(m.name || m.username || "Compagno")}</strong><span class="pv-nv-meta">${esc(label)}</span></div></div></div>`;
       }).join("") || `<div class="pv-nv-empty">Nessun compagno ancora.</div>`}
       ${suggestions.length ? `<h3 class="pv-nv-h2">Chi deve a chi</h3>` + suggestions.map((t) =>
         `<div class="pv-nv-card" role="article"><strong>${esc(memberName(trip, t.from))} → ${esc(memberName(trip, t.to))}</strong><span class="pv-nv-meta">${esc(lib.formatEuroCents(t.amount))}</span></div>`).join("") : ""}
@@ -1978,12 +1995,12 @@
     return `<h3 class="pv-nv-h2">Compagni</h3>
       ${(trip.members || []).map((m) => {
         const v = balances[String(m.id)] || 0;
-        return `<div class="pv-nv-card${highlightClass("compagno", m.id)}" role="article"${anchor("compagno", m.id)}><strong>${esc(m.name || m.username || "Compagno")}${String(m.id) === me ? " (tu)" : ""}</strong>
+        return `<div class="pv-nv-card${highlightClass("compagno", m.id)}" role="article"${anchor("compagno", m.id)}><div class="pv-nv-person">${avatar(m.name || m.username)}<div class="grow"><strong>${esc(m.name || m.username || "Compagno")}${String(m.id) === me ? " (tu)" : ""}</strong>
         <span class="pv-nv-meta">${esc(v > 0 ? `deve ricevere ${lib.formatEuroCents(v)}` : v < 0 ? `deve dare ${lib.formatEuroCents(-v)}` : "in pari")}</span>
         ${canEdit() && isOwner() ? `<span class="pv-nv-crud">
           <button type="button" data-crud="member:edit" data-crud-id="${esc(m.id)}">Rinomina</button>
           <button type="button" data-crud="member:delete" data-crud-id="${esc(m.id)}">Rimuovi</button>
-        </span>` : ""}</div>`;
+        </span>` : ""}</div></div></div>`;
       }).join("") || `<div class="pv-nv-empty">Nessun compagno ancora.</div>`}
       <div class="pv-nv-actions">
         ${canEdit() && isOwner() ? `<button type="button" data-nv="add-member">+ Aggiungi compagno</button>` : ""}
@@ -1996,13 +2013,17 @@
           ${poll.description ? `<p>${esc(poll.description)}</p>` : ""}
           <p class="pv-nv-note">${poll.status === "closed" ? "Votazione chiusa" : "Votazione aperta"}${me ? (isPersonalViewer() ? " · con la sola lettura puoi votare" : "") : " · per votare devi essere tra i compagni"}</p>
           <div class="pv-nv-row">
-          ${(poll.options || []).map((o) => {
-            const votes = (o.votes || []).length;
-            const mine = me && (o.votes || []).map(String).some((v) => myVoterAliases(trip).includes(v));
-            return (canEdit() || isPersonalViewer()) && me && poll.status !== "closed"
-              ? `<button type="button" class="${mine ? "pv-nv-primary" : ""}" data-nv-vote="${esc(poll.id)}|${esc(o.id)}">${esc(o.label)} · ${votes}${mine ? " · il tuo voto" : ""}</button>`
-              : `<span class="pv-nv-kind">${esc(o.label)} · ${votes} voti</span>`;
-          }).join("")}
+${(poll.options || []).map((o) => {
+const votes = (o.votes || []).length;
+const totalVotes = Math.max(1, (poll.options || []).reduce((n, x) => n + (x.votes || []).length, 0));
+const pct = Math.round((votes / totalVotes) * 100);
+const mine = me && (o.votes || []).map(String).some((v) => myVoterAliases(trip).includes(v));
+const voterNames=(o.votes||[]).map(v=>(trip.members||[]).find(m=>String(m.id)===String(v))?.name||"Compagno");
+const btn = (canEdit() || isPersonalViewer()) && me && poll.status !== "closed"
+? `<button type="button" class="${mine ? "pv-nv-primary" : ""}" data-nv-vote="${esc(poll.id)}|${esc(o.id)}"><span>${esc(o.label)}${mine ? " · il tuo voto" : ""}</span><strong>${votes} · ${pct}%</strong></button>`
+: `<span class="pv-nv-kind">${esc(o.label)} · ${votes} voti · ${pct}%</span>`;
+return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${pct}%"><i style="width:${pct}%"></i></div>${voterNames.length ? `<div class="pv-nv-voters">${voterNames.slice(0, 8).map((n) => avatar(n)).join("")}</div>` : ""}</div>`;
+}).join("")}
           </div>
           ${canEdit() ? `<div class="pv-nv-crud">
             <button type="button" data-crud="poll:toggle" data-crud-id="${esc(poll.id)}">${poll.status === "closed" ? "Riapri votazione" : "Chiudi votazione"}</button>
@@ -2122,6 +2143,7 @@
         ${crudButtons("diary", "diary", { delLabel: "Cancella diario" })}</section>` : ""}
       ${view.memories.length ? (state.showAll.memories ? view.memories : view.memories.slice(0, 40)).map((m) =>
         `<div class="pv-nv-card${highlightClass("ricordo", m.id)}" role="article"${anchor("ricordo", m.id)}><span class="pv-nv-kind">Ricordo${m.day ? ` · ${esc(dayLabel(m.day))}` : ""}</span>
+          ${m.photo ? `<img class="pv-nv-memory-photo" src="${esc(m.photo)}" alt="Foto ricordo" loading="lazy" onerror="this.remove()">` : ""}
           <strong>${esc(m.text || "Foto del viaggio")}</strong>
           ${m.photo ? `<span class="pv-nv-meta"><a href="${esc(m.photo)}" target="_blank" rel="noopener">Apri foto</a></span>` : ""}
           ${crudButtons("memory", m.id)}</div>`).join("") +
@@ -2172,12 +2194,11 @@
         ${d.url
           ? `<a class="pv-nv-card" href="${esc(d.url)}" target="_blank" rel="noopener"><strong>${esc(d.title)}</strong><span class="pv-nv-meta">${esc(d.category || d.source)}${d.due ? ` · entro ${esc(dayLabel(d.due))}` : ""}</span></a>`
           : `<div class="pv-nv-card" role="article"><strong>${esc(d.title)}</strong><span class="pv-nv-meta">${esc(d.category || d.source)}${d.due ? ` · entro ${esc(dayLabel(d.due))}` : ""}</span></div>`}
-        ${canEdit() ? `<button type="button" class="pv-nv-pin" data-nv-pin="${esc(d.key)}" aria-pressed="${d.pinned}">${d.pinned ? "📌 Fissato" : "Fissa in cima"}</button>
+        ${canEdit() ? `<button type="button" class="pv-nv-pin" data-nv-pin="${esc(d.key)}" aria-pressed="${d.pinned}">${d.pinned ? "Fissato" : "Fissa in cima"}</button>
         <button type="button" class="pv-nv-pin" data-crud="document:edit" data-crud-id="${esc(d.key)}" data-crud-source="${esc(d.sourceKey)}" data-crud-docid="${esc(d.docId)}" data-crud-sourcelabel="${esc(d.source)}">Modifica</button>
         <button type="button" class="pv-nv-pin" data-crud="document:delete" data-crud-id="${esc(d.key)}" data-crud-source="${esc(d.sourceKey)}" data-crud-docid="${esc(d.docId)}" data-crud-sourcelabel="${esc(d.source)}">Cancella</button>` : ""}
       </div>`;
-    return `${reliabilityHtml(trip)}
-      <h3 class="pv-nv-h2">Documenti rapidi fissati</h3>
+    return `<h3 class="pv-nv-h2">Documenti rapidi fissati</h3>
       ${view.pinned.length ? view.pinned.map(docRow).join("")
         : `<p class="pv-nv-note">Nessun documento fissato. Tocca «Fissa in cima» su un documento qui sotto: resterà in cima e sarà dichiarato nella preparazione senza connessione.</p>`}
       <h3 class="pv-nv-h2">Assicurazione</h3>
@@ -2197,6 +2218,7 @@
         <button type="button" class="pv-nv-primary" data-nv="ics">Scarica per il calendario</button>
       </div>
       <p class="pv-nv-note">Il file calendario (.ics) contiene partenza, ritorno, prenotazioni e tappe: su iPhone aprilo per aggiungerlo al Calendario, oppure salvalo in File.</p>
+      ${reliabilityHtml(trip)}
       ${phrasesHtml(trip)}`;
   }
 
@@ -2345,6 +2367,7 @@
         <iframe class="pv-nv-map" title="Mappa delle tappe" src="${esc(mapPageUrl())}"></iframe>
         <div class="pv-nv-map-loading" data-nv-map-loading role="status"><span data-nv-map-loading-text>Sto caricando la mappa…</span><button type="button" data-nv="map-retry" hidden>Riprova mappa</button></div>
       </div>
+      ${points.length ? `<div class="pv-nv-map-legend" aria-label="Legenda colori per giorno">${[...new Map(points.map((pt) => [pt.day, pt.color])).entries()].map(([day, color]) => `<span><i class="pv-nv-dot" style="background:${esc(color)}"></i>${esc(day)}</span>`).join("")}</div>` : ""}
       <p class="pv-nv-map-note">${points.length
         ? `${esc(lib.countLabel(points.length, "tappa", "tappe"))} sulla mappa, colori per giorno. Tocca un segnaposto per il nome.`
         : stops

@@ -206,7 +206,7 @@
         if (!pts.length) return;
         const selectedPt = lastSelected ? pts.find((p) => p.id === lastSelected) : null;
         map.fitBounds(pts.map((p) => [p.lat, p.lng]),
-          { padding: [28, 28], maxZoom: selectedPt ? 14 : 13 });
+          { padding: [56, 56], maxZoom: selectedPt ? 14 : 13 });
         if (selectedPt) setTimeout(() => map.panTo([selectedPt.lat, selectedPt.lng], { animate: false }), 0);
       }
       addEventListener("message", (e) => {
