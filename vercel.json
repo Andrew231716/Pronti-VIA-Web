@@ -1,4 +1,6 @@
 {
+  "buildCommand": "node scripts/genera-icone.mjs",
+  "outputDirectory": ".",
   "rewrites": [
     {
       "source": "/api/:path((?!trip-access$|recovery-account$|trip-notifications$).*)",
