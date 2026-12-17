@@ -94,3 +94,16 @@ Soldi / Documenti, con «+ Spesa» sempre visibile:
   collegati, scarica calendario .ics con partenza/ritorno/
   prenotazioni/tappe. Caricamento file e certificato PDF restano
   nella vecchia schermata.
+
+## Fase 3 (2026-12-17, stamp 20261217c)
+
+Affidabilità nella nuova schermata, riusando coda e conflitto esistenti
+di api-shim (`viavia-platform-outbox-v1`): «Prepara per offline» voce
+per voce (dati, sezioni, documenti, mappa max 96 tessere zoom 13–14),
+tre stati di salvataggio dichiarati dai dati veri (coda/connessione/
+prova), coda visibile con invio al ritorno online senza doppioni,
+conflitto con scelta guidata (tieni le mie / ricarica online) e copia
+locale conservata finché Andrea non sceglie, prova senza account
+dichiarata, copia di sicurezza, riepilogo PDF e versioni locali con
+ripristino confermato. Nessuna chiave rimossa, nessun dato cancellato.
+Prova iPhone Fase 2 ancora pendente (merge comunque su scelta di Andrea).
