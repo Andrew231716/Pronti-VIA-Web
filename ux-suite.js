@@ -7,7 +7,7 @@
   window.__pvUxSuiteBound = true;
 
   const STYLE_ID = "pv-ux-suite-css";
-  const STYLE_VER = "20261217g";
+  const STYLE_VER = "20261217h";
   const ACTIVITY_KEY = "viavia-activity-v1";
   const REVISIONS_KEY = "viavia-trip-revisions-v1";
   const ONBOARD_KEY = "viavia-onboard-v1";
@@ -3981,24 +3981,24 @@
   const OFFLINE_SUITE_FILES = [
     "index.html",
     "assets/index-JJ3bX5VS.css",
-    "travel-diary.css?v=20261217g",
+    "travel-diary.css?v=20261217h",
     "assets/index-loadfix-20261120w.js",
-    "assets/magic-extras-20261120s.js?v=20261217g",
-    "assets/expense-suite-20261111m.js?v=20261217g",
-    "assets/expense-splitwise-20261111o.js?v=20261217g",
-    "assets/app-suite-20261118h.js?v=20261217g",
-    "assets/preventivo-islanda-20261117e.js?v=20261217g",
-    "assets/ux-suite-20261216b.js?v=20261217g",
-    "assets/assicurazione-20261120w.js?v=20261217g",
-    "assets/pv-platform-20261118c.js?v=20261217g",
-    "assets/destination-theme-20261119u.js?v=20261217g",
+    "assets/magic-extras-20261120s.js?v=20261217h",
+    "assets/expense-suite-20261111m.js?v=20261217h",
+    "assets/expense-splitwise-20261111o.js?v=20261217h",
+    "assets/app-suite-20261118h.js?v=20261217h",
+    "assets/preventivo-islanda-20261117e.js?v=20261217h",
+    "assets/ux-suite-20261216b.js?v=20261217h",
+    "assets/assicurazione-20261120w.js?v=20261217h",
+    "assets/pv-platform-20261118c.js?v=20261217h",
+    "assets/destination-theme-20261119u.js?v=20261217h",
     "places-suggest.js?v=20261120v",
-    "trip-notifications.js?v=20261217g",
-    "lib/next-action.mjs?v=20261217g",
-    "lib/sync-state.mjs?v=20261217g",
-    "lib/offline-ghana.mjs?v=20261217g",
-    "lib/shared-helpers.mjs?v=20261217g",
-    "lib/structure-4aree.mjs?v=20261217g",
+    "trip-notifications.js?v=20261217h",
+    "lib/next-action.mjs?v=20261217h",
+    "lib/sync-state.mjs?v=20261217h",
+    "lib/offline-ghana.mjs?v=20261217h",
+    "lib/shared-helpers.mjs?v=20261217h",
+    "lib/structure-4aree.mjs?v=20261217h",
     "lib/bugfix-helpers.mjs",
     "vendor/leaflet/leaflet.css",
     "vendor/leaflet/leaflet.js",

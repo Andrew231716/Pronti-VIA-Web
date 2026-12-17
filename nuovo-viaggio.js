@@ -1,19 +1,10 @@
-/**
- * Pronti? VIA! — Nuova schermata viaggio (Fase 0-4 in preparazione, 2026-12-17).
- * Nasce a fianco della vecchia esperienza, non sopra: interruttore
- * spento di default, ritorno immediato alla vecchia schermata, dati
- * esistenti letti nel formato di sempre e salvati con lo stesso PUT
- * con revisione. Nessun dato viene cancellato da questa suite.
- * Design originale ispirato alla bozza approvata da Andrea.
- */
+/* Pronti? VIA! — Nuova schermata viaggio: vecchia come ripiego, dati esistenti, nessuna cancellazione. */
 (() => {
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261217g";
+  const STAMP = "20261217h";
   const KEY = "pv-nuova-esperienza-v1";
-  // Fase 4: predefinita SOLO se Andrea accende l'interruttore.
-  // Di default e' spento e si apre la vecchia schermata.
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
 
@@ -162,7 +153,11 @@
       html[data-pv-theme="dark"] .pv-nv-error{background:#3d1717;color:#ffb4b4}
       .pv-nv-error button{min-height:48px;margin-top:10px;padding:10px 18px;border:0;border-radius:999px;background:#b3261e;color:#fff;font-weight:700;font-size:0.9375em;font-family:inherit;cursor:pointer}
       .pv-nv-note{font-size:.9em;line-height:1.55;opacity:.85}
-      .pv-nv-sections{display:flex;flex-wrap:wrap;gap:8px;padding:2px 2px 10px;margin-bottom:6px}
+      .pv-nv-sticky{position:sticky;top:0;z-index:60;background:#eef4f4;margin:0 -16px 12px;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;box-shadow:0 6px 18px rgba(16,42,48,.10)}
+      html[data-pv-theme="dark"] .pv-nv-sticky{background:#0d2026}
+      .pv-nv-sticky .pv-nv-top{margin-bottom:8px;flex-wrap:nowrap}.pv-nv-sticky .pv-nv-back{flex:none}.pv-nv-sticky .pv-nv-save{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .pv-nv-sections{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 2px 4px;margin:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .pv-nv-sections::-webkit-scrollbar{display:none}
       .pv-nv-sections button{flex:none;min-height:48px;padding:11px 18px;border-radius:999px;border:1px solid rgba(20,52,58,.22);background:#fff;color:#102f36;font-weight:700;font-size:0.9375em;font-family:inherit;cursor:pointer}
       html[data-pv-theme="dark"] .pv-nv-sections button{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.28)}
       .pv-nv-sections button[aria-pressed="true"]{background:#007d82;border-color:#007d82;color:#fff}
@@ -202,7 +197,7 @@
       .pv-nv .pv-nv-tapped{outline:3px solid rgba(0,125,130,.55);outline-offset:2px;filter:brightness(.94)}
       .pv-nv button[disabled]{opacity:.55}
       .pv-nv-hero{overflow:hidden;padding:0}
-      .pv-nv-hero-img{display:block;width:100%;aspect-ratio:3/2;max-height:300px;object-fit:cover;background:linear-gradient(150deg,var(--pv-dest-teal,#007d82),var(--pv-dest-teal-deep,#0a4f5c));opacity:.35;transition:opacity .35s}
+      .pv-nv-hero-img{display:block;width:100%;aspect-ratio:3/2;max-height:300px;object-fit:cover;background:linear-gradient(150deg,var(--pv-dest-teal,#007d82),var(--pv-dest-teal-deep,#0a4f5c));opacity:1}
       .pv-nv-hero-img.pv-nv-loaded{opacity:1}
       .pv-nv-cover-credit{font-size:.78em;line-height:1.45;opacity:.92;margin-top:10px}
       .pv-nv-cover-credit a{color:#fff;text-decoration:underline}
@@ -326,8 +321,6 @@
     return state.saveLabel;
   }
 
-  // Conflitto vero dalla coda esistente: la copia locale resta in coda
-  // finche' Andrea non sceglie. Niente sovrascrittura in silenzio.
   async function refreshConflict() {
     const auth = state.auth || tripAuth();
     if (!auth || typeof window.__pvHasTripConflict !== "function" ||
@@ -347,8 +340,6 @@
     return state.conflict;
   }
 
-  // Salvataggio sicuro: conteggi verificati prima del PUT, revisione
-  // corrente, conflitto = messaggio semplice senza sovrascrivere.
   async function saveTrip(nextTrip, deltas = {}, beforeTrip = null) {
     if (typeof deltas === "number") deltas = { stopsDelta: deltas };
     const before = lib.tripCounts(beforeTrip || state.data.trip);
@@ -384,9 +375,7 @@
     return data;
   }
 
-  // Reattivita': la modifica si vede subito al tocco, il salvataggio
-  // parte dietro. Se fallisce si torna indietro con messaggio chiaro:
-  // niente tocchi che sembrano ignorati in attesa della rete.
+  // Modifica visibile subito, salvataggio dietro.
   async function saveOptimistic(nextTrip, deltas = {}) {
     const previous = state.data;
     state.data = { ...previous, trip: nextTrip };
@@ -406,6 +395,15 @@
 
   function render() {
     if (!root) return;
+    const oldCover = root.querySelector(".pv-nv-hero-img");
+    const oldCoverSrc = oldCover?.getAttribute("src") || "";
+    const restoreCover = () => {
+      if (!oldCover || !oldCoverSrc) return;
+      const fresh = root.querySelector(".pv-nv-hero-img");
+      if (fresh && fresh !== oldCover && fresh.getAttribute("src") === oldCoverSrc) {
+        fresh.replaceWith(oldCover);
+      }
+    };
     const trip = state.data?.trip;
     if (!trip) {
       root.innerHTML = `<div class="pv-nv-inner">
@@ -424,9 +422,15 @@
     refreshSaveLabel();
     const saveState = state.saveLabel === "Salvato online" ? "online" : state.saveLabel === "Salvato solo qui" ? "local" : "waiting";
     root.innerHTML = `<div class="pv-nv-inner">
-      <div class="pv-nv-top">
-        <button type="button" class="pv-nv-back" data-nv="close">← Vecchia schermata</button>
-        <span class="pv-nv-save" data-state="${saveState}" role="status">${esc(state.saveLabel)}</span>
+      <div class="pv-nv-sticky">
+        <div class="pv-nv-top">
+          <button type="button" class="pv-nv-back" data-nv="close">← Vecchia schermata</button>
+          <span class="pv-nv-save" data-state="${saveState}" role="status">${esc(state.saveLabel)}</span>
+        </div>
+        <nav class="pv-nv-sections" aria-label="Menù sezioni del viaggio">
+          ${navOrder(trip).map(([id,label]) =>
+            `<button type="button" data-nv-section="${id}" aria-pressed="${state.section === id}">${label}</button>`).join("")}
+        </nav>
       </div>
       ${heroHtml(trip, counts)}
       ${state.error ? `<div class="pv-nv-error" role="alert">${esc(state.error)}<br><button type="button" data-nv="retry">Riprova</button></div>` : ""}
@@ -436,10 +440,6 @@
       ${nextActionHtml(trip)}
       ${phaseHtml(trip)}
       ${searchHtml(trip)}
-      <nav class="pv-nv-sections" aria-label="Sezioni del viaggio">
-        ${navOrder(trip).map(([id,label]) =>
-          `<button type="button" data-nv-section="${id}" aria-pressed="${state.section === id}">${label}</button>`).join("")}
-      </nav>
       ${state.form ? anyFormHtml(trip) : ""}
       ${state.section === "itinerario" ? `
       <div class="pv-nv-switch" role="group" aria-label="Elenco o mappa">
@@ -466,6 +466,7 @@
       <p class="pv-nv-note">${defaultOn() ? "Nuova schermata predefinita per tua scelta: con «← Vecchia schermata» torni indietro quando vuoi, e in Ricordi puoi spegnere l'interruttore." : "Nuova schermata in prova: stessi dati di sempre, nessuna cancellazione. La vecchia schermata resta quella predefinita finché non accendi tu l'interruttore in Ricordi."}</p>
     </div>
     ${canEdit() ? `<button type="button" class="pv-nv-fab" data-nv="add-expense">+ Spesa</button>` : ""}`;
+    restoreCover();
     bind();
     if (state.form && state.formScroll) {
       state.formScroll = false;
@@ -534,9 +535,7 @@
       </div>
     </section>`;
   }
-  // Copertina automatica citta'+paese da Wikimedia Commons: la
-  // schermata non aspetta la rete (riserva subito), il risultato e'
-  // in cache per viaggio+destinazione e offline resta quello salvato.
+  // Copertina automatica citta'+paese (Wikimedia, cache locale).
   async function loadCover({ force = false } = {}) {
     const trip = state.data?.trip;
     if (!trip || state.coverBusy) return;
@@ -1716,10 +1715,10 @@
         root.querySelector(".pv-nv-map-wrap")?.scrollIntoView({ block: "start" }); return; }
       if (action === "map-retry") { render(); return; }
       if (action === "show-all") { state.showAllTimeline = true; return render(); }
-      if (action === "add") { state.formScroll = true; state.formScroll = true; state.form = { kind: "stop", mode: "add" }; render(); root.querySelector("#pv-nv-title")?.focus({ preventScroll: true }); return; }
-      if (action === "edit") { state.formScroll = true; state.formScroll = true; state.form = { kind: "stop", mode: "edit", stopId: state.selectedId }; render(); root.querySelector("#pv-nv-title")?.focus({ preventScroll: true }); return; }
-      if (action === "add-booking") { state.formScroll = true; state.formScroll = true; state.form = { kind: "booking", mode: "add" }; render(); root.querySelector("#pv-nv-b-title")?.focus({ preventScroll: true }); return; }
-      if (action === "edit-booking") { state.formScroll = true; state.formScroll = true; state.form = { kind: "booking", mode: "edit", id: state.selectedBookingId }; render(); root.querySelector("#pv-nv-b-title")?.focus({ preventScroll: true }); return; }
+      if (action === "add") { state.formScroll = true; state.form = { kind: "stop", mode: "add" }; render(); root.querySelector("#pv-nv-title")?.focus({ preventScroll: true }); return; }
+      if (action === "edit") { state.formScroll = true; state.form = { kind: "stop", mode: "edit", stopId: state.selectedId }; render(); root.querySelector("#pv-nv-title")?.focus({ preventScroll: true }); return; }
+      if (action === "add-booking") { state.formScroll = true; state.form = { kind: "booking", mode: "add" }; render(); root.querySelector("#pv-nv-b-title")?.focus({ preventScroll: true }); return; }
+      if (action === "edit-booking") { state.formScroll = true; state.form = { kind: "booking", mode: "edit", id: state.selectedBookingId }; render(); root.querySelector("#pv-nv-b-title")?.focus({ preventScroll: true }); return; }
       if (action === "close-booking") { state.selectedBookingId = ""; return render(); }
       if (action === "add-expense") { state.formScroll = true; state.form = { kind: "expense", mode: "add" }; render(); root.scrollTo({ top: 0 }); root.querySelector("#pv-nv-e-amount")?.focus({ preventScroll: true }); return; }
       if (action === "add-transfer") { state.formScroll = true; state.form = { kind: "transfer", mode: "add" }; render(); root.scrollTo({ top: 0 }); return; }
@@ -2244,11 +2243,11 @@
         if (state.open && !state.form && !state.busy) render();
       };
       window.addEventListener("online", () => void sync());
-      window.addEventListener("offline", () => { if (state.open) { refreshSaveLabel(); render(); } });
+      window.addEventListener("offline", () => { if (state.open) { const before = state.saveLabel; refreshSaveLabel(); if (state.saveLabel !== before) render(); } });
       window.addEventListener("pv-outbox-changed", () => {
         // Mai ri-disegnare sotto un modulo aperto o un salvataggio in corso:
         // si perderebbe quello che Andrea sta scrivendo.
-        if (state.open && !state.form && !state.busy) { refreshSaveLabel(); render(); }
+        if (state.open && !state.form && !state.busy) { const before = state.saveLabel; refreshSaveLabel(); if (state.saveLabel !== before) render(); }
       });
       window.addEventListener("pv-save-status", () => void sync());
     }
@@ -2286,6 +2285,8 @@
     // Tornare alla vecchia schermata non spegne la scelta predefinita:
     // quella si cambia solo con l'interruttore in Ricordi.
     if (!keepEnabled) setEnabled(false);
+    const authNow = tripAuth();
+    if (authNow) state.autoOpenedFor = authNow.id;
     state.open = false;
     state.form = null;
     if (root) root.hidden = true;

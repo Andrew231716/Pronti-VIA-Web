@@ -236,6 +236,41 @@ try {
     null, { timeout: 10000 });
   ok("cerca un'altra foto cambia copertina subito", true);
   await shot("02c-copertina-altra-foto");
+  // Bug3 Andrea: copertina stabile, menu sempre visibile, vecchia ok.
+  const bug3 = await page.evaluate(async () => {
+    const root = document.getElementById("pv-nuova-schermata");
+    const img = root.querySelector(".pv-nv-hero-img");
+    img.dataset.qaMark = "same-node";
+    const src0 = img.getAttribute("src");
+    root.querySelector('[data-nv-section="spese"]').click();
+    root.querySelector('[data-nv-section="itinerario"]').click();
+    window.dispatchEvent(new CustomEvent("pv-outbox-changed", { detail: { count: 0 } }));
+    await new Promise((r) => setTimeout(r, 300));
+    const img2 = root.querySelector(".pv-nv-hero-img");
+    root.scrollTop = 1200;
+    await new Promise((r) => setTimeout(r, 300));
+    const menu = root.querySelector(".pv-nv-sticky");
+    const back = root.querySelector('[data-nv="close"]');
+    const mr = menu.getBoundingClientRect();
+    const br = back.getBoundingClientRect();
+    const elAtBack = document.elementFromPoint(br.left + br.width / 2, br.top + br.height / 2);
+    return {
+      sameNode: img2?.dataset.qaMark === "same-node",
+      sameSrc: img2?.getAttribute("src") === src0,
+      opacity: getComputedStyle(img2).opacity,
+      menuTop: Math.round(mr.top), menuVisible: mr.top <= 2 && mr.bottom > 60,
+      backVisible: br.top >= 0 && br.bottom <= innerHeight,
+      backTappable: Boolean(elAtBack?.closest('[data-nv="close"]')),
+      sections: root.querySelectorAll("[data-nv-section]").length,
+    };
+  });
+  ok("bug3 copertina stesso nodo e src tra sezioni/scroll",
+    bug3.sameNode && bug3.sameSrc && bug3.opacity === "1", JSON.stringify(bug3));
+  ok("bug3 menu e tasto vecchia visibili e toccabili dopo scroll",
+    bug3.menuVisible && bug3.backVisible && bug3.backTappable && bug3.sections >= 5,
+    JSON.stringify(bug3));
+  await shot("02d-bug3-menu-sticky-scroll");
+  await page.evaluate(() => { document.getElementById("pv-nuova-schermata").scrollTop = 0; });
   ok("sezione preparazione prima della partenza",
     /Preparazione prima della partenza/.test(await page.textContent("#pv-nuova-schermata")));
   const tapMs = await page.evaluate(async () => {
