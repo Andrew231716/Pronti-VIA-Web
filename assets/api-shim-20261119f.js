@@ -574,7 +574,12 @@
   function takePackingPrivate(tripId, trip) {
     if (!trip || !tripId) return trip;
     const next = { ...trip };
-    if (Array.isArray(next.checklist)) {
+    // Solo una lista non vuota aggiorna la copia personale: checklist []
+    // nel viaggio condiviso significa "gia' tolta", non "cancella la
+    // valigia". Senza questa guardia il doppio passaggio (riscrittura
+    // richiesta + salvataggio locale) svuotava la lista personale a
+    // ogni salvataggio offline/locale. Stesso principio del budget.
+    if (Array.isArray(next.checklist) && next.checklist.length) {
       setPrivatePacking(tripId, next.checklist);
     }
     next.checklist = [];
