@@ -91,6 +91,41 @@ page.on("dialog", (d) => d.accept());
 await page.route("**/*", async (route) => {
   const req = route.request();
   const url = new URL(req.url());
+  // Copertina automatica: Commons simulata con foto pertinenti Roma/Italia
+  // e immagini Wikimedia servite da file locali (niente rete vera in QA).
+  if (url.hostname === "commons.wikimedia.org") {
+    const q = url.searchParams.get("gsrsearch") || "";
+    if (q !== "Rome Italy") {
+      return route.fulfill({ status: 200, contentType: "application/json",
+        headers: { "access-control-allow-origin": "*" },
+        body: JSON.stringify({ query: { pages: {} } }) });
+    }
+    const mk = (title, index) => ({
+      title, index,
+      imageinfo: [{
+        mime: "image/jpeg", width: 3000, height: 2000,
+        thumburl: `https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/roma-${index}.jpg/1280px-roma-${index}.jpg`,
+        descriptionurl: `https://commons.wikimedia.org/wiki/File:Roma-${index}.jpg`,
+        extmetadata: {
+          LicenseShortName: { value: "CC BY-SA 4.0" },
+          Artist: { value: "Fotografo Prova" },
+        },
+      }],
+    });
+    return route.fulfill({ status: 200, contentType: "application/json",
+      headers: { "access-control-allow-origin": "*" },
+      body: JSON.stringify({ query: { pages: {
+        1: mk("File:Rome Italy Colosseum.jpg", 1),
+        2: mk("File:Trastevere Rome Italy.jpg", 2),
+        3: mk("File:Paris France.jpg", 3),
+      } } }) });
+  }
+  if (url.hostname === "thumb.wikimedia.org" || url.hostname === "upload.wikimedia.org") {
+    const local = url.pathname.includes("roma-2") ? "assets/accra-golden-hour.jpg" : "coast.jpg";
+    return route.fulfill({ status: 200, contentType: "image/jpeg",
+      headers: { "access-control-allow-origin": "*" },
+      body: readFileSync(join(ROOT, local)) });
+  }
   if (url.origin !== BASE) return route.abort();
   if (url.pathname === "/api/trips/qa-trip-1") {
     if (req.method() === "GET") {
@@ -181,6 +216,26 @@ try {
     return img ? { src: img.getAttribute("src"), h: img.getBoundingClientRect().height, complete: img.complete, natural: img.naturalWidth } : null;
   });
   ok("immagine iniziale copertina visibile", Boolean(cover && cover.h > 120 && cover.natural > 0), JSON.stringify(cover));
+  await page.waitForFunction(() => {
+    const img = document.querySelector("#pv-nuova-schermata .pv-nv-hero-img");
+    return img && img.src.includes("thumb.wikimedia.org") && img.naturalWidth > 0;
+  }, null, { timeout: 10000 });
+  const autoCover = await page.evaluate(() => ({
+    src: document.querySelector("#pv-nuova-schermata .pv-nv-hero-img")?.src || "",
+    credit: document.querySelector(".pv-nv-cover-credit")?.textContent || "",
+    alt: document.querySelector("#pv-nuova-schermata .pv-nv-hero-img")?.alt || "",
+  }));
+  ok("copertina automatica Roma Italia con attribuzione",
+    autoCover.src.includes("roma-1") && /Foto di Roma, Italia/.test(autoCover.credit) &&
+    /CC BY-SA 4.0/.test(autoCover.credit) && /Wikimedia Commons/.test(autoCover.credit) &&
+    /Foto di Roma, Italia/.test(autoCover.alt), JSON.stringify(autoCover));
+  await shot("02b-copertina-automatica-roma");
+  await page.tap('[data-nv="cover-another"]');
+  await page.waitForFunction(() =>
+    document.querySelector("#pv-nuova-schermata .pv-nv-hero-img")?.src.includes("roma-2"),
+    null, { timeout: 10000 });
+  ok("cerca un'altra foto cambia copertina subito", true);
+  await shot("02c-copertina-altra-foto");
   ok("sezione preparazione prima della partenza",
     /Preparazione prima della partenza/.test(await page.textContent("#pv-nuova-schermata")));
   const tapMs = await page.evaluate(async () => {

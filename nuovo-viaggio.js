@@ -10,7 +10,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261217f";
+  const STAMP = "20261217g";
   const KEY = "pv-nuova-esperienza-v1";
   // Fase 4: predefinita SOLO se Andrea accende l'interruttore.
   // Di default e' spento e si apre la vecchia schermata.
@@ -202,7 +202,10 @@
       .pv-nv .pv-nv-tapped{outline:3px solid rgba(0,125,130,.55);outline-offset:2px;filter:brightness(.94)}
       .pv-nv button[disabled]{opacity:.55}
       .pv-nv-hero{overflow:hidden;padding:0}
-      .pv-nv-hero-img{display:block;width:100%;aspect-ratio:3/2;max-height:300px;object-fit:cover;background:linear-gradient(150deg,var(--pv-dest-teal,#007d82),var(--pv-dest-teal-deep,#0a4f5c))}
+      .pv-nv-hero-img{display:block;width:100%;aspect-ratio:3/2;max-height:300px;object-fit:cover;background:linear-gradient(150deg,var(--pv-dest-teal,#007d82),var(--pv-dest-teal-deep,#0a4f5c));opacity:.35;transition:opacity .35s}
+      .pv-nv-hero-img.pv-nv-loaded{opacity:1}
+      .pv-nv-cover-credit{font-size:.78em;line-height:1.45;opacity:.92;margin-top:10px}
+      .pv-nv-cover-credit a{color:#fff;text-decoration:underline}
       .pv-nv-hero-txt .pv-nv-row button{color:#fff;border-color:rgba(255,255,255,.55)}
       .pv-nv-hero-txt{padding:18px 20px 20px;background:linear-gradient(150deg,var(--pv-dest-teal,#007d82),var(--pv-dest-teal-deep,#0a4f5c) 70%)}
       .pv-nv-mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
@@ -252,6 +255,7 @@
     mapAck: false,
     searchQuery: "",
     weather: null, weatherBusy: false, weatherError: "",
+    coverAuto: null, coverAlternatives: [], coverBusy: false, coverError: "", coverPlaceKey: "",
   };
 
   let launchBtn = null;
@@ -478,23 +482,119 @@
     return lib.tripPhase(trip, todayIso(), state.modeOverride);
   }
   function coverUrl(trip) {
-    const cover = lib.coverForTrip(trip);
+    const cover = lib.coverForTrip(trip, state.coverAuto);
     if (/^https?:\/\//i.test(cover.src)) return cover.src;
     try { return new URL(cover.src.replace(/^\//, ""), new URL(".", location.href)).href; }
     catch { return cover.src; }
   }
+  function coverCreditHtml(trip) {
+    const cover = lib.coverForTrip(trip, state.coverAuto);
+    const place = lib.coverPlace(trip);
+    if (cover.kind === "automatica") {
+      const where = [cover.city, cover.country].filter(Boolean).join(", ") || place.label;
+      return `<p class="pv-nv-cover-credit">Foto di ${esc(where)} cercata per te su Wikimedia Commons` +
+        `${cover.artist ? ` · ${esc(cover.artist)}` : ""}${cover.license ? ` · ${esc(cover.license)}` : ""}` +
+        `${cover.sourceUrl ? ` · <a href="${esc(cover.sourceUrl)}" target="_blank" rel="noopener">pagina della foto</a>` : ""}` +
+        `${navigator.onLine === false ? " · senza connessione: foto salvata sul telefono" : ""}</p>`;
+    }
+    if (state.coverBusy && place.label) {
+      return `<p class="pv-nv-cover-credit" role="status">Cerco una foto di ${esc(place.label)}… intanto vedi la copertina di riserva.</p>`;
+    }
+    if (state.coverError && place.label) {
+      return `<p class="pv-nv-cover-credit" role="status">${esc(state.coverError)}</p>`;
+    }
+    return "";
+  }
   function heroHtml(trip, counts) {
+    const cover = lib.coverForTrip(trip, state.coverAuto);
+    const place = lib.coverPlace(trip);
+    const alt = cover.kind === "automatica"
+      ? `Foto di ${[cover.city, cover.country].filter(Boolean).join(", ") || place.label || "destinazione del viaggio"}`
+      : `Immagine del viaggio ${trip.destination || trip.title || ""}`;
+    const reserve = (() => {
+      try { return new URL("coast.jpg", new URL(".", location.href)).href; }
+      catch { return "coast.jpg"; }
+    })();
     return `<section class="pv-nv-hero">
-      <img class="pv-nv-hero-img" src="${esc(coverUrl(trip))}" alt="Immagine del viaggio ${esc(trip.destination || trip.title || "")}"
-        fetchpriority="high" onerror="this.remove()">
+      <img class="pv-nv-hero-img" src="${esc(coverUrl(trip))}" alt="${esc(alt)}"
+        fetchpriority="high" decoding="async" data-pv-cover-kind="${esc(cover.kind)}"
+        onload="this.classList.add('pv-nv-loaded')"
+        onerror="if(this.dataset.fallback){this.classList.add('pv-nv-loaded')}else{this.dataset.fallback='1';this.src='${esc(reserve)}'}">
       <div class="pv-nv-hero-txt">
         <small>${defaultOn() ? "Nuova schermata · predefinita scelta da te" : "Nuova schermata · prova"}</small>
         <h2>${esc(trip.title || "Il tuo viaggio")}</h2>
         <p>${esc([trip.destination, datesLabel(trip)].filter(Boolean).join(" · "))}</p>
         <p>${esc(lib.countLabel(counts.stops, "tappa", "tappe"))} · ${esc(lib.countLabel(counts.bookings, "prenotazione", "prenotazioni"))} · ${esc(lib.countLabel(counts.expenses, "spesa", "spese"))} · i tuoi dati restano gli stessi</p>
-        ${canEdit() ? `<div class="pv-nv-row"><button type="button" data-nv="cover">Foto copertina scelta da te</button></div>` : ""}
+        ${coverCreditHtml(trip)}
+        <div class="pv-nv-row">
+          ${canEdit() && cover.kind !== "scelta" && cover.kind !== "viaggio" ? `<button type="button" data-nv="cover-another" ${state.coverBusy ? "disabled" : ""}>${state.coverBusy ? "Cerco la foto…" : "Cerca un'altra foto"}</button>` : ""}
+          ${canEdit() ? `<button type="button" data-nv="cover">Foto copertina scelta da te</button>` : ""}
+          ${state.coverError ? `<button type="button" data-nv="cover-retry" ${state.coverBusy ? "disabled" : ""}>Riprova foto</button>` : ""}
+        </div>
       </div>
     </section>`;
+  }
+  // Copertina automatica citta'+paese da Wikimedia Commons: la
+  // schermata non aspetta la rete (riserva subito), il risultato e'
+  // in cache per viaggio+destinazione e offline resta quello salvato.
+  async function loadCover({ force = false } = {}) {
+    const trip = state.data?.trip;
+    if (!trip || state.coverBusy) return;
+    const place = lib.coverPlace(trip);
+    if (!place.queries.length) return;
+    const base = lib.coverForTrip(trip, null);
+    if (!force && (base.kind === "scelta" || base.kind === "viaggio")) return;
+    const cacheKey = `pv-cover:${state.auth?.id || ""}:${place.key}`;
+    const cached = readJsonKey(cacheKey);
+    if (cached?.cover && cached.placeKey === place.key) {
+      state.coverAuto = cached.cover;
+      state.coverAlternatives = Array.isArray(cached.alternatives) ? cached.alternatives : [];
+      state.coverPlaceKey = place.key;
+      if (!force) { if (state.open && !state.form) render(); return; }
+    }
+    // Niente blocco su navigator.onLine: provo la rete vera, se
+    // fallisce resta cache o riserva con Riprova foto.
+    state.coverBusy = true;
+    state.coverError = "";
+    if (state.open && !state.form) render();
+    try {
+      let found = [];
+      for (const query of place.queries) {
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 8000) : null;
+        try {
+          const res = await fetch(lib.commonsCoverSearchUrl(query),
+            controller ? { signal: controller.signal } : undefined);
+          const json = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error("commons");
+          found = lib.parseCommonsCovers(json, place);
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+        if (found.length) break;
+      }
+      if (!found.length) throw new Error("nessuna foto pertinente");
+      const fetchedAt = new Date().toISOString();
+      const alternatives = found.map((c) => ({ ...c, fetchedAt }));
+      const savedChoice = lib.validAutoCover(trip.meta?.coverAuto, place);
+      const current = savedChoice && alternatives.some((c) => c.src === savedChoice.src)
+        ? savedChoice : alternatives[0];
+      state.coverAuto = current;
+      state.coverAlternatives = alternatives;
+      state.coverPlaceKey = place.key;
+      try {
+        localStorage.setItem(cacheKey, JSON.stringify({
+          placeKey: place.key, cover: current, alternatives, fetchedAt,
+        }));
+      } catch { /* resta a schermo */ }
+    } catch {
+      if (!state.coverAuto) {
+        state.coverError = `Non ho trovato ora una foto sicura di ${place.label}: vedi la riserva, tocca Riprova foto.`;
+      }
+    } finally {
+      state.coverBusy = false;
+      if (state.open && !state.form) render();
+    }
   }
   const NAV_LABELS = { itinerario: "Itinerario", spese: "Spese", gruppo: "Gruppo", lista: "Lista", soldi: "Soldi", documenti: "Documenti", ricordi: "Ricordi" };
   function navOrder(trip) {
@@ -974,20 +1074,27 @@
 
   function coverFormHtml(trip) {
     const chosen = typeof trip.meta?.coverChoice === "string" ? trip.meta.coverChoice : "";
-    const cover = lib.coverForTrip(trip);
+    const cover = lib.coverForTrip(trip, state.coverAuto);
+    const place = lib.coverPlace(trip);
+    const kindLabel = cover.kind === "scelta" ? "la tua foto"
+      : cover.kind === "automatica" ? `foto automatica di ${[cover.city, cover.country].filter(Boolean).join(", ")} da Wikimedia Commons${cover.license ? ` (${cover.license})` : ""}`
+      : cover.kind === "viaggio" ? "foto già presente nel viaggio" : "riserva del viaggio";
     return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="cover" aria-label="Foto copertina">
-      <h3>Foto copertina scelta da te</h3>
-      <p class="pv-nv-note">Incolla il link https di una tua foto: diventa la copertina di questo viaggio.
-      ${chosen ? "Ora stai usando la tua foto." : "Ora vedi la copertina di riserva del viaggio."}
+      <h3>Foto copertina</h3>
+      <p class="pv-nv-note">Cerco sempre io una foto di ${esc(place.label || "città e paese del viaggio")} su Wikimedia Commons, con autore e licenza dichiarati.
+      Se incolli il link https di una tua foto, la tua scelta vince su quella automatica.
+      ${chosen ? "Ora stai usando la tua foto." : "Ora vedi la foto automatica o la riserva."}
       Per sicurezza qui accetto solo link https, non file dal telefono.</p>
-      <label for="pv-nv-cover-url">Link https della foto</label>
+      <label for="pv-nv-cover-url">Link https della tua foto (facoltativo)</label>
       <input id="pv-nv-cover-url" name="url" type="url" maxlength="500" value="${esc(chosen)}" placeholder="https://…">
       <div class="pv-nv-row">
         <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : "Usa questa foto"}</button>
-        ${chosen ? `<button type="button" data-nv="cover-remove">Rimuovi e torna alla riserva</button>` : ""}
+        <button type="button" data-nv="cover-another" ${state.coverBusy ? "disabled" : ""}>Cerca un'altra foto</button>
+        ${chosen ? `<button type="button" data-nv="cover-remove">Rimuovi la mia e torna all'automatica</button>` : ""}
+        ${trip.meta?.coverAuto ? `<button type="button" data-nv="cover-auto-remove">Torna alla prima foto automatica</button>` : ""}
         <button type="button" data-nv="cancel-form">Annulla</button>
       </div>
-      <p class="pv-nv-note">Copertina attuale: ${cover.kind === "scelta" ? "la tua foto" : "riserva del viaggio"}.</p>
+      <p class="pv-nv-note">Copertina attuale: ${esc(kindLabel)}.${state.coverError ? ` ${esc(state.coverError)}` : ""}</p>
     </form>`;
   }
 
@@ -1624,8 +1731,50 @@
         const { trip: next } = lib.setCoverChoice(state.data.trip, "");
         await saveOptimistic(next, {});
         state.form = null;
-        state.notice = "Foto rimossa: è tornata la copertina di riserva del viaggio.";
+        state.notice = "Foto rimossa: torno alla foto automatica di città e paese.";
+        render();
+        void loadCover({ force: true });
+        return;
+      }
+      if (action === "cover-retry") { render(); await loadCover({ force: true }); return render(); }
+      if (action === "cover-another") {
+        if (!state.coverAlternatives.length) {
+          await loadCover({ force: true });
+          if (!state.coverAlternatives.length) return render();
+        }
+        const currentSrc = lib.coverForTrip(state.data.trip, state.coverAuto).src;
+        const idx = state.coverAlternatives.findIndex((c) => c.src === currentSrc);
+        const nextCover = state.coverAlternatives[(idx + 1) % state.coverAlternatives.length];
+        state.coverAuto = nextCover;
+        state.form = null;
+        render();
+        // Scelta ricordata subito sul telefono (cache sotto), senza
+        // toccare il viaggio: niente PUT extra e niente conflitti.
+        if (canEdit()) {
+          state.notice = "Nuova foto copertina ricordata su questo telefono.";
+        } else {
+          state.notice = "Nuova foto copertina per questa apertura.";
+        }
+        try {
+          const place = lib.coverPlace(state.data.trip);
+          localStorage.setItem(`pv-cover:${state.auth?.id || ""}:${place.key}`, JSON.stringify({
+            placeKey: place.key, cover: nextCover,
+            alternatives: state.coverAlternatives, fetchedAt: new Date().toISOString(),
+          }));
+        } catch { /* scelta salvata nel viaggio */ }
         return render();
+      }
+      if (action === "cover-auto-remove") {
+        state.coverAuto = null;
+        try {
+          const place = lib.coverPlace(state.data.trip);
+          localStorage.removeItem(`pv-cover:${state.auth?.id || ""}:${place.key}`);
+        } catch { /* cache resta, scelta viaggio rimossa */ }
+        state.form = null;
+        state.notice = "Torno alla prima foto automatica di città e paese.";
+        render();
+        void loadCover({ force: true });
+        return;
       }
       if (action === "add-reminder") { state.formScroll = true; state.form = { kind: "reminder", mode: "add" }; render(); root.scrollTo({ top: 0 }); root.querySelector("#pv-nv-r-title")?.focus({ preventScroll: true }); return; }
       if (action === "add-phrase") { state.formScroll = true; state.form = { kind: "phrase", mode: "add" }; render(); root.scrollTo({ top: 0 }); root.querySelector("#pv-nv-f-text")?.focus({ preventScroll: true }); return; }
@@ -1988,7 +2137,7 @@
       } else if (kind === "cover") {
         const { trip: next } = lib.setCoverChoice(trip, get("url"));
         await saveTrip(next, {});
-        state.notice = "Copertina aggiornata: ora vedi la tua foto in cima al viaggio.";
+        state.notice = "Copertina aggiornata: ora vedi la tua foto in cima al viaggio. Rimuovendola torno alla foto automatica.";
       } else if (kind === "reminder") {
         const input = { title: get("title"), due: get("due") };
         if (state.form.mode === "edit") {
@@ -2062,6 +2211,7 @@
     if (state.auth && authNow && authNow.id !== state.auth.id) {
       state.data = null; state.auth = null; state.selected = null;
       state.notice = ""; state.error = ""; state.form = null; state.showAllTimeline = false;
+      state.coverAuto = null; state.coverAlternatives = []; state.coverError = ""; state.weather = null;
     }
     ensureStyles();
     if (!root) {
@@ -2082,6 +2232,14 @@
         if (navigator.onLine !== false && typeof window.__pvFlushOutbox === "function") {
           await window.__pvFlushOutbox().catch(() => {});
           if (state.open && !state.form && !state.busy) await fetchTrip().catch(() => {});
+          // Destinazione cambiata: nuova ricerca foto citta'+paese.
+          try {
+            const place = lib.coverPlace(state.data?.trip || {});
+            if (place.key && state.coverPlaceKey && place.key !== state.coverPlaceKey) {
+              state.coverAuto = null; state.coverAlternatives = []; state.coverError = "";
+              void loadCover({ force: true });
+            }
+          } catch { /* copertina resta riserva */ }
         }
         if (state.open && !state.form && !state.busy) render();
       };
@@ -2109,6 +2267,7 @@
         state.modeOverride = savedMode === "prepara" || savedMode === "durante" ? savedMode : "";
       } catch { /* automatico dalle date */ }
       await fetchTrip();
+      void loadCover();
       void loadWeather();
       try {
         const na = await importExtraLib("next-action.mjs");
