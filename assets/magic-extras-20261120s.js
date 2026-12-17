@@ -9817,6 +9817,9 @@ Regole:
   let itineraryEnhancement;
   function tick() {
     if (typeof document !== "undefined" && document.hidden) return;
+    // Solo schermata nuova: gli enhancer della vecchia SPA sotto non devono
+    // geocodificare/salvare/ricaricare mentre Andrea usa menu e mappa nuovi.
+    if (document.body?.classList.contains("pv-nv-open")) return;
     renderFab();
     injectPackingTemplates();
     injectBudgetAndCharts();

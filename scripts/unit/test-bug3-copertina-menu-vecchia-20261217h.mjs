@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tre bug iPhone segnalati da Andrea (2026-12-17, stamp 20261217j):
+// Tre bug iPhone segnalati da Andrea (2026-12-17, stamp 20261217l):
 // copertina che sfarfalla, menu' non visibile, tasto vecchia
 // schermata che non funziona (riapertura automatica).
 import { readFileSync, existsSync } from "node:fs";
@@ -28,9 +28,9 @@ ok("render coda solo se etichetta salvataggio cambia",
 ok("barra sticky con menu sezioni",
   suite.includes('class="pv-nv-sticky"') &&
   /\.pv-nv-sticky\{position:sticky;top:0;z-index:60/.test(suite));
-ok("menu dentro la barra sticky prima della copertina",
-  suite.indexOf('aria-label="Menù sezioni del viaggio') > -1 &&
-  suite.indexOf('aria-label="Menù sezioni del viaggio') < suite.indexOf("isHome ? heroHtml(trip, counts)"));
+ok("menu sezioni fisso in basso (richiesta Andrea l)",
+  suite.includes('class="pv-nv-bottomnav"') &&
+  /\.pv-nv-bottomnav\{position:fixed;left:0;right:0;bottom:0/.test(suite));
 ok("menu scorrevole in orizzontale senza overflow pagina",
   /\.pv-nv-sections\{display:flex;flex-wrap:nowrap;overflow-x:auto/.test(suite));
 ok("un solo menu sezioni", (suite.match(/class="pv-nv-sections"/g) || []).length === 1 &&
@@ -47,16 +47,16 @@ ok("solo nuova schermata, auto-apertura",
   /auth && !state\.open/.test(suite));
 
 // Stamp e copia servita
-ok("suite collegata stamp h", read("account.js").includes("/assets/nuovo-viaggio-20261217j.js?v=20261217j"));
+ok("suite collegata stamp h", read("account.js").includes("/assets/nuovo-viaggio-20261217l.js?v=20261217l"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("asset live i e precedente h, storico g via",
+  existsSync("assets/nuovo-viaggio-20261217l.js") &&
   existsSync("assets/nuovo-viaggio-20261217j.js") &&
-  existsSync("assets/nuovo-viaggio-20261217h.js") &&
-  !existsSync("assets/nuovo-viaggio-20261217g.js"));
+  !existsSync("assets/nuovo-viaggio-20261217h.js"));
 ok("stamp coerenti h", shellVerCoerente(read("account.js")) &&
-  read("index.html").includes("20261217j") && read("sw.js").includes("20261217j") &&
-  suite.includes('STAMP = "20261217j"'));
+  read("index.html").includes("20261217l") && read("sw.js").includes("20261217l") &&
+  suite.includes('STAMP = "20261217l"'));
 ok("nessuna cancellazione dati", (suite.match(/method: "DELETE"/g) || []).length === 1);
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\nbug3 copertina menu vecchia 20261217j ok");
+console.log("\nbug3 copertina menu vecchia 20261217l ok");

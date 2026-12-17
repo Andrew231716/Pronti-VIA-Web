@@ -56,7 +56,7 @@ ok(magic.includes("Il preventivo ci mette troppo") && magic.includes('id="pv-tp-
 ok(magic.includes("La tua quota del preventivo") && magic.includes("Diverso dal risparmio") || magic.includes("una cosa diversa"), "numeri chiariti");
 ok(ux.includes("__personalBookings: readPrivateBookings"), "home legge personali");
 ok(ux.includes("data-pv-dupe") || ux.includes("pvDupe"), "dedupe valigia DOM");
-ok(read("index.html").includes("20261217j"), "stamp corrente");
+ok(read("index.html").includes("20261217l"), "stamp corrente");
 ok(read("assets/ux-suite-20261216b.js") === ux, "copia live ux identica");
 ok(read("assets/magic-extras-20261120s.js") === magic, "copia live magic identica");
 ok(read("assets/destination-theme-20261119u.js") === dest, "copia live dest identica");
@@ -75,7 +75,7 @@ ok(css.includes("position: sticky") && css.includes("#pv-trial-banner"), "banner
 ok(ux.includes("recentLinks.push"), "home si aggiorna coi viaggi locali");
 ok(notif.includes("nome gia") || notif.includes("Nome gia"), "nome non richiesto due volte");
 ok(!notif.includes("su Vercel"), "niente testo tecnico Vercel");
-ok(ux.includes("<strong>Altro</strong>Preventivo"), "guida cita Altro");
+ok(ux.includes("<strong>Soldi, Documenti, Ricordi, Strumenti</strong>Preventivo"), "guida cita sezioni nuove");
 ok(ux.includes("Connessione non riuscita"), "Failed to fetch tradotto");
 ok(ux.includes("#pv-more-panel{background:#fff!important}"), "Altro opaco");
 ok(ux.includes("pv-nav-item.is-active{color:#0b2c2e"), "scuro etichetta attiva leggibile");

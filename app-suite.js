@@ -1753,6 +1753,8 @@
 
   function tick() {
     ensureStyles();
+    // Solo schermata nuova: niente enhancer vecchi sotto (salvataggi/reload).
+    if (document.body?.classList.contains("pv-nv-open")) return;
     safe(enhanceHomeTrips);
     safe(enhanceNewTripForm);
     safe(enhanceAccountChip);

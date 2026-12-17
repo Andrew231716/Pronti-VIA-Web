@@ -702,7 +702,7 @@ html[data-pv-theme="dark"] { --diary-status: #b9dfd2; }
 }
 
 #root .topbar .brand:has(.pv-account-mark) > img { display: none; }
-#root .topbar .brand .pv-account-mark { width: 32px; height: 32px; }
+#root .topbar .brand .pv-account-mark { width: 32px; height: 32px; border-radius: 22%; object-fit: cover; }
 #root .trip-cover[data-pv-accra-cover] {
   height: auto;
   min-height: 0;

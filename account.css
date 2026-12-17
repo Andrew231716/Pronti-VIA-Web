@@ -149,6 +149,8 @@ body.pv-primary-nav-ready #root .app-shell {
   width: 40px;
   height: 40px;
   flex: 0 0 auto;
+  border-radius: 22%;
+  object-fit: cover;
 }
 
 .pv-mark-pin {
@@ -824,6 +826,13 @@ body.pv-primary-nav-ready #pv-plat-fab {
   font-size: 0.78rem;
   color: #5b7380;
   margin-top: 2px;
+}
+html[data-pv-theme="dark"] .pv-trip-manage-row {
+  background: #1a2d32 !important;
+  color: #edf5f5;
+}
+html[data-pv-theme="dark"] .pv-trip-manage-row .pv-trip-meta {
+  color: #c5d6da;
 }
 
 /* Tablet */

@@ -62,7 +62,7 @@ ok("sezioni vecchie risolvono", resolveSection("valigia") === "lista" && resolve
 ok("handler vecchi hash in ux", /handleOldHash/.test(ux));
 
 // Guida aggiornata, Inizio essenziale, Gruppo
-ok("guida 4 aree", /<strong>Viaggio<\/strong>Panoramica, itinerario, prenotazioni, spese e lista/.test(ux) && !/<strong>Viaggi<\/strong>/.test(ux) && !/<strong>Pronty<\/strong>Bacchetta/.test(ux));
+ok("guida sezioni nuove menu basso", /<strong>Itinerario e Mappa<\/strong>Tappe giorno per giorno/.test(ux) && /menu in basso/.test(ux) && !/<strong>Inizio<\/strong>/.test(ux));
 ok("Inizio senza filtri duplicati", /pv-home-seg\{display:none/.test(ux));
 ok("Gruppo saldi e rimando spese", /Saldi e rimborsi/.test(plat) && /registrano in Viaggio/.test(plat));
 ok("Altro una entrata per cosa", /Aspetto, testo, copia di sicurezza e dati/.test(account));

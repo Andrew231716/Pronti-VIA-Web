@@ -43,7 +43,7 @@
   <style>
     #pv-splash{position:fixed;inset:0;z-index:200000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(24px,env(safe-area-inset-top,0px)) 24px max(24px,env(safe-area-inset-bottom,0px));box-sizing:border-box;text-align:center;background:linear-gradient(160deg,#eef6f6,#f7fafb 55%,#e8f1f2);color:#102f36;font-family:-apple-system,"Segoe UI","Helvetica Neue",sans-serif}
     html[data-pv-theme="dark"] #pv-splash{background:linear-gradient(160deg,#10262c,#17272c 55%,#0d2026);color:#edf5f5}
-    #pv-splash .pv-splash-mark{width:72px;height:72px}
+    #pv-splash .pv-splash-mark{width:84px;height:84px;border-radius:22px;object-fit:cover}
     #pv-splash .pv-splash-pin{fill:rgba(255,179,110,.55);stroke:#00656a;stroke-width:1.5}
     html[data-pv-theme="dark"] #pv-splash .pv-splash-pin{stroke:#2dd4bf}
     #pv-splash .pv-splash-case{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
@@ -59,19 +59,16 @@
     #pv-splash .pv-splash-error p{margin:0 0 14px;line-height:1.45}
     #pv-splash .pv-splash-error button{appearance:none;border:0;border-radius:999px;padding:12px 22px;background:#007d82;color:#fff;font:700 1rem inherit;cursor:pointer;min-height:48px}
   </style>
-  <link rel="stylesheet" href="/account.css?v=20261217j">
+  <link rel="stylesheet" href="/account.css?v=20261217l">
   <!-- Guscio essenziale: le suite pesanti partono dopo l'accesso (account.js),
        cosi' la schermata di login resta leggera anche con rete lenta. -->
-  <script src="/assets/api-shim-20261119f.js?v=20261217j" defer></script>
+  <script src="/assets/api-shim-20261119f.js?v=20261217l" defer></script>
   <script src="/ios-form-fix.js?v=20261029a" defer></script>
-  <script type="module" src="/account.js?v=20261217j"></script>
+  <script type="module" src="/account.js?v=20261217l"></script>
 </head>
 <body>
   <div id="pv-splash" role="status" aria-label="Pronti? VIA! si sta aprendo">
-    <svg class="pv-splash-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-      <path class="pv-splash-pin" d="M20 3a13 13 0 0 0-13 13c0 8 8 15 12 19a1.4 1.4 0 0 0 2 0c4-4 12-11 12-19A13 13 0 0 0 20 3Z"/>
-      <path class="pv-splash-case" d="M17 15v-2a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-8 0h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z"/>
-    </svg>
+    <img class="pv-splash-mark" src="./brand/pronti-via-icona.svg?v=20261217l" alt="" aria-hidden="true">
     <strong>Pronti? VIA!</strong>
     <div class="pv-splash-spin" aria-hidden="true"></div>
     <p class="pv-splash-wait">Un attimo, stiamo aprendo i tuoi viaggi…</p>
