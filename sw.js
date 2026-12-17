@@ -1,6 +1,6 @@
 /* Pronti? VIA! — offline shell service worker */
 const CACHE_PREFIX = "pv-shell-";
-const CACHE = `${CACHE_PREFIX}20261217j-ghana`;
+const CACHE = `${CACHE_PREFIX}20261217j-icona-k`;
 /* Precache leggera (velocita' e pulizia, 2026-12-16): solo il guscio
    essenziale + SPA, sotto 1,5 MB. Suite pesanti, PDF, mappa e foto
    grandi NON stanno qui: entrano nella cache al primo uso vero
@@ -11,12 +11,11 @@ const PRECACHE = [
   "./",
   "./index.html",
   "./404.html",
-  "./favicon.svg?v=20261111q",
-  "./assets/pronti-via-icon-192.png?v=20261111q",
-  "./assets/pronti-via-apple-180.png?v=20261111q",
-  "./logo.png",
-  "./logo.png?v=20261111q",
-  "./manifest.webmanifest?v=20261111q",
+  "./favicon.svg?v=20261217k",
+  "./assets/pronti-via-icon-192.png?v=20261217k",
+  "./assets/pronti-via-apple-180.png?v=20261217k",
+  "./logo.png?v=20261217k",
+  "./manifest.webmanifest?v=20261217k",
   "./account.css?v=20261217j",
   "./account.js?v=20261217j",
   "./assets/api-shim-20261119f.js?v=20261217j",
@@ -212,7 +211,7 @@ self.addEventListener("push", (event) => {
       body: reminder
         ? "Apri Pronti? VIA! per vedere il saldo da rimborsare."
         : "Apri Pronti? VIA! per vedere le modifiche.",
-      icon: "./assets/pronti-via-icon-192.png?v=20261111q",
+      icon: "./assets/pronti-via-icon-192.png?v=20261217k",
       tag: `pv-${payload.kind}-${payload.tripId}`,
       data: { tripId: payload.tripId },
     })
