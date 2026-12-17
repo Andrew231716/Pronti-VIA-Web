@@ -65,3 +65,32 @@ schermata con gli stessi dati, chiaro/scuro, testo grande, larghezze
 390 e 360 px, nessuno scorrimento orizzontale.
 Non prova: iPhone reale, foglio di condivisione iOS, tastiera iOS,
 modalità aereo vera. Quelli li conferma Andrea dall'anteprima.
+
+## Fase 2 (2026-12-17, stamp 20261217b)
+
+Nella nuova schermata, sezioni Itinerario / Spese / Gruppo / Lista /
+Soldi / Documenti, con «+ Spesa» sempre visibile:
+
+- Prenotazioni condivise aggiungibili e modificabili nella linea del
+  tempo (formato esistente, campi extra preservati). Le prenotazioni
+  personali sul telefono si vedono in sola lettura e si modificano
+  nella vecchia schermata. Nessuna cancellazione dalla nuova schermata.
+- Spesa rapida: importo, chi ha pagato, divisione equa tra compagni
+  scelti, formato spese esistente (centesimi EUR + quote). Valuta
+  diversa solo con cambio scritto da Andrea, salvato nel tag titolo
+  che la vecchia schermata spese già legge; niente tassi inventati.
+- Saldi, «chi deve a chi» e registrazione rimborsi (transfers).
+- Gruppo: compagni con saldi, invito con link, votazioni esistenti
+  votabili se Andrea è riconosciuto tra i compagni; creazione
+  votazioni e gestione compagni restano nella vecchia schermata.
+- Lista/valigia personale: doppioni nascosti solo in lettura, spunta
+  coerente su tutte le copie, aggiunta voci. Svuotare tutta la lista
+  o cancellare voci resta nella vecchia schermata, perché una lista
+  vuota via salvataggio non deve svuotare la copia personale.
+- Soldi: preventivo salvato, budget personale, confronto con spese
+  reali, risparmio manuale (meta.savings) senza collegamento banca.
+  Preventivo completo resta nella vecchia schermata.
+- Documenti: polizza (meta.insurance) in lettura, documenti e link
+  collegati, scarica calendario .ics con partenza/ritorno/
+  prenotazioni/tappe. Caricamento file e certificato PDF restano
+  nella vecchia schermata.
