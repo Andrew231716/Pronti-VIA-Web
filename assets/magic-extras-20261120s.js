@@ -1659,6 +1659,10 @@
   }
 
   function renderFab(fromNav = false) {
+    if (document.body.classList.contains("pv-nv-open")) {
+      document.getElementById(ROOT_ID)?.remove();
+      return;
+    }
     if (!document.body.classList.contains("pv-account-ready")) return;
     // Hide Pronty on login/home — only while a trip is open (avoids covering the gate).
     try {
@@ -1705,6 +1709,12 @@
   // pronta se serve, e chiudendo torna il fuoco a dove eri.
   let prontyReturnFocus = null;
   window.__pvOpenProntyContextual = (tab = "chiedi", prompt = "") => {
+    // Solo schermata nuova: con un viaggio aperto Pronty vive dentro
+    // la schermata immersiva, mai nel pannello vecchio con barra vecchia.
+    if (tripAuth() && typeof window.__pvNuovaSchermata?.openPronty === "function") {
+      void window.__pvNuovaSchermata.openPronty(tab, prompt);
+      return true;
+    }
     prontyReturnFocus = document.activeElement;
     renderFab(true);
     const panel = document.querySelector("#pv-magic-panel");

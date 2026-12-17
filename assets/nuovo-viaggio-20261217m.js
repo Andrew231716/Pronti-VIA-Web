@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261217j";
+  const STAMP = "20261217m";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -189,7 +189,7 @@
       .pv-nv-choice{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
       .pv-nv-choice button{min-height:48px;padding:11px 16px;border-radius:999px;border:1px solid rgba(20,52,58,.25);background:transparent;color:inherit;font-weight:700;font-size:0.875em;font-family:inherit;cursor:pointer}
       .pv-nv-choice button[aria-pressed="true"]{background:#007d82;border-color:#007d82;color:#fff}
-      body.pv-nv-open #pv-primary-nav,body.pv-nv-open .pv-prev-launch{display:none!important}
+      body.pv-nv-open #pv-primary-nav,body.pv-nv-open .pv-prev-launch,body.pv-nv-open #pv-magic-root{display:none!important}
       .pv-nv button,.pv-nv a,.pv-nv-launch{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       .pv-nv button:active,.pv-nv a:active{filter:brightness(.92)}
       .pv-nv .pv-nv-tapped{outline:3px solid rgba(0,125,130,.55);outline-offset:2px;filter:brightness(.94)}
@@ -265,7 +265,30 @@
       .pv-nv-fab{position:static;display:block;width:fit-content;margin:10px 0 2px auto;background:#8a3d0e;color:#fff}
       .pv-nv-invite-link{width:100%;min-height:52px;padding:12px 14px;border:1px solid rgba(20,52,58,.3);border-radius:14px;background:#fff;color:#102f36;font:400 .9em inherit;overflow-wrap:anywhere}
       html[data-pv-theme="dark"] .pv-nv-invite-link{background:#0d2026;color:#edf5f5}
-    `;
+      /*l*/.pv-nv{overflow-x:hidden;scrollbar-width:none}.pv-nv::-webkit-scrollbar{display:none;width:0;height:0}.pv-nv-inner{padding-bottom:calc(168px + env(safe-area-inset-bottom,0px))}.pv-nv-sticky{gap:10px}.pv-nv-brand{flex:none;width:34px;height:34px;border-radius:10px;object-fit:cover;display:block}.pv-nv-sticky .pv-nv-save{max-width:none;font-size:.78em;padding:8px 12px}.pv-nv-bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:99992;padding:8px max(10px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-right,0px));background:rgba(238,244,244,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(20,52,58,.16);box-shadow:0 -10px 30px rgba(16,42,48,.16)}html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(13,32,38,.94);border-top-color:rgba(237,245,245,.18)}.pv-nv-bottomnav .pv-nv-sections{max-width:720px;margin:0 auto;padding:2px 38px 2px 2px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:12px;scrollbar-width:none}.pv-nv-bottomnav .pv-nv-sections::-webkit-scrollbar{display:none;width:0;height:0}.pv-nv-bottomnav .pv-nv-sections button{min-height:56px;min-width:78px;padding:12px 18px;font-size:.95em;scroll-snap-align:center;touch-action:pan-x pan-y}.pv-nv-content{scroll-margin-top:76px;scroll-margin-bottom:calc(150px + env(safe-area-inset-bottom,0px))}.pv-nv-map-wrap{scroll-margin-top:76px;scroll-margin-bottom:calc(150px + env(safe-area-inset-bottom,0px))}.pv-nv-map-loading{inset:auto 12px auto 12px;top:12px;display:block;height:auto;min-height:0;padding:12px 16px;border-radius:16px;pointer-events:none;box-shadow:0 8px 24px rgba(16,42,48,.22);font-weight:700}.pv-nv-map-loading.pv-nv-map-error{pointer-events:auto;background:#fdecec;color:#7a1f1f}html[data-pv-theme="dark"] .pv-nv-map-loading.pv-nv-map-error{background:#3d1717;color:#ffb4b4}.pv-nv-map-loading button[hidden]{display:none!important}.pv-nv-map-loading button{min-height:48px;margin-top:10px;padding:10px 18px;border:0;border-radius:999px;background:#b3261e;color:#fff;font-weight:800;font-size:.95em;font-family:inherit;cursor:pointer}.pv-nv-hero-txt{background:linear-gradient(180deg,rgba(6,35,40,.18) 0,rgba(6,35,40,.62) 38%,rgba(6,35,40,.94) 100%)}.pv-nv-cover-credit{font-size:.68em;line-height:1.35;opacity:.88;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.pv-nv-chip{min-height:38px;padding:7px 12px;font-size:.84em}.pv-nv-fab{margin-bottom:12px}html[data-pv-theme="dark"] .pv-nv-bottomnav .pv-nv-sections button[aria-pressed="true"]{background:#007d82;border-color:#2dd4bf;color:#fff}
+
+      /* Pronty nuovo dentro la schermata immersiva (stamp m) */
+      .pv-nv-pronty-head{display:flex;gap:14px;align-items:center}
+      .pv-nv-pronty-head img{width:58px;height:58px;border-radius:18px;object-fit:cover;flex:none;box-shadow:0 8px 22px rgba(10,60,66,.3)}
+      .pv-nv-pronty-head h3{margin:0}
+      .pv-nv-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:rgba(20,52,58,.10);border-radius:999px;padding:6px;margin:14px 0}
+      html[data-pv-theme="dark"] .pv-nv-tabs{background:rgba(237,245,245,.12)}
+      .pv-nv-tabs button{min-height:52px;border:0;border-radius:999px;background:transparent;color:inherit;font-weight:800;font-size:1em;font-family:inherit;cursor:pointer}
+      .pv-nv-tabs button[aria-pressed="true"]{background:#007d82;color:#fff;box-shadow:0 4px 14px rgba(16,42,48,.25)}
+      .pv-nv-idea{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(20,52,58,.14);border-radius:18px;background:#fff;color:#102f36;padding:14px 16px;margin:0 0 10px;cursor:pointer;min-height:64px}
+      html[data-pv-theme="dark"] .pv-nv-idea{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.18)}
+      .pv-nv-idea input{width:28px;height:28px;flex:none;accent-color:#007d82;margin-top:2px}
+      .pv-nv-idea strong{display:block;font-size:1.05em;line-height:1.3;overflow-wrap:anywhere}
+      .pv-nv-idea .pv-nv-meta{opacity:.88}
+      .pv-nv-idea[data-already="true"]{opacity:.72}
+      .pv-nv-bubble{border-radius:20px;padding:14px 16px;margin:0 0 10px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;color:#102f36;border:1px solid rgba(20,52,58,.12)}
+      html[data-pv-theme="dark"] .pv-nv-bubble{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.18)}
+      .pv-nv-bubble[data-who="tu"]{background:#007d82;color:#fff;margin-left:36px}
+      .pv-nv-bubble[data-who="pronty"]{margin-right:36px}
+      .pv-nv-phrase{border:1px solid rgba(20,52,58,.14);border-radius:18px;background:#fff;color:#102f36;padding:14px 16px;margin:0 0 10px}
+      html[data-pv-theme="dark"] .pv-nv-phrase{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.18)}
+      .pv-nv-phrase strong{display:block;font-size:1.12em;line-height:1.35;overflow-wrap:anywhere}
+        `;
   }
 
   const state = {
@@ -293,13 +316,17 @@
     weather: null, weatherBusy: false, weatherError: "",
     coverAuto: null, coverAlternatives: [], coverBusy: false, coverError: "", coverPlaceKey: "",
     invites: null, invitesError: "", inviteLink: "", inviteBusy: false, scrollToContent: false,
+    prontyTab: "idee", prontyReturn: "strumenti", prontyIdeas: null, prontyBusy: false,
+    prontyError: "", prontySelected: {}, prontyChat: [], prontyChatBusy: false,
+    prontyPhrases: null, prontyPhraseBusy: false, prontySituation: "essential",
+    prontyTranslated: "", prontyTranslateError: "",
   };
 
   let launchBtn = null;
   let root = null;
-  let coverNode = null; // stesso nodo foto tra sezioni: niente sfarfallio
+  let coverNode = null; // foto riusata
+  let mapNode = null; // iframe mappa riusato
   let exitedFor = "";
-  let prontyReturnBtn = null;
 
   function dayLabel(key) {
     if (!key) return "Senza giorno";
@@ -420,7 +447,6 @@
     return data;
   }
 
-  // Modifica visibile subito, salvataggio dietro.
   async function saveOptimistic(nextTrip, deltas = {}) {
     const previous = state.data;
     state.data = { ...previous, trip: nextTrip };
@@ -441,7 +467,6 @@
     return state.data?.personalRole === "viewer";
   }
   function isOwner() {
-    // Proprietario = chiave totale, non un invito personale.
     return canEdit() && !state.data?.personalRole;
   }
   function scrollActiveNav() {
@@ -476,6 +501,18 @@
         coverNode = fresh;
       }
     };
+    const oldMap = root.querySelector(".pv-nv-map") || mapNode;
+    if (oldMap) mapNode = oldMap;
+    const restoreMap = () => {
+      const fresh = root.querySelector(".pv-nv-map");
+      if (!fresh) return;
+      if (oldMap && fresh !== oldMap) {
+        fresh.replaceWith(oldMap);
+        mapNode = oldMap;
+        if (state.mapAck) root.querySelector("[data-nv-map-loading]")?.remove();
+      } else mapNode = fresh;
+    };
+    const oldNavScroll = root.querySelector(".pv-nv-sections")?.scrollLeft || 0;
     const trip = state.data?.trip;
     if (!trip) {
       root.innerHTML = `<div class="pv-nv-inner">
@@ -497,13 +534,10 @@
     const showFab = canEdit() && !state.form && (state.section === "itinerario" || state.section === "spese");
     root.innerHTML = `<div class="pv-nv-inner">
       <div class="pv-nv-sticky">
+        <img class="pv-nv-brand" src="./brand/pronti-via-icona.svg?v=${STAMP}" alt="" aria-hidden="true">
         <div class="pv-nv-top">
           <button type="button" class="pv-nv-back" data-nv="close">← Viaggi</button>
         </div>
-        <nav class="pv-nv-sections" aria-label="Menù sezioni del viaggio, scorri per altre sezioni">
-          ${navOrder().map(([id,label]) =>
-            `<button type="button" data-nv-section="${id}" aria-pressed="${state.section === id}">${label}</button>`).join("")}
-        </nav>
         <span class="pv-nv-save" data-state="${saveState}" role="status">${esc(state.saveLabel)}</span>
       </div>
       ${isHome ? heroHtml(trip, counts) : compactHeaderHtml(trip)}
@@ -523,6 +557,9 @@
       <div class="pv-nv-actions">
         ${canEdit() ? `<button type="button" class="pv-nv-primary" data-nv="add">+ Aggiungi tappa</button>
         <button type="button" data-nv="add-booking">+ Prenotazione</button>` : ""}
+        ${state.view === "mappa"
+          ? `<button type="button" data-nv="view-elenco">Elenco tappe</button>`
+          : `<button type="button" data-nv="view-mappa">🗺 Mappa</button>`}
       </div>
       ${selected ? sheetHtml(selected, timeline) : ""}
       ${selectedBooking ? bookingSheetHtml(selectedBooking) : ""}
@@ -533,18 +570,37 @@
       ${state.section === "soldi" ? moneyHtml(trip) : ""}
       ${state.section === "documenti" ? documentsHtml(trip) : ""}
       ${state.section === "ricordi" ? memoriesHtml(trip) : ""}
-      ${state.section === "strumenti" ? toolsHtml(trip) : ""}`}
+      ${state.section === "strumenti" ? toolsHtml(trip) : ""}
+      ${state.section === "pronty" ? prontyHtml(trip) : ""}`}
       </div>
-      <p class="pv-nv-note">Sei dentro il viaggio: stessi dati di sempre, nessuna cancellazione. «← Viaggi» torna alla lista dei tuoi viaggi.</p>
-    </div>`;
+      <p class="pv-nv-note">Sei dentro il viaggio: stessi dati di sempre, nessuna cancellazione. «← Viaggi» torna alla lista dei tuoi viaggi. Le sezioni sono nel menu in basso: scorri col dito per vederle tutte.</p>
+    </div>
+    <nav class="pv-nv-bottomnav" aria-label="Menù sezioni del viaggio">
+      <div class="pv-nv-sections" aria-label="Sezioni, scorri col dito per altre sezioni">
+        ${navOrder().map(([id,label]) =>
+          `<button type="button" data-nv-section="${id}" aria-pressed="${state.section === id}">${label}</button>`).join("")}
+      </div>
+    </nav>`;
     restoreCover();
+    restoreMap();
     bind();
-    scrollActiveNav();
+    const freshNav = root.querySelector(".pv-nv-sections");
+    if (freshNav) freshNav.scrollLeft = oldNavScroll;
+    if (state._lastNavSection !== state.section) {
+      state._lastNavSection = state.section;
+      scrollActiveNav();
+    }
     if (state.form && state.formScroll) {
       state.formScroll = false;
       const formEl = root.querySelector(".pv-nv-form");
       formEl?.scrollIntoView({ block: "start" });
       formEl?.querySelector("input,select,textarea")?.focus({ preventScroll: true });
+    } else if (state.scrollToMap) {
+      state.scrollToMap = false;
+      const toMap = () => root.querySelector(".pv-nv-map-wrap, .pv-nv-map-empty")
+        ?.scrollIntoView({ block: "start" });
+      requestAnimationFrame(toMap);
+      setTimeout(toMap, 350);
     } else if (state.scrollToContent) {
       state.scrollToContent = false;
       root.querySelector("#pv-nv-content")?.scrollIntoView({ block: "start" });
@@ -570,10 +626,10 @@
     const place = lib.coverPlace(trip);
     if (cover.kind === "automatica") {
       const where = [cover.city, cover.country].filter(Boolean).join(", ") || place.label;
-      return `<p class="pv-nv-cover-credit">Foto di ${esc(where)} cercata per te su Wikimedia Commons` +
-        `${cover.artist ? ` · ${esc(cover.artist)}` : ""}${cover.license ? ` · ${esc(cover.license)}` : ""}` +
-        `${cover.sourceUrl ? ` · <a href="${esc(cover.sourceUrl)}" target="_blank" rel="noopener">pagina della foto</a>` : ""}` +
-        `${navigator.onLine === false ? " · senza connessione: foto salvata sul telefono" : ""}</p>`;
+      const credit = `Foto di ${where} · Wikimedia Commons${cover.artist ? ` · ${cover.artist}` : ""}${cover.license ? ` · ${cover.license}` : ""}`;
+      return `<p class="pv-nv-cover-credit" title="${esc(credit)}">Foto: ${esc(cover.artist || "Wikimedia Commons")}` +
+        `${cover.license ? ` · ${esc(cover.license)}` : ""}` +
+        `${cover.sourceUrl ? ` · <a href="${esc(cover.sourceUrl)}" target="_blank" rel="noopener">pagina della foto</a>` : ""}</p>`;
     }
     if (state.coverBusy && place.label) {
       return `<p class="pv-nv-cover-credit" role="status">Cerco una foto di ${esc(place.label)}… intanto vedi la copertina di riserva.</p>`;
@@ -607,7 +663,7 @@
           ${state.weather ? `<span class="pv-nv-chip">🌤 ${esc(state.weather.place || "")} ${state.weather.temp}° ${esc(state.weather.label || "")}</span>` : ""}
           <span class="pv-nv-chip">📍 ${esc(lib.countLabel(counts.stops, "tappa", "tappe"))}</span>
           <span class="pv-nv-chip">🎫 ${esc(lib.countLabel(counts.bookings, "prenotazione", "prenotazioni"))}</span></div>
-          ${pr.known ? `<div class="pv-nv-progress" role="progressbar" aria-valuenow="${pr.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso del viaggio"><i style="width:${pr.pct}%"></i></div>` : ""}
+          ${pr.known && pr.pct > 0 ? `<div class="pv-nv-progress" role="progressbar" aria-valuenow="${pr.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso del viaggio"><i style="width:${pr.pct}%"></i></div>` : ""}
           ${nx ? `<p style="margin-top:12px"><strong>Prossima cosa:</strong> ${esc(nx.title)} · ${esc(dayLabel(nx.day))}${nx.time ? ` alle ${esc(nx.time)}` : ""}</p>` : ""}`; })()}
         ${coverCreditHtml(trip)}
         <div class="pv-nv-row">
@@ -618,7 +674,6 @@
       </div>
     </section>`;
   }
-  // Copertina automatica citta'+paese (Wikimedia, cache locale).
   async function loadCover({ force = false } = {}) {
     const trip = state.data?.trip;
     if (!trip || state.coverBusy) return;
@@ -634,7 +689,6 @@
       state.coverPlaceKey = place.key;
       if (!force) { if (state.open && !state.form) render(); return; }
     }
-    // Niente blocco su navigator.onLine: provo la rete vera, se
     // fallisce resta cache o riserva con Riprova foto.
     state.coverBusy = true;
     state.coverError = "";
@@ -678,7 +732,7 @@
       if (state.open && !state.form) render();
     }
   }
-  const NAV_LABELS = { itinerario: "Itinerario", spese: "Spese", gruppo: "Gruppo", lista: "Lista", soldi: "Soldi", documenti: "Documenti", ricordi: "Ricordi", strumenti: "Strumenti" };
+  const NAV_LABELS = { itinerario: "Itinerario", spese: "Spese", gruppo: "Gruppo", lista: "Lista", soldi: "Soldi", documenti: "Documenti", ricordi: "Ricordi", strumenti: "Strumenti", pronty: "✨ Pronty" };
   function navOrder() {
     // Ordine fisso: Prima/Durante non riordina mai il menu.
     return (lib.NAV_ORDER || lib.PHASE_NAV.prepara).map((id) => [id, NAV_LABELS[id]]);
@@ -814,6 +868,214 @@
   }
 
 
+
+  /* ---------- Pronty nuovo: Idee / Chiedi / Lingua, dentro il viaggio ---------- */
+  function prontyHtml(trip) {
+    const tab = state.prontyTab;
+    const lang = lib.prontyLanguage(trip.destination || trip.title || "");
+    const tabs = [["idee", "Idee"], ["chiedi", "Chiedi"], ["lingua", "Lingua"]]
+      .map(([id, label]) => `<button type="button" data-nv-pronty-tab="${id}" aria-pressed="${tab === id}">${label}</button>`).join("");
+    let body = "";
+    if (tab === "idee") {
+      if (state.prontyBusy) body = `<p class="pv-nv-note" role="status">Cerco luoghi veri intorno a ${esc(trip.destination || "la destinazione")}…</p>`;
+      else if (state.prontyError) body = `<div class="pv-nv-error" role="alert">${esc(state.prontyError)}<br><button type="button" data-nv="pronty-retry">Riprova</button></div>`;
+      else if (!state.prontyIdeas) body = `<p class="pv-nv-note">Tocca «Cerca idee» e ti propongo luoghi veri intorno a ${esc(trip.destination || "la destinazione")}.</p>
+        <div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="pronty-retry">Cerca idee</button></div>`;
+      else if (!state.prontyIdeas.length) body = `<div class="pv-nv-empty">Nessun luogo trovato qui intorno. Riprova più tardi o aggiungi una tappa a mano in Itinerario.</div>`;
+      else body = `<p class="pv-nv-note">Proposte intorno a <strong>${esc(trip.destination || "")}</strong> da Wikipedia e OpenStreetMap. Scegli cosa aggiungere: i duplicati sono già segnati e non vengono aggiunti due volte.</p>
+        ${state.prontyIdeas.map((idea) => `<label class="pv-nv-idea" data-already="${idea.already}">
+          <input type="checkbox" data-nv-idea="${esc(idea.id)}" ${state.prontySelected[idea.id] && !idea.already ? "checked" : ""} ${idea.already || !canEdit() ? "disabled" : ""}>
+          <span><strong>${esc(idea.title)}</strong>
+          <span class="pv-nv-meta">${esc(idea.kindLabel)} · ${idea.day ? esc(dayLabel(idea.day)) : "giorno da decidere"}${idea.already ? " · già in itinerario" : ""}</span></span>
+        </label>`).join("")}
+        ${canEdit() ? `<div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="pronty-add" ${state.busy ? "disabled" : ""}>Aggiungi selezionati</button>
+        <button type="button" data-nv="pronty-retry">Cerca di nuovo</button></div>` : `<p class="pv-nv-note">Stai guardando in sola lettura: puoi leggere le idee, ma non aggiungerle.</p>`}`;
+    } else if (tab === "chiedi") {
+      const chips = ["Posti da vedere giorno per giorno", "Dove mangiare di tipico?", "Cosa mettere in valigia?", "Consigli pratici per oggi"]
+        .map((q) => `<button type="button" data-nv-pronty-q="${esc(q)}">${esc(q)}</button>`).join("");
+      body = `<div class="pv-nv-choice">${chips}</div>
+        ${state.prontyChat.length ? state.prontyChat.map((m) =>
+          `<div class="pv-nv-bubble" data-who="${m.role === "user" ? "tu" : "pronty"}">${esc(m.content)}</div>`).join("")
+          : `<div class="pv-nv-bubble" data-who="pronty">Ciao! Sono Pronty, dentro il tuo viaggio a ${esc(trip.destination || "destinazione")}. Chiedimi idee, valigia, spese o consigli pratici.</div>`}
+        ${state.prontyChatBusy ? `<p class="pv-nv-note" role="status">Pronty sta pensando…</p>` : ""}
+        <form class="pv-nv-form" data-nv-pronty-chat>
+          <label for="pv-nv-pronty-input">Scrivi a Pronty</label>
+          <input id="pv-nv-pronty-input" name="q" type="text" autocomplete="off" placeholder="Es. Dove mangiare di tipico?">
+          <div class="pv-nv-row"><button type="submit" class="pv-nv-primary" ${state.prontyChatBusy ? "disabled" : ""}>Invia</button></div>
+        </form>`;
+    } else {
+      const situations = [["essential", "Essenziali"], ["food", "Ristorante"], ["directions", "Direzioni"], ["emergency", "Emergenza"]]
+        .map(([id, label]) => `<button type="button" data-nv-pronty-sit="${id}" aria-pressed="${state.prontySituation === id}">${label}</button>`).join("");
+      const phrases = (state.prontyPhrases || []).filter((f) => f.situation === state.prontySituation);
+      body = `<p class="pv-nv-note">${lang.home
+        ? "Sei in Italia: la lingua del posto è l'italiano. Qui sotto trovi frasi utili e la traduzione verso un'altra lingua."
+        : `Frasi da dire in <strong>${esc(lang.name)}</strong> a ${esc(trip.destination || "destinazione")}. Tocca «Ascolta» per la pronuncia.`}</p>
+        <div class="pv-nv-choice">${situations}</div>
+        ${state.prontyPhraseBusy ? `<p class="pv-nv-note" role="status">Preparo il frasario…</p>`
+          : phrases.length ? phrases.map((f) => `<div class="pv-nv-phrase">
+              <strong lang="${esc(lang.code)}">${esc(f.local)}</strong>
+              <span class="pv-nv-meta">${esc(f.it)}</span>
+              <div class="pv-nv-row"><button type="button" data-nv-pronty-speak="${esc(f.local)}">Ascolta</button>
+              <button type="button" data-nv-pronty-copy="${esc(f.local)}">Copia</button></div>
+            </div>`).join("")
+          : `<p class="pv-nv-note">Frasario non disponibile ora. Controlla la connessione e tocca Riprova.</p>
+             <div class="pv-nv-row"><button type="button" data-nv="pronty-phrases-retry">Riprova</button></div>`}
+        <form class="pv-nv-form" data-nv-pronty-translate>
+          <label for="pv-nv-pronty-tr">Come si dice in ${esc(lang.name)}…</label>
+          <input id="pv-nv-pronty-tr" name="text" type="text" autocomplete="off" placeholder="Es. Dove posso comprare l'acqua?">
+          <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">Traduci</button></div>
+        </form>
+        ${state.prontyTranslated ? `<div class="pv-nv-phrase"><strong lang="${esc(lang.code)}">${esc(state.prontyTranslated)}</strong>
+          <div class="pv-nv-row"><button type="button" data-nv-pronty-speak="${esc(state.prontyTranslated)}">Ascolta</button>
+          <button type="button" data-nv-pronty-copy="${esc(state.prontyTranslated)}">Copia</button></div></div>` : ""}
+        ${state.prontyTranslateError ? `<p class="pv-nv-note" role="alert">${esc(state.prontyTranslateError)}</p>` : ""}`;
+    }
+    return `<section aria-label="Pronty">
+      <div class="pv-nv-sheet">
+        <div class="pv-nv-pronty-head">
+          <img src="./brand/pronti-via-icona.svg?v=${STAMP}" alt="" aria-hidden="true">
+          <div><h3>Pronty</h3><p class="pv-nv-note" style="margin:2px 0 0">Il tuo aiuto dentro il viaggio a ${esc(trip.destination || "destinazione")}, senza uscire dalla schermata nuova.</p></div>
+        </div>
+        <div class="pv-nv-tabs" role="group" aria-label="Schede di Pronty">${tabs}</div>
+        ${body}
+        <div class="pv-nv-row"><button type="button" data-nv="pronty-close">← Torna a ${esc(NAV_LABELS[state.prontyReturn] || "Itinerario")}</button></div>
+      </div>
+    </section>`;
+  }
+  function openPronty(tab = "idee", prompt = "") {
+    if (state.section !== "pronty") state.prontyReturn = state.section || "strumenti";
+    state.section = "pronty";
+    state.prontyTab = ["idee", "chiedi", "lingua"].includes(tab) ? tab : "idee";
+    state.form = null;
+    state.scrollToContent = true;
+    render();
+    if (state.prontyTab === "idee" && !state.prontyIdeas && !state.prontyBusy) void loadProntyIdeas();
+    if (state.prontyTab === "lingua" && !state.prontyPhrases && !state.prontyPhraseBusy) void loadProntyPhrases();
+    if (prompt) void askPronty(prompt);
+  }
+  async function prontyGeocode(q) {
+    try {
+      const res = await fetch(`/api/places?scope=destination&q=${encodeURIComponent(q)}`);
+      const data = await res.json().catch(() => ({}));
+      const place = (data.places || []).find((x) => x.lat != null && x.lng != null);
+      if (place) return { lat: Number(place.lat), lng: Number(place.lng) };
+    } catch { /* provo Photon */ }
+    const photon = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=5&lang=default`,
+      { signal: AbortSignal.timeout(12000) }).then((r) => r.json());
+    for (const f of photon.features || []) {
+      const c = f.geometry?.coordinates || [];
+      if (Number.isFinite(Number(c[1])) && Number.isFinite(Number(c[0]))) return { lat: Number(c[1]), lng: Number(c[0]) };
+    }
+    throw new Error("Non trovo coordinate per la destinazione. Controlla il nome della destinazione e tocca Riprova.");
+  }
+  async function loadProntyIdeas() {
+    const trip = state.data?.trip;
+    if (!trip || state.prontyBusy) return;
+    state.prontyBusy = true; state.prontyError = "";
+    if (state.section === "pronty") render();
+    try {
+      const dest = String(trip.destination || trip.title || "").trim();
+      if (!dest) throw new Error("Scrivi prima la destinazione del viaggio: senza, Pronty non sa dove cercare.");
+      const center = await prontyGeocode(dest);
+      let items = [];
+      for (const host of ["it.wikipedia.org", "en.wikipedia.org"]) {
+        try {
+          const url = `https://${host}/w/api.php?action=query&list=geosearch&gscoord=${center.lat}|${center.lng}&gsradius=10000&gslimit=30&format=json&origin=*`;
+          const data = await fetch(url, { signal: AbortSignal.timeout(15000) }).then((r) => r.json());
+          items = data?.query?.geosearch || [];
+          if (items.length) break;
+        } catch { /* altra lingua */ }
+      }
+      if (!items.length) {
+        const res = await fetch(`/api/pois?lat=${encodeURIComponent(center.lat)}&lng=${encodeURIComponent(center.lng)}&radius=10000`,
+          { cache: "no-store", signal: AbortSignal.timeout(30000) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error("Ricerca luoghi non disponibile ora. Controlla la connessione e tocca Riprova.");
+        items = (Array.isArray(data.elements) ? data.elements : []).map((el) => ({
+          title: el.tags?.name || el.tags?.["name:it"] || el.tags?.["name:en"],
+          lat: el.lat, lon: el.lon, kind: el.tags?.tourism || el.tags?.historic || el.tags?.leisure || "luogo",
+        }));
+      }
+      state.prontyIdeas = lib.prontyIdeasView(trip, items);
+      state.prontySelected = {};
+      for (const idea of state.prontyIdeas) if (!idea.already) state.prontySelected[idea.id] = true;
+      if (!state.prontyIdeas.length) state.prontyError = "Nessun luogo trovato qui intorno. Tocca Riprova o aggiungi una tappa a mano in Itinerario.";
+    } catch (err) {
+      state.prontyError = err?.message?.includes("Riprova") ? err.message
+        : "Non riesco a cercare idee ora. Controlla la connessione e tocca Riprova: i tuoi dati sono al sicuro.";
+    } finally {
+      state.prontyBusy = false;
+      if (state.open && state.section === "pronty") render();
+    }
+  }
+  async function askPronty(text) {
+    const q = String(text || "").trim();
+    if (!q || state.prontyChatBusy) return;
+    const trip = state.data?.trip || {};
+    state.prontyChat = [...state.prontyChat, { role: "user", content: q }];
+    state.prontyChatBusy = true;
+    render();
+    let reply = "";
+    try {
+      const messages = [
+        { role: "system", content: `Sei Pronty, aiuto viaggio in italiano semplice. Viaggio: ${trip.title || ""}, destinazione ${trip.destination || ""}, date ${trip.start || ""} ${trip.end || ""}, tappe ${(trip.stops || []).map((x) => x.title).slice(0, 20).join(", ")}. Rispondi breve e concreto, senza inventare prenotazioni o prezzi certi.` },
+        ...state.prontyChat.slice(-10).map((m) => ({ role: m.role, content: m.content.slice(0, 2000) })),
+      ];
+      for (const model of ["openai", "openai-fast"]) {
+        try {
+          const res = await fetch("https://text.pollinations.ai/openai", {
+            method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ model, messages, temperature: 0.65 }),
+            signal: AbortSignal.timeout(12000),
+          });
+          if (!res.ok) continue;
+          const data = await res.json().catch(() => ({}));
+          reply = String(data?.choices?.[0]?.message?.content || "").trim()
+            .replace(/```[\s\S]*?```/g, "").replace(/\*\*([^*]+)\*\*/g, "$1").trim();
+          if (reply) break;
+        } catch { /* modello successivo, poi risposta locale */ }
+      }
+    } catch { reply = ""; }
+    if (!reply) reply = lib.prontyLocalReply(trip, q) +
+      "\n\n(Pronty online non ha risposto ora: questa è una risposta dai tuoi dati veri. Riprova tra un attimo per consigli più ricchi.)";
+    state.prontyChat = [...state.prontyChat, { role: "assistant", content: reply }];
+    state.prontyChatBusy = false;
+    if (state.open && state.section === "pronty") render();
+  }
+  async function loadProntyPhrases() {
+    const trip = state.data?.trip;
+    if (!trip || state.prontyPhraseBusy) return;
+    const lang = lib.prontyLanguage(trip.destination || trip.title || "");
+    if (lib.PRONTY_PHRASEBOOK[lang.code]) { state.prontyPhrases = lib.PRONTY_PHRASEBOOK[lang.code]; return; }
+    state.prontyPhraseBusy = true;
+    if (state.section === "pronty") render();
+    const out = [];
+    for (const seed of lib.PRONTY_PHRASE_SEEDS) {
+      try {
+        const data = await fetch(lib.prontyTranslateUrl(seed.it, lang.pair),
+          { signal: AbortSignal.timeout(12000) }).then((r) => r.json());
+        const local = lib.prontyParseTranslation(data);
+        if (local) out.push({ local, it: seed.it, situation: seed.situation });
+      } catch { /* frase saltata */ }
+    }
+    state.prontyPhrases = out.length ? out : lib.PRONTY_PHRASEBOOK.en;
+    state.prontyPhraseBusy = false;
+    if (state.open && state.section === "pronty") render();
+  }
+  function speakPronty(text) {
+    const lang = lib.prontyLanguage(state.data?.trip?.destination || "");
+    try {
+      if (!window.speechSynthesis) throw new Error("no");
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(String(text || ""));
+      utter.lang = lang.speech; utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    } catch {
+      state.notice = "Sintesi vocale non disponibile su questo dispositivo: leggi la frase qui sopra.";
+      render();
+    }
+  }
+
   function toolsHtml(trip) {
     const v = lib.toolsView(trip);
     const counts = lib.tripCounts(trip);
@@ -887,12 +1149,12 @@
         <h3>Preparazione prima della partenza</h3>
         <p>Tutto quello che serve prima di partire, in un posto solo.</p>
         <p>Lista ${view.done} di ${view.total} fatte${money.savings ? ` · risparmio ${esc(lib.formatEuroCents(Math.round(money.savings.savedEur * 100)))} su ${esc(lib.formatEuroCents(Math.round(money.savings.goalEur * 100)))}` : ""}${state.offlinePrep?.ready ? " · offline pronto" : ""}</p>
-        <p class="pv-nv-note">Lista, documenti e soldi sono nelle sezioni del menu qui sopra, sempre nello stesso ordine.</p>
+        <p class="pv-nv-note">Lista, documenti e soldi sono nelle sezioni del menu in basso, sempre nello stesso ordine: scorri col dito.</p>
         ${remindersHtml(trip)}` : `
         <h3>Utile durante il viaggio</h3>
         ${oggiHtml(trip)}
         <p>${suggestions.length ? `${suggestions.length} ${suggestions.length === 1 ? "rimborso" : "rimborsi"} da sistemare nel gruppo.` : "Saldi del gruppo in pari."}</p>
-        <p class="pv-nv-note">Mappa, documenti e saldi sono nelle sezioni del menu qui sopra; «+ Spesa» è il pulsante qui sopra il contenuto.</p>`;
+        <p class="pv-nv-note">Mappa, documenti e saldi sono nelle sezioni del menu in basso; «+ Spesa» è il pulsante qui sopra il contenuto.</p>`;
     return `<div class="pv-nv-mode" role="group" aria-label="Momento del viaggio">
         <button type="button" data-nv-mode="prepara" aria-pressed="${mode === "prepara"}">Prima di partire<small>Preparazione prima della partenza</small></button>
         <button type="button" data-nv-mode="durante" aria-pressed="${mode === "durante"}">Durante il viaggio<small>Utile durante il viaggio</small></button>
@@ -1010,7 +1272,7 @@
         ${canEdit() ? `<button type="button" data-nv="edit">Modifica</button>
         <button type="button" data-nv="up" aria-label="Sposta su">↑ Su</button>
         <button type="button" data-nv="down" aria-label="Sposta giù">↓ Giù</button>` : ""}
-        ${coords ? `<button type="button" data-nv="view-mappa">Vedi in mappa</button>` : ""}
+        <button type="button" data-nv="view-mappa">Vedi in mappa</button>
         <button type="button" data-nv="close-sheet">Chiudi scheda</button>
       </div>
     </section>`;
@@ -1808,17 +2070,25 @@
   }
 
   function mapHtml(trip, timeline) {
-    const points = mapPoints(timeline);
-    if (!points.length) {
-      return `<div class="pv-nv-empty"><strong>Nessuna tappa sulla mappa.</strong><br>Le tappe con posizione appariranno qui. Intanto usa Elenco: ci sono tutte.</div>`;
-    }
+    const basePoints = mapPoints(timeline);
+    const have = new Set(basePoints.map((p) => String(p.id)));
+    const points = [...basePoints,
+      ...(Array.isArray(state._geoPoints) ? state._geoPoints.filter((p) => !have.has(String(p.id))) : [])];
+    const stops = (trip.stops || []).length;
+    // Mappa subito anche senza coordinate salvate.
     return `<div class="pv-nv-map-wrap">
         <iframe class="pv-nv-map" title="Mappa delle tappe" src="${esc(mapPageUrl())}"></iframe>
-        <div class="pv-nv-map-loading" data-nv-map-loading role="status">Sto caricando la mappa…<br>Se resta così, controlla la connessione e tocca Riprova mappa.</div>
+        <div class="pv-nv-map-loading" data-nv-map-loading role="status"><span data-nv-map-loading-text>Sto caricando la mappa…</span><button type="button" data-nv="map-retry" hidden>Riprova mappa</button></div>
       </div>
-      <p class="pv-nv-map-note">${esc(lib.countLabel(points.length, "tappa", "tappe"))} sulla mappa, colori per giorno. Tocca un segnaposto per il nome. La mappa richiede connessione; l'elenco funziona anche senza.</p>
+      <p class="pv-nv-map-note">${points.length
+        ? `${esc(lib.countLabel(points.length, "tappa", "tappe"))} sulla mappa, colori per giorno. Tocca un segnaposto per il nome.`
+        : stops
+          ? `Cerco sulla mappa le tue tappe per nome e indirizzo. Se una tappa non si trova, resta nell'elenco: non è persa.`
+          : `Ancora nessuna tappa: intanto vedi la zona di ${esc(trip.destination || "destinazione")}. Aggiungi una tappa e apparirà qui.`}
+        La mappa richiede connessione; l'elenco funziona anche senza.</p>
       <div class="pv-nv-actions"><button type="button" data-nv="map-retry">Riprova mappa</button>
-      <button type="button" data-nv="view-elenco">Torna all'elenco</button></div>`;
+      <button type="button" data-nv="view-elenco">Torna all'elenco</button>
+      ${canEdit() ? `<button type="button" class="pv-nv-primary" data-nv="add">+ Aggiungi tappa</button>` : ""}</div>`;
   }
 
   function mapPoints(timeline) {
@@ -1841,32 +2111,106 @@
     try { return new URL("map.html", new URL(".", location.href)).href; }
     catch { return "./map.html"; }
   }
+  async function geocodeStops(trip, timeline) {
+    // Geocoding tappe senza coordinate (cache, max 8).
+    const have = new Set(mapPoints(timeline).map((p) => String(p.id)));
+    const missing = [];
+    for (const day of timeline) for (const { kind, item, time } of day.items) {
+      if (kind === "stop" && !have.has(String(item.id))) missing.push({ item, day, time });
+    }
+    const found = [];
+    for (const { item, day, time } of missing.slice(0, 8)) {
+      const query = [item.address, item.title, trip.destination].filter(Boolean).join(", ");
+      if (!query) continue;
+      const cacheKey = `pv-geocode:${query.toLowerCase()}`;
+      let coords = readJsonKey(cacheKey);
+      if (!coords) {
+        try {
+          const res = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(query)}`,
+            { headers: { Accept: "application/json" } });
+          const rows = await res.json().catch(() => []);
+          const first = Array.isArray(rows) ? rows[0] : null;
+          if (first && Number.isFinite(Number(first.lat)) && Number.isFinite(Number(first.lon))) {
+            coords = { lat: Number(first.lat), lng: Number(first.lon) };
+            try { localStorage.setItem(cacheKey, JSON.stringify(coords)); } catch { /* resta a schermo */ }
+          }
+        } catch { /* senza rete la mappa mostra la destinazione */ }
+      }
+      if (coords) found.push({ id: item.id, title: item.title || "Tappa", lat: coords.lat, lng: coords.lng,
+        color: day.color, day: dayLabel(day.key), time });
+    }
+    return found;
+  }
   function mountMap(trip, timeline) {
     const frame = root.querySelector(".pv-nv-map");
     if (!frame) return;
-    const points = mapPoints(timeline);
-    state.mapAck = false;
-    const post = () => frame.contentWindow?.postMessage(
-      { type: "viavia-map", points, destination: trip.destination || "", selected: state.selectedId },
-      location.origin
-    );
-    frame.addEventListener("load", () => { post(); setTimeout(post, 400); setTimeout(post, 1200); });
-    const send = (event) => {
-      if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
-      if (event.data?.type === "viavia-ready" || event.data?.type === "viavia-map-ack") {
-        state.mapAck = true;
-        root.querySelector("[data-nv-map-loading]")?.remove();
-        if (event.data?.type === "viavia-ready") post();
-      }
-      if (event.data?.type === "viavia-pin" && event.data.id) {
-        state.selectedId = String(event.data.id);
-        state.selectedBookingId = "";
-        render(); // resta in mappa, scheda tappa sotto, segnaposto centrato
-        root.querySelector(".pv-nv-sheet")?.scrollIntoView({ block: "center" });
-      }
+    mapNode = frame;
+    let points = mapPoints(timeline);
+    // Segnaposti geocodificati conservati tra render.
+    if (Array.isArray(state._geoPoints)) {
+      const have0 = new Set(points.map((p) => String(p.id)));
+      points = [...points, ...state._geoPoints.filter((p) => !have0.has(String(p.id)))];
+    }
+    const post = () => {
+      state._mapPayload = { type: "viavia-map", points,
+        destination: trip.destination || "", selected: state.selectedId };
+      frame.contentWindow?.postMessage(state._mapPayload, location.origin);
     };
-    window.addEventListener("message", send);
-    setTimeout(() => window.removeEventListener("message", send), 30000);
+    const postRetries = () => { post(); setTimeout(post, 400); setTimeout(post, 1200); setTimeout(post, 2500); };
+    const addGeocoded = () => void geocodeStops(trip, timeline).then((extra) => {
+      if (!extra.length) return;
+      const have = new Set(points.map((p) => String(p.id)));
+      points = [...points, ...extra.filter((p) => !have.has(String(p.id)))];
+      state._geoPoints = points.filter((p) => extra.some((e) => String(e.id) === String(p.id)));
+      // Invia anche dopo un render/ricarica iframe.
+      if (root.contains(frame)) postRetries();
+      else if (mapNode?.contentWindow) {
+        state._mapPayload = { type: "viavia-map", points,
+          destination: trip.destination || "", selected: state.selectedId };
+        mapNode.contentWindow.postMessage(state._mapPayload, location.origin);
+      }
+    });
+    if (!state._mapListener) {
+      state._mapListener = true;
+      window.addEventListener("message", (event) => {
+        if (event.origin !== location.origin || event.source !== mapNode?.contentWindow) return;
+        if (event.data?.type === "viavia-ready" || event.data?.type === "viavia-map-ack") {
+          state.mapAck = true;
+          root.querySelector("[data-nv-map-loading]")?.remove();
+          if (event.data?.type === "viavia-ready" && state._mapPayload) {
+            mapNode.contentWindow.postMessage(state._mapPayload, location.origin);
+          }
+        }
+        if (event.data?.type === "viavia-pin" && event.data.id) {
+          state.selectedId = String(event.data.id);
+          state.selectedBookingId = "";
+          render(); // resta in mappa
+          root.querySelector(".pv-nv-sheet")?.scrollIntoView({ block: "center" });
+        }
+      });
+    }
+    if (frame.dataset.pvMounted === "1") {
+      // Iframe riusato: ripeti invio finche Leaflet e pronto.
+      postRetries();
+      addGeocoded();
+      return;
+    }
+    frame.dataset.pvMounted = "1";
+    state.mapAck = false;
+    const showMapError = () => {
+      const box = root.querySelector("[data-nv-map-loading]");
+      if (!box || state.mapAck) return;
+      box.classList.add("pv-nv-map-error");
+      const text = box.querySelector("[data-nv-map-loading-text]");
+      if (text) text.textContent = "La mappa non si è caricata. Controlla la connessione e tocca Riprova mappa: le tappe sono al sicuro nell'elenco.";
+      const retry = box.querySelector('[data-nv="map-retry"]');
+      if (retry) retry.hidden = false;
+    };
+    frame.addEventListener("load", postRetries);
+    frame.addEventListener("error", showMapError);
+    setTimeout(showMapError, 9000);
+    postRetries();
+    addGeocoded();
   }
 
   async function downloadBackup() {
@@ -1940,9 +2284,11 @@
       if (action === "close") return close();
       if (action === "retry") { await fetchTrip(); return render(); }
       if (action === "view-elenco") { state.view = "elenco"; state.section = "itinerario"; return render(); }
-      if (action === "view-mappa") { state.view = "mappa"; state.section = "itinerario"; state.form = null; render();
-        root.querySelector(".pv-nv-map-wrap")?.scrollIntoView({ block: "start" }); return; }
-      if (action === "map-retry") { render(); return; }
+      if (action === "view-mappa") { state.view = "mappa"; state.section = "itinerario"; state.form = null;
+        state.scrollToMap = true; render(); return; }
+      if (action === "map-retry") { state.view = "mappa"; state.section = "itinerario"; state.form = null;
+        mapNode = null; state.mapAck = false;
+        state.scrollToMap = true; render(); return; }
       if (action === "show-all") { state.showAllTimeline = true; return render(); }
       if (action === "add") { state.formScroll = true; state.form = { kind: "stop", mode: "add" }; render(); root.querySelector("#pv-nv-title")?.focus({ preventScroll: true }); return; }
       if (action === "edit") { state.formScroll = true; state.form = { kind: "stop", mode: "edit", stopId: state.selectedId }; render(); root.querySelector("#pv-nv-title")?.focus({ preventScroll: true }); return; }
@@ -2039,35 +2385,29 @@
         root.querySelector(".pv-nv-sheet")?.scrollIntoView({ block: "center" });
         return;
       }
-      if (action === "pronty") {
-        // Pronty vive sopra il viaggio: nascondo la schermata e lascio
-        // un pulsante chiaro per tornare dentro il viaggio.
-        if (typeof window.__pvEnsureExtraSuites === "function") await window.__pvEnsureExtraSuites();
-        const openFn = typeof window.__pvOpenProntyContextual === "function"
-          ? () => window.__pvOpenProntyContextual("idee", "")
-          : typeof window.__pvOpenTravelAssistant === "function"
-            ? () => window.__pvOpenTravelAssistant() : null;
-        if (!openFn) {
-          state.notice = "Pronty si sta ancora caricando: riprova tra un attimo.";
-          render(); return;
+      if (action === "pronty") { openPronty("idee"); return; }
+      if (action === "pronty-close") {
+        state.section = state.prontyReturn || "strumenti";
+        state.form = null; state.scrollToContent = true; render(); return;
+      }
+      if (action === "pronty-retry") { state.prontyIdeas = null; render(); await loadProntyIdeas(); return; }
+      if (action === "pronty-phrases-retry") { state.prontyPhrases = null; render(); await loadProntyPhrases(); return; }
+      if (action === "pronty-add") {
+        if (state.busy) return;
+        const selected = Object.keys(state.prontySelected).filter((id) => state.prontySelected[id]);
+        if (!selected.length) { state.error = "Seleziona almeno un luogo da aggiungere."; return render(); }
+        const { trip: next, added, skipped } = lib.addProntyIdeas(
+          state.data.trip, state.prontyIdeas || [], selected, () => (window.crypto?.randomUUID ? crypto.randomUUID() : `stop-${Date.now().toString(36)}`));
+        if (!added) {
+          state.notice = "Nessun nuovo luogo da aggiungere: quelli scelti sono già in itinerario.";
+          state.prontyIdeas = lib.prontyIdeasView(state.data.trip, state.prontyIdeas || []);
+          return render();
         }
-        state.open = false;
-        if (root) root.hidden = true;
-        document.body.classList.remove("pv-nv-open");
-        if (!prontyReturnBtn) {
-          prontyReturnBtn = document.createElement("button");
-          prontyReturnBtn.type = "button";
-          prontyReturnBtn.className = "pv-nv-launch";
-          prontyReturnBtn.textContent = "← Torna al viaggio";
-          prontyReturnBtn.addEventListener("click", () => {
-            prontyReturnBtn.hidden = true;
-            void open();
-          });
-          document.body.appendChild(prontyReturnBtn);
-        }
-        prontyReturnBtn.hidden = false;
-        openFn();
-        return;
+        await saveTrip(next, { stopsDelta: added });
+        state.prontyIdeas = lib.prontyIdeasView(state.data.trip, state.prontyIdeas || []);
+        state.prontySelected = {};
+        state.notice = `Aggiunti ${added} ${added === 1 ? "luogo" : "luoghi"} all'itinerario${skipped ? `, ${skipped} già presenti saltati` : ""}. Li trovi in Itinerario nel menu in basso.`;
+        return render();
       }
       if (action === "explore") return openOldSection("explore");
       if (action === "places") return openOldSection("places");
@@ -2161,9 +2501,19 @@
       setTimeout(() => el.classList.remove("pv-nv-tapped"), 350);
     }, { passive: true });
     root.addEventListener("click", (event) => {
-      const el = event.target.closest("[data-nv],[data-nv-section],[data-nv-mode],[data-nv-theme],[data-nv-text],[data-nv-next],[data-nv-booking],[data-nv-stop],[data-nv-check],[data-nv-vote],[data-nv-version],[data-nv-pin],[data-nv-reminder],[data-nv-edit-reminder],[data-nv-edit-phrase],[data-nv-result],[data-nv-delete-check],[data-nv-revoke]");
+      const el = event.target.closest("[data-nv],[data-nv-section],[data-nv-mode],[data-nv-theme],[data-nv-text],[data-nv-next],[data-nv-booking],[data-nv-stop],[data-nv-check],[data-nv-vote],[data-nv-version],[data-nv-pin],[data-nv-reminder],[data-nv-edit-reminder],[data-nv-edit-phrase],[data-nv-result],[data-nv-delete-check],[data-nv-revoke],[data-nv-pronty-tab],[data-nv-pronty-q],[data-nv-pronty-sit],[data-nv-pronty-speak],[data-nv-pronty-copy]");
       if (!el || el.disabled) return;
       const d = el.dataset;
+      if (d.nvProntyTab) { openPronty(d.nvProntyTab); return; }
+      if (d.nvProntyQ) { state.prontyTab = "chiedi"; void askPronty(d.nvProntyQ); return; }
+      if (d.nvProntySit) { state.prontySituation = d.nvProntySit; render(); return; }
+      if (d.nvProntySpeak) { speakPronty(d.nvProntySpeak); return; }
+      if (d.nvProntyCopy) {
+        void navigator.clipboard?.writeText(d.nvProntyCopy).then(() => {
+          state.notice = "Frase copiata."; render();
+        }).catch(() => { state.notice = "Copia non disponibile: leggi la frase qui sopra."; render(); });
+        return;
+      }
       if (d.nv) return void act(d.nv, el);
       if (d.nvMode) {
         state.modeOverride = d.nvMode;
@@ -2272,7 +2622,45 @@
       const again = root.querySelector("[data-nv-search]");
       if (again) { again.focus({ preventScroll: true }); try { again.setSelectionRange(pos, pos); } catch { /* ok */ } }
     });
+    root.addEventListener("change", (event) => {
+      const box = event.target.closest("[data-nv-idea]");
+      if (!box) return;
+      state.prontySelected[box.dataset.nvIdea] = box.checked;
+    });
     root.addEventListener("submit", (event) => {
+      const chatForm = event.target.closest("[data-nv-pronty-chat]");
+      if (chatForm) {
+        event.preventDefault();
+        const q = new FormData(chatForm).get("q");
+        chatForm.reset();
+        void askPronty(q);
+        return;
+      }
+      const trForm = event.target.closest("[data-nv-pronty-translate]");
+      if (trForm) {
+        event.preventDefault();
+        const text = String(new FormData(trForm).get("text") || "").trim();
+        if (!text) return;
+        void (async () => {
+          const lang = lib.prontyLanguage(state.data?.trip?.destination || "");
+          state.prontyTranslateError = "";
+          try {
+            if (lang.home) { state.prontyTranslated = text; }
+            else {
+              const data = await fetch(lib.prontyTranslateUrl(text, lang.pair),
+                { signal: AbortSignal.timeout(12000) }).then((r) => r.json());
+              const out = lib.prontyParseTranslation(data);
+              if (!out) throw new Error("traduzione");
+              state.prontyTranslated = out;
+            }
+          } catch {
+            state.prontyTranslated = "";
+            state.prontyTranslateError = "Traduzione non disponibile ora. Controlla la connessione e riprova.";
+          }
+          render();
+        })();
+        return;
+      }
       const inviteForm = event.target.closest("[data-nv-invite-form]");
       if (inviteForm) { void submitInvite(event, inviteForm); return; }
       const form = event.target.closest("[data-nv-form]");
@@ -2571,7 +2959,10 @@
     if (!window.__pvNvSyncBound) {
       window.__pvNvSyncBound = true;
       const sync = async () => {
-        if (!state.open) return;
+        if (!state.open || state._syncing) return;
+        // Guardia anti-loop: fetchTrip emette pv-save-status.
+        state._syncing = true;
+        try {
         refreshSaveLabel();
         if (navigator.onLine !== false && typeof window.__pvFlushOutbox === "function") {
           await window.__pvFlushOutbox().catch(() => {});
@@ -2586,6 +2977,9 @@
           } catch { /* copertina resta riserva */ }
         }
         if (state.open && !state.form && !state.busy) render();
+        } finally {
+          state._syncing = false;
+        }
       };
       window.addEventListener("online", () => void sync());
       window.addEventListener("offline", () => { if (state.open) { const before = state.saveLabel; refreshSaveLabel(); if (state.saveLabel !== before) render(); } });
@@ -2658,7 +3052,7 @@
     if (!event.target.closest("a,button")) return;
     setTimeout(() => { exitedFor = ""; state.autoOpenedFor = ""; syncLaunch(); }, 80);
   }, true);
-  window.__pvNuovaSchermata = { open, close, enabled, setEnabled, defaultOn, setDefaultOn,
+  window.__pvNuovaSchermata = { open, close, enabled, setEnabled, defaultOn, setDefaultOn, openPronty: async (tab, prompt) => { await open(); openPronty(tab || "chiedi", prompt || ""); },
     openSection: async (section) => {
       state.section = section || "gruppo"; state.form = null; state.scrollToContent = true;
       await open();

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tre bug iPhone segnalati da Andrea (2026-12-17, stamp 20261217l):
+// Tre bug iPhone segnalati da Andrea (2026-12-17, stamp 20261217m):
 // copertina che sfarfalla, menu' non visibile, tasto vecchia
 // schermata che non funziona (riapertura automatica).
 import { readFileSync, existsSync } from "node:fs";
@@ -47,16 +47,16 @@ ok("solo nuova schermata, auto-apertura",
   /auth && !state\.open/.test(suite));
 
 // Stamp e copia servita
-ok("suite collegata stamp h", read("account.js").includes("/assets/nuovo-viaggio-20261217l.js?v=20261217l"));
+ok("suite collegata stamp h", read("account.js").includes("/assets/nuovo-viaggio-20261217m.js?v=20261217m"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("asset live i e precedente h, storico g via",
+  existsSync("assets/nuovo-viaggio-20261217m.js") &&
   existsSync("assets/nuovo-viaggio-20261217l.js") &&
-  existsSync("assets/nuovo-viaggio-20261217j.js") &&
   !existsSync("assets/nuovo-viaggio-20261217h.js"));
 ok("stamp coerenti h", shellVerCoerente(read("account.js")) &&
-  read("index.html").includes("20261217l") && read("sw.js").includes("20261217l") &&
-  suite.includes('STAMP = "20261217l"'));
+  read("index.html").includes("20261217m") && read("sw.js").includes("20261217m") &&
+  suite.includes('STAMP = "20261217m"'));
 ok("nessuna cancellazione dati", (suite.match(/method: "DELETE"/g) || []).length === 1);
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\nbug3 copertina menu vecchia 20261217l ok");
+console.log("\nbug3 copertina menu vecchia 20261217m ok");
