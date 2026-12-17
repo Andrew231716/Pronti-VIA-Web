@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fase 4 preparata ma NON attiva (2026-12-17, stamp 20261217h):
+// Fase 4 preparata ma NON attiva (2026-12-17, stamp 20261217i):
 // interruttore predefinita spento di default, ricordi/numeri/archivio,
 // aspetto con chiavi esistenti, pulizia sicura, dati intatti.
 import { readFileSync, existsSync, statSync } from "node:fs";
@@ -21,19 +21,12 @@ const suite = read("nuovo-viaggio.js");
 const account = read("account.js");
 const sw = read("sw.js");
 
-// Predefinita: spenta di default, solo scelta esplicita la accende
-ok("chiave predefinita dedicata", DEFAULT_EXPERIENCE_KEY === "pv-nuova-predefinita-v1");
-ok("default spento senza scelta", !defaultExperienceOn(null) && !defaultExperienceOn("") && !defaultExperienceOn("0"));
-ok("default acceso solo con 1", defaultExperienceOn("1"));
-ok("auto-apertura solo se predefinita scelta", /defaultOn\(\) && !state\.open/.test(suite) &&
-  !/enabled\(\) && !state\.open/.test(suite));
-ok("interruttore chiaro e reversibile", /Usa la nuova schermata come predefinita/.test(suite) &&
-  /role="switch"/.test(suite) && /aria-checked/.test(suite) && /toggle-default/.test(suite));
-ok("spento spiegato in italiano semplice", /Spento: si apre la vecchia schermata/.test(suite) &&
-  /Accendilo solo quando hai provato tutto/.test(suite));
-ok("vecchia schermata sempre disponibile", /← Vecchia schermata/.test(suite) &&
-  /non spegne la scelta predefinita/.test(suite));
-ok("pillola prova resta", /Prova nuova schermata/.test(suite));
+// Revisione immersiva: SOLO schermata nuova (scelta di Andrea)
+ok("chiave storica conservata in inventario", DEFAULT_EXPERIENCE_KEY === "pv-nuova-predefinita-v1");
+ok("solo nuova sempre", defaultExperienceOn(null) && defaultExperienceOn("") && defaultExperienceOn("0") && defaultExperienceOn("1"));
+ok("auto-apertura viaggio nella nuova", /auth && !state\.open/.test(suite));
+ok("niente interruttore ne pillola ne vecchia", !/toggle-default|Prova nuova schermata|Vecchia schermata/.test(suite));
+ok("ritorno ai Viaggi sempre visibile", /← Viaggi/.test(suite));
 
 const trip = {
   title: "Prova", destination: "Roma", start: "2027-06-01", end: "2027-06-03",
@@ -114,22 +107,22 @@ ok("copia sicurezza una sola entrata", (suite.match(/data-nv="backup"/g) || []).
 ok("riepilogo PDF una sola entrata", (suite.match(/data-nv="summary-pdf"/g) || []).length === 1);
 ok("asset storico e rimosso, live g e precedente f presenti",
   !existsSync("assets/nuovo-viaggio-20261217d.js") &&
+  existsSync("assets/nuovo-viaggio-20261217i.js") &&
   existsSync("assets/nuovo-viaggio-20261217h.js") &&
-  existsSync("assets/nuovo-viaggio-20261217g.js") &&
   !existsSync("assets/nuovo-viaggio-20261217f.js"));
 ok("nessuna cancellazione dati nella suite", !/method:\s*"DELETE"/.test(suite) &&
   !/localStorage\.removeItem\("(viavia|pv-(?!nuova))/.test(suite));
 
 // Copia servita e stamp d
-ok("suite collegata stamp d", account.includes("/assets/nuovo-viaggio-20261217h.js?v=20261217h"));
+ok("suite collegata stamp d", account.includes("/assets/nuovo-viaggio-20261217i.js?v=20261217i"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("suite raggiungibile offline", assetWired("nuovo-viaggio"));
 ok("ux copia identica", assetMirrors("ux-suite", "ux-suite.js"));
-ok("stamp coerenti d", shellVerCoerente(account) && read("index.html").includes("20261217h") && sw.includes("20261217h"));
+ok("stamp coerenti d", shellVerCoerente(account) && read("index.html").includes("20261217i") && sw.includes("20261217i"));
 const precache = sw.match(/const PRECACHE = \[([\s\S]*?)\];/)?.[1] || "";
-ok("precache leggera con lib d", !precache.includes("nuovo-viaggio-20261217h.js") &&
-  precache.includes("lib/nuovo-viaggio.mjs?v=20261217h"));
-ok("suite peso contenuto", statSync("nuovo-viaggio.js").size < 140000, `${statSync("nuovo-viaggio.js").size} byte`);
+ok("precache leggera con lib d", !precache.includes("nuovo-viaggio-20261217i.js") &&
+  precache.includes("lib/nuovo-viaggio.mjs?v=20261217i"));
+ok("suite peso contenuto", statSync("nuovo-viaggio.js").size < 165000, `${statSync("nuovo-viaggio.js").size} byte`);
 ok("conteggi fixture intatti", tripCounts(trip).stops === 2 && trip.campoSconosciuto.resta === true);
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tre bug iPhone segnalati da Andrea (2026-12-17, stamp 20261217h):
+// Tre bug iPhone segnalati da Andrea (2026-12-17, stamp 20261217i):
 // copertina che sfarfalla, menu' non visibile, tasto vecchia
 // schermata che non funziona (riapertura automatica).
 import { readFileSync, existsSync } from "node:fs";
@@ -42,21 +42,21 @@ ok("chiusura blocca riapertura automatica stesso viaggio",
   suite.includes("state.autoOpenedFor = authNow.id"));
 ok("tasto vecchia schermata nella barra sticky",
   suite.indexOf('data-nv="close"') < suite.indexOf("${heroHtml(trip, counts)}"));
-ok("vecchia resta predefinita di default",
-  suite.includes('DEFAULT_KEY = "pv-nuova-predefinita-v1"') &&
-  suite.includes('localStorage.getItem(DEFAULT_KEY) === "1"'));
+ok("solo nuova schermata, auto-apertura",
+  !/Vecchia schermata|Prova nuova schermata/.test(suite) &&
+  /auth && !state\.open/.test(suite));
 
 // Stamp e copia servita
-ok("suite collegata stamp h", read("account.js").includes("/assets/nuovo-viaggio-20261217h.js?v=20261217h"));
+ok("suite collegata stamp h", read("account.js").includes("/assets/nuovo-viaggio-20261217i.js?v=20261217i"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
-ok("asset live h e precedente g, storico f via",
+ok("asset live i e precedente h, storico g via",
+  existsSync("assets/nuovo-viaggio-20261217i.js") &&
   existsSync("assets/nuovo-viaggio-20261217h.js") &&
-  existsSync("assets/nuovo-viaggio-20261217g.js") &&
-  !existsSync("assets/nuovo-viaggio-20261217f.js"));
+  !existsSync("assets/nuovo-viaggio-20261217g.js"));
 ok("stamp coerenti h", shellVerCoerente(read("account.js")) &&
-  read("index.html").includes("20261217h") && read("sw.js").includes("20261217h") &&
-  suite.includes('STAMP = "20261217h"'));
+  read("index.html").includes("20261217i") && read("sw.js").includes("20261217i") &&
+  suite.includes('STAMP = "20261217i"'));
 ok("nessuna cancellazione dati", !/method:\s*"DELETE"/.test(suite));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\nbug3 copertina menu vecchia 20261217h ok");
+console.log("\nbug3 copertina menu vecchia 20261217i ok");

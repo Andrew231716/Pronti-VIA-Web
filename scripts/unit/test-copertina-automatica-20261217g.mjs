@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copertina automatica paese+citta' (2026-12-17, stamp 20261217h):
+// Copertina automatica paese+citta' (2026-12-17, stamp 20261217i):
 // Andrea: «cerca sempre tu una foto che riguarda il paese e la
 // citta' del viaggio». Fonte Wikimedia Commons gratuita senza chiave,
 // licenza/autore dichiarati, priorita' scelta Andrea > esplicita >
@@ -113,13 +113,13 @@ ok("CSP Netlify wikimedia", /upload\.wikimedia\.org/.test(headers) &&
   /thumb\.wikimedia\.org/.test(headers) && /commons\.wikimedia\.org/.test(headers));
 ok("CSP Vercel wikimedia", /upload\.wikimedia\.org/.test(vercel) && /commons\.wikimedia\.org/.test(vercel));
 ok("SW cache foto copertina offline", /pv-cover-images-v1/.test(sw) && /thumb\.wikimedia\.org/.test(sw));
-ok("prepara/durante e vecchia predefinita", /Preparazione prima della partenza/.test(suite) &&
-  /Utile durante il viaggio/.test(suite) && /La vecchia schermata resta quella predefinita/.test(suite));
+ok("prepara/durante, solo nuova", /Preparazione prima della partenza/.test(suite) &&
+  /Utile durante il viaggio/.test(suite) && !/Vecchia schermata/.test(suite));
 ok("copia servita identica stamp g", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js") &&
-  existsSync("assets/nuovo-viaggio-20261217g.js"));
+  existsSync("assets/nuovo-viaggio-20261217i.js"));
 ok("stamp coerenti g", shellVerCoerente(read("account.js")) &&
-  read("index.html").includes("20261217h") && sw.includes("20261217h") &&
-  suite.includes('STAMP = "20261217h"'));
+  read("index.html").includes("20261217i") && sw.includes("20261217i") &&
+  suite.includes('STAMP = "20261217i"'));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\ncopertina automatica 20261217h ok");
+console.log("\ncopertina automatica 20261217i ok");
