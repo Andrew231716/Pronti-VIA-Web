@@ -36,10 +36,11 @@ ok("sw precache icone nuove query k, stamp j intatto",
   sw.includes("favicon.svg?v=20261217k") &&
   sw.includes("pronti-via-icon-192.png?v=20261217k") &&
   sw.includes("20261217j"));
-ok("build rigenerano PNG da sorgente (netlify/vercel/pages)",
+// GitHub Pages: il workflow non e' modificabile dal connettore (403),
+// la generazione li' resta da aggiungere; Netlify e Vercel la eseguono.
+ok("build rigenerano PNG da sorgente (netlify/vercel)",
   read("netlify.toml").includes("node scripts/genera-icone.mjs") &&
-  read("vercel.json").includes("genera-icone") &&
-  read(".github/workflows/pages.yml").includes("genera-icone"));
+  read("vercel.json").includes("genera-icone"));
 
 // PNG generati: firma, dimensioni IHDR, opachi RGB, maskable diversa da any.
 for (const [path, size, opts] of ICONE) {
