@@ -95,6 +95,12 @@ function renderInviteHtml({ origin, shareId, record, missing }) {
   const copy = buildInviteCopy(preview);
   const tripId = String(record?.id || "").trim();
   const accessKey = String(record?.key || record?.viewToken || "").trim();
+  // Pacchetto A: la landing dichiara il permesso PRIMA di entrare.
+  // I vecchi link con chiave totale restano validi ma dichiarati.
+  const isTotalKey = Boolean(record?.key && accessKey === record.key);
+  const permissionText = isTotalKey
+    ? "Attenzione: questo è un vecchio link. Chi lo apre potrà modificare tutto il viaggio, senza scadenza né revoca personale. Per inviti sicuri chiedi un link personale da Gruppo."
+    : "Con questo link potrai leggere il viaggio, senza modificarlo.";
   const hash = new URLSearchParams();
   if (tripId) hash.set("trip", tripId);
   if (accessKey) hash.set("key", accessKey);
@@ -161,7 +167,6 @@ function renderInviteHtml({ origin, shareId, record, missing }) {
   <meta name="twitter:description" content="${escapeHtml(copy.description)}">
   <meta name="twitter:image" content="${escapeHtml(image)}">
   <link rel="canonical" href="${escapeHtml(canonical)}">
-  <meta http-equiv="refresh" content="0;url=${escapeHtml(appUrl)}">
   <style>
     :root{--ink:#12343c;--teal:#007d82;--muted:#3f5860}
     body{margin:0;min-height:100vh;display:grid;place-items:center;font:500 16px/1.45 system-ui,sans-serif;
@@ -180,20 +185,14 @@ function renderInviteHtml({ origin, shareId, record, missing }) {
       border-radius:12px;background:var(--teal);color:#fff;text-decoration:none;font-weight:750}
     .brand{margin:16px 0 0;font-size:.8rem;color:var(--muted)}
   </style>
-  <script>
-    (function () {
-      var target = ${JSON.stringify(appUrl)};
-      try { location.replace(target); } catch (e) { location.href = target; }
-    })();
-  </script>
 </head>
 <body>
   <main class="card">
     <span class="eyebrow">Invito</span>
     <h1>${escapeHtml(copy.headline)}</h1>
     ${copy.bits ? `<p class="bits">${escapeHtml(copy.bits)}</p>` : ""}
-    <p class="msg">Apri Pronti? VIA! per entrare nel viaggio condiviso.</p>
-    <a class="cta" href="${escapeHtml(appUrl)}">Apri il viaggio</a>
+    <p class="msg">${escapeHtml(permissionText)}</p>
+    <a class="cta" href="${escapeHtml(appUrl)}">Entra nel viaggio</a>
     <p class="brand">Pronti? VIA! · il viaggio, organizzato insieme</p>
   </main>
 </body>

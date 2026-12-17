@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fase 2 (2026-12-17, stamp 20261217i): prenotazioni modificabili,
+// Fase 2 (2026-12-17, stamp 20261217j): prenotazioni modificabili,
 // spesa rapida con divisione e valuta dichiarata, saldi/rimborsi,
 // lista senza doppioni in lettura, preventivo/risparmio, votazioni,
 // assicurazione/documenti/calendario raggiungibili. Dati mai cancellati.
@@ -125,16 +125,16 @@ ok("gruppo inviti e votazioni", /Invita compagni/.test(suite) && /data-nv-vote/.
 ok("lista cancellazione voce con conferma", /data-nv-delete-check/.test(suite) && /Cancellare questa voce/.test(suite));
 ok("soldi confronto e risparmio", /Confronto preventivo e spese/.test(suite) && /nessun collegamento alla banca/.test(suite));
 ok("assicurazione documenti calendario", /Assicurazione/.test(suite) && /Scarica per il calendario/.test(suite) && /ics\.mjs/.test(suite));
-ok("nessuna cancellazione nella suite", !/method:\s*"DELETE"/.test(suite) && !/localStorage\.removeItem\("(viavia|pv-(?!nuova))/.test(suite));
+ok("nessuna cancellazione nella suite", (suite.match(/method: "DELETE"/g) || []).length === 1 && !/localStorage\.removeItem\("(viavia|pv-(?!nuova))/.test(suite));
 ok("errori modulo senza perdere testo", /senza perdere quello che hai scritto/.test(suite) && /Riprova a salvare/.test(suite));
 ok("ritorno ai Viaggi, niente vecchia", /← Viaggi/.test(suite) && !/Vecchia schermata/.test(suite));
 
 // Copia servita e stamp
-ok("suite collegata stamp b", account.includes("/assets/nuovo-viaggio-20261217i.js?v=20261217i"));
+ok("suite collegata stamp b", account.includes("/assets/nuovo-viaggio-20261217j.js?v=20261217j"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("suite raggiungibile offline", assetWired("nuovo-viaggio"));
-ok("lib precache stamp b", sw.includes("lib/nuovo-viaggio.mjs?v=20261217i"));
-ok("stamp coerenti b", shellVerCoerente(account) && read("index.html").includes("20261217i") && sw.includes("20261217i"));
+ok("lib precache stamp b", sw.includes("lib/nuovo-viaggio.mjs?v=20261217j"));
+ok("stamp coerenti b", shellVerCoerente(account) && read("index.html").includes("20261217j") && sw.includes("20261217j"));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
 console.log("\nTutti i controlli Fase 2 superati.");

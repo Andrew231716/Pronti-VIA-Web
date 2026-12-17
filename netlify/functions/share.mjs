@@ -89,35 +89,28 @@ function safeEqual(a, b) {
   }
 }
 
-/** Public GET payload: never expose edit key. */
+/** Public GET payload (Pacchetto A): solo anteprima minima.
+ * Mai viaggio intero, chiave totale, viewToken o revokeToken:
+ * chi ha il link pubblico vede titolo, destinazione e date. */
 function publicRecord(record) {
-  if (!record || typeof record !== "object") return record;
-  const { key: _k, editKey: _e, ...rest } = record;
+  const trip = record?.trip && typeof record.trip === "object" ? record.trip : {};
+  const title = trip.title || record?.title || "Viaggio";
+  const destination = trip.destination || "";
+  const start = trip.start || "";
+  const end = trip.end || "";
+  const when = [start, end].filter(Boolean).join(" → ");
+  const bits = [destination, when].filter(Boolean).join(" · ");
   return {
-    ...rest,
-    key: "",
+    id: record?.id || "",
     canEdit: false,
-    preview: (() => {
-      const title = rest.trip?.title || rest.title || "Viaggio";
-      const destination = rest.trip?.destination || "";
-      const start = rest.trip?.start || "";
-      const end = rest.trip?.end || "";
-      const when = [start, end].filter(Boolean).join(" → ");
-      const bits = [destination, when].filter(Boolean).join(" · ");
-      return {
-        title,
-        destination,
-        start,
-        end,
-        inviteTitle: `Invito · ${title}`,
-        inviteMessage: bits
-          ? `Sei invitato a «${title}» · ${bits}. Apri Pronti? VIA! per entrare nel viaggio.`
-          : `Sei invitato a «${title}». Apri Pronti? VIA! per entrare nel viaggio.`,
-        members: Array.isArray(rest.trip?.members)
-          ? rest.trip.members.map((m) => ({ name: m?.name || "" }))
-          : [],
-      };
-    })(),
+    expiresAt: record?.expiresAt || null,
+    preview: {
+      title, destination, start, end,
+      inviteTitle: `Invito · ${title}`,
+      inviteMessage: bits
+        ? `Sei invitato a «${title}» · ${bits}. Apri Pronti? VIA! per entrare nel viaggio.`
+        : `Sei invitato a «${title}». Apri Pronti? VIA! per entrare nel viaggio.`,
+    },
   };
 }
 
@@ -149,27 +142,13 @@ export async function handler(event) {
         return json(400, { error: "Manca il record del viaggio." }, corsHeaders);
       }
 
-      const inviteRaw = String(body.inviteCode || record.code || "")
-        .toUpperCase()
-        .replace(/[^A-Z0-9]/g, "");
-      const inviteOk =
-        /^[A-Z0-9]{6}$/.test(inviteRaw) && (record.kind === "invite" || body.inviteCode);
-      const id = inviteOk ? `inv-${inviteRaw}` : randomBytes(18).toString("base64url");
-
-      if (inviteOk) {
-        const existing = await shareKv.getJSON(`share:${id}`);
-        if (existing) {
-          const bearer = getBearer(event);
-          const ownerKey = existing.revokeToken || existing.key || existing.editKey || "";
-          if (!bearer || !ownerKey || !safeEqual(bearer, ownerKey)) {
-            return json(
-              409,
-              { error: "Codice invito già in uso. Scegline un altro o autentica la revoca." },
-              corsHeaders
-            );
-          }
-        }
+      // Pacchetto A: il codice a 6 caratteri non si crea piu' (era
+      // rotto tra telefoni e dava la chiave totale). Inviti veri:
+      // link personali con permesso, scadenza e revoca in Gruppo.
+      if (body.inviteCode || record.kind === "invite" || record.code) {
+        return json(410, { error: "Il codice invito non è più usato: crea un link personale da Gruppo." }, corsHeaders);
       }
+      const id = randomBytes(18).toString("base64url");
 
       const ttlDays = Math.min(
         MAX_TTL_DAYS,
@@ -177,11 +156,11 @@ export async function handler(event) {
       );
       const expiresAt = new Date(Date.now() + ttlDays * 86400000).toISOString();
       const revokeToken = randomBytes(24).toString("hex");
+      const { key: _recordKey, editKey: _recordEditKey, revokeToken: _recordRevoke, viewToken: _recordView, ...safeRecord } = record;
       const stored = {
-        ...record,
-        ...(inviteOk ? { kind: "invite", code: inviteRaw } : {}),
-        // Keep edit key only server-side for revoke/overwrite proof; not returned on GET.
-        key: record.key || body.tripKey || "",
+        ...safeRecord,
+        // Chiave solo lato server per revoca del proprietario; mai in GET pubblico.
+        key: getBearer(event) || body.tripKey || "",
         revokeToken,
         publishedAt: new Date().toISOString(),
         expiresAt,
@@ -194,7 +173,6 @@ export async function handler(event) {
           key: id,
           ref: `n:${id}`,
           expiresAt,
-          revokeToken,
           source: saved.backend || "store",
           local: saved.backend === "memory",
         },
@@ -218,7 +196,8 @@ export async function handler(event) {
           safeEqual(bearer, record.key) ||
           safeEqual(bearer, record.editKey));
       if (owner) {
-        return json(200, { ...record, canEdit: true }, corsHeaders);
+        const { revokeToken: _rt, ...own } = record;
+        return json(200, { ...own, canEdit: true }, corsHeaders);
       }
       return json(200, publicRecord(record), corsHeaders);
     }

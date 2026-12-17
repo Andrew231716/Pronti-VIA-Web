@@ -1829,8 +1829,13 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
         <form id="pv-invite-form">
           <label>Nome <input id="pv-invite-name" class="pv-plat-input" maxlength="80" required></label>
           <label>Permesso <select id="pv-invite-role" class="pv-plat-input">
-            <option value="viewer">Solo lettura</option>
+            <option value="viewer" selected>Solo lettura e voto</option>
             <option value="editor">Modifica programma e spese</option>
+          </select></label>
+          <label>Scadenza <select id="pv-invite-days" class="pv-plat-input">
+            <option value="7">7 giorni</option>
+            <option value="30" selected>30 giorni</option>
+            <option value="90">90 giorni</option>
           </select></label>
           <button type="submit" class="pv-plat-btn">Crea link personale</button>
         </form>
@@ -1855,7 +1860,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
   }
 
   function inviteRows(invites) {
-    return invites.map(invite => `<li><strong>${escapeHtml(invite.name)}</strong> · ${invite.role === "editor" ? "Modifica" : "Solo lettura"}
+    return invites.map(invite => `<li><strong>${escapeHtml(invite.name)}</strong> · ${invite.role === "editor" ? "Modifica" : "Solo lettura e voto"}${invite.expiresAt ? ` · scade ${escapeHtml(String(invite.expiresAt).slice(0, 10).split("-").reverse().join("/"))}` : ""}${invite.expired ? " · SCADUTO" : ""}
       <button type="button" class="pv-plat-btn" data-revoke-invite="${escapeHtml(invite.id)}">Revoca</button></li>`).join("") ||
       "<li>Nessun invito attivo.</li>";
   }
@@ -2091,9 +2096,10 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
         try {
           const name = body.querySelector("#pv-invite-name").value;
           const role = body.querySelector("#pv-invite-role").value;
-          const created = await inviteRequest(auth, "POST", { name, role });
+          const days = Number(body.querySelector("#pv-invite-days")?.value) || 30;
+          const created = await inviteRequest(auth, "POST", { name, role, expiresInDays: days });
           if (!/^pv-personal-[a-f0-9]{64}$/.test(created.token)) throw new Error("Il server non ha confermato la creazione.");
-          const url = new URL(location.href);
+          const url = new URL(`${location.origin}/invito-personale`);
           url.hash = new URLSearchParams({ trip: auth.id, key: created.token }).toString();
           urlField.value = url.toString();
           body.querySelector("#pv-invite-preview").href = url.toString();
