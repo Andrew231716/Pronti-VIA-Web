@@ -1,6 +1,6 @@
 /* Pronti? VIA! — offline shell service worker */
 const CACHE_PREFIX = "pv-shell-";
-const CACHE = `${CACHE_PREFIX}20261217h-ghana`;
+const CACHE = `${CACHE_PREFIX}20261217i-ghana`;
 /* Precache leggera (velocita' e pulizia, 2026-12-16): solo il guscio
    essenziale + SPA, sotto 1,5 MB. Suite pesanti, PDF, mappa e foto
    grandi NON stanno qui: entrano nella cache al primo uso vero
@@ -17,18 +17,18 @@ const PRECACHE = [
   "./logo.png",
   "./logo.png?v=20261111q",
   "./manifest.webmanifest?v=20261111q",
-  "./account.css?v=20261217h",
-  "./account.js?v=20261217h",
-  "./assets/api-shim-20261119f.js?v=20261217h",
-  "./lib/next-action.mjs?v=20261217h",
+  "./account.css?v=20261217i",
+  "./account.js?v=20261217i",
+  "./assets/api-shim-20261119f.js?v=20261217i",
+  "./lib/next-action.mjs?v=20261217i",
   "./lib/bugfix-helpers.mjs",
-  "./lib/sync-state.mjs?v=20261217h",
-  "./lib/shared-helpers.mjs?v=20261217h",
-  "./lib/structure-4aree.mjs?v=20261217h",
-  "./lib/nuovo-viaggio.mjs?v=20261217h",
+  "./lib/sync-state.mjs?v=20261217i",
+  "./lib/shared-helpers.mjs?v=20261217i",
+  "./lib/structure-4aree.mjs?v=20261217i",
+  "./lib/nuovo-viaggio.mjs?v=20261217i",
   "./ios-form-fix.js?v=20261029a",
   "./assets/index-JJ3bX5VS.css",
-  "./travel-diary.css?v=20261217h",
+  "./travel-diary.css?v=20261217i",
   // Must match the case-sensitive dynamic import in account.js.
   "./assets/index-loadfix-20261120w.js",
   "./iceland.svg",

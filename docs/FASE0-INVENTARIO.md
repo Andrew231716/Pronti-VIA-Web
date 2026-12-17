@@ -124,3 +124,20 @@ entrate copia/PDF rimosse nella nuova schermata, asset storico
 chiave dati o vecchia esperienza rimossa; nessun dato cancellato.
 Prove iPhone Fase 2 e 3 ancora pendenti: attivazione predefinita
 solo dopo conferma di Andrea sul suo iPhone.
+
+## Revisione immersiva: solo schermata nuova (2026-12-17, stamp 20261217i)
+
+Scelta di Andrea: il viaggio si apre diretto nella schermata nuova,
+dinamica e immersiva. Niente pillola «Prova», niente «Vecchia
+schermata», niente interruttore predefinita nella UX; «← Viaggi»
+torna alla lista. Il codice vecchio resta interno come motore della
+lista/account e ripiego tecnico non visibile; nessuna chiave dati
+rimossa, nessun dato cancellato.
+
+Migrate qui dentro: Esplora/Pronty, Luoghi salvati, Note, crea
+votazione, aggiungi compagno, cancella prenotazione e voce lista
+(con conferma), preventivo/confronto in Soldi, assicurazione e
+documenti in Documenti. Ancora da portare, dichiarate in Strumenti:
+preventivo generale e voci dettagliate, caricamento certificato PDF,
+caricamento nuovi file, carica copia di sicurezza, import da file e
+modelli viaggio.
