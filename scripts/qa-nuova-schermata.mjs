@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const BASE = "http://pv.test"; // servito via intercettazione, niente rete vera
-const SHOTS = "/tmp/pv-fase4";
+const SHOTS = "/tmp/pv-audit";
 mkdirSync(SHOTS, { recursive: true });
 
 const results = [];
@@ -115,7 +115,11 @@ await page.route("**/*", async (route) => {
   if (!file.startsWith(ROOT) || !existsSync(file) || !statSync(file).isFile()) {
     return route.fulfill({ status: 404, contentType: "text/plain", body: "not found" });
   }
-  return route.fulfill({ status: 200, contentType: MIME[extname(file)] || "application/octet-stream", body: readFileSync(file) });
+  const prodHeaders = {
+    "x-frame-options": "SAMEORIGIN",
+    "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+  };
+  return route.fulfill({ status: 200, contentType: MIME[extname(file)] || "application/octet-stream", headers: prodHeaders, body: readFileSync(file) });
 });
 await page.addInitScript((seedTrip) => {
   localStorage.setItem("viavia-account-v1", JSON.stringify({
@@ -172,6 +176,25 @@ try {
   ok("nuova schermata con dati esistenti", /Viaggio di prova Roma/.test(hero) && /12 tappe/.test(hero) && /2 prenotazioni/.test(hero), hero.replace(/\s+/g, " ").slice(0, 120));
   ok("salvataggio dichiarato uno dei tre stati", /^(Salvato online|Salvato solo qui|In attesa di connessione)$/.test((await page.textContent("#pv-nuova-schermata .pv-nv-save")).trim()));
   ok("prenotazione nella linea del tempo", /Hotel di prova/.test(await page.textContent("#pv-nuova-schermata")));
+  const cover = await page.evaluate(() => {
+    const img = document.querySelector("#pv-nuova-schermata .pv-nv-hero-img");
+    return img ? { src: img.getAttribute("src"), h: img.getBoundingClientRect().height, complete: img.complete, natural: img.naturalWidth } : null;
+  });
+  ok("immagine iniziale copertina visibile", Boolean(cover && cover.h > 120 && cover.natural > 0), JSON.stringify(cover));
+  ok("sezione preparazione prima della partenza",
+    /Preparazione prima della partenza/.test(await page.textContent("#pv-nuova-schermata")));
+  const tapMs = await page.evaluate(async () => {
+    const btn = document.querySelector('[data-nv-mode="durante"]');
+    const t0 = performance.now();
+    btn.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    const tapped = btn.classList.contains("pv-nv-tapped");
+    btn.click();
+    const switched = /Utile durante il viaggio/.test(document.getElementById("pv-nuova-schermata").textContent);
+    return { tapped, switched, ms: Math.round(performance.now() - t0) };
+  });
+  ok("pulsante reattivo subito + sezione durante il viaggio", tapMs.tapped && tapMs.switched, JSON.stringify(tapMs));
+  await page.tap('[data-nv-mode="prepara"]');
+  await wait(200);
   await shot("02-nuova-elenco-390");
   await noOverflow("390 elenco");
 
@@ -187,8 +210,25 @@ try {
 
   await page.tap('[data-nv="view-mappa"]');
   await page.waitForSelector("#pv-nuova-schermata iframe.pv-nv-map", { timeout: 10000 });
-  await wait(2500);
-  ok("mappa aperta con segnaposti", true);
+  const mapState = await page.evaluate(async () => {
+    const frame = document.querySelector("#pv-nuova-schermata iframe.pv-nv-map");
+    for (let i = 0; i < 40; i += 1) {
+      const doc = frame.contentDocument;
+      const pins = doc ? doc.querySelectorAll(".leaflet-marker-icon, .pin").length : 0;
+      const loading = Boolean(document.querySelector("[data-nv-map-loading]"));
+      if (doc && doc.querySelector(".leaflet-container") && pins > 0 && !loading) {
+        return { container: true, pins, loading };
+      }
+      await new Promise((r) => setTimeout(r, 250));
+    }
+    const doc = frame.contentDocument;
+    return { container: Boolean(doc?.querySelector(".leaflet-container")),
+      pins: doc ? doc.querySelectorAll(".leaflet-marker-icon, .pin").length : 0,
+      loading: Boolean(document.querySelector("[data-nv-map-loading]")),
+      body: doc?.body?.textContent?.slice(0, 120) || "" };
+  });
+  ok("mappa carica davvero con header produzione e segnaposti",
+    mapState.container && mapState.pins > 0 && !mapState.loading, JSON.stringify(mapState));
   await shot("04-nuova-mappa");
   await page.tap('[data-nv="view-elenco"]');
   await wait(300);

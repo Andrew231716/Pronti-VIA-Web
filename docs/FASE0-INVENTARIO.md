@@ -108,7 +108,7 @@ dichiarata, copia di sicurezza, riepilogo PDF e versioni locali con
 ripristino confermato. Nessuna chiave rimossa, nessun dato cancellato.
 Prova iPhone Fase 2 ancora pendente (merge comunque su scelta di Andrea).
 
-## Fase 4 preparata, NON attiva (2026-12-17, stamp 20261217d)
+## Fase 4 preparata, NON attiva (2026-12-17, stamp 20261217e)
 
 Passaggio definitivo pronto ma spento: interruttore «Usa la nuova
 schermata come predefinita» in Ricordi, spento di default

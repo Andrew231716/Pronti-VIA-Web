@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="origin">
-  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" id="pv-leaflet-css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" id="pv-leaflet-css">
   <style>
     html,body,#map{margin:0;width:100%;height:100%;font:14px Arial,sans-serif}
     #map{background:#e3eeed}
@@ -24,7 +24,7 @@
   (function () {
     const CDN_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
     const CDN_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
-    const LOCAL_JS = "/vendor/leaflet/leaflet.js";
+    const LOCAL_JS = "vendor/leaflet/leaflet.js";
 
     function showFallback(detail) {
       const el = document.getElementById("map");
@@ -68,10 +68,8 @@
         showFallback("Leaflet assente");
         return;
       }
-      if (typeof navigator !== "undefined" && navigator.onLine === false) {
-        showFallback("offline");
-        return;
-      }
+      // Leaflet e' locale: la mappa si apre anche senza connessione,
+      // le tessere non in cache restano vuote e l'elenco resta completo.
       const DEFAULT_VIEW = [41.9, 12.5];
       const DEFAULT_ZOOM = 4;
       const map = L.map("map", { scrollWheelZoom: false }).setView(DEFAULT_VIEW, DEFAULT_ZOOM);
@@ -84,6 +82,7 @@
       let pick = false;
       let route = null;
       let mapOpts = { timeLabels: true, cluster: true };
+      let lastPts = []; let lastSelected = null;
       const fallbackColors = ["#007d82", "#4770b1", "#bb7735", "#8965a7", "#c05f67", "#528545"];
 
       function applyDestinationCenter(dest) {
@@ -180,28 +179,26 @@
             { color: "#007d82", weight: 3, opacity: 0.55, dashArray: "6 8" }
           ).addTo(map);
         }
-        if (pts.length === 1) {
-          map.setView([pts[0].lat, pts[0].lng], 15);
-        } else if (pts.length) {
-          const selectedPt = e.data.selected
-            ? pts.find((p) => p.id === e.data.selected)
-            : null;
-          map.fitBounds(
-            pts.map((p) => [p.lat, p.lng]),
-            { padding: [28, 28], maxZoom: selectedPt ? 14 : 13 }
-          );
-          if (selectedPt) {
-            setTimeout(() => map.panTo([selectedPt.lat, selectedPt.lng], { animate: false }), 0);
-          }
-        } else if (e.data.destination) {
-          applyDestinationCenter(e.data.destination);
-        }
+        lastPts = pts; lastSelected = e.data.selected || null;
+        fitPoints();
+        if (!pts.length && e.data.destination) applyDestinationCenter(e.data.destination);
         map.invalidateSize();
+        setTimeout(() => { map.invalidateSize(); fitPoints(); }, 250);
+        parent.postMessage({ type: "viavia-map-ack", count: pts.length }, location.origin);
       });
+      function fitPoints() {
+        const pts = lastPts;
+        if (pts.length === 1) { map.setView([pts[0].lat, pts[0].lng], 15); return; }
+        if (!pts.length) return;
+        const selectedPt = lastSelected ? pts.find((p) => p.id === lastSelected) : null;
+        map.fitBounds(pts.map((p) => [p.lat, p.lng]),
+          { padding: [28, 28], maxZoom: selectedPt ? 14 : 13 });
+        if (selectedPt) setTimeout(() => map.panTo([selectedPt.lat, selectedPt.lng], { animate: false }), 0);
+      }
       addEventListener("message", (e) => {
         if (e.source !== parent || e.origin !== location.origin) return;
         if (e.data?.type === "viavia-map-resize") {
-          map.invalidateSize();
+          map.invalidateSize(); fitPoints();
         }
       });
       map.on("click", (e) => {
