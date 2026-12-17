@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fase 0 + Fase 1 nuova schermata viaggio (2026-12-17, stamp 20261217l).
+// Fase 0 + Fase 1 nuova schermata viaggio (2026-12-17, stamp 20261217m).
 // Guardie: dati esistenti mai cancellati, conteggi prima/dopo, duplicati
 // conservati in lettura, campi sconosciuti preservati, interruttore con
 // ripiego, copia assets identica, import lib da assets, italiano semplice.
@@ -90,7 +90,7 @@ ok("nessuna rimozione chiavi dati", !/localStorage\.removeItem\("(viavia|pv-(?!n
 ok("salvataggio PUT con revisione e conteggi", /method: "PUT"/.test(suite) && /revision: state\.data\.revision/.test(suite) && /countsPreserved/.test(suite));
 ok("conflitto senza sovrascrivere", /409/.test(suite) && /niente è stato sovrascritto/.test(suite));
 ok("Elenco Mappa e scheda luogo", /view-elenco/.test(suite) && /view-mappa/.test(suite) && /Scheda luogo/.test(suite) && /map\.html/.test(suite));
-ok("Pronty Esplora Luoghi Note integrati", /__pvOpenProntyContextual/.test(suite) && /openOldSection\("explore"\)/.test(suite) && /openOldSection\("places"\)/.test(suite) && /openOldSection\("notes"\)/.test(suite));
+ok("Pronty Esplora Luoghi Note integrati", /function prontyHtml/.test(suite) && !/__pvOpenProntyContextual/.test(suite) && /openOldSection\("explore"\)/.test(suite) && /openOldSection\("places"\)/.test(suite) && /openOldSection\("notes"\)/.test(suite));
 ok("backup con dove va il file su iPhone", /Salva su File/.test(suite) && /File → Download/.test(suite) && /navigator\.share/.test(suite));
 ok("errori italiano con Riprova", /data-nv="retry">Riprova/.test(suite) && /i tuoi dati sono al sicuro/.test(suite));
 ok("salvataggio dichiarato tre stati", /Salvato online/.test(suite) && /Salvato solo qui/.test(suite) && /In attesa di connessione/.test(suite));
@@ -102,11 +102,11 @@ ok("import lib robusto da assets", /libImportCandidates\("nuovo-viaggio\.mjs"/.t
 ok("lista personale non svuotata da checklist vuota", /Array\.isArray\(next\.checklist\) && next\.checklist\.length/.test(read("api-shim.js")) && read("api-shim.js") === read("assets/api-shim-20261119f.js"));
 
 // Collegamento e copia servita
-ok("suite collegata in account core", account.includes("/assets/nuovo-viaggio-20261217l.js?v=20261217l"));
+ok("suite collegata in account core", account.includes("/assets/nuovo-viaggio-20261217m.js?v=20261217m"));
 ok("copia assets identica al sorgente", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("suite raggiungibile offline", assetWired("nuovo-viaggio"));
-ok("lib in precache", sw.includes("lib/nuovo-viaggio.mjs?v=20261217l"));
-ok("stamp coerenti", shellVerCoerente(account) && read("index.html").includes("20261217l") && sw.includes("20261217l"));
+ok("lib in precache", sw.includes("lib/nuovo-viaggio.mjs?v=20261217m"));
+ok("stamp coerenti", shellVerCoerente(account) && read("index.html").includes("20261217m") && sw.includes("20261217m"));
 ok("niente polling fitto nuovo", !/setInterval\([^,]+,\s*[0-9]{1,3}\)/.test(suite));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }

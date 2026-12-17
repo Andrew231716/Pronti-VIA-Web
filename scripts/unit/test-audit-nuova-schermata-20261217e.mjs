@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Audit nuova schermata (2026-12-17, stamp 20261217l): segnalazione
+// Audit nuova schermata (2026-12-17, stamp 20261217m): segnalazione
 // Andrea su iPhone — niente immagine iniziale, pulsanti non subito
 // reattivi, mappa che non carica. Copertina, feedback tocco, header
 // mappa same-origin, sezioni Prepara/Durante, dati intatti.
@@ -76,7 +76,7 @@ ok("scelta manuale vince sulle date",
   tripPhase(trip, "2027-06-02", "prepara") === "prepara" &&
   tripPhase(trip, "2027-05-01", "durante") === "durante");
 ok("nav per fase senza doppioni",
-  new Set(PHASE_NAV.prepara).size === 8 && new Set(PHASE_NAV.durante).size === 8 &&
+  new Set(PHASE_NAV.prepara).size === 9 && new Set(PHASE_NAV.durante).size === 9 &&
   JSON.stringify(PHASE_NAV.prepara) === JSON.stringify(PHASE_NAV.durante)); // Pacchetto A: menu fisso
 ok("sezioni con parole di Andrea",
   /Preparazione prima della partenza/.test(suite) && /Utile durante il viaggio/.test(suite) &&
@@ -87,13 +87,13 @@ ok("oggi prossima tappa dai dati", up.next?.title === "Colosseo" && up.next?.isT
 ok("conteggi intatti logica pura", countsPreserved(tripCounts(trip), tripCounts(trip), {}));
 
 // Pronty visibile, predefinita vecchia, copia servita
-ok("Pronty senza chiudere schermata", /__pvEnsureExtraSuites/.test(suite));
-ok("vecchia chrome nascosta", /pv-prev-launch\{display:none/.test(suite));
+ok("Pronty senza chiudere schermata", /function prontyHtml/.test(suite) && !/__pvOpenProntyContextual/.test(suite));
+ok("vecchia chrome nascosta", /pv-prev-launch,body\.pv-nv-open #pv-magic-root\{display:none/.test(suite));
 ok("font valido niente zoom iOS", !/px inherit/.test(suite));
 ok("solo schermata nuova", !/Vecchia schermata|Prova nuova schermata/.test(suite) && /sei dentro il viaggio/.test(suite));
 ok("copia servita identica stamp e", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("stamp coerenti e", shellVerCoerente(read("account.js")) &&
-  read("index.html").includes("20261217l") && read("sw.js").includes("20261217l"));
+  read("index.html").includes("20261217m") && read("sw.js").includes("20261217m"));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\naudit nuova schermata 20261217l ok");
+console.log("\naudit nuova schermata 20261217m ok");
