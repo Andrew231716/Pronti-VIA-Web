@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copertina automatica paese+citta' (2026-12-17, stamp 20261217g):
+// Copertina automatica paese+citta' (2026-12-17, stamp 20261217h):
 // Andrea: «cerca sempre tu una foto che riguarda il paese e la
 // citta' del viaggio». Fonte Wikimedia Commons gratuita senza chiave,
 // licenza/autore dichiarati, priorita' scelta Andrea > esplicita >
@@ -116,10 +116,10 @@ ok("SW cache foto copertina offline", /pv-cover-images-v1/.test(sw) && /thumb\.w
 ok("prepara/durante e vecchia predefinita", /Preparazione prima della partenza/.test(suite) &&
   /Utile durante il viaggio/.test(suite) && /La vecchia schermata resta quella predefinita/.test(suite));
 ok("copia servita identica stamp g", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js") &&
-  existsSync("assets/nuovo-viaggio-20261217f.js"));
+  existsSync("assets/nuovo-viaggio-20261217g.js"));
 ok("stamp coerenti g", shellVerCoerente(read("account.js")) &&
-  read("index.html").includes("20261217g") && sw.includes("20261217g") &&
-  suite.includes('STAMP = "20261217g"'));
+  read("index.html").includes("20261217h") && sw.includes("20261217h") &&
+  suite.includes('STAMP = "20261217h"'));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\ncopertina automatica 20261217g ok");
+console.log("\ncopertina automatica 20261217h ok");
