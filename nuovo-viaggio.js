@@ -1,5 +1,5 @@
 /**
- * Pronti? VIA! — Nuova schermata viaggio (Fase 0 + Fase 1 + Fase 2, 2026-12-17).
+ * Pronti? VIA! — Nuova schermata viaggio (Fase 0 + Fase 1 + Fase 2 + Fase 3, 2026-12-17).
  * Nasce a fianco della vecchia esperienza, non sopra: interruttore
  * spento di default, ritorno immediato alla vecchia schermata, dati
  * esistenti letti nel formato di sempre e salvati con lo stesso PUT
@@ -10,7 +10,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261217b";
+  const STAMP = "20261217c";
   const KEY = "pv-nuova-esperienza-v1";
   const STYLE_ID = "pv-nv-css";
 
@@ -36,6 +36,21 @@
       })();
     }
     return libPromise;
+  }
+
+  const extraLibs = {};
+  async function importExtraLib(name) {
+    if (!extraLibs[name]) {
+      const candidates = window.__pvShared?.libImportCandidates
+        ? window.__pvShared.libImportCandidates(name, document.baseURI, STAMP)
+        : [`../lib/${name}?v=${STAMP}`, `./lib/${name}?v=${STAMP}`, `/lib/${name}?v=${STAMP}`];
+      let lastError = null;
+      for (const url of candidates) {
+        try { extraLibs[name] = await import(url); break; } catch (err) { lastError = err; }
+      }
+      if (!extraLibs[name]) throw lastError || new Error("lib");
+    }
+    return extraLibs[name];
   }
 
   const esc = (v) =>
@@ -174,6 +189,10 @@
     saveLabel: "In attesa di connessione",
     busy: false,
     autoOpenedFor: "",
+    offlinePrep: null,
+    offlineBusy: false,
+    conflict: null,
+    notice: "",
   };
 
   let launchBtn = null;
@@ -216,17 +235,53 @@
     state.auth = auth;
     state.data = data;
     state.saveLabel = saveLabelFor(data);
+    state.offlinePrep = readJsonKey(`pv-offline-prep:${auth.id}`) || data.trip?.meta?.offlinePrep || null;
+    await refreshConflict();
     return data;
   }
 
+  function readJsonKey(key) {
+    try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; }
+  }
+  function queueInfo() {
+    const rows = typeof window.__pvReadOutbox === "function" ? window.__pvReadOutbox() : [];
+    return lib.queueForTrip(rows, state.auth?.id || tripAuth()?.id || "");
+  }
   function saveLabelFor(data) {
-    if (typeof window.__pvSaveToast === "function") {
-      const msg = window.__pvSaveToast(data);
-      if (["Salvato online", "Salvato solo qui", "In attesa di connessione"].includes(msg)) return msg;
+    const q = queueInfo();
+    const trial = lib.trialIsActive(readJsonKey("viavia-account-v1"), readJsonKey("pv-trial-v1"));
+    return lib.saveStateLabel({
+      queued: q.count > 0,
+      online: navigator.onLine !== false,
+      trial,
+      localOnly: Boolean(data?.local || data?.source === "memory" || data?.durable === false),
+      server: Boolean(data?.trip && !data?.local && data?.source !== "memory"),
+    });
+  }
+  function refreshSaveLabel() {
+    if (state.data) state.saveLabel = saveLabelFor(state.data);
+    return state.saveLabel;
+  }
+
+  // Conflitto vero dalla coda esistente: la copia locale resta in coda
+  // finche' Andrea non sceglie. Niente sovrascrittura in silenzio.
+  async function refreshConflict() {
+    const auth = state.auth || tripAuth();
+    if (!auth || typeof window.__pvHasTripConflict !== "function" ||
+        !window.__pvHasTripConflict(auth.id, auth.key)) {
+      state.conflict = null;
+      return null;
     }
-    if (data?.local || data?.source === "memory") return "Salvato solo qui";
-    if (data?.pending) return "In attesa di connessione";
-    return "Salvato online";
+    if (state.conflict?.reviewed) return state.conflict;
+    try {
+      const reviewed = await window.__pvCompareTripConflict(auth.id, auth.key);
+      state.conflict = reviewed
+        ? { reviewed, summary: lib.conflictSummary(reviewed.local, reviewed.server) }
+        : { reviewed: null, summary: null };
+    } catch {
+      state.conflict = { reviewed: null, summary: null };
+    }
+    return state.conflict;
   }
 
   // Salvataggio sicuro: conteggi verificati prima del PUT, revisione
@@ -238,14 +293,25 @@
     if (!lib.countsPreserved(before, after, deltas)) {
       throw new Error("Mi sono fermato per sicurezza: qualcosa non torna nei conteggi. Niente è stato salvato e i tuoi dati sono intatti.");
     }
-    const res = await fetch(`/api/trips/${encodeURIComponent(state.auth.id)}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${state.auth.key}` },
-      body: JSON.stringify({ trip: nextTrip, revision: state.data.revision }),
-    });
+    let res;
+    try {
+      res = await fetch(`/api/trips/${encodeURIComponent(state.auth.id)}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${state.auth.key}` },
+        body: JSON.stringify({ trip: nextTrip, revision: state.data.revision }),
+      });
+    } catch {
+      const q = queueInfo();
+      state.saveLabel = "In attesa di connessione";
+      throw new Error(q.count
+        ? "Senza connessione: la modifica è conservata su questo telefono e partirà da sola quando torna la rete."
+        : "Salvataggio non riuscito. Controlla la connessione e tocca Riprova: la modifica non è andata persa finché resti qui.");
+    }
     const data = await res.json().catch(() => ({}));
     if (res.status === 409) {
-      throw new Error("Il viaggio è stato modificato altrove. Tocca Riprova per ricaricare l'ultima versione: niente è stato sovrascritto.");
+      await refreshConflict();
+      state.saveLabel = "In attesa di connessione";
+      throw new Error("Il viaggio è cambiato anche online. La tua copia è conservata su questo telefono: scegli sotto quale versione tenere, niente è stato sovrascritto.");
     }
     if (!res.ok || !data.trip) {
       throw new Error("Salvataggio non riuscito. Controlla la connessione e tocca Riprova: la modifica non è andata persa finché resti qui.");
@@ -276,6 +342,7 @@
     const counts = lib.tripCounts(trip);
     const selected = (trip.stops || []).find((s) => String(s.id) === String(state.selectedId));
     const selectedBooking = (trip.bookings || []).find((b) => String(b.id) === String(state.selectedBookingId));
+    refreshSaveLabel();
     const saveState = state.saveLabel === "Salvato online" ? "online" : state.saveLabel === "Salvato solo qui" ? "local" : "waiting";
     root.innerHTML = `<div class="pv-nv-inner">
       <div class="pv-nv-top">
@@ -289,6 +356,9 @@
         <p>${counts.stops} tappe · ${counts.bookings} prenotazioni · ${counts.expenses} spese · i tuoi dati restano gli stessi</p>
       </section>
       ${state.error ? `<div class="pv-nv-error" role="alert">${esc(state.error)}<br><button type="button" data-nv="retry">Riprova</button></div>` : ""}
+      ${state.notice ? `<section class="pv-nv-sheet" role="status"><p>${esc(state.notice)}</p></section>` : ""}
+      ${conflictHtml()}
+      ${queueHtml()}
       <nav class="pv-nv-sections" aria-label="Sezioni del viaggio">
         ${[["itinerario","Itinerario"],["spese","Spese"],["gruppo","Gruppo"],["lista","Lista"],["soldi","Soldi"],["documenti","Documenti"]].map(([id,label]) =>
           `<button type="button" data-nv-section="${id}" aria-pressed="${state.section === id}">${label}</button>`).join("")}
@@ -321,6 +391,29 @@
     ${canEdit() ? `<button type="button" class="pv-nv-fab" data-nv="add-expense">+ Spesa</button>` : ""}`;
     bind();
     if (state.view === "mappa") mountMap(trip, timeline);
+  }
+
+  function queueHtml() {
+    const q = queueInfo();
+    if (!q.count || q.conflict) return "";
+    return `<section class="pv-nv-sheet" role="status"><h3>In attesa di connessione</h3>
+      <p>${q.count === 1 ? "Una modifica è conservata" : `${q.count} modifiche sono conservate`} su questo telefono e ${q.count === 1 ? "partirà" : "partiranno"} da sole quando torna la rete, senza doppioni.</p>
+      <div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="flush-queue">Invia adesso</button></div></section>`;
+  }
+
+  function conflictHtml() {
+    if (!state.conflict) return "";
+    const rows = state.conflict.summary?.rows || [];
+    return `<section class="pv-nv-sheet" role="alert" aria-label="Versione da scegliere">
+      <h3>Il viaggio è cambiato anche online</h3>
+      <p>La tua copia è conservata su questo telefono e quella online è intatta: nessuna delle due è stata sovrascritta. Scegli tu quale tenere.</p>
+      ${rows.length ? `<p>${rows.map((r) => `${esc(r.label)}: tu ${r.mine} · online ${r.online}`).join("<br>")}</p>` : ""}
+      <div class="pv-nv-row">
+        <button type="button" class="pv-nv-primary" data-nv="conflict-mine" ${state.busy ? "disabled" : ""}>Tieni le mie modifiche</button>
+        <button type="button" data-nv="conflict-online" ${state.busy ? "disabled" : ""}>Ricarica la versione online</button>
+      </div>
+      <p class="pv-nv-note">«Tieni le mie» invia la copia di questo telefono sopra quella online. «Ricarica online» scarta la copia in attesa di questo telefono e mostra quella online. Finché non scegli, restano entrambe.</p>
+    </section>`;
   }
 
   function readPersonalBookings() {
@@ -744,7 +837,7 @@
       ? Object.values(trip.meta.bookingDocuments).flat().filter(Boolean) : [];
     const eventLinks = Array.isArray(trip.meta?.eventDocumentLinks) ? trip.meta.eventDocumentLinks : [];
     const allDocs = [...docs, ...linked, ...eventLinks];
-    return `<h3 class="pv-nv-h2">Assicurazione</h3>
+    return `${reliabilityHtml(trip)}<h3 class="pv-nv-h2">Assicurazione</h3>
       ${ins ? `<section class="pv-nv-sheet"><h3>${esc(ins.product || "Assicurazione viaggio")}</h3>
         <p>${esc([ins.provider, ins.policyNumber && `polizza n. ${ins.policyNumber}`,
           [ins.startDate, ins.endDate].filter(Boolean).join(" → ")].filter(Boolean).join(" · "))}</p>
@@ -760,9 +853,135 @@
       <div class="pv-nv-actions">
         <button type="button" data-nv="documents">Apri documenti e file</button>
         <button type="button" class="pv-nv-primary" data-nv="ics">Scarica per il calendario</button>
-        <button type="button" data-nv="backup">Scarica copia di sicurezza</button>
+        <button type="button" data-nv="summary-pdf">Riepilogo PDF</button>
       </div>
       <p class="pv-nv-note">Il file calendario (.ics) contiene partenza, ritorno, prenotazioni e tappe: su iPhone aprilo per aggiungerlo al Calendario, oppure salvalo in File.</p>`;
+  }
+
+  function reliabilityHtml(trip) {
+    const prep = state.offlinePrep;
+    const rows = (prep?.checks || []).map((c) =>
+      `<p>${c.ok ? "✓" : "!"} ${esc(c.label)}${c.detail ? `<br><span class="pv-nv-note">${esc(c.detail)}</span>` : ""}</p>`).join("");
+    const versions = lib.versionsView(readJsonKey("viavia-trip-revisions-v1")?.[state.auth?.id] || []);
+    const trial = lib.trialIsActive(readJsonKey("viavia-account-v1"), readJsonKey("pv-trial-v1"));
+    return `<h3 class="pv-nv-h2">Senza connessione e copie</h3>
+      <section class="pv-nv-sheet" aria-label="Prepara per offline">
+        <h3>${prep?.ready ? "Pronto: puoi partire senza connessione" : prep ? "Non è ancora tutto pronto" : "Prepara per offline"}</h3>
+        <p>Un tocco scarica su questo telefono dati del viaggio, sezioni, documenti collegati e una piccola area di mappa attorno alle tappe (massimo 96 tessere, zoom 13–14: fuori da quest'area la mappa può restare vuota senza connessione).</p>
+        ${trial ? `<p class="pv-nv-note">Prova senza account: i viaggi sono salvati solo qui, su questo telefono.</p>` : ""}
+        ${prep?.at ? `<p class="pv-nv-note">Ultima preparazione: ${esc(new Date(prep.at).toLocaleString("it-IT"))}</p>` : ""}
+        ${rows}
+        ${prep && !prep.ready && prep.missing?.length ? `<p>Manca: ${esc(prep.missing.join(", "))}. Controlla la connessione e tocca Riprova.</p>` : ""}
+        <div class="pv-nv-row">
+          <button type="button" class="pv-nv-primary" data-nv="offline-prep" ${state.offlineBusy ? "disabled" : ""}>${state.offlineBusy ? "Preparazione in corso…" : prep ? "Prepara di nuovo" : "Prepara per offline"}</button>
+          ${prep && !prep.ready ? `<button type="button" data-nv="offline-prep">Riprova</button>` : ""}
+        </div>
+      </section>
+      <section class="pv-nv-sheet" aria-label="Copie e versioni">
+        <h3>Copie di sicurezza</h3>
+        <p>Copia del viaggio, riepilogo PDF e versioni salvate su questo telefono. Su iPhone scegli «Salva su File» per tenerli in File; se scarichi, li trovi in File → Download.</p>
+        <div class="pv-nv-row">
+          <button type="button" data-nv="backup">Scarica copia di sicurezza</button>
+          <button type="button" data-nv="summary-pdf">Riepilogo PDF</button>
+        </div>
+        <h3 style="margin-top:18px">Versioni locali</h3>
+        ${versions.length ? versions.map((v) => `<p>${esc(v.at ? new Date(v.at).toLocaleString("it-IT") : "Copia locale")} · ${v.counts.stops} tappe, ${v.counts.bookings} prenotazioni, ${v.counts.expenses} spese
+          ${canEdit() ? `<br><button type="button" data-nv-version="${v.index}" style="min-height:48px;margin-top:6px;padding:10px 16px;border-radius:999px;border:1px solid rgba(20,52,58,.3);background:transparent;color:inherit;font:700 14px inherit;cursor:pointer">Ripristina questa versione</button>` : ""}</p>`).join("")
+          : `<p class="pv-nv-note">Nessuna versione locale ancora: si crea quando salvi il viaggio.</p>`}
+        <p class="pv-nv-note">Ripristinare chiede conferma e sovrascrive la versione online con la copia scelta: fallo solo se è quello che vuoi.</p>
+      </section>`;
+  }
+
+  async function cacheUrls(urls, cacheName) {
+    if (!("caches" in window)) return { ok: 0, failed: urls.length };
+    const cache = await caches.open(cacheName);
+    let ok = 0; let failed = 0;
+    for (const url of urls) {
+      try {
+        const res = await fetch(url, { mode: url.startsWith("http") && !url.startsWith(location.origin) ? "no-cors" : "same-origin" });
+        if (res && (res.ok || res.type === "opaque")) { await cache.put(url, res.clone()); ok += 1; }
+        else failed += 1;
+      } catch { failed += 1; }
+    }
+    return { ok, failed };
+  }
+
+  const OFFLINE_FILES = [
+    "index.html", "assets/index-JJ3bX5VS.css", `travel-diary.css?v=${STAMP}`,
+    "assets/index-loadfix-20261120w.js", `assets/nuovo-viaggio-${STAMP}.js?v=${STAMP}`,
+    `assets/ux-suite-20261216b.js?v=${STAMP}`, `lib/nuovo-viaggio.mjs?v=${STAMP}`,
+    `lib/offline-ghana.mjs?v=${STAMP}`, `lib/sync-state.mjs?v=${STAMP}`,
+    `lib/shared-helpers.mjs?v=${STAMP}`, "vendor/leaflet/leaflet.css", "vendor/leaflet/leaflet.js",
+  ];
+
+  async function prepareOffline() {
+    if (state.offlineBusy) return;
+    state.offlineBusy = true;
+    state.error = "";
+    render();
+    try {
+      const offline = await importExtraLib("offline-ghana.mjs");
+      await fetchTrip();
+      const trip = state.data.trip;
+      const checks = [{ label: "Dati del viaggio aggiornati", ok: true, required: true,
+        detail: `${lib.tripCounts(trip).stops} tappe, ${lib.tripCounts(trip).bookings} prenotazioni, ${lib.tripCounts(trip).expenses} spese sul telefono.` }];
+      const suites = await cacheUrls(OFFLINE_FILES.map((f) => new URL(f, location.href).href), "pv-offline-trip-v1");
+      checks.push({ label: "Sezioni del viaggio sul telefono", ok: suites.failed === 0, required: true,
+        detail: suites.failed ? `${suites.failed} parti non scaricate: controlla la connessione e tocca Riprova.` : "Itinerario, spese, gruppo, lista, soldi e documenti si aprono senza connessione." });
+      const docUrls = lib.offlineDocUrls(trip);
+      if (docUrls.length) {
+        const docs = await cacheUrls(docUrls, "pv-offline-docs-v1");
+        checks.push({ label: "Documenti collegati", ok: docs.failed === 0, required: true,
+          detail: docs.failed ? `${docs.failed} documenti non scaricati: alcuni siti non lo permettono.` : `${docs.ok} documenti pronti senza connessione.` });
+      } else {
+        checks.push({ label: "Documenti collegati", ok: true, required: false, detail: "Nessun documento collegato da scaricare." });
+      }
+      const plan = offline.tilePlan(lib.offlinePoints(trip));
+      if (plan.points) {
+        const tiles = await cacheUrls(plan.urls, "pv-offline-tiles-v1");
+        checks.push({ label: "Mappa attorno alle tappe", ok: tiles.failed === 0, required: true,
+          detail: `${tiles.ok} tessere di mappa salvate (massimo 96, zoom 13–14${plan.capped ? ", area limitata per non consumare troppi dati" : ""}). Fuori da quest'area la mappa può restare vuota senza connessione.` });
+      } else {
+        checks.push({ label: "Mappa attorno alle tappe", ok: false, required: false,
+          detail: "Nessuna tappa con posizione: la mappa non è preparata, l'elenco funziona senza connessione." });
+      }
+      const verdict = lib.offlineVerdict(checks);
+      const prep = { at: new Date().toISOString(), ready: verdict.ready, missing: verdict.missing, checks, tiles: plan.urls.length };
+      try { localStorage.setItem(`pv-offline-prep:${state.auth.id}`, JSON.stringify(prep)); } catch { /* esito resta a schermo */ }
+      state.offlinePrep = prep;
+      state.notice = verdict.ready
+        ? "Pronto: puoi partire senza connessione."
+        : `Preparazione incompleta: manca ${verdict.missing.join(", ")}. Controlla la connessione e tocca Riprova.`;
+      if (canEdit()) {
+        const next = { ...trip, meta: { ...(trip.meta || {}), offlinePrep: { at: prep.at, ready: prep.ready, missing: prep.missing } } };
+        await saveTrip(next, {}).catch(() => {});
+      }
+    } catch (err) {
+      state.error = `Preparazione non riuscita: ${err?.message || "controlla la connessione"}. I tuoi dati sono al sicuro: tocca Riprova.`;
+    } finally {
+      state.offlineBusy = false;
+      render();
+    }
+  }
+
+  async function downloadSummaryPdf() {
+    const offline = await importExtraLib("offline-ghana.mjs");
+    const bytes = offline.buildSimplePdf(offline.summaryLines(state.data.trip));
+    const name = offline.summaryFileName(state.data.trip);
+    const file = new File([bytes], name, { type: "application/pdf" });
+    if (navigator.canShare?.({ files: [file] }) && navigator.share) {
+      await navigator.share({ files: [file], title: name });
+      state.notice = "Riepilogo PDF pronto: scegli «Salva su File» per tenerlo sul telefono.";
+      render();
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    state.notice = "Riepilogo PDF scaricato: su iPhone lo trovi in File → Download.";
+    render();
   }
 
   function mapHtml(trip, timeline) {
@@ -924,6 +1143,39 @@
       if (action === "places") return openOldSection("places");
       if (action === "notes") return openOldSection("notes");
       if (action === "backup") return await downloadBackup();
+      if (action === "offline-prep") return await prepareOffline();
+      if (action === "summary-pdf") return await downloadSummaryPdf();
+      if (action === "flush-queue") {
+        if (typeof window.__pvFlushOutbox !== "function") throw new Error("Invio non disponibile ora. Tocca Riprova tra un momento.");
+        const result = await window.__pvFlushOutbox();
+        await fetchTrip();
+        const q = queueInfo();
+        state.notice = q.conflict
+          ? "Il viaggio è cambiato anche online: scegli sotto quale versione tenere."
+          : q.count
+            ? "Non è ancora partita: la modifica resta conservata su questo telefono. Controlla la connessione e tocca Riprova."
+            : "Fatto: modifiche inviate, salvato online.";
+        return render();
+      }
+      if (action === "conflict-mine" || action === "conflict-online") {
+        if (state.busy) return;
+        state.busy = true;
+        try {
+          await refreshConflict();
+          const reviewed = state.conflict?.reviewed;
+          if (!reviewed) throw new Error("Non riesco a leggere le due versioni. Controlla la connessione e tocca Riprova: entrambe sono conservate.");
+          const chosen = action === "conflict-mine" ? reviewed.local : reviewed.server;
+          await window.__pvResolveTripConflict(state.auth.id, state.auth.key, reviewed, chosen);
+          state.conflict = null;
+          await fetchTrip();
+          state.notice = action === "conflict-mine"
+            ? "Fatto: ho tenuto le tue modifiche e le ho salvate online."
+            : "Fatto: ora vedi la versione online.";
+        } finally {
+          state.busy = false;
+        }
+        return render();
+      }
     } catch (err) {
       state.error = err?.message || "Qualcosa non ha funzionato. Tocca Riprova: i tuoi dati sono al sicuro.";
       render();
@@ -990,6 +1242,34 @@
         state.form = null;
         render();
         root.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+    root.querySelectorAll("[data-nv-version]").forEach((el) => {
+      el.addEventListener("click", async () => {
+        if (state.busy) return;
+        const list = readJsonKey("viavia-trip-revisions-v1")?.[state.auth?.id] || [];
+        const snap = list[Number(el.dataset.nvVersion)];
+        if (!snap?.trip) { state.error = "Versione non trovata. Tocca Riprova."; return render(); }
+        if (!window.confirm("Ripristinare questa versione locale? La versione online verrà sovrascritta con questa copia.")) return;
+        state.busy = true;
+        try {
+          const before = lib.tripCounts(state.data.trip);
+          const after = lib.tripCounts(snap.trip);
+          await saveTrip(snap.trip, {
+            stopsDelta: after.stops - before.stops,
+            bookingsDelta: after.bookings - before.bookings,
+            expensesDelta: after.expenses - before.expenses,
+            transfersDelta: after.transfers - before.transfers,
+            checklistDelta: after.checklist - before.checklist,
+            membersDelta: after.members - before.members,
+          });
+          state.notice = "Versione locale ripristinata e salvata.";
+        } catch (err) {
+          state.error = err?.message || "Ripristino non riuscito. Tocca Riprova: i tuoi dati sono al sicuro.";
+        } finally {
+          state.busy = false;
+          render();
+        }
       });
     });
     const form = root.querySelector("[data-nv-form]");
@@ -1086,6 +1366,26 @@
     }
     state.open = true;
     root.hidden = false;
+    if (!window.__pvNvSyncBound) {
+      window.__pvNvSyncBound = true;
+      const sync = async () => {
+        if (!state.open) return;
+        refreshSaveLabel();
+        if (navigator.onLine !== false && typeof window.__pvFlushOutbox === "function") {
+          await window.__pvFlushOutbox().catch(() => {});
+          if (state.open && !state.form && !state.busy) await fetchTrip().catch(() => {});
+        }
+        if (state.open && !state.form && !state.busy) render();
+      };
+      window.addEventListener("online", () => void sync());
+      window.addEventListener("offline", () => { if (state.open) { refreshSaveLabel(); render(); } });
+      window.addEventListener("pv-outbox-changed", () => {
+        // Mai ri-disegnare sotto un modulo aperto o un salvataggio in corso:
+        // si perderebbe quello che Andrea sta scrivendo.
+        if (state.open && !state.form && !state.busy) { refreshSaveLabel(); render(); }
+      });
+      window.addEventListener("pv-save-status", () => void sync());
+    }
     document.body.classList.add("pv-nv-open");
     if (launchBtn) launchBtn.hidden = true;
     state.error = "";

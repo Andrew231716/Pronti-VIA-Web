@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Giro di prova fisso Fase 0+1+2 (2026-12-17): Chrome vero, misura iPhone,
+// Giro di prova fisso Fase 0+1+2+3 (2026-12-17): Chrome vero, misura iPhone,
 // dati di prova popolati, nessuna credenziale vera. Screenshot in
 // /tmp/pv-fase01/. Richiede playwright-core (npm install --no-save
 // playwright-core) e un Chrome di sistema (PV_CHROME per indicarlo).
@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const BASE = "http://pv.test"; // servito via intercettazione, niente rete vera
-const SHOTS = "/tmp/pv-fase2";
+const SHOTS = "/tmp/pv-fase3";
 mkdirSync(SHOTS, { recursive: true });
 
 const results = [];
@@ -163,7 +163,7 @@ try {
   await page.waitForSelector("#pv-nuova-schermata .pv-nv-hero", { timeout: 15000 });
   const hero = await page.textContent("#pv-nuova-schermata .pv-nv-hero");
   ok("nuova schermata con dati esistenti", /Viaggio di prova Roma/.test(hero) && /12 tappe/.test(hero) && /2 prenotazioni/.test(hero), hero.replace(/\s+/g, " ").slice(0, 120));
-  ok("salvataggio dichiarato", /Salvato solo qui/.test(await page.textContent("#pv-nuova-schermata .pv-nv-save")));
+  ok("salvataggio dichiarato uno dei tre stati", /^(Salvato online|Salvato solo qui|In attesa di connessione)$/.test((await page.textContent("#pv-nuova-schermata .pv-nv-save")).trim()));
   ok("prenotazione nella linea del tempo", /Hotel di prova/.test(await page.textContent("#pv-nuova-schermata")));
   await shot("02-nuova-elenco-390");
   await noOverflow("390 elenco");
@@ -194,7 +194,7 @@ try {
   await page.tap('[data-nv="edit"]');
   await page.fill("#pv-nv-title", "Colosseo e Fori");
   await page.tap('[data-nv-form] button[type="submit"]');
-  await page.waitForFunction(() => document.querySelector(".pv-nv-sheet h3")?.textContent.includes("Colosseo e Fori"), null, { timeout: 10000 });
+  await page.waitForFunction(() => [...document.querySelectorAll(".pv-nv-sheet h3")].some((e) => e.textContent.includes("Colosseo e Fori")), null, { timeout: 10000 });
   await syncTrip();
   ok("modifica tappa salvata", trip.stops.find((s) => s.id === "s1").title === "Colosseo e Fori");
   const privatePacking = await page.evaluate(() => JSON.parse(localStorage.getItem("viavia-private-packing-v1") || "{}"));
@@ -224,7 +224,7 @@ try {
   await page.fill("#pv-nv-b-date", "2027-06-01");
   await page.fill("#pv-nv-b-ref", "VOLO-1");
   await page.tap('[data-nv-form] button[type="submit"]');
-  await page.waitForFunction(() => document.querySelector(".pv-nv-sheet h3")?.textContent.includes("Volo di prova"), null, { timeout: 10000 });
+  await page.waitForFunction(() => [...document.querySelectorAll(".pv-nv-sheet h3")].some((e) => e.textContent.includes("Volo di prova")), null, { timeout: 10000 });
   await syncTrip();
   ok("prenotazione aggiunta salvata", counts(trip).bookings === initialCounts.bookings + 1, JSON.stringify(counts(trip)));
   await page.tap('[data-nv="edit-booking"]');
@@ -300,6 +300,48 @@ try {
     /Scarica per il calendario/.test(await page.textContent("#pv-nuova-schermata")));
   await shot("16-documenti");
   await noOverflow("390 documenti");
+
+  // Fase 3: prepara offline voce per voce (rete esterna bloccata nel QA:
+  // documenti/tessere possono fallire, esito deve restare onesto)
+  ok("affidabilita visibile in Documenti", /Senza connessione e copie/.test(await page.textContent("#pv-nuova-schermata")) &&
+    /Versioni locali/.test(await page.textContent("#pv-nuova-schermata")) &&
+    /Riepilogo PDF/.test(await page.textContent("#pv-nuova-schermata")));
+  await page.tap('[data-nv="offline-prep"]');
+  await page.waitForFunction(() => /Pronto: puoi partire senza connessione|Preparazione incompleta|Non è ancora tutto pronto/.test(document.body.textContent), null, { timeout: 30000 });
+  const prepText = await page.textContent("#pv-nuova-schermata");
+  ok("prepara offline esito voce per voce", /Dati del viaggio aggiornati/.test(prepText) &&
+    /Sezioni del viaggio sul telefono/.test(prepText) && /Documenti collegati/.test(prepText) &&
+    /Mappa attorno alle tappe/.test(prepText) && /massimo 96 tessere/.test(prepText));
+  await shot("17-prepara-offline");
+  await noOverflow("390 offline");
+
+  // Fase 3: coda visibile (simulata in localStorage, formato api-shim)
+  await page.evaluate(() => {
+    localStorage.setItem("viavia-platform-outbox-v1", JSON.stringify([
+      { id: "qa-op-1", type: "trip-put", tripId: "qa-trip-1", key: "qa-key-1", revision: 2, payload: {}, attempts: 1 },
+    ]));
+    window.dispatchEvent(new CustomEvent("pv-outbox-changed", { detail: { count: 1 } }));
+  });
+  await wait(500);
+  ok("coda offline visibile con stato attesa", /In attesa di connessione/.test(await page.textContent("#pv-nuova-schermata")) &&
+    /Invia adesso/.test(await page.textContent("#pv-nuova-schermata")));
+  await shot("18-coda-attesa");
+
+  // Fase 3: conflitto guidato (copia locale conservata, scelta esplicita)
+  await page.evaluate(() => {
+    localStorage.setItem("viavia-platform-outbox-v1", JSON.stringify([
+      { id: "qa-op-2", type: "trip-put", tripId: "qa-trip-1", key: "qa-key-1", revision: 2, payload: {}, attempts: 1, lastError: "conflict" },
+    ]));
+    window.dispatchEvent(new CustomEvent("pv-outbox-changed", { detail: { count: 1 } }));
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#pv-nuova-schermata .pv-nv-hero", { timeout: 20000 });
+  await wait(800);
+  const conflictText = await page.textContent("#pv-nuova-schermata");
+  ok("conflitto guidato senza sovrascrittura", /cambiato anche online/.test(conflictText) &&
+    /Tieni le mie modifiche/.test(conflictText) && /Ricarica la versione online/.test(conflictText));
+  await shot("19-conflitto-guidato");
+  await page.evaluate(() => localStorage.removeItem("viavia-platform-outbox-v1"));
   await page.tap('[data-nv-section="itinerario"]');
   await wait(400);
 
