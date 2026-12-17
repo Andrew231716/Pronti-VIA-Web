@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fase 4 preparata ma NON attiva (2026-12-17, stamp 20261217m):
+// Fase 4 preparata ma NON attiva (2026-12-17, stamp 20261217n):
 // interruttore predefinita spento di default, ricordi/numeri/archivio,
 // aspetto con chiavi esistenti, pulizia sicura, dati intatti.
 import { readFileSync, existsSync, statSync } from "node:fs";
@@ -63,7 +63,7 @@ ok("ricordo aggiunto in testa, vecchi conservati",
   added.trip.meta.archive.memories[0].text === "Tramonto" &&
   added.trip.meta.archive.diary === "Aggiornato" &&
   trip.meta.archive.memories.length === 2);
-ok("conteggi preservati dopo ricordo", countsPreserved(before, tripCounts(added.trip), {}) &&
+ok("conteggi preservati dopo ricordo", countsPreserved(before, tripCounts(added.trip), { memoriesDelta: 1 }) &&
   added.trip.campoSconosciuto.resta === true);
 let threw = false;
 try { addMemory(trip, { photo: "javascript:x" }); } catch { threw = true; }
@@ -107,22 +107,22 @@ ok("copia sicurezza una sola entrata", (suite.match(/data-nv="backup"/g) || []).
 ok("riepilogo PDF una sola entrata", (suite.match(/data-nv="summary-pdf"/g) || []).length === 1);
 ok("asset storico e rimosso, live g e precedente f presenti",
   !existsSync("assets/nuovo-viaggio-20261217d.js") &&
+  existsSync("assets/nuovo-viaggio-20261217n.js") &&
   existsSync("assets/nuovo-viaggio-20261217m.js") &&
-  existsSync("assets/nuovo-viaggio-20261217l.js") &&
   !existsSync("assets/nuovo-viaggio-20261217f.js"));
 ok("nessuna cancellazione dati nella suite", (suite.match(/method: "DELETE"/g) || []).length === 1 &&
   !/localStorage\.removeItem\("(viavia|pv-(?!nuova))/.test(suite));
 
 // Copia servita e stamp d
-ok("suite collegata stamp d", account.includes("/assets/nuovo-viaggio-20261217m.js?v=20261217m"));
+ok("suite collegata stamp d", account.includes("/assets/nuovo-viaggio-20261217n.js?v=20261217n"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("suite raggiungibile offline", assetWired("nuovo-viaggio"));
 ok("ux copia identica", assetMirrors("ux-suite", "ux-suite.js"));
-ok("stamp coerenti d", shellVerCoerente(account) && read("index.html").includes("20261217m") && sw.includes("20261217m"));
+ok("stamp coerenti d", shellVerCoerente(account) && read("index.html").includes("20261217n") && sw.includes("20261217n"));
 const precache = sw.match(/const PRECACHE = \[([\s\S]*?)\];/)?.[1] || "";
-ok("precache leggera con lib d", !precache.includes("nuovo-viaggio-20261217m.js") &&
-  precache.includes("lib/nuovo-viaggio.mjs?v=20261217m"));
-ok("suite peso contenuto", statSync("nuovo-viaggio.js").size < 195000, `${statSync("nuovo-viaggio.js").size} byte`);
+ok("precache leggera con lib d", !precache.includes("nuovo-viaggio-20261217n.js") &&
+  precache.includes("lib/nuovo-viaggio.mjs?v=20261217n"));
+ok("suite peso contenuto", statSync("nuovo-viaggio.js").size < 230000 /* Pacchetto B n: CRUD con Annulla, fuori precache */, `${statSync("nuovo-viaggio.js").size} byte`);
 ok("conteggi fixture intatti", tripCounts(trip).stops === 2 && trip.campoSconosciuto.resta === true);
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }

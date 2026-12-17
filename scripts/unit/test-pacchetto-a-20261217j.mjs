@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pacchetto A (2026-12-17, stamp 20261217m): sblocco navigazione e
+// Pacchetto A (2026-12-17, stamp 20261217n): sblocco navigazione e
 // sicurezza link. Inviti viewer/editor/revoca/scadenza simulati con
 // i veri handler Netlify su KV temporaneo; fixture generiche.
 import { readFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
@@ -62,11 +62,11 @@ ok("codice 6 caratteri rimosso dalla UX", !/makeInviteCode/.test(ux) && /non si 
 ok("landing personale dichiara permesso", existsSync("invito-personale.html") &&
   /potrai leggere il viaggio e votare/.test(read("invito-personale.html")) &&
   /potrai modificare il viaggio/.test(read("invito-personale.html")));
-ok("copie servite identiche", read("assets/nuovo-viaggio-20261217m.js") === suite &&
+ok("copie servite identiche", read("assets/nuovo-viaggio-20261217n.js") === suite &&
   read("assets/api-shim-20261119f.js") === shim && read("assets/ux-suite-20261216b.js") === ux &&
   read("assets/pv-platform-20261118c.js") === read("pv-platform.js"));
-ok("stamp j coerente", suite.includes('STAMP = "20261217m"') && read("index.html").includes("20261217m") &&
-  read("sw.js").includes("20261217m") && read("account.js").includes("nuovo-viaggio-20261217m.js?v=20261217m"));
+ok("stamp j coerente", suite.includes('STAMP = "20261217n"') && read("index.html").includes("20261217n") &&
+  read("sw.js").includes("20261217n") && read("account.js").includes("nuovo-viaggio-20261217n.js?v=20261217n"));
 
 // Backend simulato: inviti, voto viewer, revoca, scadenza, share pubblico
 const dir = mkdtempSync(join(tmpdir(), "pv-pacchetto-a-"));
@@ -167,4 +167,4 @@ try {
 }
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\npacchetto A 20261217m ok");
+console.log("\npacchetto A 20261217n ok");

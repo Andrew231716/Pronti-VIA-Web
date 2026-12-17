@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261217l";
+  const STAMP = "20261217n";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -189,7 +189,7 @@
       .pv-nv-choice{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
       .pv-nv-choice button{min-height:48px;padding:11px 16px;border-radius:999px;border:1px solid rgba(20,52,58,.25);background:transparent;color:inherit;font-weight:700;font-size:0.875em;font-family:inherit;cursor:pointer}
       .pv-nv-choice button[aria-pressed="true"]{background:#007d82;border-color:#007d82;color:#fff}
-      body.pv-nv-open #pv-primary-nav,body.pv-nv-open .pv-prev-launch{display:none!important}
+      body.pv-nv-open #pv-primary-nav,body.pv-nv-open .pv-prev-launch,body.pv-nv-open #pv-magic-root{display:none!important}
       .pv-nv button,.pv-nv a,.pv-nv-launch{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       .pv-nv button:active,.pv-nv a:active{filter:brightness(.92)}
       .pv-nv .pv-nv-tapped{outline:3px solid rgba(0,125,130,.55);outline-offset:2px;filter:brightness(.94)}
@@ -266,7 +266,43 @@
       .pv-nv-invite-link{width:100%;min-height:52px;padding:12px 14px;border:1px solid rgba(20,52,58,.3);border-radius:14px;background:#fff;color:#102f36;font:400 .9em inherit;overflow-wrap:anywhere}
       html[data-pv-theme="dark"] .pv-nv-invite-link{background:#0d2026;color:#edf5f5}
       /*l*/.pv-nv{overflow-x:hidden;scrollbar-width:none}.pv-nv::-webkit-scrollbar{display:none;width:0;height:0}.pv-nv-inner{padding-bottom:calc(168px + env(safe-area-inset-bottom,0px))}.pv-nv-sticky{gap:10px}.pv-nv-brand{flex:none;width:34px;height:34px;border-radius:10px;object-fit:cover;display:block}.pv-nv-sticky .pv-nv-save{max-width:none;font-size:.78em;padding:8px 12px}.pv-nv-bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:99992;padding:8px max(10px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-right,0px));background:rgba(238,244,244,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(20,52,58,.16);box-shadow:0 -10px 30px rgba(16,42,48,.16)}html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(13,32,38,.94);border-top-color:rgba(237,245,245,.18)}.pv-nv-bottomnav .pv-nv-sections{max-width:720px;margin:0 auto;padding:2px 38px 2px 2px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:12px;scrollbar-width:none}.pv-nv-bottomnav .pv-nv-sections::-webkit-scrollbar{display:none;width:0;height:0}.pv-nv-bottomnav .pv-nv-sections button{min-height:56px;min-width:78px;padding:12px 18px;font-size:.95em;scroll-snap-align:center;touch-action:pan-x pan-y}.pv-nv-content{scroll-margin-top:76px;scroll-margin-bottom:calc(150px + env(safe-area-inset-bottom,0px))}.pv-nv-map-wrap{scroll-margin-top:76px;scroll-margin-bottom:calc(150px + env(safe-area-inset-bottom,0px))}.pv-nv-map-loading{inset:auto 12px auto 12px;top:12px;display:block;height:auto;min-height:0;padding:12px 16px;border-radius:16px;pointer-events:none;box-shadow:0 8px 24px rgba(16,42,48,.22);font-weight:700}.pv-nv-map-loading.pv-nv-map-error{pointer-events:auto;background:#fdecec;color:#7a1f1f}html[data-pv-theme="dark"] .pv-nv-map-loading.pv-nv-map-error{background:#3d1717;color:#ffb4b4}.pv-nv-map-loading button[hidden]{display:none!important}.pv-nv-map-loading button{min-height:48px;margin-top:10px;padding:10px 18px;border:0;border-radius:999px;background:#b3261e;color:#fff;font-weight:800;font-size:.95em;font-family:inherit;cursor:pointer}.pv-nv-hero-txt{background:linear-gradient(180deg,rgba(6,35,40,.18) 0,rgba(6,35,40,.62) 38%,rgba(6,35,40,.94) 100%)}.pv-nv-cover-credit{font-size:.68em;line-height:1.35;opacity:.88;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.pv-nv-chip{min-height:38px;padding:7px 12px;font-size:.84em}.pv-nv-fab{margin-bottom:12px}html[data-pv-theme="dark"] .pv-nv-bottomnav .pv-nv-sections button[aria-pressed="true"]{background:#007d82;border-color:#2dd4bf;color:#fff}
-    `;
+
+      /* Pacchetto B: CRUD con Annulla, mostra tutte, ricerca che atterra */
+      .pv-nv-undo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#123a3e;color:#e6fffb;border-radius:16px;padding:12px 14px;margin:12px 0}
+      .pv-nv-undo p{margin:0;font-weight:700;flex:1 1 160px}
+      .pv-nv-undo button{min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:800;font-size:.95em;font-family:inherit;cursor:pointer}
+      .pv-nv-undo button.pv-nv-undo-main{background:#fff;color:#123a3e;border-color:#fff}
+      .pv-nv-highlight{outline:3px solid #e07a3f!important;outline-offset:2px;transition:outline-color .3s}
+      .pv-nv-crud{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+      .pv-nv-crud button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(20,52,58,.3);background:transparent;color:inherit;font-weight:700;font-size:.88em;font-family:inherit;cursor:pointer}
+      html[data-pv-theme="dark"] .pv-nv-crud button{border-color:rgba(237,245,245,.35)}
+      .pv-nv-details{border:1px solid rgba(20,52,58,.2);border-radius:14px;padding:10px 14px;margin:14px 0}
+      html[data-pv-theme="dark"] .pv-nv-details{border-color:rgba(237,245,245,.25)}
+      .pv-nv-details summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}
+      .pv-nv-receipt-preview{max-width:180px;max-height:180px;border-radius:12px;display:block;margin:8px 0}
+      .pv-nv-showall{margin:10px 0}
+      /* Pronty nuovo dentro la schermata immersiva (stamp m) */
+      .pv-nv-pronty-head{display:flex;gap:14px;align-items:center}
+      .pv-nv-pronty-head img{width:58px;height:58px;border-radius:18px;object-fit:cover;flex:none;box-shadow:0 8px 22px rgba(10,60,66,.3)}
+      .pv-nv-pronty-head h3{margin:0}
+      .pv-nv-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:rgba(20,52,58,.10);border-radius:999px;padding:6px;margin:14px 0}
+      html[data-pv-theme="dark"] .pv-nv-tabs{background:rgba(237,245,245,.12)}
+      .pv-nv-tabs button{min-height:52px;border:0;border-radius:999px;background:transparent;color:inherit;font-weight:800;font-size:1em;font-family:inherit;cursor:pointer}
+      .pv-nv-tabs button[aria-pressed="true"]{background:#007d82;color:#fff;box-shadow:0 4px 14px rgba(16,42,48,.25)}
+      .pv-nv-idea{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(20,52,58,.14);border-radius:18px;background:#fff;color:#102f36;padding:14px 16px;margin:0 0 10px;cursor:pointer;min-height:64px}
+      html[data-pv-theme="dark"] .pv-nv-idea{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.18)}
+      .pv-nv-idea input{width:28px;height:28px;flex:none;accent-color:#007d82;margin-top:2px}
+      .pv-nv-idea strong{display:block;font-size:1.05em;line-height:1.3;overflow-wrap:anywhere}
+      .pv-nv-idea .pv-nv-meta{opacity:.88}
+      .pv-nv-idea[data-already="true"]{opacity:.72}
+      .pv-nv-bubble{border-radius:20px;padding:14px 16px;margin:0 0 10px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;color:#102f36;border:1px solid rgba(20,52,58,.12)}
+      html[data-pv-theme="dark"] .pv-nv-bubble{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.18)}
+      .pv-nv-bubble[data-who="tu"]{background:#007d82;color:#fff;margin-left:36px}
+      .pv-nv-bubble[data-who="pronty"]{margin-right:36px}
+      .pv-nv-phrase{border:1px solid rgba(20,52,58,.14);border-radius:18px;background:#fff;color:#102f36;padding:14px 16px;margin:0 0 10px}
+      html[data-pv-theme="dark"] .pv-nv-phrase{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.18)}
+      .pv-nv-phrase strong{display:block;font-size:1.12em;line-height:1.35;overflow-wrap:anywhere}
+        `;
   }
 
   const state = {
@@ -294,6 +330,12 @@
     weather: null, weatherBusy: false, weatherError: "",
     coverAuto: null, coverAlternatives: [], coverBusy: false, coverError: "", coverPlaceKey: "",
     invites: null, invitesError: "", inviteLink: "", inviteBusy: false, scrollToContent: false,
+    prontyTab: "idee", prontyReturn: "strumenti", prontyIdeas: null, prontyBusy: false,
+    prontyError: "", prontySelected: {}, prontyChat: [], prontyChatBusy: false,
+    prontyPhrases: null, prontyPhraseBusy: false, prontySituation: "essential",
+    prontyTranslated: "", prontyTranslateError: "",
+    undo: null, highlight: null, highlightPending: false,
+    showAll: { expenses: false, transfers: false, documents: false, memories: false, reminders: false },
   };
 
   let launchBtn = null;
@@ -301,7 +343,6 @@
   let coverNode = null; // foto riusata
   let mapNode = null; // iframe mappa riusato
   let exitedFor = "";
-  let prontyReturnBtn = null;
 
   function dayLabel(key) {
     if (!key) return "Senza giorno";
@@ -435,6 +476,68 @@
     }
   }
 
+  const cloneTrip = (trip) => JSON.parse(JSON.stringify(trip || {}));
+
+  // Salva e offre Annulla immediato: lo snapshot precedente resta qui
+  // finche' Andrea non chiude il banner o fa un'altra modifica.
+  async function saveWithUndo(nextTrip, deltas, label) {
+    const snapshot = cloneTrip(state.data.trip);
+    await saveTrip(nextTrip, deltas);
+    state.undo = { label, snapshot };
+    state.notice = "";
+    return state.data;
+  }
+
+  async function undoLast() {
+    if (!state.undo || state.busy) return;
+    const { snapshot, label } = state.undo;
+    state.busy = true;
+    try {
+      const deltas = lib.countsDeltas(lib.tripCounts(state.data.trip), lib.tripCounts(snapshot));
+      await saveTrip(snapshot, deltas);
+      state.undo = null;
+      state.selectedId = "";
+      state.selectedBookingId = "";
+      state.notice = `Annullato: tutto come prima (${label}).`;
+    } catch (err) {
+      state.error = err?.message || "Annulla non riuscito. Tocca Riprova: la modifica resta, niente è perso.";
+    } finally {
+      state.busy = false;
+      render();
+    }
+  }
+
+  function undoHtml() {
+    if (!state.undo) return "";
+    return `<section class="pv-nv-undo" role="status" aria-label="Modifica fatta, puoi annullare">
+      <p>Fatto: ${esc(state.undo.label)}.</p>
+      <button type="button" class="pv-nv-undo-main" data-nv="undo">Annulla</button>
+      <button type="button" data-nv="undo-close">Va bene così</button>
+    </section>`;
+  }
+
+  // Ancora per la ricerca: la voce trovata si evidenzia e ci si arriva.
+  function anchor(kind, id) {
+    return ` data-nv-anchor="${esc(kind)}:${esc(id)}"`;
+  }
+  function highlightClass(kind, id) {
+    return state.highlight && state.highlight.kind === kind &&
+      String(state.highlight.id) === String(id) ? " pv-nv-highlight" : "";
+  }
+  function showAllButton(key, total, limit, label) {
+    if (total <= limit) return "";
+    const open = state.showAll[key];
+    return `<div class="pv-nv-actions pv-nv-showall"><button type="button" data-nv-showall="${key}">${
+      open ? "Mostra meno" : `Mostra tutte (${total} ${label})`}</button></div>`;
+  }
+  function crudButtons(kind, id, { edit = true, del = true, editLabel = "Modifica", delLabel = "Cancella" } = {}) {
+    if (!canEdit()) return "";
+    return `<span class="pv-nv-crud">
+      ${edit ? `<button type="button" data-crud="${kind}:edit" data-crud-id="${esc(id)}">${editLabel}</button>` : ""}
+      ${del ? `<button type="button" data-crud="${kind}:delete" data-crud-id="${esc(id)}">${delLabel}</button>` : ""}
+    </span>`;
+  }
+
   function canEdit() {
     return state.data?.canEdit !== false;
   }
@@ -518,6 +621,7 @@
       ${isHome ? heroHtml(trip, counts) : compactHeaderHtml(trip)}
       ${state.error ? `<div class="pv-nv-error" role="alert">${esc(state.error)}<br><button type="button" data-nv="retry">Riprova</button></div>` : ""}
       ${state.notice ? `<section class="pv-nv-sheet" role="status"><p>${esc(state.notice)}</p></section>` : ""}
+      ${undoHtml()}
       ${conflictHtml()}
       ${queueHtml()}
       <div class="pv-nv-content" id="pv-nv-content">
@@ -545,7 +649,8 @@
       ${state.section === "soldi" ? moneyHtml(trip) : ""}
       ${state.section === "documenti" ? documentsHtml(trip) : ""}
       ${state.section === "ricordi" ? memoriesHtml(trip) : ""}
-      ${state.section === "strumenti" ? toolsHtml(trip) : ""}`}
+      ${state.section === "strumenti" ? toolsHtml(trip) : ""}
+      ${state.section === "pronty" ? prontyHtml(trip) : ""}`}
       </div>
       <p class="pv-nv-note">Sei dentro il viaggio: stessi dati di sempre, nessuna cancellazione. «← Viaggi» torna alla lista dei tuoi viaggi. Le sezioni sono nel menu in basso: scorri col dito per vederle tutte.</p>
     </div>
@@ -578,6 +683,20 @@
     } else if (state.scrollToContent) {
       state.scrollToContent = false;
       root.querySelector("#pv-nv-content")?.scrollIntoView({ block: "start" });
+    }
+    if (state.highlightPending && state.highlight) {
+      state.highlightPending = false;
+      const target = root.querySelector(
+        `[data-nv-anchor="${state.highlight.kind}:${CSS.escape(String(state.highlight.id))}"]`);
+      if (target) {
+        requestAnimationFrame(() => target.scrollIntoView({ block: "center", behavior: "smooth" }));
+        setTimeout(() => {
+          target.classList.remove("pv-nv-highlight");
+          if (state.highlight) state.highlight = null;
+        }, 4000);
+      } else {
+        state.highlight = null;
+      }
     }
     if (state.view === "mappa") mountMap(trip, timeline);
   }
@@ -642,7 +761,8 @@
         ${coverCreditHtml(trip)}
         <div class="pv-nv-row">
           ${canEdit() && cover.kind !== "scelta" && cover.kind !== "viaggio" ? `<button type="button" data-nv="cover-another" ${state.coverBusy ? "disabled" : ""}>${state.coverBusy ? "Cerco la foto…" : "Cerca un'altra foto"}</button>` : ""}
-          ${canEdit() ? `<button type="button" data-nv="cover">Foto copertina scelta da te</button>` : ""}
+          ${canEdit() ? `<button type="button" data-nv="cover">Foto copertina scelta da te</button>
+          <button type="button" data-nv="edit-trip">Modifica viaggio</button>` : ""}
           ${state.coverError ? `<button type="button" data-nv="cover-retry" ${state.coverBusy ? "disabled" : ""}>Riprova foto</button>` : ""}
         </div>
       </div>
@@ -706,7 +826,7 @@
       if (state.open && !state.form) render();
     }
   }
-  const NAV_LABELS = { itinerario: "Itinerario", spese: "Spese", gruppo: "Gruppo", lista: "Lista", soldi: "Soldi", documenti: "Documenti", ricordi: "Ricordi", strumenti: "Strumenti" };
+  const NAV_LABELS = { itinerario: "Itinerario", spese: "Spese", gruppo: "Gruppo", lista: "Lista", soldi: "Soldi", documenti: "Documenti", ricordi: "Ricordi", strumenti: "Strumenti", pronty: "✨ Pronty" };
   function navOrder() {
     // Ordine fisso: Prima/Durante non riordina mai il menu.
     return (lib.NAV_ORDER || lib.PHASE_NAV.prepara).map((id) => [id, NAV_LABELS[id]]);
@@ -733,17 +853,19 @@
   // 5) Promemoria preparazione con scadenze.
   function remindersHtml(trip) {
     const rows = lib.prepRemindersView(trip, todayIso());
+    const shown = state.showAll.reminders ? rows : rows.slice(0, 12);
     return `<h3 class="pv-nv-h2">Promemoria e scadenze</h3>
-      ${rows.length ? rows.slice(0, 12).map((r) => `
-        <div class="pv-nv-docrow">
+      ${rows.length ? shown.map((r) => `
+        <div class="pv-nv-docrow${highlightClass("promemoria", r.id)}"${anchor("promemoria", r.id)}>
           <button type="button" class="pv-nv-check" style="flex:1;margin:0" data-nv-reminder="${esc(r.id)}" data-kind="${esc(r.kind)}"
             data-done="${r.done}" ${canEdit() && (r.kind === "promemoria" || r.kind === "lista") ? "" : "disabled"} aria-pressed="${r.done}">
             <span class="box">${r.done ? "✓" : ""}</span>
             <span class="t"><strong>${esc(r.title)}</strong><br>
             <span class="pv-nv-note">${esc(r.source)}${r.due ? ` · entro ${esc(dayLabel(r.due))}` : " · senza scadenza"}${r.overdue ? " · scaduto" : ""}</span></span>
           </button>
-          ${canEdit() && r.editable ? `<button type="button" class="pv-nv-pin" data-nv-edit-reminder="${esc(r.id)}">Modifica</button>` : ""}
-        </div>`).join("")
+          ${canEdit() && r.editable ? `<button type="button" class="pv-nv-pin" data-nv-edit-reminder="${esc(r.id)}">Modifica</button>
+          <button type="button" class="pv-nv-pin" data-crud="reminder:delete" data-crud-id="${esc(r.id)}">Cancella</button>` : ""}
+        </div>`).join("") + showAllButton("reminders", rows.length, 12, "promemoria")
         : `<p class="pv-nv-note">Nessuna scadenza in lista, documenti o risparmio. Aggiungi un promemoria con la sua data.</p>`}
       ${canEdit() ? `<div class="pv-nv-row"><button type="button" data-nv="add-reminder">+ Aggiungi promemoria</button></div>` : ""}`;
   }
@@ -816,14 +938,14 @@
     const q = state.searchQuery;
     const results = q.trim().length >= 2 ? lib.searchTrip(trip, q) : [];
     return `<div class="pv-nv-search" role="search">
-      <label class="pv-nv-note" for="pv-nv-search-input"><strong>Cerca nel viaggio</strong>: tappa, spesa, documento, prenotazione, nota</label>
+      <label class="pv-nv-note" for="pv-nv-search-input"><strong>Cerca nel viaggio</strong>: tappe, spese, documenti, lista, compagni, votazioni, luoghi, frasi, promemoria, ricordi e note</label>
       <input id="pv-nv-search-input" type="search" autocomplete="off" placeholder="Es. hotel, cena, passaporto…"
         value="${esc(q)}" data-nv-search>
       ${q.trim().length >= 2 ? (results.length
         ? results.map((r) => `<button type="button" class="pv-nv-card" data-nv-result="${esc(r.section)}|${esc(r.kind)}|${esc(r.id)}">
             <span class="pv-nv-kind">${esc(r.label)}</span><strong>${esc(r.title)}</strong>
             ${r.detail ? `<span class="pv-nv-meta">${esc(r.detail)}</span>` : ""}</button>`).join("")
-        : `<p class="pv-nv-note">Nessun risultato per «${esc(q)}» in tappe, spese, documenti, prenotazioni e note.</p>`) : ""}
+        : `<p class="pv-nv-note">Nessun risultato per «${esc(q)}» nel viaggio.</p>`) : ""}
     </div>`;
   }
 
@@ -832,15 +954,275 @@
     const phrases = lib.usefulPhrasesView(trip);
     return `<h3 class="pv-nv-h2">Frasi utili</h3>
       <p class="pv-nv-note">Frasi salvate da te nel viaggio: restano qui anche senza connessione.</p>
-      ${phrases.length ? phrases.map((f) => `<div class="pv-nv-docrow">
+      ${phrases.length ? phrases.map((f) => `<div class="pv-nv-docrow${highlightClass("frase", f.id)}"${anchor("frase", f.id)}>
           <div class="pv-nv-card" role="article"><strong>${esc(f.text)}</strong>
           ${f.meaning ? `<span class="pv-nv-meta">${esc(f.meaning)}</span>` : ""}</div>
-          ${canEdit() ? `<button type="button" class="pv-nv-pin" data-nv-edit-phrase="${esc(f.id)}">Modifica</button>` : ""}
+          ${canEdit() ? `<button type="button" class="pv-nv-pin" data-nv-edit-phrase="${esc(f.id)}">Modifica</button>
+          <button type="button" class="pv-nv-pin" data-crud="phrase:delete" data-crud-id="${esc(f.id)}">Cancella</button>` : ""}
         </div>`).join("")
         : `<div class="pv-nv-empty"><strong>Nessuna frase salvata.</strong><br>Aggiungi ad esempio «Grazie» e «Dov'è…?» nella lingua del posto.</div>`}
       ${canEdit() ? `<div class="pv-nv-actions"><button type="button" class="pv-nv-primary" data-nv="add-phrase">+ Aggiungi frase</button></div>` : ""}`;
   }
 
+
+
+  /* ---------- Pronty nuovo: Idee / Chiedi / Lingua, dentro il viaggio ---------- */
+  function prontyHtml(trip) {
+    const tab = state.prontyTab;
+    const lang = lib.prontyLanguage(trip.destination || trip.title || "");
+    const tabs = [["idee", "Idee"], ["chiedi", "Chiedi"], ["lingua", "Lingua"]]
+      .map(([id, label]) => `<button type="button" data-nv-pronty-tab="${id}" aria-pressed="${tab === id}">${label}</button>`).join("");
+    let body = "";
+    if (tab === "idee") {
+      if (state.prontyBusy) body = `<p class="pv-nv-note" role="status">Cerco luoghi veri intorno a ${esc(trip.destination || "la destinazione")}…</p>`;
+      else if (state.prontyError) body = `<div class="pv-nv-error" role="alert">${esc(state.prontyError)}<br><button type="button" data-nv="pronty-retry">Riprova</button></div>`;
+      else if (!state.prontyIdeas) body = `<p class="pv-nv-note">Tocca «Cerca idee» e ti propongo luoghi veri intorno a ${esc(trip.destination || "la destinazione")}.</p>
+        <div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="pronty-retry">Cerca idee</button></div>`;
+      else if (!state.prontyIdeas.length) body = `<div class="pv-nv-empty">Nessun luogo trovato qui intorno. Riprova più tardi o aggiungi una tappa a mano in Itinerario.</div>`;
+      else body = `<p class="pv-nv-note">Proposte intorno a <strong>${esc(trip.destination || "")}</strong> da Wikipedia e OpenStreetMap. Scegli cosa aggiungere: i duplicati sono già segnati e non vengono aggiunti due volte.</p>
+        ${state.prontyIdeas.map((idea) => `<label class="pv-nv-idea" data-already="${idea.already}">
+          <input type="checkbox" data-nv-idea="${esc(idea.id)}" ${state.prontySelected[idea.id] && !idea.already ? "checked" : ""} ${idea.already || !canEdit() ? "disabled" : ""}>
+          <span><strong>${esc(idea.title)}</strong>
+          <span class="pv-nv-meta">${esc(idea.kindLabel)} · ${idea.day ? esc(dayLabel(idea.day)) : "giorno da decidere"}${idea.already ? " · già in itinerario" : ""}</span></span>
+        </label>`).join("")}
+        ${canEdit() ? `<div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="pronty-add" ${state.busy ? "disabled" : ""}>Aggiungi selezionati</button>
+        <button type="button" data-nv="pronty-retry">Cerca di nuovo</button></div>` : `<p class="pv-nv-note">Stai guardando in sola lettura: puoi leggere le idee, ma non aggiungerle.</p>`}`;
+    } else if (tab === "chiedi") {
+      const chips = ["Posti da vedere giorno per giorno", "Dove mangiare di tipico?", "Cosa mettere in valigia?", "Consigli pratici per oggi"]
+        .map((q) => `<button type="button" data-nv-pronty-q="${esc(q)}">${esc(q)}</button>`).join("");
+      body = `<div class="pv-nv-choice">${chips}</div>
+        ${state.prontyChat.length ? state.prontyChat.map((m) =>
+          `<div class="pv-nv-bubble" data-who="${m.role === "user" ? "tu" : "pronty"}">${esc(m.content)}</div>`).join("")
+          : `<div class="pv-nv-bubble" data-who="pronty">Ciao! Sono Pronty, dentro il tuo viaggio a ${esc(trip.destination || "destinazione")}. Chiedimi idee, valigia, spese o consigli pratici.</div>`}
+        ${state.prontyChatBusy ? `<p class="pv-nv-note" role="status">Pronty sta pensando…</p>` : ""}
+        <form class="pv-nv-form" data-nv-pronty-chat>
+          <label for="pv-nv-pronty-input">Scrivi a Pronty</label>
+          <input id="pv-nv-pronty-input" name="q" type="text" autocomplete="off" placeholder="Es. Dove mangiare di tipico?">
+          <div class="pv-nv-row"><button type="submit" class="pv-nv-primary" ${state.prontyChatBusy ? "disabled" : ""}>Invia</button></div>
+        </form>`;
+    } else {
+      const situations = [["essential", "Essenziali"], ["food", "Ristorante"], ["directions", "Direzioni"], ["emergency", "Emergenza"]]
+        .map(([id, label]) => `<button type="button" data-nv-pronty-sit="${id}" aria-pressed="${state.prontySituation === id}">${label}</button>`).join("");
+      const phrases = (state.prontyPhrases || []).filter((f) => f.situation === state.prontySituation);
+      body = `<p class="pv-nv-note">${lang.home
+        ? "Sei in Italia: la lingua del posto è l'italiano. Qui sotto trovi frasi utili e la traduzione verso un'altra lingua."
+        : `Frasi da dire in <strong>${esc(lang.name)}</strong> a ${esc(trip.destination || "destinazione")}. Tocca «Ascolta» per la pronuncia.`}</p>
+        <div class="pv-nv-choice">${situations}</div>
+        ${state.prontyPhraseBusy ? `<p class="pv-nv-note" role="status">Preparo il frasario…</p>`
+          : phrases.length ? phrases.map((f) => `<div class="pv-nv-phrase">
+              <strong lang="${esc(lang.code)}">${esc(f.local)}</strong>
+              <span class="pv-nv-meta">${esc(f.it)}</span>
+              <div class="pv-nv-row"><button type="button" data-nv-pronty-speak="${esc(f.local)}">Ascolta</button>
+              <button type="button" data-nv-pronty-copy="${esc(f.local)}">Copia</button></div>
+            </div>`).join("")
+          : `<p class="pv-nv-note">Frasario non disponibile ora. Controlla la connessione e tocca Riprova.</p>
+             <div class="pv-nv-row"><button type="button" data-nv="pronty-phrases-retry">Riprova</button></div>`}
+        <form class="pv-nv-form" data-nv-pronty-translate>
+          <label for="pv-nv-pronty-tr">Come si dice in ${esc(lang.name)}…</label>
+          <input id="pv-nv-pronty-tr" name="text" type="text" autocomplete="off" placeholder="Es. Dove posso comprare l'acqua?">
+          <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">Traduci</button></div>
+        </form>
+        ${state.prontyTranslated ? `<div class="pv-nv-phrase"><strong lang="${esc(lang.code)}">${esc(state.prontyTranslated)}</strong>
+          <div class="pv-nv-row"><button type="button" data-nv-pronty-speak="${esc(state.prontyTranslated)}">Ascolta</button>
+          <button type="button" data-nv-pronty-copy="${esc(state.prontyTranslated)}">Copia</button></div></div>` : ""}
+        ${state.prontyTranslateError ? `<p class="pv-nv-note" role="alert">${esc(state.prontyTranslateError)}</p>` : ""}`;
+    }
+    return `<section aria-label="Pronty">
+      <div class="pv-nv-sheet">
+        <div class="pv-nv-pronty-head">
+          <img src="./brand/pronti-via-icona.svg?v=${STAMP}" alt="" aria-hidden="true">
+          <div><h3>Pronty</h3><p class="pv-nv-note" style="margin:2px 0 0">Il tuo aiuto dentro il viaggio a ${esc(trip.destination || "destinazione")}, senza uscire dalla schermata nuova.</p></div>
+        </div>
+        <div class="pv-nv-tabs" role="group" aria-label="Schede di Pronty">${tabs}</div>
+        ${body}
+        <div class="pv-nv-row"><button type="button" data-nv="pronty-close">← Torna a ${esc(NAV_LABELS[state.prontyReturn] || "Itinerario")}</button></div>
+      </div>
+    </section>`;
+  }
+  function openPronty(tab = "idee", prompt = "") {
+    if (state.section !== "pronty") state.prontyReturn = state.section || "strumenti";
+    state.section = "pronty";
+    state.prontyTab = ["idee", "chiedi", "lingua"].includes(tab) ? tab : "idee";
+    state.form = null;
+    state.scrollToContent = true;
+    render();
+    if (state.prontyTab === "idee" && !state.prontyIdeas && !state.prontyBusy) void loadProntyIdeas();
+    if (state.prontyTab === "lingua" && !state.prontyPhrases && !state.prontyPhraseBusy) void loadProntyPhrases();
+    if (prompt) void askPronty(prompt);
+  }
+  async function prontyGeocode(q) {
+    try {
+      const res = await fetch(`/api/places?scope=destination&q=${encodeURIComponent(q)}`);
+      const data = await res.json().catch(() => ({}));
+      const place = (data.places || []).find((x) => x.lat != null && x.lng != null);
+      if (place) return { lat: Number(place.lat), lng: Number(place.lng) };
+    } catch { /* provo Photon */ }
+    const photon = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=5&lang=default`,
+      { signal: AbortSignal.timeout(12000) }).then((r) => r.json());
+    for (const f of photon.features || []) {
+      const c = f.geometry?.coordinates || [];
+      if (Number.isFinite(Number(c[1])) && Number.isFinite(Number(c[0]))) return { lat: Number(c[1]), lng: Number(c[0]) };
+    }
+    throw new Error("Non trovo coordinate per la destinazione. Controlla il nome della destinazione e tocca Riprova.");
+  }
+  async function loadProntyIdeas() {
+    const trip = state.data?.trip;
+    if (!trip || state.prontyBusy) return;
+    state.prontyBusy = true; state.prontyError = "";
+    if (state.section === "pronty") render();
+    try {
+      const dest = String(trip.destination || trip.title || "").trim();
+      if (!dest) throw new Error("Scrivi prima la destinazione del viaggio: senza, Pronty non sa dove cercare.");
+      const center = await prontyGeocode(dest);
+      let items = [];
+      for (const host of ["it.wikipedia.org", "en.wikipedia.org"]) {
+        try {
+          const url = `https://${host}/w/api.php?action=query&list=geosearch&gscoord=${center.lat}|${center.lng}&gsradius=10000&gslimit=30&format=json&origin=*`;
+          const data = await fetch(url, { signal: AbortSignal.timeout(15000) }).then((r) => r.json());
+          items = data?.query?.geosearch || [];
+          if (items.length) break;
+        } catch { /* altra lingua */ }
+      }
+      if (!items.length) {
+        const res = await fetch(`/api/pois?lat=${encodeURIComponent(center.lat)}&lng=${encodeURIComponent(center.lng)}&radius=10000`,
+          { cache: "no-store", signal: AbortSignal.timeout(30000) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error("Ricerca luoghi non disponibile ora. Controlla la connessione e tocca Riprova.");
+        items = (Array.isArray(data.elements) ? data.elements : []).map((el) => ({
+          title: el.tags?.name || el.tags?.["name:it"] || el.tags?.["name:en"],
+          lat: el.lat, lon: el.lon, kind: el.tags?.tourism || el.tags?.historic || el.tags?.leisure || "luogo",
+        }));
+      }
+      state.prontyIdeas = lib.prontyIdeasView(trip, items);
+      state.prontySelected = {};
+      for (const idea of state.prontyIdeas) if (!idea.already) state.prontySelected[idea.id] = true;
+      if (!state.prontyIdeas.length) state.prontyError = "Nessun luogo trovato qui intorno. Tocca Riprova o aggiungi una tappa a mano in Itinerario.";
+    } catch (err) {
+      state.prontyError = err?.message?.includes("Riprova") ? err.message
+        : "Non riesco a cercare idee ora. Controlla la connessione e tocca Riprova: i tuoi dati sono al sicuro.";
+    } finally {
+      state.prontyBusy = false;
+      if (state.open && state.section === "pronty") render();
+    }
+  }
+  async function askPronty(text) {
+    const q = String(text || "").trim();
+    if (!q || state.prontyChatBusy) return;
+    const trip = state.data?.trip || {};
+    state.prontyChat = [...state.prontyChat, { role: "user", content: q }];
+    state.prontyChatBusy = true;
+    render();
+    let reply = "";
+    try {
+      const messages = [
+        { role: "system", content: `Sei Pronty, aiuto viaggio in italiano semplice. Viaggio: ${trip.title || ""}, destinazione ${trip.destination || ""}, date ${trip.start || ""} ${trip.end || ""}, tappe ${(trip.stops || []).map((x) => x.title).slice(0, 20).join(", ")}. Rispondi breve e concreto, senza inventare prenotazioni o prezzi certi.` },
+        ...state.prontyChat.slice(-10).map((m) => ({ role: m.role, content: m.content.slice(0, 2000) })),
+      ];
+      for (const model of ["openai", "openai-fast"]) {
+        try {
+          const res = await fetch("https://text.pollinations.ai/openai", {
+            method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ model, messages, temperature: 0.65 }),
+            signal: AbortSignal.timeout(12000),
+          });
+          if (!res.ok) continue;
+          const data = await res.json().catch(() => ({}));
+          reply = String(data?.choices?.[0]?.message?.content || "").trim()
+            .replace(/```[\s\S]*?```/g, "").replace(/\*\*([^*]+)\*\*/g, "$1").trim();
+          if (reply) break;
+        } catch { /* modello successivo, poi risposta locale */ }
+      }
+    } catch { reply = ""; }
+    if (!reply) reply = lib.prontyLocalReply(trip, q) +
+      "\n\n(Pronty online non ha risposto ora: questa è una risposta dai tuoi dati veri. Riprova tra un attimo per consigli più ricchi.)";
+    state.prontyChat = [...state.prontyChat, { role: "assistant", content: reply }];
+    state.prontyChatBusy = false;
+    if (state.open && state.section === "pronty") render();
+  }
+  async function loadProntyPhrases() {
+    const trip = state.data?.trip;
+    if (!trip || state.prontyPhraseBusy) return;
+    const lang = lib.prontyLanguage(trip.destination || trip.title || "");
+    if (lib.PRONTY_PHRASEBOOK[lang.code]) { state.prontyPhrases = lib.PRONTY_PHRASEBOOK[lang.code]; return; }
+    state.prontyPhraseBusy = true;
+    if (state.section === "pronty") render();
+    const out = [];
+    for (const seed of lib.PRONTY_PHRASE_SEEDS) {
+      try {
+        const data = await fetch(lib.prontyTranslateUrl(seed.it, lang.pair),
+          { signal: AbortSignal.timeout(12000) }).then((r) => r.json());
+        const local = lib.prontyParseTranslation(data);
+        if (local) out.push({ local, it: seed.it, situation: seed.situation });
+      } catch { /* frase saltata */ }
+    }
+    state.prontyPhrases = out.length ? out : lib.PRONTY_PHRASEBOOK.en;
+    state.prontyPhraseBusy = false;
+    if (state.open && state.section === "pronty") render();
+  }
+  function speakPronty(text) {
+    const lang = lib.prontyLanguage(state.data?.trip?.destination || "");
+    try {
+      if (!window.speechSynthesis) throw new Error("no");
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(String(text || ""));
+      utter.lang = lang.speech; utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    } catch {
+      state.notice = "Sintesi vocale non disponibile su questo dispositivo: leggi la frase qui sopra.";
+      render();
+    }
+  }
+
+  function appearanceHtml() {
+    const dest = document.documentElement.dataset.pvDest || "";
+    return `<h3 class="pv-nv-h2">Aspetto</h3>
+      <section class="pv-nv-sheet" aria-label="Aspetto">
+        <p><strong>Tema destinazione:</strong> ${dest && dest !== "default"
+          ? "attivo per questa destinazione, colori e copertina lo seguono."
+          : "segue la destinazione del viaggio quando c'è un tema dedicato."}</p>
+        <p><strong>Chiaro o scuro</strong></p>
+        <div class="pv-nv-choice" role="group" aria-label="Tema chiaro scuro automatico">
+          ${[["system", "Automatico"], ["light", "Chiaro"], ["dark", "Scuro"]].map(([m, label]) =>
+            `<button type="button" data-nv-theme="${m}" aria-pressed="${themeMode() === m}">${label}</button>`).join("")}
+        </div>
+        <p><strong>Grandezza del testo</strong></p>
+        <div class="pv-nv-choice" role="group" aria-label="Grandezza del testo">
+          ${Object.entries(TEXT_SIZES).map(([k, [label]]) =>
+            `<button type="button" data-nv-text="${k}" aria-pressed="${textSize() === k}">${label}</button>`).join("")}
+        </div>
+        <p class="pv-nv-note">Valgono per tutta l'app, subito, senza uscire dal viaggio.</p>
+      </section>`;
+  }
+
+  function accountHtml(trip) {
+    const session = readJsonKey("viavia-account-v1");
+    const trial = lib.trialIsActive(session, readJsonKey("pv-trial-v1"));
+    const name = session?.user?.displayName || session?.user?.username || "";
+    const role = state.data?.personalRole === "viewer"
+      ? "Invito personale in sola lettura: leggi e voti, non modifichi."
+      : state.data?.personalRole === "editor"
+        ? "Invito personale con modifica: programma e spese."
+        : "Questo viaggio è tuo: puoi modificare tutto e gestire inviti e compagni.";
+    return `<h3 class="pv-nv-h2">Account e impostazioni</h3>
+      <section class="pv-nv-sheet" aria-label="Account e impostazioni">
+        <p><strong>${trial ? "Prova senza account" : name ? `Account: ${esc(name)}` : "Account"}</strong></p>
+        <p>${trial
+          ? "Stai provando senza account: i viaggi sono salvati solo su questo telefono."
+          : "Sei dentro con il tuo account."} ${esc(role)}</p>
+        <p class="pv-nv-note">Salvataggio ora: <strong>${esc(state.saveLabel)}</strong>.
+        Tema e grandezza testo sono qui sotto, senza uscire dal viaggio.
+        Profilo e password restano fuori dal viaggio, in «Altro» dalla lista viaggi:
+        qui dentro non li cambio per non farti perdere il posto.</p>
+      </section>
+      ${appearanceHtml()}
+      <h3 class="pv-nv-h2">Viaggio</h3>
+      <section class="pv-nv-sheet" aria-label="Dati del viaggio">
+        <p><strong>${esc(trip.title || "Il tuo viaggio")}</strong><br>
+        ${esc([trip.destination, datesLabel(trip)].filter(Boolean).join(" · "))}</p>
+        ${canEdit() ? `<div class="pv-nv-row"><button type="button" data-nv="edit-trip">Modifica titolo, destinazione e date</button></div>`
+          : `<p class="pv-nv-note">Sola lettura: titolo e date non si cambiano da qui.</p>`}
+      </section>`;
+  }
 
   function toolsHtml(trip) {
     const v = lib.toolsView(trip);
@@ -852,37 +1234,92 @@
         <div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="pronty">✨ Chiedi a Pronty</button>
         <button type="button" data-nv="view-mappa">Vedi sulla mappa</button></div></section>
       <h3 class="pv-nv-h2">📍 Luoghi salvati</h3>
-      ${v.places.length ? v.places.map((pl) => `<div class="pv-nv-card" role="article"><strong>${esc(pl.title)}</strong>
+      ${v.places.length ? v.places.map((pl) => `<div class="pv-nv-card${highlightClass("luogo", pl.id)}" role="article"${anchor("luogo", pl.id)}><strong>${esc(pl.title)}</strong>
         ${pl.detail ? `<span class="pv-nv-meta">${esc(pl.detail)}</span>` : ""}
-        ${pl.url ? `<span class="pv-nv-meta"><a href="${esc(pl.url)}" target="_blank" rel="noopener">Apri luogo</a></span>` : ""}</div>`).join("")
+        ${pl.url ? `<span class="pv-nv-meta"><a href="${esc(pl.url)}" target="_blank" rel="noopener">Apri luogo</a></span>` : ""}
+        ${canEdit() ? `<span class="pv-nv-crud">
+          <button type="button" data-crud="place:edit" data-crud-id="${esc(pl.id)}" data-crud-source="${esc(pl.sourceKey)}">Modifica</button>
+          <button type="button" data-crud="place:delete" data-crud-id="${esc(pl.id)}" data-crud-source="${esc(pl.sourceKey)}">Cancella</button>
+        </span>` : ""}</div>`).join("")
         : `<div class="pv-nv-empty">Nessun luogo salvato. Salva un posto da non perdere.</div>`}
       ${canEdit() ? `<div class="pv-nv-actions"><button type="button" class="pv-nv-primary" data-nv="add-place">+ Salva un luogo</button></div>` : ""}
       <h3 class="pv-nv-h2">📝 Note del viaggio</h3>
-      ${v.notes.length ? v.notes.map((n) => `<section class="pv-nv-sheet"><p>${esc(n)}</p></section>`).join("")
+      ${v.notesList.length ? v.notesList.map((n) => `<section class="pv-nv-sheet${highlightClass("nota", n.id)}"${anchor("nota", n.id)}><p>${esc(n.text)}</p>
+        ${crudButtons("note", n.id)}</section>`).join("")
         : `<div class="pv-nv-empty">Nessuna nota ancora.</div>`}
-      ${canEdit() ? `<div class="pv-nv-actions"><button type="button" data-nv="edit-notes">Scrivi o modifica note</button></div>` : ""}
+      ${canEdit() ? `<div class="pv-nv-actions"><button type="button" data-nv="add-note">+ Aggiungi nota</button></div>` : ""}
+      ${accountHtml(trip)}
       <section class="pv-nv-sheet"><h3>Attività del viaggio</h3>
         <p>${counts.stops} tappe · ${counts.bookings} prenotazioni · ${counts.expenses} spese · ${counts.checklist} voci lista · ${counts.members} compagni. Tutto qui, in un posto solo.</p></section>
       <section class="pv-nv-sheet"><h3>Ancora da portare qui</h3>
         <p class="pv-nv-note">Onestamente, queste funzioni non sono ancora in questa schermata e non ti mando altrove a cercarle:</p>
         <p>${v.missing.map((m) => `• ${esc(m)}`).join("<br>")}</p></section>`;
   }
-  function notesFormHtml(trip) {
-    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="notes" aria-label="Note del viaggio">
-      <h3>Note del viaggio</h3>
-      <label for="pv-nv-notes">Le tue note</label>
-      <textarea id="pv-nv-notes" name="notes" rows="7" maxlength="20000">${esc(typeof trip.notes === "string" ? trip.notes : "")}</textarea>
-      <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">Salva note</button>
+  function noteFormHtml(trip) {
+    const editing = state.form.mode === "edit"
+      ? lib.toolsView(trip).notesList.find((n) => String(n.id) === String(state.form.id)) : null;
+    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="note" aria-label="${editing ? "Modifica nota" : "Aggiungi nota"}">
+      <h3>${editing ? "Modifica nota" : "Nuova nota"}</h3>
+      <label for="pv-nv-note-text">La tua nota</label>
+      <textarea id="pv-nv-note-text" name="text" rows="6" maxlength="20000" required>${esc(editing?.text || "")}</textarea>
+      <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">${editing ? "Salva modifiche" : "Salva nota"}</button>
       <button type="button" data-nv="cancel-form">Annulla</button></div></form>`;
   }
-  function placeFormHtml() {
-    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="place" aria-label="Salva un luogo">
-      <h3>Salva un luogo</h3>
+  function diaryFormHtml(trip) {
+    const view = lib.memoriesView(trip);
+    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="diary" aria-label="Modifica diario">
+      <h3>Diario del viaggio</h3>
+      <label for="pv-nv-diary-text">Com'è andata?</label>
+      <textarea id="pv-nv-diary-text" name="text" rows="7" maxlength="20000">${esc(view.diary)}</textarea>
+      <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">Salva diario</button>
+      <button type="button" data-nv="cancel-form">Annulla</button></div></form>`;
+  }
+  function documentFormHtml(trip) {
+    const editing = state.form.mode === "edit"
+      ? lib.documentsView(trip).all.find((d) => d.key === String(state.form.id) &&
+          d.sourceKey === String(state.form.source || "")) : null;
+    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="document" aria-label="${editing ? "Modifica documento" : "Aggiungi documento o link"}">
+      <h3>${editing ? "Modifica documento" : "Nuovo documento o link"}</h3>
+      <label for="pv-nv-doc-title">Nome</label>
+      <input id="pv-nv-doc-title" name="title" maxlength="160" required value="${esc(editing?.title || "")}" placeholder="Es. Voucher hotel, biglietti…">
+      <label for="pv-nv-doc-url">Link https (facoltativo)</label>
+      <input id="pv-nv-doc-url" name="url" type="url" maxlength="500" value="${esc(editing?.url || "")}" placeholder="https://…">
+      <label for="pv-nv-doc-category">Categoria</label>
+      <input id="pv-nv-doc-category" name="category" maxlength="40" value="${esc(editing?.category || "Link")}">
+      <label for="pv-nv-doc-due">Scadenza (facoltativo)</label>
+      <input id="pv-nv-doc-due" name="due" type="date" value="${esc(editing?.due || "")}">
+      <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">${editing ? "Salva modifiche" : "Salva documento"}</button>
+      <button type="button" data-nv="cancel-form">Annulla</button></div>
+      <p class="pv-nv-note">Qui salvi il link al documento. Il caricamento di file dal telefono è ancora da portare in questa schermata.</p></form>`;
+  }
+  function tripFormHtml(trip) {
+    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="trip" aria-label="Modifica viaggio">
+      <h3>Modifica viaggio</h3>
+      <label for="pv-nv-trip-title">Titolo</label>
+      <input id="pv-nv-trip-title" name="title" maxlength="120" required value="${esc(trip.title || "")}">
+      <label for="pv-nv-trip-destination">Destinazione</label>
+      <input id="pv-nv-trip-destination" name="destination" maxlength="160" value="${esc(trip.destination || "")}" placeholder="Es. Accra, Ghana">
+      <label for="pv-nv-trip-start">Partenza</label>
+      <input id="pv-nv-trip-start" name="start" type="date" value="${esc(trip.start || "")}">
+      <label for="pv-nv-trip-end">Ritorno</label>
+      <input id="pv-nv-trip-end" name="end" type="date" value="${esc(trip.end || "")}">
+      <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">Salva viaggio</button>
+      <button type="button" data-nv="cancel-form">Annulla</button></div>
+      <p class="pv-nv-note">Tappe e prenotazioni restano: se cambi le date, controlla che i giorni tornino.</p></form>`;
+  }
+  function placeFormHtml(trip) {
+    const editing = state.form.mode === "edit"
+      ? lib.toolsView(trip).places.find((pl) => String(pl.id) === String(state.form.id) &&
+          pl.sourceKey === String(state.form.source || "")) : null;
+    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="place" aria-label="${editing ? "Modifica luogo" : "Salva un luogo"}">
+      <h3>${editing ? "Modifica luogo" : "Salva un luogo"}</h3>
       <label for="pv-nv-pl-title">Nome del luogo</label>
-      <input id="pv-nv-pl-title" name="title" maxlength="160" required>
+      <input id="pv-nv-pl-title" name="title" maxlength="160" required value="${esc(editing?.title || "")}">
       <label for="pv-nv-pl-address">Indirizzo o nota</label>
-      <input id="pv-nv-pl-address" name="address" maxlength="300">
-      <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">Salva luogo</button>
+      <input id="pv-nv-pl-address" name="address" maxlength="300" value="${esc(editing?.detail || "")}">
+      <label for="pv-nv-pl-url">Link https (facoltativo)</label>
+      <input id="pv-nv-pl-url" name="url" type="url" maxlength="500" value="${esc(editing?.url || "")}" placeholder="https://…">
+      <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">${editing ? "Salva modifiche" : "Salva luogo"}</button>
       <button type="button" data-nv="cancel-form">Annulla</button></div></form>`;
   }
   function pollFormHtml() {
@@ -895,12 +1332,14 @@
       <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">Crea votazione</button>
       <button type="button" data-nv="cancel-form">Annulla</button></div></form>`;
   }
-  function memberFormHtml() {
-    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="member" aria-label="Aggiungi compagno">
-      <h3>Aggiungi compagno</h3>
+  function memberFormHtml(trip) {
+    const editing = state.form.mode === "edit"
+      ? (trip.members || []).find((m) => String(m.id) === String(state.form.id)) : null;
+    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="member" aria-label="${editing ? "Rinomina compagno" : "Aggiungi compagno"}">
+      <h3>${editing ? "Rinomina compagno" : "Aggiungi compagno"}</h3>
       <label for="pv-nv-member-name">Nome</label>
-      <input id="pv-nv-member-name" name="name" maxlength="80" required>
-      <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">Aggiungi</button>
+      <input id="pv-nv-member-name" name="name" maxlength="80" required value="${esc(editing?.name || editing?.username || "")}">
+      <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">${editing ? "Salva nome" : "Aggiungi"}</button>
       <button type="button" data-nv="cancel-form">Annulla</button></div></form>`;
   }
 
@@ -995,8 +1434,8 @@
       </section>`;
     }).join("");
     const totalItems = visible.reduce((n, d) => n + d.items.length, 0);
-    return personalHtml + daysHtml + (!state.showAllTimeline && totalItems > 30
-      ? `<div class="pv-nv-actions"><button type="button" data-nv="show-all">Mostra tutte le ${totalItems} voci</button></div>` : "");
+    return personalHtml + daysHtml + (totalItems > 30
+      ? `<div class="pv-nv-actions"><button type="button" data-nv="show-all">${state.showAllTimeline ? "Mostra meno" : `Mostra tutte le ${totalItems} voci`}</button></div>` : "");
   }
 
   function cardHtml(kind, item, time, color) {
@@ -1004,7 +1443,7 @@
       const title = item.title || item.name || [item.from, item.to].filter(Boolean).join(" → ") || item.type || "Prenotazione";
       const meta = [time, item.type, item.address || item.location, item.reference || item.confirmation]
         .filter(Boolean).join(" · ");
-      return `<button type="button" class="pv-nv-card" style="border-left-color:${color}" data-nv-booking="${esc(item.id)}" aria-label="Apri prenotazione ${esc(title)}">
+      return `<button type="button" class="pv-nv-card${highlightClass("prenotazione", item.id)}" style="border-left-color:${color}" data-nv-booking="${esc(item.id)}"${anchor("prenotazione", item.id)} aria-label="Apri prenotazione ${esc(title)}">
         <span class="pv-nv-kind">Prenotazione · ${esc(item.type || "Altro")}</span>
         <strong>${esc(title)}</strong>
         ${meta ? `<span class="pv-nv-meta">${esc(meta)}</span>` : ""}
@@ -1012,7 +1451,7 @@
     }
     const photo = lib.stopPhoto(item);
     const meta = [time, item.category, item.address, lib.stopHours(item)].filter(Boolean).join(" · ");
-    return `<button type="button" class="pv-nv-card" style="border-left-color:${color}" data-nv-stop="${esc(item.id)}" aria-label="Apri tappa ${esc(item.title || "Tappa")}">
+    return `<button type="button" class="pv-nv-card${highlightClass("tappa", item.id)}" style="border-left-color:${color}" data-nv-stop="${esc(item.id)}"${anchor("tappa", item.id)} aria-label="Apri tappa ${esc(item.title || "Tappa")}">
       ${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : ""}
       <span class="pv-nv-kind">Tappa</span>
       <strong>${esc(item.title || "Tappa")}</strong>
@@ -1036,6 +1475,7 @@
       <div class="pv-nv-row">
         ${point ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(point)}" target="_blank" rel="noopener">Indicazioni</a>` : ""}
         ${canEdit() ? `<button type="button" data-nv="edit">Modifica</button>
+        <button type="button" data-crud="stop:delete" data-crud-id="${esc(stop.id)}">Cancella tappa</button>
         <button type="button" data-nv="up" aria-label="Sposta su">↑ Su</button>
         <button type="button" data-nv="down" aria-label="Sposta giù">↓ Giù</button>` : ""}
         <button type="button" data-nv="view-mappa">Vedi in mappa</button>
@@ -1056,10 +1496,13 @@
     if (kind === "cover") return coverFormHtml(trip);
     if (kind === "reminder") return reminderFormHtml(trip);
     if (kind === "phrase") return phraseFormHtml(trip);
-    if (kind === "notes") return notesFormHtml(trip);
-    if (kind === "place") return placeFormHtml();
+    if (kind === "notes" || kind === "note") return noteFormHtml(trip);
+    if (kind === "diary") return diaryFormHtml(trip);
+    if (kind === "document") return documentFormHtml(trip);
+    if (kind === "trip") return tripFormHtml(trip);
+    if (kind === "place") return placeFormHtml(trip);
     if (kind === "poll") return pollFormHtml();
-    if (kind === "member") return memberFormHtml();
+    if (kind === "member") return memberFormHtml(trip);
     return formHtml(trip);
   }
 
@@ -1095,77 +1538,125 @@
     </form>`;
   }
 
-  function peopleCheckboxes(trip, name) {
+  function peopleCheckboxes(trip, name, selected = null) {
     const me = myMemberId(trip);
+    const chosen = Array.isArray(selected) && selected.length
+      ? new Set(selected.map(String)) : null;
     return `<div class="pv-nv-people">${(trip.members || []).map((m) =>
-      `<label><input type="checkbox" name="${name}" value="${esc(m.id)}" checked> ${esc(m.name || m.username || "Compagno")}${String(m.id) === me ? " (tu)" : ""}</label>`).join("")}</div>`;
+      `<label><input type="checkbox" name="${name}" value="${esc(m.id)}" ${!chosen || chosen.has(String(m.id)) ? "checked" : ""}> ${esc(m.name || m.username || "Compagno")}${String(m.id) === me ? " (tu)" : ""}</label>`).join("")}</div>`;
+  }
+
+  function expenseSavedDefaults() {
+    return readJsonKey(`pv-nv-expense-defaults:${state.auth?.id || ""}`);
   }
 
   function expenseFormHtml(trip) {
+    const editing = state.form.mode === "edit"
+      ? (trip.expenses || []).find((e) => String(e.id) === String(state.form.id)) : null;
     const me = myMemberId(trip);
-    const defaults = lib.lastExpenseDefaults(trip, me);
+    const defaults = lib.lastExpenseDefaults(trip, me, expenseSavedDefaults());
     const categories = ["Cibo", "Trasporti", "Alloggio", "Attività", "Spesa", "Altro"];
-    if (!categories.includes(defaults.category)) categories.unshift(defaults.category);
-    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="expense" aria-label="Spesa rapida">
-      <h3>Spesa in 3 tocchi</h3>
-      <p class="pv-nv-note">1) Importo grande qui sotto. 2) Cosa hai pagato. 3) Salva.
-      ${defaults.remembered ? "Chi ha pagato e la categoria sono quelli dell'ultima spesa: controlla e cambia se serve." : ""}</p>
+    const category = editing?.category || defaults.category;
+    if (!categories.includes(category)) categories.unshift(category);
+    const tag = editing ? lib.parseExpenseCurrencyTag(editing.title) : null;
+    const cents = editing
+      ? Math.trunc(Number.isFinite(editing.amountCents) ? editing.amountCents : Number(editing.amount) || 0) : 0;
+    const amountValue = editing
+      ? (tag.localAmount || (cents / 100).toFixed(2).replace(".", ",")) : "";
+    const payer = editing ? String(editing.payer || editing.paidBy || "") : defaults.payer;
+    const participants = editing
+      ? (editing.shares || []).map((sh) => String(sh.member || sh.memberId || ""))
+      : defaults.participants;
+    const currency = editing ? tag.currency : defaults.currency;
+    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="expense" aria-label="${editing ? "Modifica spesa" : "Spesa rapida"}">
+      <h3>${editing ? "Modifica spesa" : "Spesa in 3 tocchi"}</h3>
+      <p class="pv-nv-note">${editing
+        ? "Cambia quello che serve e salva: dopo puoi annullare con il pulsante Annulla."
+        : `1) Importo grande qui sotto. 2) Salva. Il titolo è facoltativo.
+      ${defaults.remembered ? "Chi ha pagato, categoria e divisione sono quelli dell'ultima volta: controlla e cambia se serve." : ""}`}</p>
       <label for="pv-nv-e-amount">Importo</label>
-      <input id="pv-nv-e-amount" class="pv-nv-amount" name="amount" required inputmode="decimal" placeholder="12,50">
-      <label for="pv-nv-e-title">Cosa hai pagato?</label>
-      <input id="pv-nv-e-title" name="title" required maxlength="120" placeholder="Es. Cena, taxi, biglietti…">
+      <input id="pv-nv-e-amount" class="pv-nv-amount" name="amount" required inputmode="decimal" placeholder="12,50" value="${esc(amountValue)}">
+      <label for="pv-nv-e-title">Cosa hai pagato? (facoltativo)</label>
+      <input id="pv-nv-e-title" name="title" maxlength="120" placeholder="Se vuoto uso la categoria" value="${esc(editing ? tag.title : "")}">
       <label for="pv-nv-e-payer">Chi ha pagato?</label>
       <select id="pv-nv-e-payer" name="payer">${(trip.members || []).map((m) =>
-        `<option value="${esc(m.id)}" ${String(m.id) === defaults.payer ? "selected" : ""}>${esc(m.name || m.username || "Compagno")}</option>`).join("")}</select>
+        `<option value="${esc(m.id)}" ${String(m.id) === payer ? "selected" : ""}>${esc(m.name || m.username || "Compagno")}</option>`).join("")}</select>
       <label for="pv-nv-e-category">Categoria</label>
       <select id="pv-nv-e-category" name="category">${categories.map((c) =>
-        `<option value="${esc(c)}" ${c === defaults.category ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
-      <label>Dividi tra</label>
-      ${peopleCheckboxes(trip, "participants")}
-      <label for="pv-nv-e-currency">Valuta</label>
-      <select id="pv-nv-e-currency" name="currency">
-        ${["EUR", "GHS", "ISK", "USD", "GBP", "CHF"].map((c) => `<option value="${c}">${c}</option>`).join("")}
-      </select>
-      <label for="pv-nv-e-rate">Cambio, solo se non è euro: quanti soldi locali vale 1 euro?</label>
-      <input id="pv-nv-e-rate" name="rate" inputmode="decimal" placeholder="Es. 15,2 per GHS">
+        `<option value="${esc(c)}" ${c === category ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+      <label for="pv-nv-e-date">Data</label>
+      <input id="pv-nv-e-date" name="date" type="date" value="${esc(editing?.date || todayIso())}">
+      <details class="pv-nv-details" ${editing && (currency !== "EUR" || editing.notes || editing.receipt) ? "open" : ""}>
+        <summary>Dettagli: divisione, valuta, note, foto scontrino</summary>
+        <label>Dividi tra</label>
+        ${peopleCheckboxes(trip, "participants", participants)}
+        <label for="pv-nv-e-currency">Valuta</label>
+        <select id="pv-nv-e-currency" name="currency">
+          ${["EUR", "GHS", "ISK", "USD", "GBP", "CHF"].map((c) => `<option value="${c}" ${c === currency ? "selected" : ""}>${c}</option>`).join("")}
+        </select>
+        <label for="pv-nv-e-rate">Cambio, solo se non è euro: quanti soldi locali vale 1 euro?</label>
+        <input id="pv-nv-e-rate" name="rate" inputmode="decimal" placeholder="Es. 15,2 per GHS" value="${esc(editing ? tag.rate : "")}">
+        <label for="pv-nv-e-notes">Note (facoltativo)</label>
+        <input id="pv-nv-e-notes" name="notes" maxlength="500" value="${esc(editing?.notes || "")}">
+        <label for="pv-nv-e-receipt">Foto scontrino (facoltativo, viene ridotta sul telefono)</label>
+        <input id="pv-nv-e-receipt" name="receiptFile" type="file" accept="image/*" data-nv-receipt>
+        <input type="hidden" name="receiptData" value="${esc(editing?.receipt || "")}">
+        <img class="pv-nv-receipt-preview" data-nv-receipt-preview alt="Foto scontrino" ${editing?.receipt ? `src="${esc(editing.receipt)}"` : "hidden"}>
+        <div class="pv-nv-row"><button type="button" data-nv="receipt-remove" ${editing?.receipt ? "" : "hidden"}>Rimuovi foto</button></div>
+        <p class="pv-nv-note">La foto viene ridimensionata qui sul telefono e salvata piccola con la spesa (massimo circa 120 KB). In altra valuta serve il cambio scritto da te: non invento tassi.</p>
+      </details>
       <div class="pv-nv-row">
-        <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : "Salva spesa"}</button>
+        <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : editing ? "Salva modifiche" : "Salva spesa"}</button>
         <button type="button" data-nv="cancel-form">Annulla</button>
       </div>
-      <p class="pv-nv-note">Si salva nel formato spese di sempre. In altra valuta serve il cambio scritto da te: non invento tassi.</p>
     </form>`;
   }
 
   function transferFormHtml(trip) {
+    const editing = state.form.mode === "edit"
+      ? (trip.transfers || []).find((t) => String(t.id) === String(state.form.id)) : null;
     const suggestions = lib.settlementSuggestions(trip);
-    const first = suggestions[0];
+    const first = editing ? null : suggestions[0];
     const options = (selected) => (trip.members || []).map((m) =>
       `<option value="${esc(m.id)}" ${String(m.id) === String(selected || "") ? "selected" : ""}>${esc(m.name || m.username || "Compagno")}</option>`).join("");
-    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="transfer" aria-label="Registra rimborso">
-      <h3>Registra rimborso</h3>
+    const cents = editing ? Math.trunc(Number(editing.amountCents ?? editing.amount) || 0) : 0;
+    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="transfer" aria-label="${editing ? "Modifica rimborso" : "Registra rimborso"}">
+      <h3>${editing ? "Modifica rimborso" : "Registra rimborso"}</h3>
       ${first ? `<p class="pv-nv-note">Suggerito: ${esc(memberName(trip, first.from))} → ${esc(memberName(trip, first.to))} ${esc(lib.formatEuroCents(first.amount))}. Puoi cambiare.</p>` : ""}
       <label for="pv-nv-t-from">Chi rimborsa?</label>
-      <select id="pv-nv-t-from" name="from">${options(first?.from)}</select>
+      <select id="pv-nv-t-from" name="from">${options(editing?.from || first?.from)}</select>
       <label for="pv-nv-t-to">Chi riceve?</label>
-      <select id="pv-nv-t-to" name="to">${options(first?.to)}</select>
+      <select id="pv-nv-t-to" name="to">${options(editing?.to || first?.to)}</select>
       <label for="pv-nv-t-amount">Importo in euro</label>
-      <input id="pv-nv-t-amount" name="amount" required inputmode="decimal" value="${first ? esc((first.amount / 100).toFixed(2).replace(".", ",")) : ""}" placeholder="12,50">
+      <input id="pv-nv-t-amount" name="amount" required inputmode="decimal" value="${editing ? esc((cents / 100).toFixed(2).replace(".", ",")) : first ? esc((first.amount / 100).toFixed(2).replace(".", ",")) : ""}" placeholder="12,50">
+      <label for="pv-nv-t-date">Data</label>
+      <input id="pv-nv-t-date" name="date" type="date" value="${esc(editing?.date || todayIso())}">
+      <label for="pv-nv-t-notes">Note (facoltativo)</label>
+      <input id="pv-nv-t-notes" name="notes" maxlength="300" value="${esc(editing?.notes || "")}">
       <div class="pv-nv-row">
-        <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : "Salva rimborso"}</button>
+        <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : editing ? "Salva modifiche" : "Salva rimborso"}</button>
         <button type="button" data-nv="cancel-form">Annulla</button>
       </div>
     </form>`;
   }
 
-  function checklistFormHtml() {
-    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="checklist" aria-label="Aggiungi alla lista">
-      <h3>Aggiungi alla lista</h3>
+  function checklistFormHtml(trip) {
+    const view = lib.checklistView(trip);
+    const editing = state.form.mode === "edit"
+      ? view.groups.flatMap((g) => g.items.map((i) => ({ ...i, section: g.section })))
+          .find((i) => String(i.id) === String(state.form.id)) : null;
+    const sections = ["Documenti", "Abbigliamento", "Igiene", "Farmaci", "Elettronica", "Da preparare", "Altro"];
+    if (editing?.section && !sections.includes(editing.section)) sections.unshift(editing.section);
+    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="checklist" aria-label="${editing ? "Modifica voce della lista" : "Aggiungi alla lista"}">
+      <h3>${editing ? "Modifica voce" : "Aggiungi alla lista"}</h3>
       <label for="pv-nv-c-title">Cosa serve?</label>
-      <input id="pv-nv-c-title" name="title" required maxlength="120" placeholder="Es. Passaporto, caricabatterie…">
+      <input id="pv-nv-c-title" name="title" required maxlength="120" placeholder="Es. Passaporto, caricabatterie…" value="${esc(editing?.title || "")}">
       <label for="pv-nv-c-section">Categoria</label>
-      <select id="pv-nv-c-section" name="section">${["Documenti", "Abbigliamento", "Igiene", "Farmaci", "Elettronica", "Da preparare", "Altro"].map((c) => `<option value="${c}">${c}</option>`).join("")}</select>
+      <select id="pv-nv-c-section" name="section">${sections.map((c) => `<option value="${esc(c)}" ${editing?.section === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+      <label for="pv-nv-c-due">Entro quando? (facoltativo)</label>
+      <input id="pv-nv-c-due" name="due" type="date" value="${esc(editing?.due || "")}">
       <div class="pv-nv-row">
-        <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : "Aggiungi"}</button>
+        <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : editing ? "Salva modifiche" : "Aggiungi"}</button>
         <button type="button" data-nv="cancel-form">Annulla</button>
       </div>
     </form>`;
@@ -1371,15 +1862,22 @@
       ${suggestions.length ? `<h3 class="pv-nv-h2">Chi deve a chi</h3>` + suggestions.map((t) =>
         `<div class="pv-nv-card" role="article"><strong>${esc(memberName(trip, t.from))} → ${esc(memberName(trip, t.to))}</strong><span class="pv-nv-meta">${esc(lib.formatEuroCents(t.amount))}</span></div>`).join("") : ""}
       <h3 class="pv-nv-h2">Ultime spese</h3>
-      ${expenses.length ? expenses.slice(0, 30).map((e) => {
+      ${expenses.length ? (state.showAll.expenses ? expenses : expenses.slice(0, 30)).map((e) => {
         const cents = Math.trunc(Number.isFinite(e.amountCents) ? e.amountCents : Number(e.amount) || 0);
-        return `<div class="pv-nv-card" role="article"><span class="pv-nv-kind">${esc(e.category || "Spesa")}</span>
+        return `<div class="pv-nv-card${highlightClass("spesa", e.id)}" role="article"${anchor("spesa", e.id)}><span class="pv-nv-kind">${esc(e.category || "Spesa")}</span>
           <strong>${esc(e.title || "Spesa")} · ${esc(lib.formatEuroCents(cents))}</strong>
           <span class="pv-nv-meta">${esc([e.date, `pagato da ${memberName(trip, e.payer || e.paidBy)}`,
-            (e.shares || []).length ? `diviso tra ${e.shares.length}` : ""].filter(Boolean).join(" · "))}</span></div>`;
-      }).join("") : `<div class="pv-nv-empty"><strong>Nessuna spesa ancora.</strong><br>Tocca «+ Spesa» qui sopra: importo, chi ha pagato, divisione.</div>`}
-      ${(trip.transfers || []).length ? `<h3 class="pv-nv-h2">Rimborsi registrati</h3>` + (trip.transfers || []).slice().reverse().slice(0, 15).map((t) =>
-        `<div class="pv-nv-card" role="article"><strong>${esc(memberName(trip, t.from))} → ${esc(memberName(trip, t.to))} · ${esc(lib.formatEuroCents(t.amount || t.amountCents || 0))}</strong><span class="pv-nv-meta">${esc(t.date || "")}</span></div>`).join("") : ""}`;
+            (e.shares || []).length ? `diviso tra ${e.shares.length}` : "", e.notes || ""].filter(Boolean).join(" · "))}</span>
+          ${e.receipt ? `<img class="pv-nv-receipt-preview" src="${esc(e.receipt)}" alt="Foto scontrino">` : ""}
+          ${crudButtons("expense", e.id)}</div>`;
+      }).join("") + showAllButton("expenses", expenses.length, 30, "spese")
+        : `<div class="pv-nv-empty"><strong>Nessuna spesa ancora.</strong><br>Tocca «+ Spesa» qui sopra: importo, chi ha pagato, divisione.</div>`}
+      ${(trip.transfers || []).length ? `<h3 class="pv-nv-h2">Rimborsi registrati</h3>` +
+        (state.showAll.transfers ? (trip.transfers || []).slice().reverse()
+          : (trip.transfers || []).slice().reverse().slice(0, 15)).map((t) =>
+        `<div class="pv-nv-card${highlightClass("rimborso", t.id)}" role="article"${anchor("rimborso", t.id)}><strong>${esc(memberName(trip, t.from))} → ${esc(memberName(trip, t.to))} · ${esc(lib.formatEuroCents(t.amount || t.amountCents || 0))}</strong><span class="pv-nv-meta">${esc([t.date, t.notes].filter(Boolean).join(" · "))}</span>
+        ${crudButtons("transfer", t.id)}</div>`).join("") +
+        showAllButton("transfers", (trip.transfers || []).length, 15, "rimborsi") : ""}`;
   }
 
   function myVoterAliases(trip) {
@@ -1480,8 +1978,12 @@
     return `<h3 class="pv-nv-h2">Compagni</h3>
       ${(trip.members || []).map((m) => {
         const v = balances[String(m.id)] || 0;
-        return `<div class="pv-nv-card" role="article"><strong>${esc(m.name || m.username || "Compagno")}${String(m.id) === me ? " (tu)" : ""}</strong>
-        <span class="pv-nv-meta">${esc(v > 0 ? `deve ricevere ${lib.formatEuroCents(v)}` : v < 0 ? `deve dare ${lib.formatEuroCents(-v)}` : "in pari")}</span></div>`;
+        return `<div class="pv-nv-card${highlightClass("compagno", m.id)}" role="article"${anchor("compagno", m.id)}><strong>${esc(m.name || m.username || "Compagno")}${String(m.id) === me ? " (tu)" : ""}</strong>
+        <span class="pv-nv-meta">${esc(v > 0 ? `deve ricevere ${lib.formatEuroCents(v)}` : v < 0 ? `deve dare ${lib.formatEuroCents(-v)}` : "in pari")}</span>
+        ${canEdit() && isOwner() ? `<span class="pv-nv-crud">
+          <button type="button" data-crud="member:edit" data-crud-id="${esc(m.id)}">Rinomina</button>
+          <button type="button" data-crud="member:delete" data-crud-id="${esc(m.id)}">Rimuovi</button>
+        </span>` : ""}</div>`;
       }).join("") || `<div class="pv-nv-empty">Nessun compagno ancora.</div>`}
       <div class="pv-nv-actions">
         ${canEdit() && isOwner() ? `<button type="button" data-nv="add-member">+ Aggiungi compagno</button>` : ""}
@@ -1489,7 +1991,7 @@
       </div>
       ${invitesHtml(trip)}
       <h3 class="pv-nv-h2">Votazioni</h3>
-      ${polls.length ? polls.map((poll) => `<section class="pv-nv-sheet" aria-label="Votazione ${esc(poll.title || "")}">
+      ${polls.length ? polls.map((poll) => `<section class="pv-nv-sheet${highlightClass("votazione", poll.id)}" aria-label="Votazione ${esc(poll.title || "")}"${anchor("votazione", poll.id)}>
           <h3>${esc(poll.title || "Votazione")}</h3>
           ${poll.description ? `<p>${esc(poll.description)}</p>` : ""}
           <p class="pv-nv-note">${poll.status === "closed" ? "Votazione chiusa" : "Votazione aperta"}${me ? (isPersonalViewer() ? " · con la sola lettura puoi votare" : "") : " · per votare devi essere tra i compagni"}</p>
@@ -1502,6 +2004,10 @@
               : `<span class="pv-nv-kind">${esc(o.label)} · ${votes} voti</span>`;
           }).join("")}
           </div>
+          ${canEdit() ? `<div class="pv-nv-crud">
+            <button type="button" data-crud="poll:toggle" data-crud-id="${esc(poll.id)}">${poll.status === "closed" ? "Riapri votazione" : "Chiudi votazione"}</button>
+            <button type="button" data-crud="poll:delete" data-crud-id="${esc(poll.id)}">Cancella votazione</button>
+          </div>` : ""}
         </section>`).join("")
         : `<div class="pv-nv-empty"><strong>Nessuna votazione.</strong><br>Tocca «+ Nuova votazione» qui sopra: la crei e la voti senza uscire dal viaggio.</div>`}`;
   }
@@ -1516,8 +2022,8 @@
       <div class="pv-nv-actions">${canEdit() ? `<button type="button" class="pv-nv-primary" data-nv="add-checklist">+ Aggiungi alla lista</button>` : ""}</div>
       ${view.groups.length ? view.groups.map((g) => `
         <h3 class="pv-nv-h2">${esc(g.section)}</h3>
-        ${g.items.map((item) => `<div class="pv-nv-docrow"><button type="button" class="pv-nv-check" style="flex:1;margin:0" data-nv-check="${esc(item.id)}" data-done="${item.done}" ${canEdit() ? "" : "disabled"} aria-pressed="${item.done}">
-          <span class="box">${item.done ? "✓" : ""}</span><span class="t">${esc(item.title)}${item.due ? ` · entro ${esc(item.due)}` : ""}</span></button>${canEdit() ? `<button type="button" class="pv-nv-pin" data-nv-delete-check="${esc(item.id)}">Cancella</button>` : ""}</div>`).join("")}`).join("")
+        ${g.items.map((item) => `<div class="pv-nv-docrow${highlightClass("lista", item.id)}"${anchor("lista", item.id)}><button type="button" class="pv-nv-check" style="flex:1;margin:0" data-nv-check="${esc(item.id)}" data-done="${item.done}" ${canEdit() ? "" : "disabled"} aria-pressed="${item.done}">
+          <span class="box">${item.done ? "✓" : ""}</span><span class="t">${esc(item.title)}${item.due ? ` · entro ${esc(item.due)}` : ""}</span></button>${canEdit() ? `<button type="button" class="pv-nv-pin" data-crud="checklist:edit" data-crud-id="${esc(item.id)}">Modifica</button><button type="button" class="pv-nv-pin" data-nv-delete-check="${esc(item.id)}">Cancella</button>` : ""}</div>`).join("")}`).join("")
         : `<div class="pv-nv-empty"><strong>Lista vuota.</strong><br>Aggiungi la prima cosa da preparare.</div>`}
       <p class="pv-nv-note">Tocca una voce per spuntarla. Per cancellarla, tocca «Cancella» accanto: chiede conferma.</p>`;
   }
@@ -1612,11 +2118,14 @@
           <div class="pv-nv-bar"><i style="width:${Math.round((c.cents / maxCat) * 100)}%"></i></div>`).join("")}
       </section>` : ""}
       <h3 class="pv-nv-h2">Diario e ricordi</h3>
-      ${view.diary ? `<section class="pv-nv-sheet"><h3>Diario del viaggio</h3><p>${esc(view.diary)}</p></section>` : ""}
-      ${view.memories.length ? view.memories.slice(0, 40).map((m) =>
-        `<div class="pv-nv-card" role="article"><span class="pv-nv-kind">Ricordo${m.day ? ` · ${esc(dayLabel(m.day))}` : ""}</span>
+      ${view.diary ? `<section class="pv-nv-sheet${highlightClass("diario", "diary")}"${anchor("diario", "diary")}><h3>Diario del viaggio</h3><p>${esc(view.diary)}</p>
+        ${crudButtons("diary", "diary", { delLabel: "Cancella diario" })}</section>` : ""}
+      ${view.memories.length ? (state.showAll.memories ? view.memories : view.memories.slice(0, 40)).map((m) =>
+        `<div class="pv-nv-card${highlightClass("ricordo", m.id)}" role="article"${anchor("ricordo", m.id)}><span class="pv-nv-kind">Ricordo${m.day ? ` · ${esc(dayLabel(m.day))}` : ""}</span>
           <strong>${esc(m.text || "Foto del viaggio")}</strong>
-          ${m.photo ? `<span class="pv-nv-meta"><a href="${esc(m.photo)}" target="_blank" rel="noopener">Apri foto</a></span>` : ""}</div>`).join("")
+          ${m.photo ? `<span class="pv-nv-meta"><a href="${esc(m.photo)}" target="_blank" rel="noopener">Apri foto</a></span>` : ""}
+          ${crudButtons("memory", m.id)}</div>`).join("") +
+          showAllButton("memories", view.memories.length, 40, "ricordi")
         : `<div class="pv-nv-empty"><strong>Nessun ricordo ancora.</strong><br>Aggiungi una nota o il link di una foto: restano nel viaggio di sempre.</div>`}
       <div class="pv-nv-actions">
         ${canEdit() ? `<button type="button" class="pv-nv-primary" data-nv="add-memory">+ Aggiungi ricordo</button>
@@ -1631,53 +2140,41 @@
           <span class="pv-nv-meta">${esc([a.destination, a.start && a.end ? `${a.start} – ${a.end}` : "",
             `spese ${lib.formatEuroCents(a.spentCents || 0)}`].filter(Boolean).join(" · "))}</span></div>`).join("")
         : `<div class="pv-nv-empty">Nessun viaggio archiviato su questo telefono.</div>`}
-      <h3 class="pv-nv-h2">Aspetto</h3>
-      <section class="pv-nv-sheet" aria-label="Aspetto">
-        <p><strong>Tema destinazione:</strong> ${dest && dest !== "default"
-          ? "attivo per questa destinazione, colori e copertina lo seguono."
-          : "segue la destinazione del viaggio quando c'è un tema dedicato."}</p>
-        <p><strong>Chiaro o scuro</strong></p>
-        <div class="pv-nv-choice" role="group" aria-label="Tema chiaro scuro automatico">
-          ${[["system", "Automatico"], ["light", "Chiaro"], ["dark", "Scuro"]].map(([m, label]) =>
-            `<button type="button" data-nv-theme="${m}" aria-pressed="${themeMode() === m}">${label}</button>`).join("")}
-        </div>
-        <p><strong>Grandezza del testo</strong></p>
-        <div class="pv-nv-choice" role="group" aria-label="Grandezza del testo">
-          ${Object.entries(TEXT_SIZES).map(([k, [label]]) =>
-            `<button type="button" data-nv-text="${k}" aria-pressed="${textSize() === k}">${label}</button>`).join("")}
-        </div>
-        <p class="pv-nv-note">Valgono per tutta l'app, subito.</p>
-      </section>`;
+`;
   }
 
   function memoryFormHtml(trip) {
     const view = lib.memoriesView(trip);
-    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="memory" aria-label="Aggiungi ricordo">
-      <h3>Nuovo ricordo</h3>
+    const editing = state.form.mode === "edit"
+      ? view.memories.find((m) => String(m.id) === String(state.form.id)) : null;
+    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="memory" aria-label="${editing ? "Modifica ricordo" : "Aggiungi ricordo"}">
+      <h3>${editing ? "Modifica ricordo" : "Nuovo ricordo"}</h3>
       <label for="pv-nv-m-text">Nota o luogo</label>
-      <input id="pv-nv-m-text" name="text" maxlength="500" placeholder="Es. Tramonto sul mare…">
+      <input id="pv-nv-m-text" name="text" maxlength="500" placeholder="Es. Tramonto sul mare…" value="${esc(editing?.text || "")}">
       <label for="pv-nv-m-photo">Link a una foto (se vuoi)</label>
-      <input id="pv-nv-m-photo" name="photo" type="url" maxlength="500" placeholder="https://…">
+      <input id="pv-nv-m-photo" name="photo" type="url" maxlength="500" placeholder="https://…" value="${esc(editing?.photo || "")}">
       <label for="pv-nv-m-day">Giorno del ricordo</label>
-      <input id="pv-nv-m-day" name="day" type="date" value="${esc(trip.start || "")}">
-      <label for="pv-nv-m-diary">Diario del viaggio</label>
-      <textarea id="pv-nv-m-diary" name="diary" rows="4" maxlength="20000" placeholder="Com'è andata?">${esc(view.diary)}</textarea>
+      <input id="pv-nv-m-day" name="day" type="date" value="${esc(editing?.day || trip.start || "")}">
+      ${editing ? "" : `<label for="pv-nv-m-diary">Diario del viaggio</label>
+      <textarea id="pv-nv-m-diary" name="diary" rows="4" maxlength="20000" placeholder="Com'è andata?">${esc(view.diary)}</textarea>`}
       <div class="pv-nv-row">
-        <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : "Salva ricordo"}</button>
+        <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : editing ? "Salva modifiche" : "Salva ricordo"}</button>
         <button type="button" data-nv="cancel-form">Annulla</button>
       </div>
-      <p class="pv-nv-note">Si salva nel viaggio di sempre, nel viaggio di sempre.</p>
+      <p class="pv-nv-note">Si salva nel viaggio di sempre.</p>
     </form>`;
   }
 
   function documentsHtml(trip) {
     const ins = trip.meta?.insurance || null;
     const view = lib.documentsView(trip);
-    const docRow = (d) => `<div class="pv-nv-docrow">
+    const docRow = (d) => `<div class="pv-nv-docrow${highlightClass("documento", d.key)}"${anchor("documento", d.key)}>
         ${d.url
           ? `<a class="pv-nv-card" href="${esc(d.url)}" target="_blank" rel="noopener"><strong>${esc(d.title)}</strong><span class="pv-nv-meta">${esc(d.category || d.source)}${d.due ? ` · entro ${esc(dayLabel(d.due))}` : ""}</span></a>`
-          : `<div class="pv-nv-card" role="article"><strong>${esc(d.title)}</strong><span class="pv-nv-meta">${esc(d.category || d.source)}</span></div>`}
-        ${canEdit() ? `<button type="button" class="pv-nv-pin" data-nv-pin="${esc(d.key)}" aria-pressed="${d.pinned}">${d.pinned ? "📌 Fissato" : "Fissa in cima"}</button>` : ""}
+          : `<div class="pv-nv-card" role="article"><strong>${esc(d.title)}</strong><span class="pv-nv-meta">${esc(d.category || d.source)}${d.due ? ` · entro ${esc(dayLabel(d.due))}` : ""}</span></div>`}
+        ${canEdit() ? `<button type="button" class="pv-nv-pin" data-nv-pin="${esc(d.key)}" aria-pressed="${d.pinned}">${d.pinned ? "📌 Fissato" : "Fissa in cima"}</button>
+        <button type="button" class="pv-nv-pin" data-crud="document:edit" data-crud-id="${esc(d.key)}" data-crud-source="${esc(d.sourceKey)}" data-crud-docid="${esc(d.docId)}" data-crud-sourcelabel="${esc(d.source)}">Modifica</button>
+        <button type="button" class="pv-nv-pin" data-crud="document:delete" data-crud-id="${esc(d.key)}" data-crud-source="${esc(d.sourceKey)}" data-crud-docid="${esc(d.docId)}" data-crud-sourcelabel="${esc(d.source)}">Cancella</button>` : ""}
       </div>`;
     return `${reliabilityHtml(trip)}
       <h3 class="pv-nv-h2">Documenti rapidi fissati</h3>
@@ -1691,9 +2188,11 @@
         ${(ins.limits || []).length ? `<p class="pv-nv-note">Massimali: ${esc(ins.limits.map((l) => `${l.label} ${l.value}`).join(" · "))}</p>` : ""}
       </section>` : `<div class="pv-nv-empty"><strong>Nessuna polizza salvata.</strong><br>Il caricamento del certificato PDF è ancora da portare in questa schermata (vedi Strumenti).</div>`}
       <h3 class="pv-nv-h2">Documenti e link</h3>
-      ${view.others.length ? view.others.slice(0, 40).map(docRow).join("")
+      ${canEdit() ? `<div class="pv-nv-actions"><button type="button" class="pv-nv-primary" data-nv="add-document">+ Aggiungi documento o link</button></div>` : ""}
+      ${view.others.length ? (state.showAll.documents ? view.others : view.others.slice(0, 40)).map(docRow).join("") +
+          showAllButton("documents", view.others.length, 40, "documenti")
         : view.pinned.length ? `<p class="pv-nv-note">Tutti i documenti collegati sono fissati in cima.</p>`
-        : `<div class="pv-nv-empty">Nessun documento collegato. I file caricati stanno sul telefono; il caricamento nuovi file è ancora da portare qui (vedi Strumenti).</div>`}
+        : `<div class="pv-nv-empty">Nessun documento collegato. Aggiungi un link qui sopra; il caricamento di nuovi file dal telefono è ancora da portare qui (vedi Strumenti).</div>`}
       <div class="pv-nv-actions">
         <button type="button" class="pv-nv-primary" data-nv="ics">Scarica per il calendario</button>
       </div>
@@ -2055,7 +2554,21 @@
       if (action === "map-retry") { state.view = "mappa"; state.section = "itinerario"; state.form = null;
         mapNode = null; state.mapAck = false;
         state.scrollToMap = true; render(); return; }
-      if (action === "show-all") { state.showAllTimeline = true; return render(); }
+      if (action === "show-all") { state.showAllTimeline = !state.showAllTimeline; return render(); }
+      if (action === "undo") return await undoLast();
+      if (action === "undo-close") { state.undo = null; return render(); }
+      if (action === "edit-trip") { if (!canEdit()) return; state.formScroll = true; state.form = { kind: "trip", mode: "edit" }; state.section = "strumenti"; return render(); }
+      if (action === "add-note") { if (!canEdit()) return; state.formScroll = true; state.form = { kind: "note", mode: "add" }; return render(); }
+      if (action === "add-document") { if (!canEdit()) return; state.formScroll = true; state.form = { kind: "document", mode: "add" }; return render(); }
+      if (action === "receipt-remove") {
+        const form = el.closest("form");
+        const hidden = form?.querySelector('[name="receiptData"]');
+        if (hidden) hidden.value = "";
+        const preview = form?.querySelector("[data-nv-receipt-preview]");
+        if (preview) { preview.hidden = true; preview.removeAttribute("src"); }
+        el.hidden = true;
+        return;
+      }
       if (action === "add") { state.formScroll = true; state.form = { kind: "stop", mode: "add" }; render(); root.querySelector("#pv-nv-title")?.focus({ preventScroll: true }); return; }
       if (action === "edit") { state.formScroll = true; state.form = { kind: "stop", mode: "edit", stopId: state.selectedId }; render(); root.querySelector("#pv-nv-title")?.focus({ preventScroll: true }); return; }
       if (action === "add-booking") { state.formScroll = true; state.form = { kind: "booking", mode: "add" }; render(); root.querySelector("#pv-nv-b-title")?.focus({ preventScroll: true }); return; }
@@ -2070,6 +2583,7 @@
       if (action === "cover-remove") {
         const { trip: next } = lib.setCoverChoice(state.data.trip, "");
         await saveOptimistic(next, {});
+        state.undo = null;
         state.form = null;
         state.notice = "Foto rimossa: torno alla foto automatica di città e paese.";
         render();
@@ -2145,55 +2659,52 @@
         if (state.busy) return;
         const { trip: next, moved } = lib.moveStop(state.data.trip, state.selectedId, action === "up" ? -1 : 1);
         if (!moved) { state.error = "Questa tappa è già al limite del suo giorno."; return render(); }
-        await saveOptimistic(next, 0);
-        state.notice = action === "up" ? "Tappa spostata su: guarda il nuovo ordine qui sotto." : "Tappa spostata giù: guarda il nuovo ordine qui sotto.";
+        await saveWithUndo(next, {}, action === "up" ? "Tappa spostata su: guarda il nuovo ordine qui sotto" : "Tappa spostata giù: guarda il nuovo ordine qui sotto");
         render();
         root.querySelector(".pv-nv-sheet")?.scrollIntoView({ block: "center" });
         return;
       }
-      if (action === "pronty") {
-        // Pronty vive sopra il viaggio: nascondo la schermata e lascio
-        // un pulsante chiaro per tornare dentro il viaggio.
-        if (typeof window.__pvEnsureExtraSuites === "function") await window.__pvEnsureExtraSuites();
-        const openFn = typeof window.__pvOpenProntyContextual === "function"
-          ? () => window.__pvOpenProntyContextual("idee", "")
-          : typeof window.__pvOpenTravelAssistant === "function"
-            ? () => window.__pvOpenTravelAssistant() : null;
-        if (!openFn) {
-          state.notice = "Pronty si sta ancora caricando: riprova tra un attimo.";
-          render(); return;
+      if (action === "pronty") { openPronty("idee"); return; }
+      if (action === "pronty-close") {
+        state.section = state.prontyReturn || "strumenti";
+        state.form = null; state.scrollToContent = true; render(); return;
+      }
+      if (action === "pronty-retry") { state.prontyIdeas = null; render(); await loadProntyIdeas(); return; }
+      if (action === "pronty-phrases-retry") { state.prontyPhrases = null; render(); await loadProntyPhrases(); return; }
+      if (action === "pronty-add") {
+        if (state.busy) return;
+        const selected = Object.keys(state.prontySelected).filter((id) => state.prontySelected[id]);
+        if (!selected.length) { state.error = "Seleziona almeno un luogo da aggiungere."; return render(); }
+        const { trip: next, added, skipped } = lib.addProntyIdeas(
+          state.data.trip, state.prontyIdeas || [], selected, () => (window.crypto?.randomUUID ? crypto.randomUUID() : `stop-${Date.now().toString(36)}`));
+        if (!added) {
+          state.notice = "Nessun nuovo luogo da aggiungere: quelli scelti sono già in itinerario.";
+          state.prontyIdeas = lib.prontyIdeasView(state.data.trip, state.prontyIdeas || []);
+          return render();
         }
-        state.open = false;
-        if (root) root.hidden = true;
-        document.body.classList.remove("pv-nv-open");
-        if (!prontyReturnBtn) {
-          prontyReturnBtn = document.createElement("button");
-          prontyReturnBtn.type = "button";
-          prontyReturnBtn.className = "pv-nv-launch";
-          prontyReturnBtn.textContent = "← Torna al viaggio";
-          prontyReturnBtn.addEventListener("click", () => {
-            prontyReturnBtn.hidden = true;
-            void open();
-          });
-          document.body.appendChild(prontyReturnBtn);
-        }
-        prontyReturnBtn.hidden = false;
-        openFn();
-        return;
+        await saveWithUndo(next, { stopsDelta: added }, `aggiunti ${added} luoghi all'itinerario`);
+        state.prontyIdeas = lib.prontyIdeasView(state.data.trip, state.prontyIdeas || []);
+        state.prontySelected = {};
+        state.notice = `Aggiunti ${added} ${added === 1 ? "luogo" : "luoghi"} all'itinerario${skipped ? `, ${skipped} già presenti saltati` : ""}. Li trovi in Itinerario nel menu in basso.`;
+        return render();
       }
       if (action === "explore") return openOldSection("explore");
       if (action === "places") return openOldSection("places");
       if (action === "notes") return openOldSection("notes");
       if (action === "backup") return await downloadBackup();
       if (action === "add-place") { state.formScroll = true; state.form = { kind: "place", mode: "add" }; render(); return; }
-      if (action === "edit-notes") { state.formScroll = true; state.form = { kind: "notes", mode: "edit" }; render(); return; }
+      if (action === "edit-notes") { if (!canEdit()) return; state.formScroll = true;
+        state.form = String(state.data.trip.notes || "").trim()
+          ? { kind: "note", mode: "edit", id: "main" } : { kind: "note", mode: "add" };
+        render(); return; }
       if (action === "add-poll") { state.formScroll = true; state.form = { kind: "poll", mode: "add" }; render(); return; }
       if (action === "add-member") { state.formScroll = true; state.form = { kind: "member", mode: "add" }; render(); return; }
       if (action === "delete-booking") {
-        if (!window.confirm("Cancellare questa prenotazione? Solo questa, il resto del viaggio resta.")) return;
+        if (!canEdit()) return;
+        if (!window.confirm("Cancellare questa prenotazione? Solo questa, il resto del viaggio resta. Dopo puoi annullare.")) return;
         const { trip: next } = lib.deleteBooking(state.data.trip, state.selectedBookingId);
-        await saveTrip(next, { bookingsDelta: -1 });
-        state.selectedBookingId = ""; state.notice = "Prenotazione cancellata."; return render();
+        await saveWithUndo(next, { bookingsDelta: -1 }, "prenotazione cancellata");
+        state.selectedBookingId = ""; return render();
       }
       if (action === "add-memory") { state.formScroll = true; state.form = { kind: "memory", mode: "add" }; render(); root.querySelector("#pv-nv-m-text")?.focus({ preventScroll: true }); return; }
       if (action === "toggle-archive") {
@@ -2201,6 +2712,7 @@
         const view = lib.memoriesView(state.data.trip);
         const { trip: next } = lib.setArchived(state.data.trip, !view.archived);
         await saveOptimistic(next, {});
+        state.undo = null;
         if (!view.archived) {
           try {
             const index = readJsonKey("viavia-archive-index-v1");
@@ -2273,9 +2785,21 @@
       setTimeout(() => el.classList.remove("pv-nv-tapped"), 350);
     }, { passive: true });
     root.addEventListener("click", (event) => {
-      const el = event.target.closest("[data-nv],[data-nv-section],[data-nv-mode],[data-nv-theme],[data-nv-text],[data-nv-next],[data-nv-booking],[data-nv-stop],[data-nv-check],[data-nv-vote],[data-nv-version],[data-nv-pin],[data-nv-reminder],[data-nv-edit-reminder],[data-nv-edit-phrase],[data-nv-result],[data-nv-delete-check],[data-nv-revoke]");
+      const el = event.target.closest("[data-nv],[data-nv-section],[data-nv-mode],[data-nv-theme],[data-nv-text],[data-nv-next],[data-nv-booking],[data-nv-stop],[data-nv-check],[data-nv-vote],[data-nv-version],[data-nv-pin],[data-nv-reminder],[data-nv-edit-reminder],[data-nv-edit-phrase],[data-nv-result],[data-nv-delete-check],[data-nv-revoke],[data-nv-pronty-tab],[data-nv-pronty-q],[data-nv-pronty-sit],[data-nv-pronty-speak],[data-nv-pronty-copy],[data-crud],[data-nv-showall]");
       if (!el || el.disabled) return;
       const d = el.dataset;
+      if (d.nvProntyTab) { openPronty(d.nvProntyTab); return; }
+      if (d.nvProntyQ) { state.prontyTab = "chiedi"; void askPronty(d.nvProntyQ); return; }
+      if (d.nvProntySit) { state.prontySituation = d.nvProntySit; render(); return; }
+      if (d.nvProntySpeak) { speakPronty(d.nvProntySpeak); return; }
+      if (d.nvProntyCopy) {
+        void navigator.clipboard?.writeText(d.nvProntyCopy).then(() => {
+          state.notice = "Frase copiata."; render();
+        }).catch(() => { state.notice = "Copia non disponibile: leggi la frase qui sopra."; render(); });
+        return;
+      }
+      if (d.crud) return void crudAction(d.crud, el);
+      if (d.nvShowall) { state.showAll[d.nvShowall] = !state.showAll[d.nvShowall]; render(); return; }
       if (d.nv) return void act(d.nv, el);
       if (d.nvMode) {
         state.modeOverride = d.nvMode;
@@ -2354,19 +2878,29 @@
         const [section, kind, id] = String(d.nvResult).split("|");
         state.section = section || "itinerario";
         state.form = null;
-        if (kind === "tappa" || kind === "nota") { state.selectedId = id || ""; state.selectedBookingId = ""; state.view = "elenco"; }
-        if (kind === "prenotazione") { state.selectedBookingId = id || ""; state.selectedId = ""; state.view = "elenco"; }
-        state.notice = "Ecco dove sta nel viaggio: sezione aperta qui sotto.";
-        state.scrollToContent = true;
+        state.view = "elenco";
+        if (kind === "tappa") { state.selectedId = id || ""; state.selectedBookingId = ""; }
+        if (kind === "prenotazione") { state.selectedBookingId = id || ""; state.selectedId = ""; }
+        if (kind === "promemoria") state.modeOverride = "prepara";
+        // Se la voce è oltre il limite, mostra tutte per farla trovare.
+        if (kind === "spesa") state.showAll.expenses = true;
+        if (kind === "rimborso") state.showAll.transfers = true;
+        if (kind === "documento") state.showAll.documents = true;
+        if (kind === "ricordo") state.showAll.memories = true;
+        if (kind === "promemoria") state.showAll.reminders = true;
+        if (kind === "tappa" || kind === "prenotazione") state.showAllTimeline = true;
+        state.highlight = { kind, id: id || "" };
+        state.highlightPending = true;
+        state.notice = "Ecco la voce cercata: è evidenziata qui sotto.";
         render();
         return;
       }
       if (d.nvDeleteCheck) {
-        if (!window.confirm("Cancellare questa voce della lista? Solo questa voce.")) return;
+        if (!canEdit()) return;
+        if (!window.confirm("Cancellare questa voce della lista? Solo questa voce. Dopo puoi annullare.")) return;
         void (async () => { try {
           const { trip: next, removed } = lib.deleteChecklistItem(state.data.trip, d.nvDeleteCheck);
-          await saveOptimistic(next, { checklistDelta: -(removed || 1) });
-          state.notice = "Voce cancellata dalla lista.";
+          await saveWithUndo(next, { checklistDelta: -(removed || 1) }, "voce cancellata dalla lista");
         } catch (err) { state.error = err?.message || "Cancellazione non riuscita. Tocca Riprova."; }
         render(); })();
         return;
@@ -2384,12 +2918,175 @@
       const again = root.querySelector("[data-nv-search]");
       if (again) { again.focus({ preventScroll: true }); try { again.setSelectionRange(pos, pos); } catch { /* ok */ } }
     });
+    root.addEventListener("change", (event) => {
+      const receiptInput = event.target.closest("[data-nv-receipt]");
+      if (receiptInput) { void shrinkReceipt(receiptInput); return; }
+      const box = event.target.closest("[data-nv-idea]");
+      if (!box) return;
+      state.prontySelected[box.dataset.nvIdea] = box.checked;
+    });
     root.addEventListener("submit", (event) => {
+      const chatForm = event.target.closest("[data-nv-pronty-chat]");
+      if (chatForm) {
+        event.preventDefault();
+        const q = new FormData(chatForm).get("q");
+        chatForm.reset();
+        void askPronty(q);
+        return;
+      }
+      const trForm = event.target.closest("[data-nv-pronty-translate]");
+      if (trForm) {
+        event.preventDefault();
+        const text = String(new FormData(trForm).get("text") || "").trim();
+        if (!text) return;
+        void (async () => {
+          const lang = lib.prontyLanguage(state.data?.trip?.destination || "");
+          state.prontyTranslateError = "";
+          try {
+            if (lang.home) { state.prontyTranslated = text; }
+            else {
+              const data = await fetch(lib.prontyTranslateUrl(text, lang.pair),
+                { signal: AbortSignal.timeout(12000) }).then((r) => r.json());
+              const out = lib.prontyParseTranslation(data);
+              if (!out) throw new Error("traduzione");
+              state.prontyTranslated = out;
+            }
+          } catch {
+            state.prontyTranslated = "";
+            state.prontyTranslateError = "Traduzione non disponibile ora. Controlla la connessione e riprova.";
+          }
+          render();
+        })();
+        return;
+      }
       const inviteForm = event.target.closest("[data-nv-invite-form]");
       if (inviteForm) { void submitInvite(event, inviteForm); return; }
       const form = event.target.closest("[data-nv-form]");
       if (form) void submitForm(event, form);
     });
+  }
+
+  async function shrinkReceipt(input) {
+    const file = input.files?.[0];
+    const form = input.closest("form");
+    if (!file || !form) return;
+    try {
+      if (!String(file.type || "").startsWith("image/")) {
+        throw new Error("Scegli una foto dello scontrino (immagine).");
+      }
+      const url = URL.createObjectURL(file);
+      try {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        let dataUrl = "";
+        for (const [maxSide, quality] of [[900, 0.72], [700, 0.65], [520, 0.58], [380, 0.5]]) {
+          const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "white";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+          dataUrl = canvas.toDataURL("image/jpeg", quality);
+          if (dataUrl.length <= lib.RECEIPT_MAX_CHARS) break;
+        }
+        if (!dataUrl || dataUrl.length > lib.RECEIPT_MAX_CHARS) {
+          throw new Error("La foto è troppo grande anche ridotta: riprova con una foto più piccola.");
+        }
+        const hidden = form.querySelector('[name="receiptData"]');
+        if (hidden) hidden.value = dataUrl;
+        const preview = form.querySelector("[data-nv-receipt-preview]");
+        if (preview) { preview.src = dataUrl; preview.hidden = false; }
+        const removeBtn = form.querySelector('[data-nv="receipt-remove"]');
+        if (removeBtn) removeBtn.hidden = false;
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    } catch (err) {
+      state.error = err?.message || "Foto non leggibile: riprova, la spesa non è stata salvata.";
+      render();
+    }
+  }
+
+  const CRUD_CONFIRM = {
+    expense: "Cancellare questa spesa? I saldi si aggiornano. Dopo puoi annullare.",
+    transfer: "Cancellare questo rimborso? I saldi si aggiornano. Dopo puoi annullare.",
+    stop: "Cancellare questa tappa? Solo questa, il resto resta. Dopo puoi annullare.",
+    member: "Rimuovere questo compagno dal viaggio? Se ha spese, rimborsi o voti, te lo blocco e te lo spiego. Dopo puoi annullare.",
+    poll: "Cancellare questa votazione e i suoi voti? Dopo puoi annullare.",
+    reminder: "Cancellare questo promemoria? Dopo puoi annullare.",
+    document: "Cancellare questo documento o link? Dopo puoi annullare.",
+    note: "Cancellare questa nota? Dopo puoi annullare.",
+    place: "Cancellare questo luogo salvato? Dopo puoi annullare.",
+    phrase: "Cancellare questa frase utile? Dopo puoi annullare.",
+    memory: "Cancellare questo ricordo? Dopo puoi annullare.",
+    diary: "Cancellare tutto il diario del viaggio? Dopo puoi annullare.",
+  };
+
+  async function crudAction(raw, el) {
+    if (!canEdit() || state.busy) return;
+    const [kind, op] = String(raw).split(":");
+    const id = el.dataset.crudId || "";
+    const ref = { id, key: id, sourceKey: el.dataset.crudSource || "",
+      docId: el.dataset.crudDocid || "", source: el.dataset.crudSourcelabel || "" };
+    const openForm = (form, section) => {
+      state.formScroll = true;
+      state.form = form;
+      if (section) state.section = section;
+      render();
+      root.scrollTo({ top: 0 });
+    };
+    if (op === "edit") {
+      if (kind === "expense") return openForm({ kind: "expense", mode: "edit", id }, "spese");
+      if (kind === "transfer") return openForm({ kind: "transfer", mode: "edit", id }, "spese");
+      if (kind === "checklist") return openForm({ kind: "checklist", mode: "edit", id }, "lista");
+      if (kind === "member") return openForm({ kind: "member", mode: "edit", id }, "gruppo");
+      if (kind === "document") return openForm({ kind: "document", mode: "edit", id, source: ref.sourceKey, docId: ref.docId, sourceLabel: ref.source }, "documenti");
+      if (kind === "note") return openForm({ kind: "note", mode: "edit", id }, "strumenti");
+      if (kind === "place") return openForm({ kind: "place", mode: "edit", id, source: ref.sourceKey }, "strumenti");
+      if (kind === "memory") return openForm({ kind: "memory", mode: "edit", id }, "ricordi");
+      if (kind === "diary") return openForm({ kind: "diary", mode: "edit" }, "ricordi");
+      return;
+    }
+    const trip = state.data.trip;
+    try {
+      if (kind === "poll" && op === "toggle") {
+        const poll = (trip.meta?.polls || []).find((x) => String(x.id) === id);
+        const closing = poll?.status !== "closed";
+        const { trip: next } = lib.setPollStatus(trip, id, closing ? "closed" : "open");
+        await saveWithUndo(next, {}, closing ? "votazione chiusa" : "votazione riaperta");
+        render();
+        return;
+      }
+      if (op !== "delete") return;
+      if (!window.confirm(CRUD_CONFIRM[kind] || "Cancellare questa voce? Dopo puoi annullare.")) return;
+      state.busy = true;
+      const del = {
+        expense: () => [lib.deleteExpense(trip, id).trip, { expensesDelta: -1 }, "spesa cancellata"],
+        transfer: () => [lib.deleteTransfer(trip, id).trip, { transfersDelta: -1 }, "rimborso cancellato"],
+        stop: () => [lib.deleteStop(trip, id).trip, { stopsDelta: -1 }, "tappa cancellata"],
+        member: () => [lib.removeMember(trip, id).trip, { membersDelta: -1 }, "compagno rimosso"],
+        poll: () => [lib.deletePoll(trip, id).trip, { pollsDelta: -1 }, "votazione cancellata"],
+        reminder: () => [lib.deletePrepReminder(trip, id).trip, { remindersDelta: -1 }, "promemoria cancellato"],
+        document: () => [lib.deleteDocument(trip, ref).trip, { documentsDelta: -1 }, "documento cancellato"],
+        note: () => [lib.deleteTripNote(trip, id).trip, { notesDelta: -1 }, "nota cancellata"],
+        place: () => [lib.deleteSavedPlace(trip, ref).trip, { placesDelta: -1 }, "luogo cancellato"],
+        phrase: () => [lib.deleteUsefulPhrase(trip, id).trip, { phrasesDelta: -1 }, "frase cancellata"],
+        memory: () => [lib.deleteMemory(trip, id).trip, { memoriesDelta: -1 }, "ricordo cancellato"],
+        diary: () => [lib.setDiary(trip, "").trip, {}, "diario cancellato"],
+      }[kind];
+      if (!del) return;
+      const [next, deltas, label] = del();
+      await saveWithUndo(next, deltas, label);
+      if (kind === "stop" && state.selectedId === id) state.selectedId = "";
+    } catch (err) {
+      state.error = err?.message || "Operazione non riuscita. Tocca Riprova: niente è stato cancellato.";
+    } finally {
+      state.busy = false;
+      render();
+    }
   }
 
   async function togglePin(key) {
@@ -2398,6 +3095,7 @@
     try {
       const { trip: next, pinned } = lib.togglePinnedDoc(state.data.trip, key);
       await saveOptimistic(next, {});
+      state.undo = null;
       state.notice = pinned
         ? "Documento fissato in cima: sarà dichiarato anche nella preparazione senza connessione."
         : "Documento tolto dai fissati: resta tra i documenti, niente è cancellato.";
@@ -2417,6 +3115,7 @@
         ? lib.toggleChecklistItem(state.data.trip, el.dataset.nvReminder).trip
         : lib.togglePrepReminder(state.data.trip, el.dataset.nvReminder).trip;
       await saveOptimistic(next, {});
+      state.undo = null;
     } catch (err) {
       state.error = err?.message || "Salvataggio non riuscito. Tocca Riprova.";
     } finally {
@@ -2431,6 +3130,7 @@
     try {
       const { trip: next } = lib.toggleChecklistItem(state.data.trip, id);
       await saveOptimistic(next, {});
+      state.undo = null;
     } catch (err) {
       state.error = err?.message || "Salvataggio non riuscito. Tocca Riprova.";
     } finally {
@@ -2446,6 +3146,7 @@
     try {
       const { trip: next } = lib.castPollVote(state.data.trip, pollId, optionId, myVoterAliases(state.data.trip));
       await saveOptimistic(next, {});
+      state.undo = null;
     } catch (err) {
       state.error = err?.message || "Voto non salvato. Tocca Riprova.";
     } finally {
@@ -2462,16 +3163,10 @@
     if (!window.confirm("Ripristinare questa versione locale? La versione online verrà sovrascritta con questa copia.")) return;
     state.busy = true;
     try {
-      const before = lib.tripCounts(state.data.trip);
-      const after = lib.tripCounts(snap.trip);
-      await saveTrip(snap.trip, {
-        stopsDelta: after.stops - before.stops,
-        bookingsDelta: after.bookings - before.bookings,
-        expensesDelta: after.expenses - before.expenses,
-        transfersDelta: after.transfers - before.transfers,
-        checklistDelta: after.checklist - before.checklist,
-        membersDelta: after.members - before.members,
-      });
+      const deltas = lib.countsDeltas(
+        lib.tripCounts(state.data.trip), lib.tripCounts(snap.trip));
+      await saveTrip(snap.trip, deltas);
+      state.undo = null;
       state.notice = "Versione locale ripristinata e salvata.";
     } catch (err) {
       state.error = err?.message || "Ripristino non riuscito. Tocca Riprova: i tuoi dati sono al sicuro.";
@@ -2523,9 +3218,15 @@
   async function submitForm(event, form) {
     event.preventDefault();
     if (state.busy) return;
+    if (!canEdit()) {
+      state.error = "Sola lettura: da qui non si modifica niente.";
+      render();
+      return;
+    }
     const fd = new FormData(form);
     const get = (k) => fd.get(k);
     const kind = state.form?.kind || "stop";
+    const editing = state.form?.mode === "edit";
     const newId = (prefix) => window.crypto?.randomUUID ? crypto.randomUUID() : `${prefix}-${Date.now().toString(36)}`;
     state.busy = true;
     state.error = "";
@@ -2537,112 +3238,196 @@
         const input = { title: get("title"), type: get("type"), date: get("date"), time: get("time"),
           checkOut: get("checkOut"), address: get("address"), reference: get("reference"),
           url: get("url"), notes: get("notes") };
-        if (state.form.mode === "add") {
+        if (!editing) {
           const { trip: next, booking } = lib.addBooking(trip, input, newId("book"));
-          await saveTrip(next, { bookingsDelta: 1 });
+          await saveWithUndo(next, { bookingsDelta: 1 }, "prenotazione salvata");
           state.selectedBookingId = String(booking.id);
           state.selectedId = "";
         } else {
           const { trip: next } = lib.editBooking(trip, state.form.id, input);
-          await saveTrip(next, {});
+          await saveWithUndo(next, {}, "prenotazione aggiornata");
         }
         state.section = "itinerario";
       } else if (kind === "expense") {
-        const { trip: next } = lib.addExpense(trip, {
+        const input = {
           title: get("title"), amount: get("amount"), currency: get("currency"), rate: get("rate"),
           payer: get("payer"), participants: fd.getAll("participants"), category: get("category"),
-        }, newId("exp"));
-        await saveTrip(next, { expensesDelta: 1 });
+          date: get("date"), notes: get("notes"), receipt: get("receiptData"),
+        };
+        if (editing) {
+          const { trip: next } = lib.editExpense(trip, state.form.id, input);
+          await saveWithUndo(next, {}, "spesa aggiornata");
+        } else {
+          const { trip: next } = lib.addExpense(trip, input, newId("exp"));
+          await saveWithUndo(next, { expensesDelta: 1 }, "spesa salvata");
+        }
+        // Ricorda pagante/categoria/divisione/valuta per la prossima.
+        try {
+          localStorage.setItem(`pv-nv-expense-defaults:${state.auth?.id || ""}`, JSON.stringify({
+            payer: String(input.payer || ""), category: String(input.category || ""),
+            participants: input.participants.map(String), currency: String(input.currency || "EUR"),
+          }));
+        } catch { /* resta l'ultima spesa come memoria */ }
         state.section = "spese";
       } else if (kind === "transfer") {
-        const { trip: next } = lib.addTransfer(trip, { from: get("from"), to: get("to"), amount: get("amount") }, newId("tr"));
-        await saveTrip(next, { transfersDelta: 1 });
+        const input = { from: get("from"), to: get("to"), amount: get("amount"),
+          date: get("date"), notes: get("notes") };
+        if (editing) {
+          const { trip: next } = lib.editTransfer(trip, state.form.id, input);
+          await saveWithUndo(next, {}, "rimborso aggiornato");
+        } else {
+          const { trip: next } = lib.addTransfer(trip, input, newId("tr"));
+          await saveWithUndo(next, { transfersDelta: 1 }, "rimborso salvato");
+        }
         state.section = "spese";
       } else if (kind === "checklist") {
-        const { trip: next, duplicate } = lib.addChecklistItem(trip, { title: get("title"), section: get("section") }, newId("check"));
-        if (duplicate) {
-          state.notice = "Voce già presente in questa categoria: non ho creato un doppione.";
+        const input = { title: get("title"), section: get("section"), due: get("due") };
+        if (editing) {
+          const { trip: next } = lib.editChecklistItem(trip, state.form.id, input);
+          await saveWithUndo(next, {}, "voce della lista aggiornata");
         } else {
-          await saveTrip(next, { checklistDelta: 1 });
+          const { trip: next, duplicate } = lib.addChecklistItem(trip, input, newId("check"));
+          if (duplicate) {
+            state.notice = "Voce già presente in questa categoria: non ho creato un doppione.";
+          } else {
+            await saveWithUndo(next, { checklistDelta: 1 }, "voce aggiunta alla lista");
+          }
         }
         state.section = "lista";
       } else if (kind === "budget") {
         const { trip: next } = lib.setBudget(trip, get("amount"));
         await saveTrip(next, {});
+        state.undo = null;
         state.section = "soldi";
       } else if (kind === "savings") {
         const { trip: next } = lib.setSavings(trip, { savedEur: get("savedEur"), goalEur: get("goalEur"), deadline: get("deadline") });
         await saveTrip(next, {});
+        state.undo = null;
         state.section = "soldi";
       } else if (kind === "cover") {
         const { trip: next } = lib.setCoverChoice(trip, get("url"));
         await saveTrip(next, {});
+        state.undo = null;
         state.notice = "Copertina aggiornata: ora vedi la tua foto in cima al viaggio. Rimuovendola torno alla foto automatica.";
       } else if (kind === "reminder") {
         const input = { title: get("title"), due: get("due") };
-        if (state.form.mode === "edit") {
+        if (editing) {
           const { trip: next } = lib.editPrepReminder(trip, state.form.id, input);
-          await saveTrip(next, {});
-          state.notice = "Promemoria aggiornato.";
+          await saveWithUndo(next, {}, "promemoria aggiornato");
         } else {
           const { trip: next, duplicate } = lib.addPrepReminder(trip, input, newId("rem"));
           if (duplicate) {
             state.notice = "Promemoria già presente con la stessa scadenza: non ho creato un doppione.";
           } else {
-            await saveTrip(next, {});
-            state.notice = "Promemoria salvato nella Preparazione.";
+            await saveWithUndo(next, { remindersDelta: 1 }, "promemoria salvato");
           }
         }
       } else if (kind === "phrase") {
         const { trip: next, duplicate } = lib.saveUsefulPhrase(trip, {
-          id: state.form.mode === "edit" ? state.form.id : "",
+          id: editing ? state.form.id : "",
           text: get("text"), meaning: get("meaning"),
         }, newId("frase"));
         if (duplicate) {
           state.notice = "Frase già salvata: non ho creato un doppione.";
         } else {
-          await saveTrip(next, {});
+          await saveWithUndo(next, editing ? {} : { phrasesDelta: 1 },
+            editing ? "frase aggiornata" : "frase utile salvata");
           state.section = "documenti";
-          state.notice = "Frase utile salvata: resta anche senza connessione.";
         }
-      } else if (kind === "notes") {
-        const { trip: next } = lib.setTripNotes(trip, get("notes"));
-        await saveTrip(next, {}); state.section = "strumenti"; state.notice = "Note salvate nel viaggio.";
+      } else if (kind === "note" || kind === "notes") {
+        if (editing) {
+          const { trip: next } = lib.editTripNote(trip, state.form.id, get("text") ?? get("notes"));
+          await saveWithUndo(next, {}, "nota aggiornata");
+        } else {
+          const { trip: next } = lib.addTripNote(trip, get("text"), newId("note"));
+          await saveWithUndo(next, { notesDelta: 1 }, "nota salvata");
+        }
+        state.section = "strumenti";
+      } else if (kind === "diary") {
+        const { trip: next } = lib.setDiary(trip, get("text"));
+        await saveWithUndo(next, {}, "diario salvato");
+        state.section = "ricordi";
+      } else if (kind === "document") {
+        const input = { title: get("title"), url: get("url"),
+          category: get("category"), due: get("due") };
+        if (editing) {
+          const { trip: next } = lib.editDocument(trip,
+            { key: state.form.id, sourceKey: state.form.source, docId: state.form.docId,
+              source: state.form.sourceLabel }, input);
+          await saveWithUndo(next, {}, "documento aggiornato");
+        } else {
+          const { trip: next, duplicate } = lib.addDocumentLink(trip, input, newId("doc"));
+          if (duplicate) state.notice = "Documento già presente con stesso nome e link: non ho creato un doppione.";
+          else await saveWithUndo(next, { documentsDelta: 1 }, "documento salvato");
+        }
+        state.section = "documenti";
+      } else if (kind === "trip") {
+        const beforeDest = trip.destination || "";
+        const { trip: next } = lib.editTripInfo(trip, {
+          title: get("title"), destination: get("destination"),
+          start: get("start"), end: get("end") });
+        await saveWithUndo(next, {}, "viaggio aggiornato");
+        state.section = "strumenti";
+        if ((next.destination || "") !== beforeDest) {
+          state.coverAuto = null;
+          state.coverAlternatives = [];
+          void loadCover({ force: true });
+        }
       } else if (kind === "place") {
-        const { trip: next, duplicate } = lib.addSavedPlace(trip, { title: get("title"), address: get("address") }, newId("place"));
-        if (duplicate) state.notice = "Luogo già salvato: non ho creato un doppione.";
-        else { await saveTrip(next, {}); state.notice = "Luogo salvato in Strumenti."; }
+        const input = { title: get("title"), address: get("address"), url: get("url") };
+        if (editing) {
+          const { trip: next } = lib.editSavedPlace(trip,
+            { id: state.form.id, sourceKey: state.form.source }, input);
+          await saveWithUndo(next, {}, "luogo aggiornato");
+        } else {
+          const { trip: next, duplicate } = lib.addSavedPlace(trip, input, newId("place"));
+          if (duplicate) state.notice = "Luogo già salvato: non ho creato un doppione.";
+          else await saveWithUndo(next, { placesDelta: 1 }, "luogo salvato");
+        }
         state.section = "strumenti";
       } else if (kind === "poll") {
         const { trip: next } = lib.addPoll(trip, { title: get("title"), options: get("options") }, newId("poll"));
-        await saveTrip(next, {}); state.section = "gruppo"; state.notice = "Votazione creata: il gruppo può votare qui.";
+        await saveWithUndo(next, { pollsDelta: 1 }, "votazione creata");
+        state.section = "gruppo";
       } else if (kind === "member") {
-        const { trip: next, duplicate } = lib.addMember(trip, { name: get("name") }, newId("member"));
-        if (duplicate) state.notice = "Compagno già presente: non ho creato un doppione.";
-        else { await saveTrip(next, { membersDelta: 1 }); state.notice = "Compagno aggiunto al gruppo."; }
+        if (editing) {
+          const { trip: next } = lib.renameMember(trip, state.form.id, get("name"));
+          await saveWithUndo(next, {}, "compagno rinominato");
+        } else {
+          const { trip: next, duplicate } = lib.addMember(trip, { name: get("name") }, newId("member"));
+          if (duplicate) state.notice = "Compagno già presente: non ho creato un doppione.";
+          else await saveWithUndo(next, { membersDelta: 1 }, "compagno aggiunto");
+        }
         state.section = "gruppo";
       } else if (kind === "memory") {
-        const { trip: next } = lib.addMemory(trip, {
-          text: get("text"), photo: get("photo"), day: get("day"), diary: get("diary"),
-        });
-        await saveTrip(next, {});
+        if (editing) {
+          const { trip: next } = lib.editMemory(trip, state.form.id, {
+            text: get("text"), photo: get("photo"), day: get("day") });
+          await saveWithUndo(next, {}, "ricordo aggiornato");
+        } else {
+          const hasMemory = Boolean(String(get("text") || "").trim() || String(get("photo") || "").trim());
+          const { trip: next } = lib.addMemory(trip, {
+            id: newId("memory"),
+            text: get("text"), photo: get("photo"), day: get("day"), diary: get("diary"),
+          });
+          await saveWithUndo(next, hasMemory ? { memoriesDelta: 1 } : {}, "ricordo salvato");
+        }
         state.section = "ricordi";
-        state.notice = "Ricordo salvato nel viaggio.";
-      } else if (state.form.mode === "add") {
+      } else if (!editing) {
         const input = { title: get("title"), day: get("day"), time: get("time"),
           address: get("address"), category: get("category"), notes: get("notes") };
         const { trip: next, stop, duplicate } = lib.addStop(trip, input, newId("stop"));
         if (duplicate) {
           state.notice = "Tappa già presente con stesso nome, giorno e ora: non ho creato un doppione.";
         } else {
-          await saveTrip(next, { stopsDelta: 1 });
+          await saveWithUndo(next, { stopsDelta: 1 }, "tappa salvata");
           state.selectedId = String(stop.id);
         }
       } else {
         const input = { title: get("title"), day: get("day"), time: get("time"),
           address: get("address"), category: get("category"), notes: get("notes") };
         const { trip: next } = lib.editStop(trip, state.form.stopId, input);
-        await saveTrip(next, {});
+        await saveWithUndo(next, {}, "tappa aggiornata");
       }
       state.form = null;
       state.busy = false;
@@ -2750,6 +3535,8 @@
     if (authNow) { state.autoOpenedFor = authNow.id; exitedFor = authNow.id; }
     state.open = false;
     state.form = null;
+    state.undo = null;
+    state.highlight = null;
     if (root) root.hidden = true;
     document.body.classList.remove("pv-nv-open");
     document.querySelector("#pv-nav-home")?.click();
@@ -2776,7 +3563,7 @@
     if (!event.target.closest("a,button")) return;
     setTimeout(() => { exitedFor = ""; state.autoOpenedFor = ""; syncLaunch(); }, 80);
   }, true);
-  window.__pvNuovaSchermata = { open, close, enabled, setEnabled, defaultOn, setDefaultOn,
+  window.__pvNuovaSchermata = { open, close, enabled, setEnabled, defaultOn, setDefaultOn, openPronty: async (tab, prompt) => { await open(); openPronty(tab || "chiedi", prompt || ""); },
     openSection: async (section) => {
       state.section = section || "gruppo"; state.form = null; state.scrollToContent = true;
       await open();
