@@ -107,3 +107,20 @@ locale conservata finché Andrea non sceglie, prova senza account
 dichiarata, copia di sicurezza, riepilogo PDF e versioni locali con
 ripristino confermato. Nessuna chiave rimossa, nessun dato cancellato.
 Prova iPhone Fase 2 ancora pendente (merge comunque su scelta di Andrea).
+
+## Fase 4 preparata, NON attiva (2026-12-17, stamp 20261217d)
+
+Passaggio definitivo pronto ma spento: interruttore «Usa la nuova
+schermata come predefinita» in Ricordi, spento di default
+(`pv-nuova-predefinita-v1`); senza la scelta di Andrea si apre la
+vecchia schermata e «← Vecchia schermata» resta sempre disponibile.
+Sezione Ricordi: numeri del viaggio dai dati veri, diario e ricordi
+(`meta.archive`, stesso formato), archivia/togli dall'archivio
+reversibile con indice locale esistente, aspetto (tema destinazione,
+Chiaro/Scuro/Automatico e grandezza testo con le chiavi di sempre),
+«Prossima cosa da fare» dai dati reali. Pulizia sicura: doppie
+entrate copia/PDF rimosse nella nuova schermata, asset storico
+20261217b rimosso (restano live d + precedente c). Nessuna funzione,
+chiave dati o vecchia esperienza rimossa; nessun dato cancellato.
+Prove iPhone Fase 2 e 3 ancora pendenti: attivazione predefinita
+solo dopo conferma di Andrea sul suo iPhone.
