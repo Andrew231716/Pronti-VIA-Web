@@ -9,4 +9,5 @@
 /api/search /.netlify/functions/search 200!
 /api/search/* /.netlify/functions/search/:splat 200!
 /api/* /.netlify/functions/proxy/:splat 200!
+/invito-personale /invito-personale.html 200
 /* /index.html 200

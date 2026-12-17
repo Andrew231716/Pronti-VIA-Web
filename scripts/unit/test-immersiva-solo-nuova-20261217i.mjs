@@ -21,7 +21,7 @@ ok("countdown progresso prossima cosa", /tripProgress/.test(suite) && /pv-nv-pro
 const pr = tripProgress({ start: "2027-07-31", end: "2027-08-13" }, "2027-08-01");
 ok("progresso giorno 2 di 14", pr.dayIndex === 2 && pr.totalDays === 14 && pr.pct > 0);
 ok("progresso senza date onesto", tripProgress({}, "2027-01-01").known === false);
-ok("azioni rapide hero", /pv-nv-quick/.test(suite) && /data-nv="view-mappa"/.test(suite));
+ok("hero senza doppie entrate, mappa da Elenco/Mappa", !/pv-nv-quick/.test(suite) && /data-nv="view-mappa"/.test(suite));
 ok("menu sempre visibile con Strumenti", PHASE_NAV.prepara.includes("strumenti") &&
   PHASE_NAV.durante.includes("strumenti") && /pv-nv-sticky/.test(suite));
 const trip = { title: "Prova", destination: "Accra, Ghana", notes: "Nota uno",
@@ -47,11 +47,11 @@ ok("vecchie sezioni dentro la nuova", /Solo schermata nuova: le vecchie sezioni 
   !/__pvOpenTripSection/.test(suite));
 ok("prepara durante integrate", /Preparazione prima della partenza/.test(suite) &&
   /Utile durante il viaggio/.test(suite));
-ok("copia servita identica", read("assets/nuovo-viaggio-20261217i.js") === suite);
-ok("asset live i precedente h", existsSync("assets/nuovo-viaggio-20261217i.js") &&
+ok("copia servita identica", read("assets/nuovo-viaggio-20261217j.js") === suite);
+ok("asset live i precedente h", existsSync("assets/nuovo-viaggio-20261217j.js") &&
   existsSync("assets/nuovo-viaggio-20261217h.js") &&
   !existsSync("assets/nuovo-viaggio-20261217g.js"));
-ok("stamp i coerenti", read("index.html").includes("20261217i") &&
-  read("sw.js").includes("20261217i") && suite.includes('STAMP = "20261217i"'));
+ok("stamp i coerenti", read("index.html").includes("20261217j") &&
+  read("sw.js").includes("20261217j") && suite.includes('STAMP = "20261217j"'));
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\nimmersiva solo nuova 20261217i ok");
+console.log("\nimmersiva solo nuova 20261217j ok");

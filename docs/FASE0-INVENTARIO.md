@@ -141,3 +141,29 @@ documenti in Documenti. Ancora da portare, dichiarate in Strumenti:
 preventivo generale e voci dettagliate, caricamento certificato PDF,
 caricamento nuovi file, carica copia di sicurezza, import da file e
 modelli viaggio.
+
+## Pacchetto A: navigazione e sicurezza link (2026-12-17, stamp 20261217j)
+
+Sopra la revisione immersiva (PR #168), senza mergiare: hero solo
+nella home Itinerario, testata compatta nelle altre sezioni, barra
+fissa a una riga con ordine menu fisso (Prepara/Durante non lo
+riordina), contenuto subito sotto il menu dopo ogni tocco, moduli
+visibili con focus e spazio tastiera, «+ Spesa» contestuale nel
+flusso (non copre contenuti, contrasto almeno 4,5:1), doppie
+entrate principali rimosse, lista viaggi non tagliata con
+destinazione/date/prossima cosa, cancellazione voce lista corretta
+anche per doppioni e ultima voce.
+
+Sicurezza condivisione: «Invita compagni» in Gruppo crea solo link
+personali con permesso sola lettura e voto (predefinito) oppure
+modifica scelta esplicitamente, scadenza 7/30/90 giorni, revoca
+visibile, collegamento al compagno per il voto; landing personale
+dichiara il permesso prima di entrare; viewer vota davvero e non
+modifica altro (controllo anche sul server). Niente chiave totale
+nel link principale, niente snapshot automatico, niente nuove
+pubblicazioni su servizi terzi, record pubblico minimo senza
+chiavi ne' revokeToken, codice invito a 6 caratteri rimosso dalla
+UX e rifiutato dal server (410). Limite dichiarato: i vecchi link
+con chiave totale gia' distribuiti restano tecnicamente validi e
+non revocabili da Gruppo; la landing vecchia li dichiara prima di
+entrare. Nessuna chiave dati rimossa, nessun dato cancellato.

@@ -7,7 +7,7 @@
   window.__pvUxSuiteBound = true;
 
   const STYLE_ID = "pv-ux-suite-css";
-  const STYLE_VER = "20261217i";
+  const STYLE_VER = "20261217j";
   const ACTIVITY_KEY = "viavia-activity-v1";
   const REVISIONS_KEY = "viavia-trip-revisions-v1";
   const ONBOARD_KEY = "viavia-onboard-v1";
@@ -736,7 +736,19 @@
         display:none!important
       }
       .recent-trips.pv-home-cards{
-        display:grid;gap:14px;margin-top:10px
+        display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:10px;max-width:100%
+      }
+      .recent-trips .pv-recent-row{max-width:100%;min-width:0}
+      .recent-trips .pv-recent-row > a.booking-card,
+      .recent-trips .pv-trip-card{flex:1 1 auto;min-width:0;max-width:100%}
+      .recent-trips .pv-trip-card strong,
+      .recent-trips .pv-trip-card .pv-trip-meta{overflow-wrap:anywhere}
+      .recent-trips .pv-recent-trash,
+      .recent-trips .pv-delete-trip{width:44px;height:44px}
+      @media (max-width:420px){
+        .recent-trips .pv-trip-card .pv-trip-thumb{flex-basis:64px;min-height:88px}
+        .recent-trips .pv-trip-card{gap:10px}
+        .recent-trips .pv-trip-card .pv-trip-body{padding:12px 10px 12px 0}
       }
       .recent-trips .pv-home-seg{
         display:flex;flex-wrap:wrap;gap:4px;padding:5px;margin:0 0 12px;border-radius:999px;
@@ -2125,6 +2137,19 @@
       const when = start > today ? "upcoming" : end && end < today ? "past" : start && end ? "active" : "";
       const row = card.closest(".pv-recent-row") || card;
       row.hidden = mode !== "all" && mode !== when;
+      const infoBits = [
+        meta?.destination || "",
+        start && end ? `${start.split("-").reverse().join("/")} – ${end.split("-").reverse().join("/")}` : "",
+        overview?.next ? `Prossima: ${overview.next.title}` : "",
+      ].filter(Boolean);
+      let info = card.querySelector(".pv-trip-info");
+      if (!info && card.querySelector(".pv-trip-body")) {
+        info = document.createElement("span");
+        info.className = "pv-trip-meta pv-trip-info";
+        card.querySelector(".pv-trip-body").append(info);
+      }
+      const infoText = infoBits.join(" · ");
+      if (info && info.textContent !== infoText) info.textContent = infoText;
       const label = overview?.status || "In attesa di connessione";
       let badge = card.querySelector(".pv-trip-sync");
       if (!badge && card.querySelector(".pv-trip-body")) {
@@ -2756,7 +2781,7 @@
               <h3>⚙️ Impostazioni viaggio</h3>
               <div class="pv-menu-grid">
                 <button type="button" data-ux="companions"><strong><span class="pv-menu-emo" aria-hidden="true">🧑‍🤝‍🧑</span>Compagni di viaggio</strong><span>Chi partecipa e gestione ospiti</span></button>
-                <button type="button" data-ux="invite"><strong><span class="pv-menu-emo" aria-hidden="true">📨</span>Invita con codice</strong><span>Condividi un codice a 6 caratteri</span></button>
+                <button type="button" data-ux="invite"><strong><span class="pv-menu-emo" aria-hidden="true">📨</span>Invita compagni</strong><span>Link personale con permesso e revoca, da Gruppo</span></button>
                 <button type="button" data-ux="notifications"><strong>Notifiche del viaggio</strong><span>Aggiornamenti e promemoria spese</span></button>
                 <button type="button" data-ux="sync-settings"><strong>Sincronizzazione e copia di sicurezza</strong><span>${escapeHtml(syncStatus)}</span></button>
               </div>
@@ -3827,82 +3852,25 @@
     }
   }
 
-  function makeInviteCode() {
-    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    let out = "";
-    const bytes = crypto.getRandomValues(new Uint8Array(6));
-    for (const b of bytes) out += alphabet[b % alphabet.length];
-    return out;
-  }
-
   async function showInvite() {
-    try {
-      const { auth, data } = await loadTrip();
-      if (data.canEdit === false) throw new Error("Serve il link di modifica.");
-      const trip = { ...data.trip };
-      const meta = { ...(trip.meta && typeof trip.meta === "object" ? trip.meta : {}) };
-      let code = meta.inviteCode;
-      if (!code) {
-        code = makeInviteCode();
-        meta.inviteCode = code;
-        trip.meta = meta;
-        await saveTrip(auth, trip, data.revision);
-      }
-      try {
-        await fetch("/api/share", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            inviteCode: code,
-            record: {
-              kind: "invite",
-              code,
-              id: auth.id,
-              key: auth.key,
-              title: trip.title || "Viaggio",
-            },
-          }),
-        });
-      } catch {
-        /* local map still works */
-      }
-      const local = readJson(INVITE_LOCAL_KEY, {});
-      local[code] = {
-        id: auth.id,
-        key: auth.key,
-        title: trip.title || "Viaggio",
-        at: new Date().toISOString(),
-      };
-      writeJson(INVITE_LOCAL_KEY, local);
-      const link = `${location.origin}${location.pathname}?v=invite#invite=${code}`;
-      openModal(
-        "Codice invito",
-        `<div class="pv-ux-card">
-          <p>Codice a 6 caratteri:</p>
-          <p style="font-size:1.6rem;letter-spacing:.12em;font-weight:800;margin:8px 0">${escapeHtml(code)}</p>
-          <input readonly value="${escapeHtml(link)}" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #d7e4e6" />
-         </div>
-         <div class="pv-ux-actions">
-           <button type="button" class="pv-ux-primary" id="pv-ux-copy-invite">Copia link</button>
-           <button type="button" class="pv-ux-ghost" data-ux-close>Chiudi</button>
-         </div>`,
-        {
-          onMount: (body) => {
-            body.querySelector("#pv-ux-copy-invite")?.addEventListener("click", async () => {
-              try {
-                await navigator.clipboard.writeText(link);
-                toast("Link invito copiato", "ok");
-              } catch {
-                toast("Copia manualmente il link", "warn");
-              }
-            });
-          },
-        }
-      );
-      logActivity(auth.id, `Codice invito ${code}`);
-    } catch (err) {
-      toast(err.message || "Invito non disponibile", "err");
+    // Pacchetto A: codice a 6 caratteri rimosso (rotto tra telefoni,
+    // dava la chiave totale). Inviti veri: link personali in Gruppo.
+    if (typeof window.__pvNuovaSchermata?.openSection === "function") {
+      closeModal();
+      await window.__pvNuovaSchermata.openSection("gruppo");
+      toast("Crea un link personale: permesso, scadenza e revoca", "ok");
+      return;
     }
+    openModal(
+      "Invita compagni",
+      `<div class="pv-ux-card">
+        <p>Il codice a 6 caratteri non si usa più.</p>
+        <p>Apri il viaggio, vai in <strong>Gruppo → Invita compagni</strong> e crea un link personale: scegli sola lettura o modifica, la scadenza, e puoi revocarlo quando vuoi.</p>
+       </div>
+       <div class="pv-ux-actions">
+         <button type="button" class="pv-ux-primary" data-ux-close>Ho capito</button>
+       </div>`
+    );
   }
 
   async function redeemInviteFromHash() {
@@ -3910,20 +3878,8 @@
       const p = new URLSearchParams(String(location.hash || "").replace(/^#/, ""));
       const code = (p.get("invite") || "").toUpperCase();
       if (!code) return;
-      let hit = readJson(INVITE_LOCAL_KEY, {})[code];
-      if (!hit) {
-        const res = await fetch(`/api/share/${encodeURIComponent("inv-" + code)}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data?.id && data?.key) hit = { id: data.id, key: data.key, title: data.title };
-        }
-      }
-      if (!hit?.id || !hit?.key) {
-        toast("Codice invito non trovato", "err");
-        return;
-      }
-      location.hash = `trip=${encodeURIComponent(hit.id)}&key=${encodeURIComponent(hit.key)}`;
-      toast("Invito aperto", "ok");
+      // Vecchio codice: non apre piu' il viaggio con la chiave totale.
+      toast("Questo codice invito non è più valido: chiedi un link personale da Gruppo", "err");
     } catch {
       toast("Invito non valido", "err");
     }
@@ -3981,24 +3937,24 @@
   const OFFLINE_SUITE_FILES = [
     "index.html",
     "assets/index-JJ3bX5VS.css",
-    "travel-diary.css?v=20261217i",
+    "travel-diary.css?v=20261217j",
     "assets/index-loadfix-20261120w.js",
-    "assets/magic-extras-20261120s.js?v=20261217i",
-    "assets/expense-suite-20261111m.js?v=20261217i",
-    "assets/expense-splitwise-20261111o.js?v=20261217i",
-    "assets/app-suite-20261118h.js?v=20261217i",
-    "assets/preventivo-islanda-20261117e.js?v=20261217i",
-    "assets/ux-suite-20261216b.js?v=20261217i",
-    "assets/assicurazione-20261120w.js?v=20261217i",
-    "assets/pv-platform-20261118c.js?v=20261217i",
-    "assets/destination-theme-20261119u.js?v=20261217i",
+    "assets/magic-extras-20261120s.js?v=20261217j",
+    "assets/expense-suite-20261111m.js?v=20261217j",
+    "assets/expense-splitwise-20261111o.js?v=20261217j",
+    "assets/app-suite-20261118h.js?v=20261217j",
+    "assets/preventivo-islanda-20261117e.js?v=20261217j",
+    "assets/ux-suite-20261216b.js?v=20261217j",
+    "assets/assicurazione-20261120w.js?v=20261217j",
+    "assets/pv-platform-20261118c.js?v=20261217j",
+    "assets/destination-theme-20261119u.js?v=20261217j",
     "places-suggest.js?v=20261120v",
-    "trip-notifications.js?v=20261217i",
-    "lib/next-action.mjs?v=20261217i",
-    "lib/sync-state.mjs?v=20261217i",
-    "lib/offline-ghana.mjs?v=20261217i",
-    "lib/shared-helpers.mjs?v=20261217i",
-    "lib/structure-4aree.mjs?v=20261217i",
+    "trip-notifications.js?v=20261217j",
+    "lib/next-action.mjs?v=20261217j",
+    "lib/sync-state.mjs?v=20261217j",
+    "lib/offline-ghana.mjs?v=20261217j",
+    "lib/shared-helpers.mjs?v=20261217j",
+    "lib/structure-4aree.mjs?v=20261217j",
     "lib/bugfix-helpers.mjs",
     "vendor/leaflet/leaflet.css",
     "vendor/leaflet/leaflet.js",

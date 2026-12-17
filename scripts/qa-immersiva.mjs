@@ -204,8 +204,8 @@ try {
     chips: document.querySelectorAll(".pv-nv-chip").length,
     quick: document.querySelectorAll(".pv-nv-quick button").length,
   }));
-  ok("niente pillola ne vecchia, hero immersivo con chip e azioni rapide",
-    !noOld.pill && !noOld.oldText && noOld.heroH > 340 && noOld.chips >= 3 && noOld.quick === 4,
+  ok("niente pillola ne vecchia, hero immersivo con chip senza doppie entrate",
+    !noOld.pill && !noOld.oldText && noOld.heroH > 340 && noOld.chips >= 3 && noOld.quick === 0,
     JSON.stringify(noOld));
   await shot("01-immersiva-hero-390");
   const hero = await page.textContent("#pv-nuova-schermata .pv-nv-hero");
