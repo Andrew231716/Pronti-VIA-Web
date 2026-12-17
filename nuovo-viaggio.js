@@ -421,7 +421,7 @@
       <select id="pv-nv-b-type" name="type">${lib.BOOKING_TYPES.map((t) =>
         `<option value="${t}" ${editing?.type === t ? "selected" : ""}>${t}</option>`).join("")}</select>
       <label for="pv-nv-b-date">Data</label>
-      <input id="pv-nv-b-date" name="date" type="date" value="${esc(lib.bookingDayKey(editing || {}))}">
+      <input id="pv-nv-b-date" name="date" type="date" required value="${esc(lib.bookingDayKey(editing || {}))}">
       <label for="pv-nv-b-time">Ora (se la sai)</label>
       <input id="pv-nv-b-time" name="time" type="time" value="${esc(lib.itemTime(editing || {}))}">
       <label for="pv-nv-b-checkout">Fine / check-out (se serve)</label>
@@ -648,6 +648,19 @@
         `<div class="pv-nv-card" role="article"><strong>${esc(memberName(trip, t.from))} → ${esc(memberName(trip, t.to))} · ${esc(lib.formatEuroCents(t.amount || t.amountCents || 0))}</strong><span class="pv-nv-meta">${esc(t.date || "")}</span></div>`).join("") : ""}`;
   }
 
+  function myVoterAliases(trip) {
+    // Stessa identità della vecchia schermata (username account),
+    // più id e nome compagno come alias da ripulire: niente doppi voti.
+    let username = "";
+    try {
+      const session = JSON.parse(localStorage.getItem("viavia-account-v1") || "null");
+      username = String(session?.user?.username || "").trim();
+    } catch { /* identità dal compagno */ }
+    const me = (trip.members || []).find((m) => String(m.id) === myMemberId(trip));
+    return [username, me?.id, me?.name].map((v) => String(v || "")).filter(Boolean)
+      .filter((v, i, a) => a.indexOf(v) === i);
+  }
+
   function groupHtml(trip) {
     const polls = Array.isArray(trip.meta?.polls) ? trip.meta.polls : [];
     const me = myMemberId(trip);
@@ -670,7 +683,7 @@
           <div class="pv-nv-row">
           ${(poll.options || []).map((o) => {
             const votes = (o.votes || []).length;
-            const mine = me && (o.votes || []).map(String).includes(me);
+            const mine = me && (o.votes || []).map(String).some((v) => myVoterAliases(trip).includes(v));
             return canEdit() && me && poll.status !== "closed"
               ? `<button type="button" class="${mine ? "pv-nv-primary" : ""}" data-nv-vote="${esc(poll.id)}|${esc(o.id)}">${esc(o.label)} · ${votes}${mine ? " · il tuo voto" : ""}</button>`
               : `<span class="pv-nv-kind">${esc(o.label)} · ${votes} voti</span>`;
@@ -960,7 +973,7 @@
         const [pollId, optionId] = String(el.dataset.nvVote).split("|");
         state.busy = true;
         try {
-          const { trip: next } = lib.castPollVote(state.data.trip, pollId, optionId, myMemberId(state.data.trip));
+          const { trip: next } = lib.castPollVote(state.data.trip, pollId, optionId, myVoterAliases(state.data.trip));
           await saveTrip(next, {});
         } catch (err) {
           state.error = err?.message || "Voto non salvato. Tocca Riprova.";

@@ -60,6 +60,9 @@ ok("modifica prenotazione conserva campi extra", editedB.trip.bookings.find((b) 
 let blocked = false;
 try { addBooking(trip, { title: " " }, "x"); } catch { blocked = true; }
 ok("prenotazione senza nome bloccata", blocked);
+blocked = false;
+try { addBooking(trip, { title: "Volo senza data" }, "x2"); } catch { blocked = true; }
+ok("prenotazione senza data bloccata (vecchia schermata la richiede)", blocked);
 
 // Spesa rapida EUR, divisione equa con resto
 ok("importo italiano in centesimi", parseAmountCents("12,50") === 1250);
@@ -70,7 +73,7 @@ ok("spesa formato esistente", addedE.expense.amount === 3000 && addedE.expense.p
   addedE.expense.shares.length === 3 && addedE.expense.shares.reduce((n, s) => n + s.amount, 0) === 3000);
 // Valuta diversa solo con cambio dichiarato, tag leggibile dalla vecchia schermata
 const addedFx = addExpense(trip, { title: "Taxi Accra", amount: "152", currency: "GHS", rate: "15,2", payer: "m1", participants: ["m1", "m2"] }, "e3");
-ok("spesa valuta con cambio dichiarato", addedFx.expense.amount === 1000 && /\(152 GHS @ 15,2\)/.test(addedFx.expense.title));
+ok("spesa valuta con cambio dichiarato", addedFx.expense.amount === 1000 && /\(152 GHS @ 15\.2\)/.test(addedFx.expense.title));
 blocked = false;
 try { addExpense(trip, { title: "Taxi", amount: "152", currency: "GHS", payer: "m1", participants: ["m1"] }, "e4"); } catch { blocked = true; }
 ok("valuta senza cambio bloccata, niente tassi inventati", blocked);
@@ -108,9 +111,9 @@ const saved = setSavings(trip, { savedEur: "650", goalEur: "2250", deadline: "20
 ok("risparmio aggiornato senza banca", saved.trip.meta.savings.savedEur === 650 && saved.trip.campoSconosciuto.resta === true);
 
 // Votazioni: cambio voto senza doppioni
-const voted = castPollVote(trip, "p1", "o2", "m2");
+const voted = castPollVote(trip, "p1", "o2", ["prova-due", "m2", "Prova Due"]);
 const poll = voted.trip.meta.polls[0];
-ok("voto spostato senza doppioni", poll.options[0].votes.length === 0 && poll.options[1].votes.join() === "m2");
+ok("voto spostato senza doppioni, identità vecchia schermata", poll.options[0].votes.length === 0 && poll.options[1].votes.join() === "prova-due");
 
 // Suite: sezioni, spesa sempre visibile, italiano, nessuna cancellazione
 ok("sezioni Fase 2", ["itinerario", "spese", "gruppo", "lista", "soldi", "documenti"].every((id) => suite.includes(`"${id}"`)));

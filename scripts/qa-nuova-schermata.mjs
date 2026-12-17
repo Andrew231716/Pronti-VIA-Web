@@ -260,7 +260,7 @@ try {
   await page.tap('[data-nv-vote="p1|o1"]');
   await wait(900);
   await syncTrip();
-  ok("voto salvato senza doppioni", trip.meta.polls[0].options[0].votes.filter((v) => v === "m1").length === 1);
+  ok("voto salvato senza doppioni", trip.meta.polls[0].options[0].votes.filter((v) => v === "prova").length === 1);
   await shot("13-gruppo-votazioni");
 
   // Lista senza doppioni visibili, spunta e aggiunta
