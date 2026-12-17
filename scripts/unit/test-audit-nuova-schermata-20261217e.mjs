@@ -87,7 +87,9 @@ ok("oggi prossima tappa dai dati", up.next?.title === "Colosseo" && up.next?.isT
 ok("conteggi intatti logica pura", countsPreserved(tripCounts(trip), tripCounts(trip), {}));
 
 // Pronty visibile, predefinita vecchia, copia servita
-ok("Pronty non sotto overlay", /close\(\{ keepEnabled: true \}\);\s*\n\s*if \(typeof window\.__pvOpenProntyContextual/.test(suite));
+ok("Pronty senza chiudere schermata", /__pvEnsureExtraSuites/.test(suite));
+ok("vecchia chrome nascosta", /pv-prev-launch\{display:none/.test(suite));
+ok("font valido niente zoom iOS", !/px inherit/.test(suite));
 ok("predefinita resta vecchia", /La vecchia schermata resta quella predefinita/.test(suite));
 ok("copia servita identica stamp e", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("stamp coerenti e", shellVerCoerente(read("account.js")) &&

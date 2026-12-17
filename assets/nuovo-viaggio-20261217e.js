@@ -111,23 +111,23 @@
       .pv-nv-inner{max-width:640px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px calc(120px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
       .pv-nv *{box-sizing:border-box}
       .pv-nv-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-      .pv-nv-back{min-height:48px;padding:10px 16px;border:1px solid rgba(20,52,58,.25);border-radius:999px;background:#fff;color:#102f36;font:700 14px inherit;cursor:pointer}
+      .pv-nv-back{min-height:48px;padding:10px 16px;border:1px solid rgba(20,52,58,.25);border-radius:999px;background:#fff;color:#102f36;font-weight:700;font-size:0.875em;font-family:inherit;cursor:pointer}
       html[data-pv-theme="dark"] .pv-nv-back{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.3)}
-      .pv-nv-save{margin-left:auto;font:700 13px inherit;padding:8px 12px;border-radius:999px;background:#dff2f0;color:#00656a}
+      .pv-nv-save{margin-left:auto;font-weight:700;font-size:0.8125em;font-family:inherit;padding:8px 12px;border-radius:999px;background:#dff2f0;color:#00656a}
       html[data-pv-theme="dark"] .pv-nv-save{background:#123a3e;color:#7fe3da}
       .pv-nv-save[data-state="waiting"]{background:#fdf0d8;color:#8a5a00}
       html[data-pv-theme="dark"] .pv-nv-save[data-state="waiting"]{background:#3d2f10;color:#ffd98a}
       .pv-nv-hero{border-radius:24px;padding:22px 20px;color:#fff;background:linear-gradient(150deg,var(--pv-dest-teal,#007d82),var(--pv-dest-teal-deep,#0a4f5c) 70%);margin-bottom:14px}
-      .pv-nv-hero small{display:block;font:700 12px inherit;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+      .pv-nv-hero small{display:block;font-weight:700;font-size:0.75em;font-family:inherit;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
       .pv-nv-hero h2{margin:6px 0 4px;font-size:1.9em;line-height:1.12;overflow-wrap:anywhere}
       .pv-nv-hero p{margin:0;font-size:.95em;opacity:.92}
       .pv-nv-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(20,52,58,.10);border-radius:999px;padding:6px;margin-bottom:14px}
       html[data-pv-theme="dark"] .pv-nv-switch{background:rgba(237,245,245,.12)}
-      .pv-nv-switch button{min-height:52px;border:0;border-radius:999px;background:transparent;color:inherit;font:700 16px inherit;cursor:pointer}
+      .pv-nv-switch button{min-height:52px;border:0;border-radius:999px;background:transparent;color:inherit;font-weight:700;font-size:1em;font-family:inherit;cursor:pointer}
       .pv-nv-switch button[aria-pressed="true"]{background:#fff;color:#102f36;box-shadow:0 4px 14px rgba(16,42,48,.18)}
       html[data-pv-theme="dark"] .pv-nv-switch button[aria-pressed="true"]{background:#edf5f5}
       .pv-nv-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-      .pv-nv-actions button,.pv-nv-actions a{min-height:48px;padding:11px 16px;border-radius:999px;border:1px solid rgba(20,52,58,.22);background:#fff;color:#102f36;font:700 14px inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+      .pv-nv-actions button,.pv-nv-actions a{min-height:48px;padding:11px 16px;border-radius:999px;border:1px solid rgba(20,52,58,.22);background:#fff;color:#102f36;font-weight:700;font-size:0.875em;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
       html[data-pv-theme="dark"] .pv-nv-actions button,html[data-pv-theme="dark"] .pv-nv-actions a{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.28)}
       .pv-nv-actions .pv-nv-primary{background:#007d82;border-color:#007d82;color:#fff}
       .pv-nv-day{margin:0 0 18px}
@@ -139,7 +139,7 @@
       html[data-pv-theme="dark"] .pv-nv-card{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.16)}
       .pv-nv-card:active{transform:scale(.99)}
       .pv-nv-card img{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px;display:block}
-      .pv-nv-kind{display:inline-block;font:700 12px inherit;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#e6f3f3;color:#00656a;margin-bottom:6px}
+      .pv-nv-kind{display:inline-block;font-weight:700;font-size:0.75em;font-family:inherit;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#e6f3f3;color:#00656a;margin-bottom:6px}
       html[data-pv-theme="dark"] .pv-nv-kind{background:#123a3e;color:#7fe3da}
       .pv-nv-card strong{display:block;font-size:1.08em;line-height:1.3;overflow-wrap:anywhere}
       .pv-nv-meta{display:block;margin-top:4px;font-size:.9em;opacity:.82;line-height:1.45;overflow-wrap:anywhere}
@@ -153,25 +153,25 @@
       .pv-nv-sheet img{width:100%;height:190px;object-fit:cover;border-radius:14px;margin-bottom:12px;display:block}
       .pv-nv-sheet p{line-height:1.55;margin:6px 0;overflow-wrap:anywhere;white-space:pre-wrap}
       .pv-nv-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-      .pv-nv-row button,.pv-nv-row a{min-height:48px;padding:11px 16px;border-radius:999px;border:1px solid rgba(20,52,58,.25);background:transparent;color:inherit;font:700 14px inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+      .pv-nv-row button,.pv-nv-row a{min-height:48px;padding:11px 16px;border-radius:999px;border:1px solid rgba(20,52,58,.25);background:transparent;color:inherit;font-weight:700;font-size:0.875em;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
       .pv-nv-row .pv-nv-primary{background:#007d82;border-color:#007d82;color:#fff}
-      .pv-nv-form label{display:block;font:700 14px inherit;margin:14px 0 6px}
-      .pv-nv-form input,.pv-nv-form select,.pv-nv-form textarea{width:100%;min-height:52px;padding:12px 14px;border:1px solid rgba(20,52,58,.3);border-radius:14px;background:#fff;color:#102f36;font:400 16px inherit}
+      .pv-nv-form label{display:block;font-weight:700;font-size:0.875em;font-family:inherit;margin:14px 0 6px}
+      .pv-nv-form input,.pv-nv-form select,.pv-nv-form textarea{width:100%;min-height:52px;padding:12px 14px;border:1px solid rgba(20,52,58,.3);border-radius:14px;background:#fff;color:#102f36;font-weight:400;font-size:1em;font-family:inherit}
       html[data-pv-theme="dark"] .pv-nv-form input,html[data-pv-theme="dark"] .pv-nv-form select,html[data-pv-theme="dark"] .pv-nv-form textarea{background:#0d2026;color:#edf5f5;border-color:rgba(237,245,245,.35)}
       .pv-nv-error{border-radius:16px;background:#fdecec;color:#7a1f1f;padding:14px 16px;line-height:1.5;margin-bottom:14px}
       html[data-pv-theme="dark"] .pv-nv-error{background:#3d1717;color:#ffb4b4}
-      .pv-nv-error button{min-height:48px;margin-top:10px;padding:10px 18px;border:0;border-radius:999px;background:#b3261e;color:#fff;font:700 15px inherit;cursor:pointer}
+      .pv-nv-error button{min-height:48px;margin-top:10px;padding:10px 18px;border:0;border-radius:999px;background:#b3261e;color:#fff;font-weight:700;font-size:0.9375em;font-family:inherit;cursor:pointer}
       .pv-nv-note{font-size:.9em;line-height:1.55;opacity:.85}
       .pv-nv-sections{display:flex;flex-wrap:wrap;gap:8px;padding:2px 2px 10px;margin-bottom:6px}
-      .pv-nv-sections button{flex:none;min-height:48px;padding:11px 18px;border-radius:999px;border:1px solid rgba(20,52,58,.22);background:#fff;color:#102f36;font:700 15px inherit;cursor:pointer}
+      .pv-nv-sections button{flex:none;min-height:48px;padding:11px 18px;border-radius:999px;border:1px solid rgba(20,52,58,.22);background:#fff;color:#102f36;font-weight:700;font-size:0.9375em;font-family:inherit;cursor:pointer}
       html[data-pv-theme="dark"] .pv-nv-sections button{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.28)}
       .pv-nv-sections button[aria-pressed="true"]{background:#007d82;border-color:#007d82;color:#fff}
-      .pv-nv-fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:99991;min-height:56px;padding:14px 22px;border:0;border-radius:999px;background:#e07a3f;color:#fff;font:800 16px inherit;box-shadow:0 10px 28px rgba(140,70,20,.4);cursor:pointer}
+      .pv-nv-fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:99991;min-height:56px;padding:14px 22px;border:0;border-radius:999px;background:#e07a3f;color:#fff;font-weight:800;font-size:1em;font-family:inherit;box-shadow:0 10px 28px rgba(140,70,20,.4);cursor:pointer}
       .pv-nv-fab:active{transform:scale(.97)}
       .pv-nv-money{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
       .pv-nv-stat{border:1px solid rgba(20,52,58,.12);border-radius:18px;background:#fff;padding:14px 16px}
       html[data-pv-theme="dark"] .pv-nv-stat{background:#16282c;border-color:rgba(237,245,245,.16)}
-      .pv-nv-stat small{display:block;font:700 12px inherit;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+      .pv-nv-stat small{display:block;font-weight:700;font-size:0.75em;font-family:inherit;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
       .pv-nv-stat strong{display:block;font-size:1.35em;margin-top:4px}
       .pv-nv-bar{height:12px;border-radius:999px;background:rgba(20,52,58,.12);overflow:hidden;margin:8px 0}
       .pv-nv-bar i{display:block;height:100%;background:#007d82;border-radius:999px}
@@ -181,7 +181,7 @@
       .pv-nv-check[data-done="true"] .box{background:#007d82;color:#fff}
       .pv-nv-check[data-done="true"] .t{text-decoration:line-through;opacity:.65}
       .pv-nv-people{display:grid;gap:8px;margin-top:8px}
-      .pv-nv-people label{display:flex;align-items:center;gap:12px;min-height:52px;border:1px solid rgba(20,52,58,.18);border-radius:14px;padding:10px 14px;margin:0;font:600 15px inherit;cursor:pointer}
+      .pv-nv-people label{display:flex;align-items:center;gap:12px;min-height:52px;border:1px solid rgba(20,52,58,.18);border-radius:14px;padding:10px 14px;margin:0;font-weight:600;font-size:0.9375em;font-family:inherit;cursor:pointer}
       .pv-nv-people input{width:26px;height:26px;min-height:26px;flex:none;accent-color:#007d82}
       .pv-nv-h2{font-size:1.35em;margin:18px 2px 10px}
       .pv-nv-default{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid rgba(20,52,58,.16);border-radius:18px;background:#fff;color:#102f36;padding:16px;margin:0 0 14px;cursor:pointer;font:inherit;min-height:64px}
@@ -194,9 +194,9 @@
       .pv-nv-default[aria-checked="true"] .pv-nv-track{background:#007d82}
       .pv-nv-default[aria-checked="true"] .pv-nv-track i{left:27px}
       .pv-nv-choice{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
-      .pv-nv-choice button{min-height:48px;padding:11px 16px;border-radius:999px;border:1px solid rgba(20,52,58,.25);background:transparent;color:inherit;font:700 14px inherit;cursor:pointer}
+      .pv-nv-choice button{min-height:48px;padding:11px 16px;border-radius:999px;border:1px solid rgba(20,52,58,.25);background:transparent;color:inherit;font-weight:700;font-size:0.875em;font-family:inherit;cursor:pointer}
       .pv-nv-choice button[aria-pressed="true"]{background:#007d82;border-color:#007d82;color:#fff}
-      body.pv-nv-open #pv-primary-nav{display:none!important}
+      body.pv-nv-open #pv-primary-nav,body.pv-nv-open .pv-prev-launch{display:none!important}
       .pv-nv button,.pv-nv a,.pv-nv-launch{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       .pv-nv button:active,.pv-nv a:active{filter:brightness(.92)}
       .pv-nv .pv-nv-tapped{outline:3px solid rgba(0,125,130,.55);outline-offset:2px;filter:brightness(.94)}
@@ -236,7 +236,7 @@
     offlinePrep: null,
     offlineBusy: false,
     conflict: null,
-    notice: "",
+    notice: "", formScroll: false,
     nextAction: null,
     modeOverride: "",
     showAllTimeline: false,
@@ -451,6 +451,10 @@
     </div>
     ${canEdit() ? `<button type="button" class="pv-nv-fab" data-nv="add-expense">+ Spesa</button>` : ""}`;
     bind();
+    if (state.form && state.formScroll) {
+      state.formScroll = false;
+      root.querySelector(".pv-nv-form")?.scrollIntoView({ block: "start" });
+    }
     if (state.view === "mappa") mountMap(trip, timeline);
   }
 
@@ -492,7 +496,7 @@
     const suggestions = lib.settlementSuggestions(trip);
     const body = mode === "prepara" ? `
         <h3>Preparazione prima della partenza</h3>
-        <p>${state.nextAction ? `Prossima cosa: <strong>${esc(state.nextAction.title)}</strong>` : "Tutto quello che serve prima di partire, in un posto solo."}</p>
+        <p>Tutto quello che serve prima di partire, in un posto solo.</p>
         <p>Lista ${view.done} di ${view.total} fatte${money.savings ? ` · risparmio ${esc(lib.formatEuroCents(Math.round(money.savings.savedEur * 100)))} su ${esc(lib.formatEuroCents(Math.round(money.savings.goalEur * 100)))}` : ""}${state.offlinePrep?.ready ? " · offline pronto" : ""}</p>
         <div class="pv-nv-row">
           <button type="button" class="pv-nv-primary" data-nv-section="lista">Lista e valigia</button>
@@ -1154,7 +1158,7 @@
         </div>
         <h3 style="margin-top:18px">Versioni locali</h3>
         ${versions.length ? versions.map((v) => `<p>${esc(v.at ? new Date(v.at).toLocaleString("it-IT") : "Copia locale")} · ${v.counts.stops} tappe, ${v.counts.bookings} prenotazioni, ${v.counts.expenses} spese
-          ${canEdit() ? `<br><button type="button" data-nv-version="${v.index}" style="min-height:48px;margin-top:6px;padding:10px 16px;border-radius:999px;border:1px solid rgba(20,52,58,.3);background:transparent;color:inherit;font:700 14px inherit;cursor:pointer">Ripristina questa versione</button>` : ""}</p>`).join("")
+          ${canEdit() ? `<br><button type="button" data-nv-version="${v.index}" style="min-height:48px;margin-top:6px;padding:10px 16px;border-radius:999px;border:1px solid rgba(20,52,58,.3);background:transparent;color:inherit;font-weight:700;font-size:0.875em;font-family:inherit;cursor:pointer">Ripristina questa versione</button>` : ""}</p>`).join("")
           : `<p class="pv-nv-note">Nessuna versione locale ancora: si crea quando salvi il viaggio.</p>`}
         <p class="pv-nv-note">Ripristinare chiede conferma e sovrascrive la versione online con la copia scelta: fallo solo se è quello che vuoi.</p>
       </section>`;
@@ -1382,16 +1386,16 @@
         root.querySelector(".pv-nv-map-wrap")?.scrollIntoView({ block: "start" }); return; }
       if (action === "map-retry") { render(); return; }
       if (action === "show-all") { state.showAllTimeline = true; return render(); }
-      if (action === "add") { state.form = { kind: "stop", mode: "add" }; render(); root.querySelector("#pv-nv-title")?.focus({ preventScroll: true }); return; }
-      if (action === "edit") { state.form = { kind: "stop", mode: "edit", stopId: state.selectedId }; render(); root.querySelector("#pv-nv-title")?.focus({ preventScroll: true }); return; }
-      if (action === "add-booking") { state.form = { kind: "booking", mode: "add" }; render(); root.querySelector("#pv-nv-b-title")?.focus({ preventScroll: true }); return; }
-      if (action === "edit-booking") { state.form = { kind: "booking", mode: "edit", id: state.selectedBookingId }; render(); root.querySelector("#pv-nv-b-title")?.focus({ preventScroll: true }); return; }
+      if (action === "add") { state.formScroll = true; state.formScroll = true; state.form = { kind: "stop", mode: "add" }; render(); root.querySelector("#pv-nv-title")?.focus({ preventScroll: true }); return; }
+      if (action === "edit") { state.formScroll = true; state.formScroll = true; state.form = { kind: "stop", mode: "edit", stopId: state.selectedId }; render(); root.querySelector("#pv-nv-title")?.focus({ preventScroll: true }); return; }
+      if (action === "add-booking") { state.formScroll = true; state.formScroll = true; state.form = { kind: "booking", mode: "add" }; render(); root.querySelector("#pv-nv-b-title")?.focus({ preventScroll: true }); return; }
+      if (action === "edit-booking") { state.formScroll = true; state.formScroll = true; state.form = { kind: "booking", mode: "edit", id: state.selectedBookingId }; render(); root.querySelector("#pv-nv-b-title")?.focus({ preventScroll: true }); return; }
       if (action === "close-booking") { state.selectedBookingId = ""; return render(); }
-      if (action === "add-expense") { state.form = { kind: "expense", mode: "add" }; render(); root.scrollTo({ top: 0 }); root.querySelector("#pv-nv-e-title")?.focus({ preventScroll: true }); return; }
-      if (action === "add-transfer") { state.form = { kind: "transfer", mode: "add" }; render(); root.scrollTo({ top: 0 }); return; }
-      if (action === "add-checklist") { state.form = { kind: "checklist", mode: "add" }; render(); root.scrollTo({ top: 0 }); root.querySelector("#pv-nv-c-title")?.focus({ preventScroll: true }); return; }
-      if (action === "edit-budget") { state.form = { kind: "budget", mode: "edit" }; render(); root.scrollTo({ top: 0 }); return; }
-      if (action === "edit-savings") { state.form = { kind: "savings", mode: "edit" }; render(); root.scrollTo({ top: 0 }); return; }
+      if (action === "add-expense") { state.formScroll = true; state.form = { kind: "expense", mode: "add" }; render(); root.scrollTo({ top: 0 }); root.querySelector("#pv-nv-e-title")?.focus({ preventScroll: true }); return; }
+      if (action === "add-transfer") { state.formScroll = true; state.form = { kind: "transfer", mode: "add" }; render(); root.scrollTo({ top: 0 }); return; }
+      if (action === "add-checklist") { state.formScroll = true; state.form = { kind: "checklist", mode: "add" }; render(); root.scrollTo({ top: 0 }); root.querySelector("#pv-nv-c-title")?.focus({ preventScroll: true }); return; }
+      if (action === "edit-budget") { state.formScroll = true; state.form = { kind: "budget", mode: "edit" }; render(); root.scrollTo({ top: 0 }); return; }
+      if (action === "edit-savings") { state.formScroll = true; state.form = { kind: "savings", mode: "edit" }; render(); root.scrollTo({ top: 0 }); return; }
       if (action === "section-spese") { state.section = "spese"; render(); root.scrollTo({ top: 0 }); return; }
       if (action === "invite") {
         const link = `${location.origin}${location.pathname}#trip=${encodeURIComponent(state.auth.id)}&key=${encodeURIComponent(state.auth.key)}`;
@@ -1407,6 +1411,7 @@
       if (action === "cancel-form") { state.form = null; return render(); }
       if (action === "close-sheet") { state.selectedId = ""; return render(); }
       if (action === "up" || action === "down") {
+        if (state.busy) return;
         const { trip: next, moved } = lib.moveStop(state.data.trip, state.selectedId, action === "up" ? -1 : 1);
         if (!moved) { state.error = "Questa tappa è già al limite del suo giorno."; return render(); }
         await saveOptimistic(next, 0);
@@ -1415,13 +1420,14 @@
       if (action === "pronty") {
         // Il pannello Pronty sta sotto questa schermata a tutto schermo:
         // la chiudo (stato conservato, pillola per tornare) cosi' si vede.
-        close({ keepEnabled: true });
+        if (typeof window.__pvEnsureExtraSuites === "function") await window.__pvEnsureExtraSuites();
         if (typeof window.__pvOpenProntyContextual === "function") {
           window.__pvOpenProntyContextual("idee", "");
         } else if (typeof window.__pvOpenTravelAssistant === "function") {
           window.__pvOpenTravelAssistant();
         } else {
-          alert("Pronty si sta aprendo. Riprova tra un momento dalla pillola «Prova nuova schermata».");
+          state.notice = "Pronty si sta ancora caricando: riprova tra un attimo.";
+          render();
         }
         return;
       }
@@ -1437,8 +1443,9 @@
           : "Fatto: torna predefinita la vecchia schermata. La nuova resta in prova con la pillola «Prova nuova schermata».";
         return render();
       }
-      if (action === "add-memory") { state.form = { kind: "memory", mode: "add" }; render(); root.scrollTo({ top: 0 }); root.querySelector("#pv-nv-m-text")?.focus({ preventScroll: true }); return; }
+      if (action === "add-memory") { state.formScroll = true; state.form = { kind: "memory", mode: "add" }; render(); root.scrollTo({ top: 0 }); root.querySelector("#pv-nv-m-text")?.focus({ preventScroll: true }); return; }
       if (action === "toggle-archive") {
+        if (state.busy) return;
         const view = lib.memoriesView(state.data.trip);
         const { trip: next } = lib.setArchived(state.data.trip, !view.archived);
         await saveOptimistic(next, {});
@@ -1448,6 +1455,12 @@
             const rows = (Array.isArray(index) ? index : []).filter((a) => String(a?.id) !== String(state.auth.id));
             rows.unshift(lib.archiveIndexEntry(state.data.trip, state.auth.id));
             localStorage.setItem("viavia-archive-index-v1", JSON.stringify(rows.slice(0, 100)));
+          } catch { /* archivio viaggio salvato comunque */ }
+        } else {
+          try {
+            const index = readJsonKey("viavia-archive-index-v1");
+            const rows = (Array.isArray(index) ? index : []).filter((a) => String(a?.id) !== String(state.auth.id));
+            localStorage.setItem("viavia-archive-index-v1", JSON.stringify(rows));
           } catch { /* archivio viaggio salvato comunque */ }
         }
         state.notice = view.archived
@@ -1489,7 +1502,8 @@
         return render();
       }
     } catch (err) {
-      state.error = err?.message || "Qualcosa non ha funzionato. Tocca Riprova: i tuoi dati sono al sicuro.";
+      if (err?.name === "AbortError") return;
+      state.error = "Qualcosa non ha funzionato: controlla la connessione e riprova. I tuoi dati sono al sicuro.";
       render();
     }
   }
@@ -1522,6 +1536,7 @@
         state.section = d.nvSection;
         state.form = null;
         state.error = "";
+        state.notice = "";
         render();
         root.scrollTo({ top: 0 });
         return;
@@ -1705,6 +1720,11 @@
   }
 
   async function open() {
+    const authNow = tripAuth();
+    if (state.auth && authNow && authNow.id !== state.auth.id) {
+      state.data = null; state.auth = null; state.selected = null;
+      state.notice = ""; state.error = ""; state.form = null; state.showAllTimeline = false;
+    }
     ensureStyles();
     if (!root) {
       root = document.createElement("div");
