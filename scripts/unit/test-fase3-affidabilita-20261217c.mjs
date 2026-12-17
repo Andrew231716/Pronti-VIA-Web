@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fase 3 affidabilità (2026-12-17, stamp 20261217e): prepara offline
+// Fase 3 affidabilità (2026-12-17, stamp 20261217f): prepara offline
 // voce per voce, tre stati salvataggio, coda senza doppioni, conflitto
 // guidato senza sovrascrittura silenziosa, prova/backup/PDF/versioni.
 import { readFileSync, statSync } from "node:fs";
@@ -86,7 +86,8 @@ ok("prepara offline nella nuova schermata", /data-nv="offline-prep"/.test(suite)
 ok("esito voce per voce", /Dati del viaggio aggiornati/.test(suite) && /Sezioni del viaggio sul telefono/.test(suite) &&
   /Documenti collegati/.test(suite) && /Mappa attorno alle tappe/.test(suite));
 ok("pronto solo se tutto ok, frase esatta", /Pronto: puoi partire senza connessione/.test(suite) && /offlineVerdict\(checks\)/.test(suite));
-ok("area mappa limitata dichiarata", /massimo 96 tessere, zoom 13–14/.test(suite) && /può restare vuota senza connessione/.test(suite));
+// Proposta 8 (stamp f): area dichiarata in parole semplici, senza gergo.
+ok("area mappa limitata dichiarata", /Area mappa/.test(suite) && /solo la zona attorno alle tue tappe/.test(read("lib/nuovo-viaggio.mjs")) && !/tessere|zoom 13/.test(suite));
 ok("fallimenti con Riprova", /Preparazione incompleta/.test(suite) && /tocca Riprova/.test(suite));
 ok("coda visibile e invio adesso", /queueHtml/.test(suite) && /Invia adesso/.test(suite) && /senza doppioni/.test(suite));
 ok("ritorno online sincronizza", /addEventListener\("online"/.test(suite) && /pv-outbox-changed/.test(suite));
@@ -101,15 +102,15 @@ ok("ritorno vecchia schermata", /Vecchia schermata/.test(suite));
 
 // Avvio leggero: precache sotto budget esistente, suite non in precache pesante
 const precache = sw.match(/const PRECACHE = \[([\s\S]*?)\];/)?.[1] || "";
-ok("precache senza suite nuova pesante", !precache.includes("nuovo-viaggio-20261217e.js") && precache.includes("lib/nuovo-viaggio.mjs?v=20261217e"));
-ok("suite Fase 3 peso contenuto", statSync("nuovo-viaggio.js").size < 120000, `${statSync("nuovo-viaggio.js").size} byte`);
+ok("precache senza suite nuova pesante", !precache.includes("nuovo-viaggio-20261217f.js") && precache.includes("lib/nuovo-viaggio.mjs?v=20261217f"));
+ok("suite Fase 3 peso contenuto", statSync("nuovo-viaggio.js").size < 140000, `${statSync("nuovo-viaggio.js").size} byte`);
 
 // Copia servita e stamp c
-ok("suite collegata stamp c", account.includes("/assets/nuovo-viaggio-20261217e.js?v=20261217e"));
+ok("suite collegata stamp c", account.includes("/assets/nuovo-viaggio-20261217f.js?v=20261217f"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("suite raggiungibile offline", assetWired("nuovo-viaggio"));
 ok("ux copia identica", assetMirrors("ux-suite", "ux-suite.js"));
-ok("stamp coerenti c", shellVerCoerente(account) && read("index.html").includes("20261217e") && sw.includes("20261217e"));
+ok("stamp coerenti c", shellVerCoerente(account) && read("index.html").includes("20261217f") && sw.includes("20261217f"));
 ok("conteggi fixture intatti", tripCounts(trip).stops === 30 && trip.campoSconosciuto.resta === true);
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }

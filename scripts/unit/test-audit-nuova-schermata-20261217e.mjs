@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Audit nuova schermata (2026-12-17, stamp 20261217e): segnalazione
+// Audit nuova schermata (2026-12-17, stamp 20261217f): segnalazione
 // Andrea su iPhone — niente immagine iniziale, pulsanti non subito
 // reattivi, mappa che non carica. Copertina, feedback tocco, header
 // mappa same-origin, sezioni Prepara/Durante, dati intatti.
@@ -93,7 +93,7 @@ ok("font valido niente zoom iOS", !/px inherit/.test(suite));
 ok("predefinita resta vecchia", /La vecchia schermata resta quella predefinita/.test(suite));
 ok("copia servita identica stamp e", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("stamp coerenti e", shellVerCoerente(read("account.js")) &&
-  read("index.html").includes("20261217e") && read("sw.js").includes("20261217e"));
+  read("index.html").includes("20261217f") && read("sw.js").includes("20261217f"));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\naudit nuova schermata 20261217e ok");
+console.log("\naudit nuova schermata 20261217f ok");

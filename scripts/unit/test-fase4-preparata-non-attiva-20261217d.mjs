@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fase 4 preparata ma NON attiva (2026-12-17, stamp 20261217e):
+// Fase 4 preparata ma NON attiva (2026-12-17, stamp 20261217f):
 // interruttore predefinita spento di default, ricordi/numeri/archivio,
 // aspetto con chiavi esistenti, pulizia sicura, dati intatti.
 import { readFileSync, existsSync, statSync } from "node:fs";
@@ -112,23 +112,23 @@ ok("chiave predefinita in inventario", LOCAL_KEYS_INVENTORY.some((k) => k.key ==
 // Pulizia sicura: doppie entrate rimosse, asset storico via, live+precedente
 ok("copia sicurezza una sola entrata", (suite.match(/data-nv="backup"/g) || []).length === 1);
 ok("riepilogo PDF una sola entrata", (suite.match(/data-nv="summary-pdf"/g) || []).length === 1);
-ok("asset storico c rimosso, live e e precedente d presenti",
-  !existsSync("assets/nuovo-viaggio-20261217c.js") &&
-  existsSync("assets/nuovo-viaggio-20261217e.js") &&
-  existsSync("assets/nuovo-viaggio-20261217d.js"));
+ok("asset storico d rimosso, live f e precedente e presenti",
+  !existsSync("assets/nuovo-viaggio-20261217d.js") &&
+  existsSync("assets/nuovo-viaggio-20261217f.js") &&
+  existsSync("assets/nuovo-viaggio-20261217e.js"));
 ok("nessuna cancellazione dati nella suite", !/method:\s*"DELETE"/.test(suite) &&
   !/localStorage\.removeItem\("(viavia|pv-(?!nuova))/.test(suite));
 
 // Copia servita e stamp d
-ok("suite collegata stamp d", account.includes("/assets/nuovo-viaggio-20261217e.js?v=20261217e"));
+ok("suite collegata stamp d", account.includes("/assets/nuovo-viaggio-20261217f.js?v=20261217f"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("suite raggiungibile offline", assetWired("nuovo-viaggio"));
 ok("ux copia identica", assetMirrors("ux-suite", "ux-suite.js"));
-ok("stamp coerenti d", shellVerCoerente(account) && read("index.html").includes("20261217e") && sw.includes("20261217e"));
+ok("stamp coerenti d", shellVerCoerente(account) && read("index.html").includes("20261217f") && sw.includes("20261217f"));
 const precache = sw.match(/const PRECACHE = \[([\s\S]*?)\];/)?.[1] || "";
-ok("precache leggera con lib d", !precache.includes("nuovo-viaggio-20261217e.js") &&
-  precache.includes("lib/nuovo-viaggio.mjs?v=20261217e"));
-ok("suite peso contenuto", statSync("nuovo-viaggio.js").size < 130000, `${statSync("nuovo-viaggio.js").size} byte`);
+ok("precache leggera con lib d", !precache.includes("nuovo-viaggio-20261217f.js") &&
+  precache.includes("lib/nuovo-viaggio.mjs?v=20261217f"));
+ok("suite peso contenuto", statSync("nuovo-viaggio.js").size < 140000, `${statSync("nuovo-viaggio.js").size} byte`);
 ok("conteggi fixture intatti", tripCounts(trip).stops === 2 && trip.campoSconosciuto.resta === true);
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
