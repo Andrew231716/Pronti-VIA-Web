@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Giro di prova fisso Fase 0+1+2+3 (2026-12-17): Chrome vero, misura iPhone,
+// Giro di prova fisso Fase 0+1+2+3+4 preparata non attiva (2026-12-17): Chrome vero, misura iPhone,
 // dati di prova popolati, nessuna credenziale vera. Screenshot in
 // /tmp/pv-fase01/. Richiede playwright-core (npm install --no-save
 // playwright-core) e un Chrome di sistema (PV_CHROME per indicarlo).
@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const BASE = "http://pv.test"; // servito via intercettazione, niente rete vera
-const SHOTS = "/tmp/pv-fase3";
+const SHOTS = "/tmp/pv-fase4";
 mkdirSync(SHOTS, { recursive: true });
 
 const results = [];
@@ -49,6 +49,7 @@ let trip = {
     savings: { savedEur: 500, goalEur: 2250, deadline: "2027-06-01" },
     insurance: { product: "Polizza di prova", provider: "Compagnia Prova", policyNumber: "P-1", emergencyPhone: "+39 000 000" },
     preparation: { docs: [{ id: "d1", title: "Voucher hotel", url: "https://example.com/voucher", category: "voucher" }] },
+    archive: { diary: "Diario di prova", memories: [{ text: "Ricordo di prova", day: "2027-06-01", at: "2027-06-01T10:00:00Z" }] },
     polls: [{ id: "p1", title: "Cena insieme?", status: "open", options: [
       { id: "o1", label: "Sì", votes: ["m2"] }, { id: "o2", label: "No", votes: [] }] }],
   },
@@ -157,6 +158,12 @@ try {
   await page.goto(`${BASE}/#trip=qa-trip-1&key=qa-key-1`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#pv-nv-launch:not([hidden])", { timeout: 20000 });
   ok("pillola Prova nuova schermata nel viaggio", true);
+  const defaultState = await page.evaluate(() => ({
+    key: localStorage.getItem("pv-nuova-predefinita-v1"),
+    open: Boolean(document.getElementById("pv-nuova-schermata") && !document.getElementById("pv-nuova-schermata").hidden),
+  }));
+  ok("Fase 4 NON attiva di default: vecchia schermata predefinita",
+    defaultState.key === null && !defaultState.open, JSON.stringify(defaultState));
   await shot("01-vecchia-schermata-pillola");
 
   await page.tap("#pv-nv-launch");
@@ -188,7 +195,8 @@ try {
 
   await page.tap('[data-nv-stop="s1"]');
   await page.waitForSelector(".pv-nv-sheet", { timeout: 5000 });
-  ok("scheda luogo aperta", /Colosseo/.test(await page.textContent(".pv-nv-sheet")));
+  ok("scheda luogo aperta", await page.evaluate(() =>
+    [...document.querySelectorAll(".pv-nv-sheet h3")].some((e) => e.textContent.includes("Colosseo"))));
   await shot("05-scheda-luogo");
 
   await page.tap('[data-nv="edit"]');
@@ -335,6 +343,9 @@ try {
     window.dispatchEvent(new CustomEvent("pv-outbox-changed", { detail: { count: 1 } }));
   });
   await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#pv-nv-launch:not([hidden])", { timeout: 20000 });
+  ok("dopo ricarica resta vecchia schermata (predefinita spenta)", true);
+  await page.tap("#pv-nv-launch");
   await page.waitForSelector("#pv-nuova-schermata .pv-nv-hero", { timeout: 20000 });
   await wait(800);
   const conflictText = await page.textContent("#pv-nuova-schermata");
@@ -345,16 +356,61 @@ try {
   await page.tap('[data-nv-section="itinerario"]');
   await wait(400);
 
-  // Scuro + testo grande, riapertura con interruttore acceso
-  await page.evaluate(() => {
-    localStorage.setItem("viavia-theme-v1", JSON.stringify({ mode: "dark" }));
-    localStorage.setItem("viavia-text-size-v1", JSON.stringify({ size: "xl" }));
-  });
+  // Fase 4: Ricordi, numeri, archivio, aspetto, interruttore predefinita
+  await page.tap('[data-nv-section="ricordi"]');
+  await page.waitForFunction(() => document.body.textContent.includes("Ricordi e numeri"), null, { timeout: 10000 });
+  const ricordiText = await page.textContent("#pv-nuova-schermata");
+  ok("ricordi numeri diario visibili", /Spesa registrata/.test(ricordiText) &&
+    /Diario di prova/.test(ricordiText) && /Ricordo di prova/.test(ricordiText) &&
+    /Archivio su questo telefono/.test(ricordiText) && /Tema destinazione/.test(ricordiText));
+  const switchOff = await page.getAttribute('[data-nv="toggle-default"]', "aria-checked");
+  ok("interruttore predefinita spento di default", switchOff === "false", switchOff);
+  await page.evaluate(() => document.querySelector('[data-nv="toggle-default"]')?.scrollIntoView({ block: "center" }));
+  await wait(300);
+  await shot("20-ricordi-numeri");
+  await noOverflow("390 ricordi");
+  await page.tap('[data-nv="add-memory"]');
+  await page.fill("#pv-nv-m-text", "Tramonto di prova");
+  await page.tap('[data-nv-form] button[type="submit"]');
+  await page.waitForFunction(() => document.body.textContent.includes("Tramonto di prova"), null, { timeout: 10000 });
+  await syncTrip();
+  ok("ricordo aggiunto salvato, vecchi conservati",
+    trip.meta.archive.memories.some((m) => m.text === "Tramonto di prova") &&
+    trip.meta.archive.memories.some((m) => m.text === "Ricordo di prova"));
+  await page.tap('[data-nv="toggle-archive"]');
+  await page.waitForFunction(() => document.body.textContent.includes("Viaggio archiviato"), null, { timeout: 10000 });
+  await syncTrip();
+  const archiveIndex = await page.evaluate(() => JSON.parse(localStorage.getItem("viavia-archive-index-v1") || "[]"));
+  ok("archivio reversibile con indice locale", trip.meta.archive.archived === true &&
+    archiveIndex.some((a) => a.id === "qa-trip-1"));
+  await shot("21-archiviato");
+  await page.tap('[data-nv="toggle-archive"]');
+  await page.waitForFunction(() => document.body.textContent.includes("tolto dall'archivio"), null, { timeout: 10000 });
+  await syncTrip();
+  ok("togli da archivio senza cancellare ricordi", trip.meta.archive.archived === false &&
+    trip.meta.archive.memories.length >= 2);
+
+  // Aspetto dai pulsanti: effetto visibile subito, stesse chiavi
+  await page.tap('[data-nv-theme="dark"]');
+  await wait(300);
+  const themeKey = await page.evaluate(() => localStorage.getItem("viavia-theme-v1"));
+  ok("tema scuro dal pulsante, chiave esistente", /dark/.test(themeKey || ""), themeKey);
+  await page.tap('[data-nv-text="xl"]');
+  await wait(300);
+  const textKey = await page.evaluate(() => localStorage.getItem("viavia-text-size-v1"));
+  ok("testo extra dal pulsante, chiave esistente", /xl/.test(textKey || ""), textKey);
+
+  // Interruttore acceso SOLO per scelta: ricarica apre la nuova
+  await page.evaluate(() => { document.getElementById("pv-nuova-schermata").scrollTop = 0; });
+  await page.tap('[data-nv="toggle-default"]');
+  await page.waitForFunction(() => document.querySelector('[data-nv="toggle-default"]')?.getAttribute("aria-checked") === "true", null, { timeout: 10000 });
+  ok("interruttore acceso con effetto visibile", /predefinita per tua scelta|Acceso per tua scelta/.test(await page.textContent("#pv-nuova-schermata")));
+  await shot("22-predefinita-accesa");
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForSelector("#pv-nuova-schermata .pv-nv-hero", { timeout: 20000 });
   const bg = await page.evaluate(() => getComputedStyle(document.getElementById("pv-nuova-schermata")).backgroundColor);
   ok("tema scuro applicato alla nuova schermata", bg === "rgb(13, 32, 38)", bg);
-  ok("riapertura automatica con interruttore acceso", true);
+  ok("riapertura automatica solo con predefinita accesa da Andrea", true);
   await shot("07-scuro-testo-grande");
   await noOverflow("scuro testo grande");
 
@@ -363,6 +419,13 @@ try {
   await shot("08-larghezza-360");
   await noOverflow("360");
 
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.tap('[data-nv-section="ricordi"]');
+  await wait(400);
+  await page.evaluate(() => { document.getElementById("pv-nuova-schermata").scrollTop = 0; });
+  await page.tap('[data-nv="toggle-default"]');
+  await page.waitForFunction(() => document.querySelector('[data-nv="toggle-default"]')?.getAttribute("aria-checked") === "false", null, { timeout: 10000 });
+  ok("interruttore spento di nuovo, reversibile", true);
   await page.tap('[data-nv="close"]');
   await wait(600);
   const closed = await page.evaluate(() => ({
@@ -371,6 +434,14 @@ try {
     pill: !document.getElementById("pv-nv-launch")?.hidden,
   }));
   ok("ritorno immediato alla vecchia schermata", closed.hidden && closed.flag === null && closed.pill, JSON.stringify(closed));
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#pv-nv-launch:not([hidden])", { timeout: 20000 });
+  const afterOff = await page.evaluate(() => ({
+    key: localStorage.getItem("pv-nuova-predefinita-v1"),
+    open: Boolean(document.getElementById("pv-nuova-schermata") && !document.getElementById("pv-nuova-schermata").hidden),
+  }));
+  ok("con interruttore spento ricarica sulla vecchia schermata",
+    afterOff.key === null && !afterOff.open, JSON.stringify(afterOff));
   await shot("09-ritorno-vecchia");
   await syncTrip();
   ok("dati finali integri sul telefono di prova", counts(trip).stops === 13 && counts(trip).expenses === 2 && counts(trip).bookings === 3 && trip.campoSconosciuto.resta === true, JSON.stringify(counts(trip)) + " " + JSON.stringify(privatePacking).slice(0,120));
