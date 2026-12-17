@@ -5,6 +5,10 @@
       "destination": "https://pronti-via-k7es.netlify.app/api/:path"
     },
     {
+      "source": "/invito-personale",
+      "destination": "/invito-personale.html"
+    },
+    {
       "source": "/invito",
       "destination": "https://pronti-via-k7es.netlify.app/invito"
     },

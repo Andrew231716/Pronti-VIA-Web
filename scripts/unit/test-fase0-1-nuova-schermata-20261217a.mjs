@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fase 0 + Fase 1 nuova schermata viaggio (2026-12-17, stamp 20261217i).
+// Fase 0 + Fase 1 nuova schermata viaggio (2026-12-17, stamp 20261217j).
 // Guardie: dati esistenti mai cancellati, conteggi prima/dopo, duplicati
 // conservati in lettura, campi sconosciuti preservati, interruttore con
 // ripiego, copia assets identica, import lib da assets, italiano semplice.
@@ -86,7 +86,7 @@ ok("backup conteggi uguali", countsPreserved(before, tripCounts(backup.trips[0].
 // Suite: interruttore, ripiego, italiano, controlli, nessuna cancellazione
 ok("interruttore spento di default", /localStorage\.getItem\(KEY\) === "1"/.test(suite) && !/setEnabled\(true\)[\s\S]{0,80}syncLaunch\(\)/.test(suite));
 ok("solo nuova schermata, ritorno ai Viaggi", !/Prova nuova schermata|Vecchia schermata/.test(suite) && /← Viaggi/.test(suite));
-ok("nessuna rimozione chiavi dati", !/localStorage\.removeItem\("(viavia|pv-(?!nuova))/.test(suite) && !/method:\s*"DELETE"/.test(suite));
+ok("nessuna rimozione chiavi dati", !/localStorage\.removeItem\("(viavia|pv-(?!nuova))/.test(suite) && (suite.match(/method: "DELETE"/g) || []).length === 1 && /\/access`, \{\s*method: "DELETE"/.test(suite)); // unico DELETE: revoca invito personale
 ok("salvataggio PUT con revisione e conteggi", /method: "PUT"/.test(suite) && /revision: state\.data\.revision/.test(suite) && /countsPreserved/.test(suite));
 ok("conflitto senza sovrascrivere", /409/.test(suite) && /niente è stato sovrascritto/.test(suite));
 ok("Elenco Mappa e scheda luogo", /view-elenco/.test(suite) && /view-mappa/.test(suite) && /Scheda luogo/.test(suite) && /map\.html/.test(suite));
@@ -102,11 +102,11 @@ ok("import lib robusto da assets", /libImportCandidates\("nuovo-viaggio\.mjs"/.t
 ok("lista personale non svuotata da checklist vuota", /Array\.isArray\(next\.checklist\) && next\.checklist\.length/.test(read("api-shim.js")) && read("api-shim.js") === read("assets/api-shim-20261119f.js"));
 
 // Collegamento e copia servita
-ok("suite collegata in account core", account.includes("/assets/nuovo-viaggio-20261217i.js?v=20261217i"));
+ok("suite collegata in account core", account.includes("/assets/nuovo-viaggio-20261217j.js?v=20261217j"));
 ok("copia assets identica al sorgente", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("suite raggiungibile offline", assetWired("nuovo-viaggio"));
-ok("lib in precache", sw.includes("lib/nuovo-viaggio.mjs?v=20261217i"));
-ok("stamp coerenti", shellVerCoerente(account) && read("index.html").includes("20261217i") && sw.includes("20261217i"));
+ok("lib in precache", sw.includes("lib/nuovo-viaggio.mjs?v=20261217j"));
+ok("stamp coerenti", shellVerCoerente(account) && read("index.html").includes("20261217j") && sw.includes("20261217j"));
 ok("niente polling fitto nuovo", !/setInterval\([^,]+,\s*[0-9]{1,3}\)/.test(suite));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }

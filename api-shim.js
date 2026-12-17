@@ -1,7 +1,7 @@
 /**
  * Client fallback when /api/* is not reverse-proxied (e.g. GitHub Pages).
  * Places → Photon; trips → CORS-enabled Netlify proxy, then durable localStorage.
- * v=20261029a — account sync via Netlify; live search; share via Blobs + bytebin.
+ * v=20261029a — account sync via Netlify; live search; share via Blobs (Pacchetto A: niente snapshot automatico, niente terzi).
  */
 (() => {
   const TRIPS_BASE =
@@ -16,7 +16,7 @@
   const SHARE_BLOBS_KEY = "viavia-share-blobs-v1";
   const MAX_TRIP_FILES = 50;
   const MAX_FILE_BYTES = 10 * 1024 * 1024;
-  const BYTEBIN = "https://bytebin.lucko.me";
+  const BYTEBIN = "https://bytebin.lucko.me"; // solo lettura vecchi link b:, mai nuove scritture
   const PER_TRY_MS = 8000;
   // Serialize trip writes so join / preventivo / React saves do not clobber each other.
   let tripWriteChain = Promise.resolve();
@@ -853,9 +853,9 @@
       trip: { ...record.trip, budget: 0 },
       revision: record.revision || 1,
       updated: record.updated,
-      viewToken: record.viewToken || "",
-      key: isEdit ? record.key : "",
-      canEdit: isEdit,
+      viewToken: "",
+      key: "",
+      canEdit: false,
     };
   }
 
@@ -920,30 +920,10 @@
     return `n:${key}`;
   }
 
-  async function publishBytebinShare(slim) {
-    const res = await originalFetch(`${BYTEBIN}/post`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(slim),
-    });
-    if (!res.ok) throw new Error(`bytebin-${res.status}`);
-    const data = await res.json().catch(() => ({}));
-    const key = data.key || String(res.headers.get("location") || "").replace(/^\/+/, "");
-    if (!key) throw new Error("bytebin-empty");
-    return `b:${key}`;
-  }
-
   async function publishShareBlob(record, shareKey) {
     const slim = slimShareRecord(record, shareKey);
-    let ref = "";
-    try {
-      ref = await publishNetlifyShare(slim);
-    } catch {
-      ref = await publishBytebinShare(slim);
-    }
+    // Solo servizio nostro (Netlify Blobs): niente fallback su terzi.
+    const ref = await publishNetlifyShare(slim);
     setCachedShareRef(record.id, shareKey, ref, slim.revision);
     return ref;
   }
@@ -1065,12 +1045,6 @@
     try {
       return await publishShareBlob(rec, shareKey);
     } catch {
-      // Fallback: inline snapshot for small trips / offline publish failure.
-      const inline = encodeInlineSharePayload(rec, shareKey);
-      if (inline && inline.length <= 3500) {
-        setCachedShareRef(tripId, shareKey, inline, rec.revision || 1);
-        return inline;
-      }
       return "";
     }
   }
@@ -1121,38 +1095,10 @@
   });
   void hydrateTripFromShare();
 
-  /** Keep address-bar / copied share links self-contained via short blob refs. */
-  async function ensureHashSharePayload() {
-    try {
-      const hash = String(location.hash || "").replace(/^#/, "");
-      if (!hash) return;
-      const params = new URLSearchParams(hash);
-      const tripId = params.get("trip");
-      const key = params.get("key");
-      if (!tripId || !key) return;
-      const rec = readLocalTrips()[tripId];
-      if (!rec?.trip) return;
-      const ref = await resolveShareRef(tripId, key);
-      if (!ref) return;
-      if (params.get("s") === ref) return;
-      params.set("s", ref);
-      // Drop legacy long inline payloads from the live hash when we have a short ref.
-      const next = `#${params.toString()}`;
-      if (next !== location.hash) {
-        history.replaceState(null, "", `${location.pathname}${location.search}${next}`);
-      }
-    } catch {
-      /* ignore */
-    }
-  }
-
-  setTimeout(() => {
-    void ensureHashSharePayload();
-  }, 0);
-  window.addEventListener("hashchange", () => { void ensureHashSharePayload(); });
-  setInterval(() => {
-    if (!document.hidden) void ensureHashSharePayload();
-  }, 15000);
+  // Pacchetto A: NIENTE snapshot automatico. Prima ogni 15 secondi il
+  // viaggio intero veniva pubblicato per tenere pronto un link con la
+  // chiave totale. Ora si pubblica solo su azione esplicita legacy e
+  // gli inviti veri sono link personali da Gruppo.
 
   // Sync helper used by the React share-link builder (patched Ye).
   window.__pvGetShareRef = function getShareRef(tripId, shareKey) {
@@ -1315,6 +1261,16 @@
           const params = new URLSearchParams(url.hash.replace(/^#/, ""));
           const tripId = params.get("trip");
           const key = params.get("key");
+          if (tripId && key && !isPersonalKey(key)) {
+            const rec = readLocalTrips()[tripId];
+            const isViewOnly = rec && rec.viewToken && rec.viewToken === key;
+            if (!isViewOnly) {
+              const msg = "Questo link contiene la chiave totale del viaggio: non lo copio. Per invitare usa Gruppo → Invita compagni: link personale con permesso, scadenza e revoca.";
+              notifyShareBlocked(msg);
+              throw new Error(msg);
+            }
+            return originalWriteText(raw);
+          }
           if (tripId && key) {
             const ref = await resolveShareRef(tripId, key);
             if (!ref) {
@@ -1352,6 +1308,16 @@
         const params = new URLSearchParams(url.hash.replace(/^#/, ""));
         const tripId = params.get("trip");
         const key = params.get("key");
+        if (tripId && key && !isPersonalKey(key)) {
+          const rec = readLocalTrips()[tripId];
+          const isViewOnly = rec && rec.viewToken && rec.viewToken === key;
+          if (!isViewOnly) {
+            const msg = "Questo link contiene la chiave totale del viaggio: non lo condivido. Per invitare usa Gruppo → Invita compagni: link personale revocabile.";
+            notifyShareBlocked(msg);
+            throw new Error(msg);
+          }
+          return originalShare(next);
+        }
         if (tripId && key) {
           const ref = await resolveShareRef(tripId, key);
           if (!ref) {
@@ -2405,26 +2371,12 @@
           record &&
           typeof record === "object" &&
           (record.kind === "invite" || body.inviteCode);
-        if (!inviteOk) {
-          return (
-            remoteRes ||
-            jsonResponse(503, { error: "Servizio condivisione non disponibile." })
-          );
-        }
-        const id = `inv-${inviteRaw}`;
-        const db = readInviteShares();
-        db[id] = {
-          ...record,
-          kind: "invite",
-          code: inviteRaw,
-          publishedAt: new Date().toISOString(),
-        };
-        writeInviteShares(db);
-        return jsonResponse(201, { key: id, ref: `n:${id}` });
+        // Pacchetto A: codice a 6 caratteri rimosso anche in locale.
+        return jsonResponse(410, { error: "Il codice invito non è più usato: crea un link personale da Gruppo." });
       }
       if (method === "GET" && shareId) {
         const hit = readInviteShares()[shareId.replace(/^n:/, "")];
-        if (hit) return jsonResponse(200, hit);
+        if (hit) return jsonResponse(200, { id: hit.id || "", title: hit.title || "Viaggio", canEdit: false });
         return remoteRes || jsonResponse(404, { error: "Link non trovato o scaduto. Chiedi un nuovo link a chi te lo ha mandato." });
       }
       if (remoteRes) return remoteRes;

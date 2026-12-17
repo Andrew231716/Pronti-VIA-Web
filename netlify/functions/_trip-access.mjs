@@ -59,6 +59,51 @@ export async function handleNativeTrip({ event, id, sub, token, json }) {
   return json(200, { ...updated, canEdit: true, ...durable });
 }
 
+
+// Valida un voto viewer: ritorna le polls sanificate solo se l'unica
+// differenza dal viaggio online e' il voto di questa persona.
+function viewerVotePolls(currentTrip, nextTrip, aliases) {
+  if (!nextTrip || typeof nextTrip !== "object" || Array.isArray(nextTrip)) return null;
+  const strip = (t) => {
+    const { meta, budget, ...rest } = t || {};
+    const { polls, ...metaRest } = meta || {};
+    return { ...rest, meta: metaRest };
+  };
+  if (!isDeepStrictEqual(strip(currentTrip), strip(nextTrip))) return null;
+  const before = Array.isArray(currentTrip.meta?.polls) ? currentTrip.meta.polls : [];
+  const after = Array.isArray(nextTrip.meta?.polls) ? nextTrip.meta.polls : [];
+  if (before.length !== after.length) return null;
+  let changed = 0;
+  const out = [];
+  for (let i = 0; i < before.length; i += 1) {
+    const a = before[i]; const b = after[i];
+    if (!a || !b || String(a.id) !== String(b.id) || a.title !== b.title ||
+        (a.status || "open") !== (b.status || "open")) return null;
+    const ao = Array.isArray(a.options) ? a.options : [];
+    const bo = Array.isArray(b.options) ? b.options : [];
+    if (ao.length !== bo.length) return null;
+    const options = [];
+    let myVotes = 0;
+    for (let j = 0; j < ao.length; j += 1) {
+      if (String(ao[j].id) !== String(bo[j].id) || ao[j].label !== bo[j].label) return null;
+      const av = (ao[j].votes || []).map(String);
+      const bv = (bo[j].votes || []).map(String);
+      const othersA = av.filter(v => !aliases.includes(v));
+      const othersB = bv.filter(v => !aliases.includes(v));
+      if (!isDeepStrictEqual(othersA, othersB)) return null;
+      const mine = bv.filter(v => aliases.includes(v));
+      if (mine.length > 1) return null;
+      myVotes += mine.length;
+      if (!isDeepStrictEqual(av, bv)) changed += 1;
+      options.push({ ...ao[j], votes: bv });
+    }
+    if (myVotes > 1) return null;
+    if (changed && (a.status && a.status !== "open")) return null;
+    out.push({ ...a, options });
+  }
+  return changed ? out : null;
+}
+
 export async function handlePersonalAccess({ event, id, sub, token, json, requestTrip }) {
   if (!/^[a-zA-Z0-9_-]{1,128}$/.test(id)) return failure(json, 400, "Identificativo viaggio non valido.");
   const slot = `invites:${id}`;
@@ -74,19 +119,29 @@ export async function handlePersonalAccess({ event, id, sub, token, json, reques
     const invites = stored?.data?.invites || [];
     const revoked = stored?.data?.revoked || [];
     if (method === "GET") {
-      return json(200, { invites: invites.map(({ id, name, role, createdAt }) => ({ id, name, role, createdAt })), revoked });
+      const now = Date.now();
+      return json(200, { invites: invites.map(({ id, name, role, createdAt, expiresAt, memberId }) => ({
+        id, name, role, createdAt, expiresAt: expiresAt || null, memberId: memberId || "",
+        expired: Boolean(expiresAt && now > Date.parse(expiresAt)),
+      })), revoked });
     }
     const body = JSON.parse(event.body || "{}");
     if (method === "POST") {
       const name = typeof body.name === "string" ? body.name.trim() : "";
       if (!name || name.length > 80 || !roles.has(body.role)) return failure(json, 400, "Indica nome e permesso.");
       if (invites.length >= 50) return failure(json, 409, "Revoca un invito prima di aggiungerne un altro.");
+      const days = Number.isFinite(Number(body.expiresInDays))
+        ? Math.min(365, Math.max(1, Math.trunc(Number(body.expiresInDays)))) : 30;
+      const memberId = typeof body.memberId === "string" ? body.memberId.trim().slice(0, 128) : "";
       const inviteToken = `pv-personal-${secret()}`;
-      const invite = { id: randomBytes(16).toString("hex"), name, role: body.role, hash: digest(inviteToken), createdAt: new Date().toISOString() };
+      const invite = { id: randomBytes(16).toString("hex"), name, role: body.role, hash: digest(inviteToken),
+        createdAt: new Date().toISOString(),
+        expiresAt: new Date(Date.now() + days * 86400000).toISOString(), memberId };
       if (!await writeAccess(slot, { ownerKey: token, invites: [...invites, invite], revoked }, stored)) {
         return failure(json, 409, "Gli inviti sono cambiati. Riprova.");
       }
-      return json(201, { id: invite.id, token: inviteToken });
+      return json(201, { id: invite.id, token: inviteToken, role: invite.role,
+        expiresAt: invite.expiresAt, memberId: invite.memberId });
     }
     if (method === "DELETE") {
       const removed = invites.find(invite => invite.id === body.id);
@@ -106,6 +161,9 @@ export async function handlePersonalAccess({ event, id, sub, token, json, reques
   const stored = await readAccess(slot);
   const invite = stored?.data?.invites.find(item => item.hash === digest(token));
   if (!invite) return failure(json, 403, "Invito revocato o non valido.");
+  if (invite.expiresAt && Date.now() > Date.parse(invite.expiresAt)) {
+    return failure(json, 403, "Invito scaduto: chiedi un nuovo link personale.");
+  }
   if (sub) return failure(json, 403, "Questa operazione non è disponibile tramite invito.");
   const ownerKey = stored.data.ownerKey;
   const response = await requestTrip("GET", ownerKey);
@@ -116,13 +174,30 @@ export async function handlePersonalAccess({ event, id, sub, token, json, reques
   const view = (data) => ({
     id, trip: data.trip, revision: data.revision, updated: data.updated,
     canEdit: invite.role === "editor", personalRole: invite.role, personalName: invite.name,
+    personalMemberId: invite.memberId || "", personalExpiresAt: invite.expiresAt || null,
     source: data.source, local: data.local, durable: data.durable,
   });
   if (method === "GET") return json(200, view(current));
-  if (!["PUT", "PATCH"].includes(method) || invite.role !== "editor") {
+  if (!["PUT", "PATCH"].includes(method)) {
     return failure(json, 403, "Il tuo invito non consente questa operazione.");
   }
   const body = JSON.parse(event.body || "{}");
+  if (invite.role === "viewer") {
+    // Sola lettura con voto vero: l'unica modifica consentita e' il
+    // proprio voto in una votazione aperta. Tutto il resto deve
+    // essere identico alla versione online, altrimenti 403.
+    const voterAliases = [invite.memberId, invite.id, invite.name].filter(Boolean).map(String);
+    const polls = viewerVotePolls(current.trip, body.trip, voterAliases);
+    if (!polls) return failure(json, 403, "Con la sola lettura puoi guardare e votare, non modificare altro.");
+    if (!Number.isInteger(body.revision) || body.revision !== current.revision) {
+      return json(409, { ...view(current), error: "Il viaggio è cambiato." });
+    }
+    const trip = { ...current.trip, meta: { ...(current.trip.meta || {}), polls } };
+    const saved = await requestTrip(method, ownerKey, { trip, revision: current.revision });
+    if (saved.statusCode >= 400 && saved.statusCode !== 409) return failure(json, saved.statusCode, "Voto non salvato.");
+    const result = parse(saved);
+    return json(saved.statusCode, { ...view(result), error: saved.statusCode === 409 ? "Il viaggio è cambiato." : undefined });
+  }
   if (!body.trip || Array.isArray(body.trip) || typeof body.trip !== "object") {
     return failure(json, 400, "Dati viaggio non validi.");
   }

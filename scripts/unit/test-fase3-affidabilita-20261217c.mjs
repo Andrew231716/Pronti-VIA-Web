@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fase 3 affidabilità (2026-12-17, stamp 20261217i): prepara offline
+// Fase 3 affidabilità (2026-12-17, stamp 20261217j): prepara offline
 // voce per voce, tre stati salvataggio, coda senza doppioni, conflitto
 // guidato senza sovrascrittura silenziosa, prova/backup/PDF/versioni.
 import { readFileSync, statSync } from "node:fs";
@@ -96,21 +96,21 @@ ok("prova senza account dichiarata", /Prova senza account: i viaggi sono salvati
 ok("copia sicurezza e PDF con dove va il file", /Scarica copia di sicurezza/.test(suite) && /Riepilogo PDF/.test(suite) &&
   /Salva su File/.test(suite) && /File → Download/.test(suite) && /buildSimplePdf/.test(suite));
 ok("versioni locali nella nuova schermata", /Versioni locali/.test(suite) && /viavia-trip-revisions-v1/.test(suite));
-ok("nessuna cancellazione nella suite", !/method:\s*"DELETE"/.test(suite) &&
+ok("nessuna cancellazione nella suite", (suite.match(/method: "DELETE"/g) || []).length === 1 &&
   !/localStorage\.removeItem\("(viavia|pv-(?!nuova))/.test(suite));
 ok("ritorno ai Viaggi, niente vecchia", /← Viaggi/.test(suite) && !/Vecchia schermata/.test(suite));
 
 // Avvio leggero: precache sotto budget esistente, suite non in precache pesante
 const precache = sw.match(/const PRECACHE = \[([\s\S]*?)\];/)?.[1] || "";
-ok("precache senza suite nuova pesante", !precache.includes("nuovo-viaggio-20261217i.js") && precache.includes("lib/nuovo-viaggio.mjs?v=20261217i"));
+ok("precache senza suite nuova pesante", !precache.includes("nuovo-viaggio-20261217j.js") && precache.includes("lib/nuovo-viaggio.mjs?v=20261217j"));
 ok("suite Fase 3 peso contenuto", statSync("nuovo-viaggio.js").size < 165000, `${statSync("nuovo-viaggio.js").size} byte`);
 
 // Copia servita e stamp c
-ok("suite collegata stamp c", account.includes("/assets/nuovo-viaggio-20261217i.js?v=20261217i"));
+ok("suite collegata stamp c", account.includes("/assets/nuovo-viaggio-20261217j.js?v=20261217j"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("suite raggiungibile offline", assetWired("nuovo-viaggio"));
 ok("ux copia identica", assetMirrors("ux-suite", "ux-suite.js"));
-ok("stamp coerenti c", shellVerCoerente(account) && read("index.html").includes("20261217i") && sw.includes("20261217i"));
+ok("stamp coerenti c", shellVerCoerente(account) && read("index.html").includes("20261217j") && sw.includes("20261217j"));
 ok("conteggi fixture intatti", tripCounts(trip).stops === 30 && trip.campoSconosciuto.resta === true);
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
