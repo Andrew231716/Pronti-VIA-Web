@@ -33,8 +33,8 @@
         '<div class="fallback">' +
         (offline
           ? "Mappa non disponibile offline: le mappe richiedono una connessione."
-          : "Mappa non disponibile" + (detail ? " (" + detail + ")" : "") +
-            '. <a href="https://www.openstreetmap.org/" target="_blank" rel="noreferrer">Apri OpenStreetMap</a>') +
+          : "La mappa non si è caricata. Controlla la connessione e tocca Riprova mappa." +
+            ' <a href="https://www.openstreetmap.org/" target="_blank" rel="noreferrer">Apri OpenStreetMap</a>') +
         "</div>";
     }
 
@@ -181,7 +181,21 @@
         }
         lastPts = pts; lastSelected = e.data.selected || null;
         fitPoints();
-        if (!pts.length && e.data.destination) applyDestinationCenter(e.data.destination);
+        if (!pts.length && e.data.destination && !applyDestinationCenter(e.data.destination)) {
+          // Destinazione generica senza tappe con coordinate: centra la
+          // mappa sul posto cercato, cosi' il tocco mostra sempre la zona.
+          const dest = String(e.data.destination);
+          fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=" + encodeURIComponent(dest),
+            { headers: { Accept: "application/json" } })
+            .then((r) => r.json())
+            .then((rows) => {
+              const first = Array.isArray(rows) ? rows[0] : null;
+              if (first && Number.isFinite(Number(first.lat)) && Number.isFinite(Number(first.lon)) && !lastPts.length) {
+                map.setView([Number(first.lat), Number(first.lon)], 11);
+              }
+            })
+            .catch(() => { /* resta la vista generale, elenco completo */ });
+        }
         map.invalidateSize();
         setTimeout(() => { map.invalidateSize(); fitPoints(); }, 250);
         parent.postMessage({ type: "viavia-map-ack", count: pts.length }, location.origin);

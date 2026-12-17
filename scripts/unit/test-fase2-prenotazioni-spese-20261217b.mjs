@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fase 2 (2026-12-17, stamp 20261217j): prenotazioni modificabili,
+// Fase 2 (2026-12-17, stamp 20261217l): prenotazioni modificabili,
 // spesa rapida con divisione e valuta dichiarata, saldi/rimborsi,
 // lista senza doppioni in lettura, preventivo/risparmio, votazioni,
 // assicurazione/documenti/calendario raggiungibili. Dati mai cancellati.
@@ -130,11 +130,11 @@ ok("errori modulo senza perdere testo", /senza perdere quello che hai scritto/.t
 ok("ritorno ai Viaggi, niente vecchia", /← Viaggi/.test(suite) && !/Vecchia schermata/.test(suite));
 
 // Copia servita e stamp
-ok("suite collegata stamp b", account.includes("/assets/nuovo-viaggio-20261217j.js?v=20261217j"));
+ok("suite collegata stamp b", account.includes("/assets/nuovo-viaggio-20261217l.js?v=20261217l"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("suite raggiungibile offline", assetWired("nuovo-viaggio"));
-ok("lib precache stamp b", sw.includes("lib/nuovo-viaggio.mjs?v=20261217j"));
-ok("stamp coerenti b", shellVerCoerente(account) && read("index.html").includes("20261217j") && sw.includes("20261217j"));
+ok("lib precache stamp b", sw.includes("lib/nuovo-viaggio.mjs?v=20261217l"));
+ok("stamp coerenti b", shellVerCoerente(account) && read("index.html").includes("20261217l") && sw.includes("20261217l"));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
 console.log("\nTutti i controlli Fase 2 superati.");
