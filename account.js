@@ -1633,29 +1633,29 @@ const APP_MODULE = "/assets/index-loadfix-20261120w.js";
    non vengono rieseguiti). */
 const LAZY_STYLES = [
   "/assets/index-JJ3bX5VS.css",
-  "/travel-diary.css?v=20261217a",
+  "/travel-diary.css?v=20261217b",
 ];
 /* Fase 1 fluidita': nucleo leggero prima della SPA (navigazione, strumenti,
    gruppo, tema). Le suite pesanti (Pronty, spese, preventivo, assicurazione,
    app-suite) partono in idle dopo il primo disegno o al primo tocco che le
    richiede: l'avvio non aspetta piu' ~820 KB di codice non ancora usato. */
 const CORE_SCRIPTS = [
-  "/assets/ux-suite-20261216b.js?v=20261217a",
-  "/assets/pv-platform-20261118c.js?v=20261217a",
-  "/assets/destination-theme-20261119u.js?v=20261217a",
+  "/assets/ux-suite-20261216b.js?v=20261217b",
+  "/assets/pv-platform-20261118c.js?v=20261217b",
+  "/assets/destination-theme-20261119u.js?v=20261217b",
   // Fase 0+1: nuova schermata viaggio a fianco della vecchia
   // (interruttore spento di default, ripiego immediato).
-  "/assets/nuovo-viaggio-20261217a.js?v=20261217a",
+  "/assets/nuovo-viaggio-20261217b.js?v=20261217b",
 ];
 const EXTRA_SCRIPTS = [
-  "/assets/magic-extras-20261120s.js?v=20261217a",
-  "/assets/expense-suite-20261111m.js?v=20261217a",
-  "/assets/expense-splitwise-20261111o.js?v=20261217a",
-  "/assets/app-suite-20261118h.js?v=20261217a",
-  "/assets/preventivo-islanda-20261117e.js?v=20261217a",
-  "/assets/assicurazione-20261120w.js?v=20261217a",
+  "/assets/magic-extras-20261120s.js?v=20261217b",
+  "/assets/expense-suite-20261111m.js?v=20261217b",
+  "/assets/expense-splitwise-20261111o.js?v=20261217b",
+  "/assets/app-suite-20261118h.js?v=20261217b",
+  "/assets/preventivo-islanda-20261117e.js?v=20261217b",
+  "/assets/assicurazione-20261120w.js?v=20261217b",
   "/places-suggest.js?v=20261120v",
-  "/trip-notifications.js?v=20261217a",
+  "/trip-notifications.js?v=20261217b",
 ];
 const LAZY_SCRIPTS = [...CORE_SCRIPTS, ...EXTRA_SCRIPTS];
 const lazyLoaded = new Set();
@@ -1693,9 +1693,9 @@ function ensureAppSuites() {
       // se non caricano, la home resta quella di prima, niente blocco.
       try {
         const [nextAction, saveState, shared] = await Promise.all([
-          import("./lib/next-action.mjs?v=20261217a"),
-          import("./lib/sync-state.mjs?v=20261217a"),
-          import("./lib/shared-helpers.mjs?v=20261217a"),
+          import("./lib/next-action.mjs?v=20261217b"),
+          import("./lib/sync-state.mjs?v=20261217b"),
+          import("./lib/shared-helpers.mjs?v=20261217b"),
         ]);
         window.__pvShared = shared;
         window.__pvPickNextAction = nextAction.pickNextAction;
@@ -2257,7 +2257,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261217a";
+const SHELL_VER = "20261217b";
 
 async function ensureFreshShell() {
   try {

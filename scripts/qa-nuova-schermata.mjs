@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Giro di prova fisso Fase 0+1 (2026-12-17): Chrome vero, misura iPhone,
+// Giro di prova fisso Fase 0+1+2 (2026-12-17): Chrome vero, misura iPhone,
 // dati di prova popolati, nessuna credenziale vera. Screenshot in
 // /tmp/pv-fase01/. Richiede playwright-core (npm install --no-save
 // playwright-core) e un Chrome di sistema (PV_CHROME per indicarlo).
@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const BASE = "http://pv.test"; // servito via intercettazione, niente rete vera
-const SHOTS = "/tmp/pv-fase01";
+const SHOTS = "/tmp/pv-fase2";
 mkdirSync(SHOTS, { recursive: true });
 
 const results = [];
@@ -25,7 +25,7 @@ let trip = {
   title: "Viaggio di prova Roma", destination: "Roma, Italia",
   start: "2027-06-01", end: "2027-06-03", budget: 120000,
   campoSconosciuto: { resta: true },
-  members: [{ id: "m1", name: "Prova Uno" }, { id: "m2", name: "Prova Due" }],
+  members: [{ id: "m1", name: "Prova Uno", username: "prova" }, { id: "m2", name: "Prova Due" }],
   stops: Array.from({ length: 12 }, (_, i) => ({
     id: `s${i + 1}`,
     title: ["Colosseo", "Foro Romano", "Pantheon", "Trastevere", "Vaticano", "Castel Sant'Angelo", "Piazza Navona", "Campo de' Fiori", "Aventino", "Testaccio", "Villa Borghese", "Idea senza giorno"][i],
@@ -39,8 +39,19 @@ let trip = {
     { id: "b2", title: "Treno di prova", type: "Treno", date: "2027-06-03", time: "09:30" },
   ],
   expenses: [{ id: "e1", title: "Caffe'", amount: 1200, payer: "m1", date: "2027-06-01", category: "Cibo", shares: [{ member: "m1", amount: 600 }, { member: "m2", amount: 600 }] }],
-  transfers: [], checklist: [{ id: "c1", title: "Passaporto", done: false }],
-  notes: "Note di prova", meta: { roles: { m1: "owner", m2: "member" }, polls: [], prep: [], reminders: [] },
+  transfers: [], checklist: [
+    { id: "c1", title: "Passaporto", done: false, section: "Documenti" },
+    { id: "c2", title: "Passaporto", done: false, section: "Documenti" },
+    { id: "c3", title: "Caricabatterie", done: true, section: "Elettronica" },
+  ],
+  notes: "Note di prova", meta: { roles: { m1: "owner", m2: "member" }, prep: [], reminders: [],
+    preventivo: { totals: { groupCents: 120000 } },
+    savings: { savedEur: 500, goalEur: 2250, deadline: "2027-06-01" },
+    insurance: { product: "Polizza di prova", provider: "Compagnia Prova", policyNumber: "P-1", emergencyPhone: "+39 000 000" },
+    preparation: { docs: [{ id: "d1", title: "Voucher hotel", url: "https://example.com/voucher", category: "voucher" }] },
+    polls: [{ id: "p1", title: "Cena insieme?", status: "open", options: [
+      { id: "o1", label: "Sì", votes: ["m2"] }, { id: "o2", label: "No", votes: [] }] }],
+  },
 };
 const counts = (t) => ({
   stops: t.stops.length, bookings: t.bookings.length, expenses: t.expenses.length,
@@ -204,6 +215,94 @@ try {
   ok("aggiunta tappa salvata", counts(trip).stops === initialCounts.stops + 1 && counts(trip).bookings === initialCounts.bookings);
   await shot("06-dopo-aggiunta");
 
+
+  // Fase 2: prenotazione aggiungi/modifica
+  await page.evaluate(() => { document.getElementById("pv-nuova-schermata").scrollTop = 0; });
+  await page.tap('[data-nv="add-booking"]');
+  await page.fill("#pv-nv-b-title", "Volo di prova");
+  await page.selectOption("#pv-nv-b-type", "Volo");
+  await page.fill("#pv-nv-b-date", "2027-06-01");
+  await page.fill("#pv-nv-b-ref", "VOLO-1");
+  await page.tap('[data-nv-form] button[type="submit"]');
+  await page.waitForFunction(() => document.querySelector(".pv-nv-sheet h3")?.textContent.includes("Volo di prova"), null, { timeout: 10000 });
+  await syncTrip();
+  ok("prenotazione aggiunta salvata", counts(trip).bookings === initialCounts.bookings + 1, JSON.stringify(counts(trip)));
+  await page.tap('[data-nv="edit-booking"]');
+  await page.fill("#pv-nv-b-title", "Volo di prova andata");
+  await page.tap('[data-nv-form] button[type="submit"]');
+  await page.waitForFunction(() => document.body.textContent.includes("Volo di prova andata"), null, { timeout: 10000 });
+  ok("prenotazione modificata", true);
+  await shot("10-prenotazione");
+
+  // Fase 2: spesa rapida sempre visibile + saldi
+  await page.tap('[data-nv="add-expense"]');
+  await page.fill("#pv-nv-e-title", "Cena di prova");
+  await page.fill("#pv-nv-e-amount", "30,00");
+  await page.tap('[data-nv-form] button[type="submit"]');
+  await page.waitForFunction(() => document.body.textContent.includes("Chi deve a chi"), null, { timeout: 10000 });
+  await syncTrip();
+  ok("spesa rapida salvata e saldi", counts(trip).expenses === initialCounts.expenses + 1 &&
+    /deve dare|deve ricevere/.test(await page.textContent("#pv-nuova-schermata")), JSON.stringify(counts(trip)));
+  await shot("11-spese-saldi");
+  await noOverflow("390 spese");
+
+  // Rimborso suggerito
+  await page.tap('[data-nv="add-transfer"]');
+  await page.tap('[data-nv-form] button[type="submit"]');
+  await page.waitForFunction(() => document.body.textContent.includes("Rimborsi registrati"), null, { timeout: 10000 });
+  await syncTrip();
+  ok("rimborso registrato", (trip.transfers || []).length === 1);
+  await shot("12-rimborso");
+
+  // Gruppo e votazione
+  await page.tap('[data-nv-section="gruppo"]');
+  await page.waitForFunction(() => document.body.textContent.includes("Cena insieme?"), null, { timeout: 10000 });
+  await page.tap('[data-nv-vote="p1|o1"]');
+  await wait(900);
+  await syncTrip();
+  ok("voto salvato senza doppioni", trip.meta.polls[0].options[0].votes.filter((v) => v === "m1").length === 1);
+  await shot("13-gruppo-votazioni");
+
+  // Lista senza doppioni visibili, spunta e aggiunta
+  await page.tap('[data-nv-section="lista"]');
+  await page.waitForFunction(() => document.body.textContent.includes("Lista e valigia"), null, { timeout: 10000 });
+  const passCount = await page.evaluate(() =>
+    [...document.querySelectorAll("#pv-nuova-schermata .pv-nv-check .t")].filter((e) => e.textContent.includes("Passaporto")).length);
+  ok("lista doppioni nascosti in lettura", passCount === 1, `passaporti visibili=${passCount}`);
+  await page.tap('[data-nv-check="c1"]');
+  await wait(900);
+  const packing = await page.evaluate(() => JSON.parse(localStorage.getItem("viavia-private-packing-v1") || "{}"));
+  ok("spunta salvata nella lista personale", JSON.stringify(packing).includes('"done":true'));
+  await page.tap('[data-nv="add-checklist"]');
+  await page.fill("#pv-nv-c-title", "Adattatore di prova");
+  await page.tap('[data-nv-form] button[type="submit"]');
+  await page.waitForFunction(() => document.body.textContent.includes("Adattatore di prova"), null, { timeout: 10000 });
+  ok("voce lista aggiunta", true);
+  await shot("14-lista");
+
+  // Soldi: confronto, budget, risparmio
+  await page.tap('[data-nv-section="soldi"]');
+  await page.waitForFunction(() => document.body.textContent.includes("Confronto preventivo e spese"), null, { timeout: 10000 });
+  ok("preventivo confronto e risparmio", /Preventivo salvato/.test(await page.textContent("#pv-nuova-schermata")) &&
+    /500/.test(await page.textContent("#pv-nuova-schermata")));
+  await shot("15-soldi");
+  await page.tap('[data-nv="edit-savings"]');
+  await page.fill("#pv-nv-s-saved", "650");
+  await page.tap('[data-nv-form] button[type="submit"]');
+  await page.waitForFunction(() => document.body.textContent.includes("650"), null, { timeout: 10000 });
+  await syncTrip();
+  ok("risparmio aggiornato salvato", trip.meta.savings.savedEur === 650);
+
+  // Documenti, assicurazione, calendario
+  await page.tap('[data-nv-section="documenti"]');
+  await page.waitForFunction(() => document.body.textContent.includes("Polizza di prova"), null, { timeout: 10000 });
+  ok("assicurazione e documenti visibili", /Voucher hotel/.test(await page.textContent("#pv-nuova-schermata")) &&
+    /Scarica per il calendario/.test(await page.textContent("#pv-nuova-schermata")));
+  await shot("16-documenti");
+  await noOverflow("390 documenti");
+  await page.tap('[data-nv-section="itinerario"]');
+  await wait(400);
+
   // Scuro + testo grande, riapertura con interruttore acceso
   await page.evaluate(() => {
     localStorage.setItem("viavia-theme-v1", JSON.stringify({ mode: "dark" }));
@@ -232,7 +331,7 @@ try {
   ok("ritorno immediato alla vecchia schermata", closed.hidden && closed.flag === null && closed.pill, JSON.stringify(closed));
   await shot("09-ritorno-vecchia");
   await syncTrip();
-  ok("dati finali integri sul telefono di prova", counts(trip).stops === 13 && counts(trip).expenses === 1 && trip.campoSconosciuto.resta === true, JSON.stringify(counts(trip)) + " " + JSON.stringify(privatePacking).slice(0,120));
+  ok("dati finali integri sul telefono di prova", counts(trip).stops === 13 && counts(trip).expenses === 2 && counts(trip).bookings === 3 && trip.campoSconosciuto.resta === true, JSON.stringify(counts(trip)) + " " + JSON.stringify(privatePacking).slice(0,120));
 } catch (err) {
   ok("giro di prova completato senza eccezioni", false, err.message);
   await shot("99-errore").catch(() => {});
