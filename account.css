@@ -1372,3 +1372,13 @@ html[data-pv-theme="dark"] #pv-trial-banner #pv-trial-create { background: #007d
     transition-duration: 0.01ms !important; scroll-behavior: auto !important;
   }
 }
+
+/* Pacchetto C: accesso immersivo, foglio dal basso su telefono */
+#pv-account-gate{background:linear-gradient(180deg,rgba(6,35,40,.18),rgba(6,35,40,.72)),url("./coast.jpg") center/cover no-repeat #06323d}
+#pv-account-gate .pv-account-mark{width:56px;height:56px;border-radius:18px}
+@media (max-width:720px){
+  #pv-account-gate{align-items:flex-end;padding:12px 0 0}
+  #pv-account-gate .pv-account-card{width:100%;margin:0;border-radius:28px 28px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px));max-height:92dvh;overflow:auto}
+}
+#pv-account-gate button,#pv-account-gate input{min-height:48px}
+#pv-account-gate :focus-visible{outline:3px solid #e07a3f;outline-offset:3px}
