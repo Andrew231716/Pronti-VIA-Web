@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// QA menu basso/mappa/icona (2026-12-17, stamp 20261217o): Chrome vero
+// QA menu basso/mappa/icona (2026-12-17, stamp 20261218a): Chrome vero
 // 390/360, scuro/chiaro/testo grande, dati generici. Screenshot /tmp/pv-pronty-nuovo.
 // Non prova: iPhone reale, tastiera iOS, foglio condivisione iOS.
 import { readFileSync, existsSync, statSync, mkdirSync } from "node:fs";
