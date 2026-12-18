@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pacchetto D vita in viaggio (stamp 20261218b), fixture generiche:
+// Pacchetto D vita in viaggio (stamp 20261218c), fixture generiche:
 // Oggi vero, Ricordi dopo fine, promemoria con ora, duplica tappa,
 // stime dichiarate, geocodifica da confermare, risparmio movimenti/
 // ritmo, categorie preventivo, valute, esito voti, luogo->tappa.
@@ -157,13 +157,13 @@ ok("UI Aggiungi al viaggio luogo e Pronty",
   suite.includes("Aggiungi al viaggio"));
 ok("viewer senza azioni D", suite.includes("Sola lettura: vedi chi deve a chi") &&
   (suite.match(/if \(!canEdit\(\)/g) || []).length >= 5);
-ok("copia servita identica stamp 20261218b",
-  existsSync("assets/nuovo-viaggio-20261218b.js") &&
-  read("assets/nuovo-viaggio-20261218b.js") === suite &&
-  suite.includes('STAMP = "20261218b"') &&
-  read("account.js").includes("nuovo-viaggio-20261218b.js?v=20261218b") &&
-  read("index.html").includes("20261218b") && read("sw.js").includes("20261218b"));
+ok("copia servita identica stamp 20261218c",
+  existsSync("assets/nuovo-viaggio-20261218c.js") &&
+  read("assets/nuovo-viaggio-20261218c.js") === suite &&
+  suite.includes('STAMP = "20261218c"') &&
+  read("account.js").includes("nuovo-viaggio-20261218c.js?v=20261218c") &&
+  read("index.html").includes("20261218c") && read("sw.js").includes("20261218c"));
 ok("ux servita identica", read("assets/ux-suite-20261216b.js") === read("ux-suite.js"));
 
-console.log(`\npacchetto D 20261218b ${failed ? "FAIL " + failed : "ok"}`);
+console.log(`\npacchetto D 20261218c ${failed ? "FAIL " + failed : "ok"}`);
 process.exit(failed ? 1 : 0);
