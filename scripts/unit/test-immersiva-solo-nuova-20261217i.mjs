@@ -29,8 +29,8 @@ const trip = { title: "Prova", destination: "Accra, Ghana", notes: "Nota uno",
   bookings: [{ id: "b1", title: "Volo" }], checklist: [{ id: "c1", title: "Passaporto" }],
   campoSconosciuto: { resta: true } };
 const v = toolsView(trip);
-ok("strumenti note luoghi mancanti dichiarati", v.notes[0] === "Nota uno" &&
-  v.places[0].title === "Mercato" && v.missing.length >= 4);
+ok("strumenti note luoghi, niente piu mancanti (Pacchetto E)", v.notes[0] === "Nota uno" &&
+  v.places[0].title === "Mercato" && v.missing.length === 0);
 ok("inventario dove vive ogni funzione", FUNCTION_INVENTORY.every((f) => f.where || f.phase <= 4));
 ok("note salvate senza perdere campi", setTripNotes(trip, "Nuove").trip.campoSconosciuto.resta === true);
 ok("luogo salvato e doppione dichiarato", addSavedPlace(trip, { title: "Spiaggia" }, "p1").trip.meta.places.length === 2 &&
@@ -47,11 +47,11 @@ ok("vecchie sezioni dentro la nuova", /Solo schermata nuova: le vecchie sezioni 
   !/__pvOpenTripSection/.test(suite));
 ok("prepara durante integrate", /Preparazione prima della partenza/.test(suite) &&
   /Utile durante il viaggio/.test(suite));
-ok("copia servita identica", read("assets/nuovo-viaggio-20261218a.js") === suite);
-ok("asset live i precedente h", existsSync("assets/nuovo-viaggio-20261218a.js") &&
-  existsSync("assets/nuovo-viaggio-20261217o.js") &&
+ok("copia servita identica", read("assets/nuovo-viaggio-20261218b.js") === suite);
+ok("asset live i precedente h", existsSync("assets/nuovo-viaggio-20261218b.js") &&
+  existsSync("assets/nuovo-viaggio-20261218a.js") &&
   !existsSync("assets/nuovo-viaggio-20261217h.js"));
-ok("stamp i coerenti", read("index.html").includes("20261218a") &&
-  read("sw.js").includes("20261218a") && suite.includes('STAMP = "20261218a"'));
+ok("stamp i coerenti", read("index.html").includes("20261218b") &&
+  read("sw.js").includes("20261218b") && suite.includes('STAMP = "20261218b"'));
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\nimmersiva solo nuova 20261218a ok");
+console.log("\nimmersiva solo nuova 20261218b ok");

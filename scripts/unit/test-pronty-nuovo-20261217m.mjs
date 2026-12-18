@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pronty nuovo dentro la schermata immersiva (20261218a): niente
+// Pronty nuovo dentro la schermata immersiva (20261218b): niente
 // pannello vecchio, niente barra vecchia, date italiane, duplicati.
 // Fixture generiche, nessun dato personale.
 import { readFileSync, existsSync } from "node:fs";
@@ -67,11 +67,11 @@ ok("contrasti Pronty scuro/chiaro, icona Finestra in testata",
 ok("chiudi torna alla sezione precedente",
   /prontyReturn/.test(suite) && /action === "pronty-close"/.test(suite));
 ok("stamp m coerente, copia servita identica, precedente l resta, j via",
-  suite.includes('STAMP = "20261218a"') &&
-  read("assets/nuovo-viaggio-20261218a.js") === suite &&
-  existsSync("assets/nuovo-viaggio-20261217o.js") &&
+  suite.includes('STAMP = "20261218b"') &&
+  read("assets/nuovo-viaggio-20261218b.js") === suite &&
+  existsSync("assets/nuovo-viaggio-20261218a.js") &&
   !existsSync("assets/nuovo-viaggio-20261217j.js") &&
   read("assets/magic-extras-20261120s.js") === magic &&
-  read("account.js").includes("nuovo-viaggio-20261218a.js?v=20261218a"));
-console.log(`\npronty nuovo 20261218a ${failed ? "FAIL " + failed : "ok"}`);
+  read("account.js").includes("nuovo-viaggio-20261218b.js?v=20261218b"));
+console.log(`\npronty nuovo 20261218b ${failed ? "FAIL " + failed : "ok"}`);
 process.exit(failed ? 1 : 0);

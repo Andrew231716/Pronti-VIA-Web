@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// QA Pacchetto A (2026-12-17, stamp 20261218a): Chrome vero 390/360,
+// QA Pacchetto A (2026-12-17, stamp 20261218b): Chrome vero 390/360,
 // dati generici popolati e vuoti, inviti simulati. Screenshot /tmp/pv-pacchetto-a.
 // Non prova: iPhone reale, tastiera iOS, foglio condivisione iOS.
 import { readFileSync, existsSync, statSync, mkdirSync } from "node:fs";

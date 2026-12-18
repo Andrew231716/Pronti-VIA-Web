@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261218a";
+  const STAMP = "20261218b";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -360,7 +360,7 @@
     undo: null, highlight: null, highlightPending: false,
     showAll: { expenses: false, transfers: false, documents: false, memories: false, reminders: false },
     geoCandidates: null, geoBusy: false, geoError: "", geoPin: null,
-    transferPreset: null, notifiedReminders: {},
+    transferPreset: null, notifiedReminders: {}, importData: null, importBusy: false,
   };
 
   let launchBtn = null;
@@ -413,6 +413,24 @@
 
   function readJsonKey(key) {
     try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; }
+  }
+  function personalFiles() {
+    const db = readJsonKey("viavia-local-trip-files-v1");
+    const rows = db && typeof db === "object" ? db[state.auth?.id] : null;
+    return Array.isArray(rows) ? rows : [];
+  }
+  function writePersonalFiles(rows) {
+    const db = readJsonKey("viavia-local-trip-files-v1");
+    const next = db && typeof db === "object" ? { ...db } : {};
+    next[state.auth.id] = rows;
+    localStorage.setItem("viavia-local-trip-files-v1", JSON.stringify(next));
+  }
+  function personalPins() {
+    const rows = readJsonKey(`pv-nv-personal-pins:${state.auth?.id || ""}`);
+    return Array.isArray(rows) ? rows.map(String) : [];
+  }
+  function savedTemplates() {
+    return lib.sanitizeSavedTemplates(readJsonKey("pv-nv-trip-templates-v1") || []);
   }
   function queueInfo() {
     const rows = typeof window.__pvReadOutbox === "function" ? window.__pvReadOutbox() : [];
@@ -1294,6 +1312,27 @@
       </section>`;
   }
 
+  function templatesHtml(trip) {
+    const saved = savedTemplates();
+    const row = (t, mine) => `<div class="pv-nv-card" role="article"><strong>${esc(t.title)}</strong>
+      <span class="pv-nv-meta">${esc([t.destination, t.days ? `${t.days} giorni` : "",
+        t.checklist?.length ? `${t.checklist.length} voci lista` : "",
+        t.stops?.length ? `${t.stops.length} tappe` : "",
+        t.preventivoLines?.length ? `${t.preventivoLines.length} voci preventivo` : ""].filter(Boolean).join(" · "))}</span>
+      ${t.notes ? `<span class="pv-nv-meta">${esc(t.notes)}</span>` : ""}
+      ${canEdit() ? `<span class="pv-nv-crud">
+        <button type="button" data-nv-template="${esc(t.id)}" data-nv-template-mine="${mine ? "1" : ""}">Usa in questo viaggio</button>
+        ${mine ? `<button type="button" data-nv-template-del="${esc(t.id)}">Cancella modello</button>` : ""}
+      </span>` : ""}</div>`;
+    return `<h3 class="pv-nv-h2">Modelli viaggio</h3>
+      <p class="pv-nv-note">Usare un modello unisce tappe, lista e voci preventivo a questo viaggio senza cancellare niente: i doppioni vengono saltati e dopo puoi annullare.</p>
+      ${lib.BUILTIN_TEMPLATES.map((t) => row(t, false)).join("")}
+      <h3 class="pv-nv-h2">I tuoi modelli</h3>
+      ${saved.length ? saved.map((t) => row(t, true)).join("")
+        : `<div class="pv-nv-empty">Nessun modello tuo ancora. Salva questo viaggio come modello: restano tappe, lista e preventivo, senza spese né compagni.</div>`}
+      ${canEdit() ? `<div class="pv-nv-actions"><button type="button" class="pv-nv-primary" data-nv="save-template">Salva questo viaggio come modello</button></div>` : ""}`;
+  }
+
   function toolsHtml(trip) {
     const v = lib.toolsView(trip);
     const counts = lib.tripCounts(trip);
@@ -1322,9 +1361,11 @@
       ${accountHtml(trip)}
       <section class="pv-nv-sheet"><h3>Attività del viaggio</h3>
         <p>${counts.stops} tappe · ${counts.bookings} prenotazioni · ${counts.expenses} spese · ${counts.checklist} voci lista · ${counts.members} compagni. Tutto qui, in un posto solo.</p></section>
-      <section class="pv-nv-sheet"><h3>Ancora da portare qui</h3>
-        <p class="pv-nv-note">Onestamente, queste funzioni non sono ancora in questa schermata e non ti mando altrove a cercarle:</p>
-        <p>${v.missing.map((m) => `• ${esc(m)}`).join("<br>")}</p></section>`;
+      ${templatesHtml(trip)}
+      <section class="pv-nv-sheet"><h3>Importa da file</h3>
+        <p>Copia Pronti? VIA! (.json) o foglio .csv di spese/tappe: prima vedi l'anteprima con conteggi e conflitti, poi scegli tu. Niente viene scritto prima.</p>
+        <div class="pv-nv-row"><button type="button" data-nv-next="documenti">Vai a Copie e import</button></div>
+      </section>`;
   }
   function noteFormHtml(trip) {
     const editing = state.form.mode === "edit"
@@ -1361,7 +1402,7 @@
       <input id="pv-nv-doc-due" name="due" type="date" value="${esc(editing?.due || "")}">
       <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">${editing ? "Salva modifiche" : "Salva documento"}</button>
       <button type="button" data-nv="cancel-form">Annulla</button></div>
-      <p class="pv-nv-note">Qui salvi il link al documento. Il caricamento di file dal telefono è ancora da portare in questa schermata.</p></form>`;
+      <p class="pv-nv-note">Qui salvi il link al documento. Per un PDF o una foto dal telefono usa «Carica file» in Documenti: personale solo qui, oppure condiviso col gruppo.</p></form>`;
   }
   function tripFormHtml(trip) {
     return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="trip" aria-label="Modifica viaggio">
@@ -1610,6 +1651,9 @@
     if (kind === "place") return placeFormHtml(trip);
     if (kind === "poll") return pollFormHtml();
     if (kind === "member") return memberFormHtml(trip);
+    if (kind === "preventivo-line") return preventivoLineFormHtml(trip);
+    if (kind === "document-file") return documentFileFormHtml(trip);
+    if (kind === "template") return templateFormHtml(trip);
     return formHtml(trip);
   }
 
@@ -2158,6 +2202,45 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       <p class="pv-nv-note">Tocca una voce per spuntarla. Per cancellarla, tocca «Cancella» accanto: chiede conferma.</p>`;
   }
 
+  function preventivoLinesHtml(trip) {
+    const v = lib.preventivoLinesView(trip);
+    return `<section class="pv-nv-sheet" aria-label="Preventivo dettagliato">
+      <h3>Preventivo dettagliato</h3>
+      <p>Totale <strong>${esc(lib.formatEuroCents(v.groupCents))}</strong> · ${esc(lib.formatEuroCents(v.perPersonCents))} a persona (${v.travelers} ${v.travelers === 1 ? "persona" : "persone"}) · ${esc(lib.formatEuroCents(v.perDayPpCents))} al giorno a persona${v.scenario ? ` · scenario ${esc(v.scenario)}` : ""}.</p>
+      ${v.lines.length ? v.lines.map((l) => `<div class="pv-nv-card" role="article">
+        <strong>${esc(l.title)}</strong>
+        <span class="pv-nv-meta">${esc(l.category)} · ${String(l.qty).replace(".", ",")} × ${esc(lib.formatEuroCents(l.unitCents))} = <strong>${esc(lib.formatEuroCents(l.totalCents))}</strong>${l.status ? ` · ${esc(l.status)}` : ""}</span>
+        ${canEdit() ? `<span class="pv-nv-crud">
+          <button type="button" data-crud="preventivo:edit" data-crud-id="${esc(l.id)}">Modifica</button>
+          <button type="button" data-crud="preventivo:delete" data-crud-id="${esc(l.id)}">Cancella</button>
+        </span>` : ""}</div>`).join("")
+        : `<p class="pv-nv-note">Nessuna voce dettagliata ancora: aggiungi volo, alloggio, cibo e il resto. Il totale si aggiorna da solo e si confronta con le spese reali qui sopra.</p>`}
+    </section>`;
+  }
+  function preventivoLineFormHtml(trip) {
+    const editing = state.form.mode === "edit"
+      ? lib.preventivoLinesView(trip).lines.find((l) => l.id === String(state.form.id)) : null;
+    const cats = ["Voli", "Alloggio", "Cibo", "Trasporti", "Attività", "Assicurazione", "Telefono e internet", "Altre voci"];
+    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="preventivo-line" aria-label="${editing ? "Modifica voce preventivo" : "Nuova voce preventivo"}">
+      <h3>${editing ? "Modifica voce preventivo" : "Nuova voce preventivo"}</h3>
+      <label for="pv-nv-pv-title">Nome della voce</label>
+      <input id="pv-nv-pv-title" name="title" required maxlength="140" value="${esc(editing?.title || "")}" placeholder="Es. Volo andata e ritorno">
+      <label for="pv-nv-pv-cat">Categoria</label>
+      <select id="pv-nv-pv-cat" name="category">${cats.map((c) =>
+        `<option value="${c}" ${editing?.category === c ? "selected" : ""}>${c}</option>`).join("")}</select>
+      <label for="pv-nv-pv-qty">Quantità</label>
+      <input id="pv-nv-pv-qty" name="qty" inputmode="decimal" value="${esc(editing ? String(editing.qty).replace(".", ",") : "1")}">
+      <label for="pv-nv-pv-unit">Prezzo per una in euro</label>
+      <input id="pv-nv-pv-unit" name="unitEur" required inputmode="decimal" value="${esc(editing ? String(editing.unitCents / 100).replace(".", ",") : "")}" placeholder="Es. 450">
+      <label for="pv-nv-pv-status">Stato (facoltativo)</label>
+      <select id="pv-nv-pv-status" name="status">${["", "Da pagare", "Pagata", "Da confermare"].map((x) =>
+        `<option value="${x}" ${editing?.status === x ? "selected" : ""}>${x || "Non indicato"}</option>`).join("")}</select>
+      <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">${editing ? "Salva modifiche" : "Salva voce"}</button>
+      <button type="button" data-nv="cancel-form">Annulla</button></div>
+      <p class="pv-nv-note">Totale voce = quantità × prezzo. Dopo puoi annullare.</p>
+    </form>`;
+  }
+
   function moneyHtml(trip) {
     const m = lib.moneyView(trip);
     const s = m.savings;
@@ -2183,6 +2266,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
         ${cats.map((c) => `<p><strong>${esc(c.label)}</strong> · preventivo ${esc(lib.formatEuroCents(c.preventivoCents))} · speso ${esc(lib.formatEuroCents(c.spentCents))} (${c.usedPct}%) · ${c.remainingCents >= 0 ? `restano ${esc(lib.formatEuroCents(c.remainingCents))}` : `oltre di ${esc(lib.formatEuroCents(-c.remainingCents))}`}</p>
           <div class="pv-nv-bar"><i style="width:${Math.min(100, c.usedPct || 0)}%"></i></div>`).join("")}
       </section>` : ""}
+      ${preventivoLinesHtml(trip)}
       ${currencies.length ? `<section class="pv-nv-sheet" aria-label="Valute delle spese">
         <h3>Valute</h3>
         ${currencies.map((c) => `<p><strong>${esc(c.code)}</strong> · ${esc(lib.countLabel(c.count, "spesa", "spese"))} · in euro ${esc(lib.formatEuroCents(c.eurCents))}${c.code !== "EUR" && c.localAmount ? ` · importo locale dichiarato ${esc(String(c.localAmount).replace(".", ","))} ${esc(c.code)}` : ""}</p>`).join("")}
@@ -2190,7 +2274,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       </section>` : ""}
       <div class="pv-nv-actions">
         ${canEdit() ? `<button type="button" data-nv="edit-budget">Imposta budget</button>` : ""}
-        <button type="button" data-nv="preventivo">Preventivo e confronto</button>
+        ${canEdit() ? `<button type="button" class="pv-nv-primary" data-nv="add-preventivo-line">+ Voce preventivo</button>` : ""}
       </div>
       <h3 class="pv-nv-h2">Risparmio</h3>
       ${s ? `<section class="pv-nv-sheet"><h3>${eur(s.savedEur)} su ${eur(s.goalEur)}</h3>
@@ -2297,8 +2381,9 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
           ${m.photo ? `<span class="pv-nv-meta"><a href="${esc(m.photo)}" target="_blank" rel="noopener">Apri foto</a></span>` : ""}
           ${crudButtons("memory", m.id)}</div>`).join("") +
           showAllButton("memories", view.memories.length, 40, "ricordi")
-        : `<div class="pv-nv-empty"><strong>Nessun ricordo ancora.</strong><br>Aggiungi una nota o il link di una foto: restano nel viaggio di sempre.</div>`}
+        : `<div class="pv-nv-empty"><strong>Nessun ricordo ancora.</strong><br>Aggiungi una nota, una foto dal telefono o il link di una foto: restano nel viaggio di sempre.</div>`}
       <div class="pv-nv-actions">
+        <button type="button" data-nv="share-summary">Condividi riepilogo</button>
         ${canEdit() ? `<button type="button" class="pv-nv-primary" data-nv="add-memory">+ Aggiungi ricordo</button>
         <button type="button" data-nv="toggle-archive">${view.archived ? "Togli dall'archivio" : "Archivia viaggio concluso"}</button>` : ""}
       </div>
@@ -2322,8 +2407,12 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       <h3>${editing ? "Modifica ricordo" : "Nuovo ricordo"}</h3>
       <label for="pv-nv-m-text">Nota o luogo</label>
       <input id="pv-nv-m-text" name="text" maxlength="500" placeholder="Es. Tramonto sul mare…" value="${esc(editing?.text || "")}">
-      <label for="pv-nv-m-photo">Link a una foto (se vuoi)</label>
-      <input id="pv-nv-m-photo" name="photo" type="url" maxlength="500" placeholder="https://…" value="${esc(editing?.photo || "")}">
+      <label for="pv-nv-m-photo-file">Foto dal telefono (se vuoi)</label>
+      <input id="pv-nv-m-photo-file" type="file" accept="image/jpeg,image/png,image/webp" data-nv-memory-photo>
+      <img data-nv-memory-preview alt="Anteprima foto ricordo" ${editing?.photo ? `src="${esc(editing.photo)}"` : "hidden"} style="max-width:100%;border-radius:14px;margin:8px 0">
+      <input type="hidden" name="photoData" value="${esc(editing?.photo?.startsWith("data:") ? editing.photo : "")}">
+      <label for="pv-nv-m-photo">Oppure link a una foto</label>
+      <input id="pv-nv-m-photo" name="photo" type="url" maxlength="500" placeholder="https://…" value="${esc(editing?.photo?.startsWith("data:") ? "" : editing?.photo || "")}">
       <label for="pv-nv-m-day">Giorno del ricordo</label>
       <input id="pv-nv-m-day" name="day" type="date" value="${esc(editing?.day || trip.start || "")}">
       ${editing ? "" : `<label for="pv-nv-m-diary">Diario del viaggio</label>
@@ -2336,17 +2425,62 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
     </form>`;
   }
 
+  function documentFileFormHtml(trip) {
+    const cat = state.form.category || "Documenti";
+    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="document-file" aria-label="Carica documento dal telefono">
+      <h3>Carica PDF o foto dal telefono</h3>
+      <label for="pv-nv-df-file">File (PDF, JPG, PNG o WebP)</label>
+      <input id="pv-nv-df-file" name="file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" required>
+      <label for="pv-nv-df-title">Nome (se vuoto uso il nome del file)</label>
+      <input id="pv-nv-df-title" name="title" maxlength="160" placeholder="Es. Certificato assicurazione">
+      <label for="pv-nv-df-cat">Categoria</label>
+      <input id="pv-nv-df-cat" name="category" maxlength="40" value="${esc(cat)}">
+      <label for="pv-nv-df-due">Scadenza (facoltativo)</label>
+      <input id="pv-nv-df-due" name="due" type="date">
+      <fieldset><legend>Chi lo vede?</legend>
+        <label><input type="radio" name="scope" value="personale" checked>
+          <strong>Personale, solo su questo telefono</strong> (massimo 2 MB). Il gruppo non lo vede.</label>
+        <label><input type="radio" name="scope" value="condiviso">
+          <strong>Condiviso col gruppo</strong> (massimo 500 KB): chi ha il link del viaggio lo può aprire.</label>
+      </fieldset>
+      <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">Salva documento</button>
+      <button type="button" data-nv="cancel-form">Annulla</button></div>
+      <p class="pv-nv-note">Su iPhone scegli il file da File o dalle foto. Niente viene caricato finché non tocchi «Salva documento».</p>
+    </form>`;
+  }
+  function templateFormHtml(trip) {
+    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="template" aria-label="Salva modello viaggio">
+      <h3>Salva questo viaggio come modello</h3>
+      <p class="pv-nv-note">Nel modello restano tappe (con il giorno relativo), lista e voci preventivo. Spese, compagni, prenotazioni e documenti non entrano nel modello. Il modello resta su questo telefono.</p>
+      <label for="pv-nv-tpl-name">Nome del modello</label>
+      <input id="pv-nv-tpl-name" name="name" required maxlength="80" value="${esc(trip.title || "")}" placeholder="Es. Weekend al mare">
+      <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">Salva modello</button>
+      <button type="button" data-nv="cancel-form">Annulla</button></div>
+    </form>`;
+  }
+
   function documentsHtml(trip) {
     const ins = trip.meta?.insurance || null;
-    const view = lib.documentsView(trip);
-    const docRow = (d) => `<div class="pv-nv-docrow${highlightClass("documento", d.key)}"${anchor("documento", d.key)}>
-        ${d.url
-          ? `<a class="pv-nv-card" href="${esc(d.url)}" target="_blank" rel="noopener"><strong>${esc(d.title)}</strong><span class="pv-nv-meta">${esc(d.category || d.source)}${d.due ? ` · entro ${esc(dayLabel(d.due))}` : ""}</span></a>`
-          : `<div class="pv-nv-card" role="article"><strong>${esc(d.title)}</strong><span class="pv-nv-meta">${esc(d.category || d.source)}${d.due ? ` · entro ${esc(dayLabel(d.due))}` : ""}</span></div>`}
-        ${canEdit() ? `<button type="button" class="pv-nv-pin" data-nv-pin="${esc(d.key)}" aria-pressed="${d.pinned}">${d.pinned ? "Fissato" : "Fissa in cima"}</button>
-        <button type="button" class="pv-nv-pin" data-crud="document:edit" data-crud-id="${esc(d.key)}" data-crud-source="${esc(d.sourceKey)}" data-crud-docid="${esc(d.docId)}" data-crud-sourcelabel="${esc(d.source)}">Modifica</button>
-        <button type="button" class="pv-nv-pin" data-crud="document:delete" data-crud-id="${esc(d.key)}" data-crud-source="${esc(d.sourceKey)}" data-crud-docid="${esc(d.docId)}" data-crud-sourcelabel="${esc(d.source)}">Cancella</button>` : ""}
+    const view = lib.documentsView(trip, personalFiles(), personalPins());
+    const docRow = (d) => {
+      const exp = lib.documentExpiryState(d.due, todayIso());
+      const meta = [d.personal ? "Personale · solo su questo telefono" : "Condiviso col gruppo",
+        d.category || d.source, d.fileName || "",
+        d.fileSize ? `${Math.max(1, Math.round(d.fileSize / 1024))} KB` : "",
+        d.due ? `entro ${dayLabel(d.due)}${exp.label ? ` (${exp.label})` : ""}` : ""].filter(Boolean).join(" · ");
+      return `<div class="pv-nv-docrow${highlightClass("documento", d.key)}"${anchor("documento", d.key)}>
+        <div class="pv-nv-card" role="article"><strong>${esc(d.title)}</strong>
+          <span class="pv-nv-meta">${esc(meta)}</span>
+          <span class="pv-nv-crud">
+          ${d.hasFile ? `<button type="button" data-nv-doc-open="${esc(d.key)}">Apri file</button>` : ""}
+          ${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">Apri link</a>` : ""}
+          ${canEdit() ? `<button type="button" data-nv-pin="${esc(d.key)}" aria-pressed="${d.pinned}">${d.pinned ? "Fissato" : "Fissa in cima"}</button>` : ""}
+          ${canEdit() && d.personal ? `<button type="button" data-nv-doc-del-personal="${esc(d.docId)}">Cancella</button>` : ""}
+          ${canEdit() && !d.personal ? `<button type="button" data-crud="document:edit" data-crud-id="${esc(d.key)}" data-crud-source="${esc(d.sourceKey)}" data-crud-docid="${esc(d.docId)}" data-crud-sourcelabel="${esc(d.source)}">Modifica</button>
+          <button type="button" data-crud="document:delete" data-crud-id="${esc(d.key)}" data-crud-source="${esc(d.sourceKey)}" data-crud-docid="${esc(d.docId)}" data-crud-sourcelabel="${esc(d.source)}">Cancella</button>` : ""}
+          </span></div>
       </div>`;
+    };
     return `<h3 class="pv-nv-h2">Documenti rapidi fissati</h3>
       ${view.pinned.length ? view.pinned.map(docRow).join("")
         : `<p class="pv-nv-note">Nessun documento fissato. Tocca «Fissa in cima» su un documento qui sotto: resterà in cima e sarà dichiarato nella preparazione senza connessione.</p>`}
@@ -2356,19 +2490,47 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
           [ins.startDate, ins.endDate].filter(Boolean).join(" → ")].filter(Boolean).join(" · "))}</p>
         ${ins.emergencyPhone ? `<p>Assistenza 24h: <a href="tel:${esc(String(ins.emergencyPhone).replace(/[^+\d]/g, ""))}">${esc(ins.emergencyPhone)}</a></p>` : ""}
         ${(ins.limits || []).length ? `<p class="pv-nv-note">Massimali: ${esc(ins.limits.map((l) => `${l.label} ${l.value}`).join(" · "))}</p>` : ""}
-      </section>` : `<div class="pv-nv-empty"><strong>Nessuna polizza salvata.</strong><br>Il caricamento del certificato PDF è ancora da portare in questa schermata (vedi Strumenti).</div>`}
-      <h3 class="pv-nv-h2">Documenti e link</h3>
-      ${canEdit() ? `<div class="pv-nv-actions"><button type="button" class="pv-nv-primary" data-nv="add-document">+ Aggiungi documento o link</button></div>` : ""}
+      </section>` : `<div class="pv-nv-empty"><strong>Nessuna polizza salvata.</strong><br>Carica il certificato PDF dal telefono: personale solo qui, oppure condiviso col gruppo.</div>`}
+      ${canEdit() ? `<div class="pv-nv-actions"><button type="button" data-nv="add-insurance-file">Carica certificato PDF</button></div>` : ""}
+      <h3 class="pv-nv-h2">Cassaforte documenti</h3>
+      <p class="pv-nv-note">Personale = solo su questo telefono, il gruppo non lo vede (massimo 2 MB). Condiviso = nel viaggio, chi ha il link lo apre (massimo 500 KB). Fissa in cima quelli importanti: i personali fissati restano fissati solo per te.</p>
+      ${canEdit() ? `<div class="pv-nv-actions"><button type="button" class="pv-nv-primary" data-nv="add-document-file">+ Carica PDF o foto</button>
+        <button type="button" data-nv="add-document">+ Aggiungi link</button></div>` : ""}
       ${view.others.length ? (state.showAll.documents ? view.others : view.others.slice(0, 40)).map(docRow).join("") +
           showAllButton("documents", view.others.length, 40, "documenti")
         : view.pinned.length ? `<p class="pv-nv-note">Tutti i documenti collegati sono fissati in cima.</p>`
-        : `<div class="pv-nv-empty">Nessun documento collegato. Aggiungi un link qui sopra; il caricamento di nuovi file dal telefono è ancora da portare qui (vedi Strumenti).</div>`}
+        : `<div class="pv-nv-empty">Nessun documento ancora. Carica un PDF o una foto dal telefono, oppure aggiungi un link.</div>`}
       <div class="pv-nv-actions">
         <button type="button" class="pv-nv-primary" data-nv="ics">Scarica per il calendario</button>
       </div>
       <p class="pv-nv-note">Il file calendario (.ics) contiene partenza, ritorno, prenotazioni e tappe: su iPhone aprilo per aggiungerlo al Calendario, oppure salvalo in File.</p>
       ${reliabilityHtml(trip)}
       ${phrasesHtml(trip)}`;
+  }
+
+  function importPreviewHtml(trip) {
+    const data = state.importData;
+    if (!data) return "";
+    const labels = { stops: "tappe", bookings: "prenotazioni", expenses: "spese", transfers: "rimborsi",
+      checklist: "voci lista", members: "compagni", polls: "votazioni", reminders: "promemoria",
+      phrases: "frasi", memories: "ricordi", documents: "documenti", places: "luoghi", notes: "note" };
+    const preview = lib.importPreview(trip, data.trip);
+    const addedRows = Object.entries(preview.added).filter(([, n]) => n > 0)
+      .map(([k, n]) => `${n} ${k}`).join(", ");
+    return `<section class="pv-nv-sheet" role="status" aria-label="Anteprima import">
+      <h3>Anteprima: ${esc(data.fileName || "file")}</h3>
+      <p>${data.kind === "copia" ? "Copia di sicurezza Pronti? VIA!" : data.kind.startsWith("csv") ? "Foglio .csv" : "Viaggio da file"}${data.exportedAt ? ` del ${esc(new Date(data.exportedAt).toLocaleString("it-IT"))}` : ""} · viaggio nel file: <strong>${esc(data.trip.title || "Senza titolo")}</strong></p>
+      <p>${preview.rows.filter((r) => r.incoming || r.current).map((r) =>
+        `${labels[r.key] || r.key}: qui ${r.current} · nel file ${r.incoming}`).join("<br>")}</p>
+      ${preview.conflicts.length ? `<p><strong>Da sapere:</strong><br>${preview.conflicts.map(esc).join("<br>")}</p>` : ""}
+      <p>Con <strong>Unisci senza cancellare</strong> entrano solo le voci nuove${addedRows ? `: ${esc(addedRows)}` : ": nessuna, è già tutto qui"}. Titolo, date e voci già presenti restano quelli di qui. Dopo puoi annullare.</p>
+      <p>Con <strong>Sostituisci con il file</strong> questo viaggio diventa quello del file: scarica prima la copia di sicurezza qui sopra. Dopo puoi annullare.</p>
+      <div class="pv-nv-row">
+        <button type="button" class="pv-nv-primary" data-nv="import-merge" ${state.importBusy ? "disabled" : ""}>Unisci senza cancellare</button>
+        <button type="button" data-nv="import-replace" ${state.importBusy ? "disabled" : ""}>Sostituisci con il file</button>
+        <button type="button" data-nv="import-cancel">Annulla import</button>
+      </div>
+    </section>`;
   }
 
   function reliabilityHtml(trip) {
@@ -2400,6 +2562,11 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
           <button type="button" data-nv="backup">Scarica copia di sicurezza</button>
           <button type="button" data-nv="summary-pdf">Riepilogo PDF</button>
         </div>
+        <h3 style="margin-top:18px">Ricarica copia o importa da file</h3>
+        <p>Copia Pronti? VIA! (.json) o foglio .csv di spese/tappe. Prima vedi anteprima, conteggi e conflitti: niente viene scritto finché non confermi. Su iPhone scegli il file da File → Download o iCloud Drive.</p>
+        ${canEdit() ? `<label for="pv-nv-import-file"><strong>Scegli il file da importare</strong></label>
+        <input id="pv-nv-import-file" type="file" accept=".json,.csv,application/json,text/csv" data-nv-import>
+        ${importPreviewHtml(trip)}` : `<p class="pv-nv-note">Sola lettura: da qui non si importa niente.</p>`}
         <h3 style="margin-top:18px">Versioni locali</h3>
         ${versions.length ? versions.map((v) => `<p>${esc(v.at ? new Date(v.at).toLocaleString("it-IT") : "Copia locale")} · ${v.counts.stops} tappe, ${v.counts.bookings} prenotazioni, ${v.counts.expenses} spese
           ${canEdit() ? `<br><button type="button" data-nv-version="${v.index}" style="min-height:48px;margin-top:6px;padding:10px 16px;border-radius:999px;border:1px solid rgba(20,52,58,.3);background:transparent;color:inherit;font-weight:700;font-size:0.875em;font-family:inherit;cursor:pointer">Ripristina questa versione</button>` : ""}</p>`).join("")
@@ -2710,7 +2877,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
     state.section = map[section] || "itinerario";
     state.form = null;
     state.notice = section === "preventivo"
-      ? "Preventivo e confronto sono qui in Soldi. Le voci dettagliate del preventivo sono ancora da portare qui: le trovi dichiarate in Strumenti."
+      ? "Preventivo dettagliato e confronto sono qui in Soldi."
       : "";
     render(); root.scrollTo({ top: 0 });
   }
@@ -2832,6 +2999,13 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       if (action === "edit-trip") { if (!canEdit()) return; state.formScroll = true; state.form = { kind: "trip", mode: "edit" }; state.section = "strumenti"; return render(); }
       if (action === "add-note") { if (!canEdit()) return; state.formScroll = true; state.form = { kind: "note", mode: "add" }; return render(); }
       if (action === "add-document") { if (!canEdit()) return; state.formScroll = true; state.form = { kind: "document", mode: "add" }; return render(); }
+      if (action === "add-document-file") { if (!canEdit()) return; state.formScroll = true; state.form = { kind: "document-file", mode: "add" }; return render(); }
+      if (action === "add-insurance-file") { if (!canEdit()) return; state.formScroll = true; state.form = { kind: "document-file", mode: "add", category: "Assicurazione" }; return render(); }
+      if (action === "add-preventivo-line") { if (!canEdit()) return; state.formScroll = true; state.form = { kind: "preventivo-line", mode: "add" }; state.section = "soldi"; render(); root.querySelector("#pv-nv-pv-title")?.focus({ preventScroll: true }); return; }
+      if (action === "save-template") { if (!canEdit()) return; state.formScroll = true; state.form = { kind: "template", mode: "add" }; return render(); }
+      if (action === "import-cancel") { state.importData = null; state.notice = "Import annullato: niente è stato scritto."; return render(); }
+      if (action === "import-merge" || action === "import-replace") return await applyImport(action === "import-replace");
+      if (action === "share-summary") return await shareSummary();
       if (action === "receipt-remove") {
         const form = el.closest("form");
         const hidden = form?.querySelector('[name="receiptData"]');
@@ -2922,9 +3096,8 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
         state.notice = "Link personale copiato: incollalo dove vuoi, solo per questa persona.";
         return render();
       }
-      if (action === "preventivo") return openOldSection("preventivo");
-      if (action === "insurance") return openOldSection("insurance");
-      if (action === "documents") return openOldSection("documents");
+      if (action === "preventivo") { state.section = "soldi"; state.form = null; state.scrollToContent = true; return render(); }
+      if (action === "insurance" || action === "documents") { state.section = "documenti"; state.form = null; state.scrollToContent = true; return render(); }
       if (action === "ics") return await downloadIcs();
       if (action === "cancel-form") { state.form = null; state.transferPreset = null; return render(); }
       if (action === "close-sheet") { state.selectedId = ""; return render(); }
@@ -3079,7 +3252,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       setTimeout(() => el.classList.remove("pv-nv-tapped"), 350);
     }, { passive: true });
     root.addEventListener("click", (event) => {
-      const el = event.target.closest("[data-nv],[data-nv-section],[data-nv-mode],[data-nv-theme],[data-nv-text],[data-nv-next],[data-nv-booking],[data-nv-stop],[data-nv-check],[data-nv-vote],[data-nv-version],[data-nv-pin],[data-nv-reminder],[data-nv-edit-reminder],[data-nv-edit-phrase],[data-nv-result],[data-nv-delete-check],[data-nv-revoke],[data-nv-pronty-tab],[data-nv-pronty-q],[data-nv-pronty-sit],[data-nv-pronty-speak],[data-nv-pronty-copy],[data-crud],[data-nv-showall],[data-nv-dayjump],[data-nv-geo],[data-nv-geo-pin],[data-nv-settle],[data-nv-place-add],[data-nv-idea-add]");
+      const el = event.target.closest("[data-nv],[data-nv-section],[data-nv-mode],[data-nv-theme],[data-nv-text],[data-nv-next],[data-nv-booking],[data-nv-stop],[data-nv-check],[data-nv-vote],[data-nv-version],[data-nv-pin],[data-nv-reminder],[data-nv-edit-reminder],[data-nv-edit-phrase],[data-nv-result],[data-nv-delete-check],[data-nv-revoke],[data-nv-pronty-tab],[data-nv-pronty-q],[data-nv-pronty-sit],[data-nv-pronty-speak],[data-nv-pronty-copy],[data-crud],[data-nv-showall],[data-nv-dayjump],[data-nv-geo],[data-nv-geo-pin],[data-nv-settle],[data-nv-place-add],[data-nv-idea-add],[data-nv-template],[data-nv-template-del],[data-nv-doc-open],[data-nv-doc-del-personal]");
       if (!el || el.disabled) return;
       const d = el.dataset;
       if (d.nvProntyTab) { openPronty(d.nvProntyTab); return; }
@@ -3107,6 +3280,25 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
         state.transferPreset = { from, to, amount };
         state.formScroll = true; state.form = { kind: "transfer", mode: "add" };
         state.section = "spese"; render(); return;
+      }
+      if (d.nvTemplate) return void applyTemplate(d.nvTemplate, d.nvTemplateMine === "1");
+      if (d.nvTemplateDel) {
+        if (!window.confirm("Cancellare questo modello tuo? Il viaggio resta intatto.")) return;
+        try {
+          localStorage.setItem("pv-nv-trip-templates-v1",
+            JSON.stringify(savedTemplates().filter((t) => t.id !== d.nvTemplateDel)));
+          state.notice = "Modello cancellato: il viaggio è intatto.";
+        } catch { state.error = "Modello non cancellato. Tocca Riprova."; }
+        render(); return;
+      }
+      if (d.nvDocOpen) return void openDocumentFile(d.nvDocOpen);
+      if (d.nvDocDelPersonal) {
+        if (!window.confirm("Cancellare questo documento personale da questo telefono? Solo questo file.")) return;
+        try {
+          writePersonalFiles(personalFiles().filter((f) => String(f.id) !== d.nvDocDelPersonal));
+          state.notice = "Documento personale cancellato da questo telefono.";
+        } catch { state.error = "Cancellazione non riuscita. Tocca Riprova."; }
+        render(); return;
       }
       if (d.nvPlaceAdd) return void placeAddToTrip(d.nvPlaceAdd);
       if (d.nvIdeaAdd) return void prontyAddOne(d.nvIdeaAdd);
@@ -3234,6 +3426,10 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
     root.addEventListener("change", (event) => {
       const receiptInput = event.target.closest("[data-nv-receipt]");
       if (receiptInput) { void shrinkReceipt(receiptInput); return; }
+      const memoryInput = event.target.closest("[data-nv-memory-photo]");
+      if (memoryInput) { void shrinkMemoryPhoto(memoryInput); return; }
+      const importInput = event.target.closest("[data-nv-import]");
+      if (importInput) { void readImportFile(importInput); return; }
       const box = event.target.closest("[data-nv-idea]");
       if (!box) return;
       state.prontySelected[box.dataset.nvIdea] = box.checked;
@@ -3277,6 +3473,146 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       const form = event.target.closest("[data-nv-form]");
       if (form) void submitForm(event, form);
     });
+  }
+
+  async function applyTemplate(id, mine) {
+    if (!canEdit() || state.busy) return;
+    const template = mine ? savedTemplates().find((t) => t.id === id)
+      : lib.BUILTIN_TEMPLATES.find((t) => t.id === id);
+    if (!template) { state.error = "Modello non trovato. Tocca Riprova."; return render(); }
+    if (!window.confirm(`Usare il modello «${template.title}» in questo viaggio? Unisce tappe, lista e preventivo senza cancellare niente. Dopo puoi annullare.`)) return;
+    state.busy = true;
+    try {
+      let trip = state.data.trip;
+      if (id === "congresso-ghana" && !mine) {
+        try {
+          const ghana = await importExtraLib("offline-ghana.mjs");
+          trip = ghana.applyGhanaTemplate(trip, () => (window.crypto?.randomUUID ? crypto.randomUUID() : `ghana-${Date.now().toString(36)}`));
+        } catch { /* modello generico sotto */ }
+      }
+      const { trip: next, added } = lib.applyTripTemplate(trip, template,
+        () => (window.crypto?.randomUUID ? crypto.randomUUID() : `tpl-${Date.now().toString(36)}`));
+      const deltas = lib.countsDeltas(lib.tripCounts(state.data.trip), lib.tripCounts(next));
+      await saveWithUndo(next, deltas, `modello «${template.title}» applicato`);
+      const parts = Object.entries(added).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${k}`).join(", ");
+      state.notice = parts
+        ? `Modello «${template.title}» applicato: aggiunti ${parts}. Niente è stato cancellato.`
+        : `Modello «${template.title}» già presente: nessun doppione creato.`;
+    } catch (err) {
+      state.error = err?.message || "Modello non applicato. Tocca Riprova: niente è stato cancellato.";
+    } finally { state.busy = false; render(); }
+  }
+
+  async function openDocumentFile(key) {
+    const view = lib.documentsView(state.data.trip, personalFiles(), personalPins());
+    const doc = view.all.find((d) => d.key === key);
+    if (!doc?.dataUrl) { state.error = "File non trovato su questo telefono. Tocca Riprova."; return render(); }
+    try {
+      const res = await fetch(doc.dataUrl);
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.target = "_blank"; a.rel = "noopener";
+      a.download = doc.fileName || doc.title;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      state.notice = "File aperto: su iPhone, se si scarica, lo trovi in File → Download.";
+    } catch { state.error = "Non riesco ad aprire questo file. Tocca Riprova."; }
+    render();
+  }
+
+  async function readImportFile(input) {
+    const file = input.files?.[0];
+    if (!file) return;
+    state.importBusy = true; render();
+    try {
+      const text = await file.text();
+      const parsed = lib.parseTripImport(text, file.name);
+      let chosen = parsed.trips.find((t) => t.id && t.id === state.auth.id) || parsed.trips[0];
+      if (parsed.trips.length > 1 && chosen.id !== state.auth.id) {
+        state.notice = `La copia contiene ${parsed.trips.length} viaggi: anteprima del primo («${chosen.trip.title || "Senza titolo"}»). Gli altri non vengono toccati.`;
+      }
+      state.importData = { ...parsed, trip: chosen.trip, fileName: file.name };
+      state.error = "";
+    } catch (err) {
+      state.importData = null;
+      state.error = err?.message || "File non leggibile: niente è stato scritto. Tocca Riprova.";
+    } finally { state.importBusy = false; render(); }
+  }
+
+  async function applyImport(replace) {
+    if (!state.importData || state.importBusy || !canEdit()) return;
+    if (replace && !window.confirm("Sostituire questo viaggio con quello del file? Hai scaricato la copia di sicurezza attuale? Dopo puoi annullare.")) return;
+    state.importBusy = true;
+    try {
+      const incoming = state.importData.trip;
+      const next = replace ? JSON.parse(JSON.stringify(incoming))
+        : lib.mergeImportedTrip(state.data.trip, incoming).trip;
+      const deltas = lib.countsDeltas(lib.tripCounts(state.data.trip), lib.tripCounts(next));
+      await saveWithUndo(next, deltas, replace ? "viaggio sostituito dal file" : "import unito senza cancellare");
+      state.importData = null;
+      state.notice = replace
+        ? "Fatto: viaggio sostituito con quello del file. Se non va bene, tocca Annulla qui sopra."
+        : "Fatto: voci nuove unite, niente cancellato. Se non va bene, tocca Annulla qui sopra.";
+    } catch (err) {
+      state.error = err?.message || "Import non riuscito. Tocca Riprova: niente è stato scritto.";
+    } finally { state.importBusy = false; render(); }
+  }
+
+  async function shareSummary() {
+    const text = lib.memoriesSummaryText(state.data.trip);
+    const name = `riepilogo-${new Date().toISOString().slice(0, 10)}.txt`;
+    try {
+      const file = new File([text], name, { type: "text/plain" });
+      if (navigator.canShare?.({ files: [file] }) && navigator.share) {
+        await navigator.share({ files: [file], title: "Riepilogo viaggio Pronti? VIA!", text });
+        state.notice = "Riepilogo pronto: scegli dove mandarlo, oppure «Salva su File» per tenerlo in File.";
+      } else if (navigator.share) {
+        await navigator.share({ title: "Riepilogo viaggio Pronti? VIA!", text });
+        state.notice = "Riepilogo condiviso.";
+      } else {
+        await navigator.clipboard.writeText(text);
+        state.notice = "Riepilogo copiato: incollalo dove vuoi.";
+      }
+    } catch (err) {
+      if (err?.name !== "AbortError") state.error = "Condivisione non riuscita. Tocca Riprova.";
+    }
+    render();
+  }
+
+  async function shrinkMemoryPhoto(input) {
+    const file = input.files?.[0];
+    const form = input.closest("form");
+    if (!file || !form) return;
+    try {
+      if (!String(file.type || "").startsWith("image/")) throw new Error("Scegli una foto (immagine).");
+      const url = URL.createObjectURL(file);
+      try {
+        const image = new Image(); image.src = url; await image.decode();
+        let dataUrl = "";
+        for (const [maxSide, quality] of [[1200, 0.78], [900, 0.72], [700, 0.65], [520, 0.58]]) {
+          const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "white"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+          dataUrl = canvas.toDataURL("image/jpeg", quality);
+          if (dataUrl.length <= lib.MEMORY_PHOTO_MAX_CHARS) break;
+        }
+        if (!dataUrl || dataUrl.length > lib.MEMORY_PHOTO_MAX_CHARS) {
+          throw new Error("La foto è troppo grande anche ridotta: riprova con una foto più piccola.");
+        }
+        const hidden = form.querySelector('[name="photoData"]');
+        if (hidden) hidden.value = dataUrl;
+        const preview = form.querySelector("[data-nv-memory-preview]");
+        if (preview) { preview.src = dataUrl; preview.hidden = false; }
+      } finally { URL.revokeObjectURL(url); }
+    } catch (err) {
+      state.error = err?.message || "Foto non leggibile: riprova, il ricordo non è stato salvato.";
+      render();
+    }
   }
 
   async function shrinkReceipt(input) {
@@ -3336,6 +3672,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
     phrase: "Cancellare questa frase utile? Dopo puoi annullare.",
     memory: "Cancellare questo ricordo? Dopo puoi annullare.",
     diary: "Cancellare tutto il diario del viaggio? Dopo puoi annullare.",
+    preventivo: "Cancellare questa voce del preventivo? Il totale si aggiorna. Dopo puoi annullare.",
   };
 
   async function crudAction(raw, el) {
@@ -3361,6 +3698,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       if (kind === "place") return openForm({ kind: "place", mode: "edit", id, source: ref.sourceKey }, "strumenti");
       if (kind === "memory") return openForm({ kind: "memory", mode: "edit", id }, "ricordi");
       if (kind === "diary") return openForm({ kind: "diary", mode: "edit" }, "ricordi");
+      if (kind === "preventivo") return openForm({ kind: "preventivo-line", mode: "edit", id }, "soldi");
       return;
     }
     const trip = state.data.trip;
@@ -3389,6 +3727,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
         phrase: () => [lib.deleteUsefulPhrase(trip, id).trip, { phrasesDelta: -1 }, "frase cancellata"],
         memory: () => [lib.deleteMemory(trip, id).trip, { memoriesDelta: -1 }, "ricordo cancellato"],
         diary: () => [lib.setDiary(trip, "").trip, {}, "diario cancellato"],
+        preventivo: () => [lib.deletePreventivoLine(trip, id).trip, {}, "voce preventivo cancellata"],
       }[kind];
       if (!del) return;
       const [next, deltas, label] = del();
@@ -3404,6 +3743,16 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
 
   async function togglePin(key) {
     if (state.busy) return;
+    if (String(key).startsWith("personal:")) {
+      try {
+        const { pins, pinned } = lib.togglePersonalPin(personalPins(), key);
+        localStorage.setItem(`pv-nv-personal-pins:${state.auth?.id || ""}`, JSON.stringify(pins));
+        state.notice = pinned
+          ? "Documento personale fissato in cima, solo per te su questo telefono."
+          : "Documento personale tolto dai fissati: resta nella cassaforte, niente è cancellato.";
+      } catch { state.error = "Salvataggio non riuscito. Tocca Riprova."; }
+      render(); return;
+    }
     state.busy = true;
     try {
       const { trip: next, pinned } = lib.togglePinnedDoc(state.data.trip, key);
@@ -3717,16 +4066,75 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
           else await saveWithUndo(next, { membersDelta: 1 }, "compagno aggiunto");
         }
         state.section = "gruppo";
+      } else if (kind === "preventivo-line") {
+        const input = { title: get("title"), category: get("category"), qty: get("qty"),
+          unitEur: get("unitEur"), status: get("status") };
+        if (editing) {
+          const { trip: next } = lib.editPreventivoLine(trip, state.form.id, input);
+          await saveWithUndo(next, {}, "voce preventivo aggiornata");
+        } else {
+          const { trip: next, duplicate } = lib.addPreventivoLine(trip, input, newId("prev"));
+          if (duplicate) state.notice = "Voce già presente con stesso nome e importo: non ho creato un doppione.";
+          else await saveWithUndo(next, {}, "voce preventivo salvata");
+        }
+        state.section = "soldi";
+      } else if (kind === "document-file") {
+        const file = fd.get("file");
+        if (!file || !file.size) throw new Error("Scegli il file PDF o la foto da salvare.");
+        const scope = get("scope") === "condiviso" ? "condiviso" : "personale";
+        const err = lib.documentFileError({ type: file.type, size: file.size }, scope);
+        if (err) throw new Error(err);
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.onerror = () => reject(new Error("Non riesco a leggere questo file: riprova, niente è stato salvato."));
+          reader.readAsDataURL(file);
+        });
+        const title = String(get("title") || "").trim() || file.name.replace(/\.[^.]+$/, "");
+        if (scope === "personale") {
+          const rows = personalFiles();
+          if (rows.some((f) => String(f.name) === file.name && Number(f.size) === file.size)) {
+            state.notice = "Documento personale già presente con stesso nome e dimensione: non ho creato un doppione.";
+          } else {
+            try {
+              writePersonalFiles([...rows, { id: newId("file"), name: file.name, title,
+                size: file.size, type: file.type, dataUrl,
+                category: String(get("category") || "Personale"),
+                due: String(get("due") || ""), at: new Date().toISOString() }]);
+            } catch {
+              throw new Error("Spazio sul telefono pieno per questo file: scegli un file più piccolo o salvalo condiviso se sotto 500 KB. Niente è stato salvato.");
+            }
+            state.notice = "Documento personale salvato solo su questo telefono: il gruppo non lo vede.";
+          }
+        } else {
+          const { trip: next, duplicate } = lib.addSharedDocumentFile(trip, {
+            title, category: get("category"), due: get("due"),
+            fileName: file.name, fileType: file.type, fileSize: file.size, dataUrl,
+          }, newId("doc"));
+          if (duplicate) state.notice = "Documento condiviso già presente: non ho creato un doppione.";
+          else await saveWithUndo(next, { documentsDelta: 1 }, "documento condiviso salvato");
+        }
+        state.section = "documenti";
+      } else if (kind === "template") {
+        const model = lib.tripTemplateFromTrip(trip, get("name"), newId("modello"));
+        const rows = savedTemplates().filter((t) => t.title.toLowerCase() !== model.title.toLowerCase());
+        try {
+          localStorage.setItem("pv-nv-trip-templates-v1", JSON.stringify([model, ...rows].slice(0, 30)));
+        } catch {
+          throw new Error("Spazio sul telefono pieno per il modello: cancella un modello vecchio e riprova.");
+        }
+        state.notice = `Modello «${model.title}» salvato su questo telefono: lo riusi da Strumenti → Modelli viaggio.`;
+        state.section = "strumenti";
       } else if (kind === "memory") {
         if (editing) {
           const { trip: next } = lib.editMemory(trip, state.form.id, {
-            text: get("text"), photo: get("photo"), day: get("day") });
+            text: get("text"), photo: get("photoData") || get("photo"), day: get("day") });
           await saveWithUndo(next, {}, "ricordo aggiornato");
         } else {
-          const hasMemory = Boolean(String(get("text") || "").trim() || String(get("photo") || "").trim());
+          const hasMemory = Boolean(String(get("text") || "").trim() || String(get("photoData") || get("photo") || "").trim());
           const { trip: next } = lib.addMemory(trip, {
             id: newId("memory"),
-            text: get("text"), photo: get("photo"), day: get("day"), diary: get("diary"),
+            text: get("text"), photo: get("photoData") || get("photo"), day: get("day"), diary: get("diary"),
           });
           await saveWithUndo(next, hasMemory ? { memoriesDelta: 1 } : {}, "ricordo salvato");
         }

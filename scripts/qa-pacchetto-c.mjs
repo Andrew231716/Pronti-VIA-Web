@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// QA Pacchetto C (2026-12-17, stamp 20261218a): Chrome vero 390/360,
+// QA Pacchetto C (2026-12-17, stamp 20261218b): Chrome vero 390/360,
 // spesa 3 tocchi, CRUD con Annulla, mostra tutte, ricerca evidenziata,
 // scuro/testo grande, viewer senza CRUD. Screenshot /tmp/pv-pacchetto-c.
 // Non prova: iPhone reale, tastiera iOS, foglio condivisione iOS.
