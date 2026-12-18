@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261217n";
+  const STAMP = "20261218a";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -51,6 +51,11 @@
     window.__pvShared?.escapeHtml
       ? window.__pvShared.escapeHtml(v)
       : String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  const ICON_PATHS={itinerario:'<path d="M4 19c5-1 4-7 8-8s3-5 8-6"/><circle cx="4" cy="19" r="2"/><path d="M20 5l-1 4-3-2z"/>',lista:'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',spese:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/>',gruppo:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-4 4-6 6.5-6s5.5 2 6.5 6M16 5a3.5 3.5 0 0 1 0 7M18 14.5c2 .8 3.2 2.6 3.7 5.5"/>',soldi:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.7-1-1.8-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.2 0 2.3-.5 3-1.5M6 10.5h6M6 13.5h6"/>',documenti:'<path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',ricordi:'<rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2.5h5L16 6"/>',strumenti:'<path d="M14.5 6.5a4.5 4.5 0 0 1 6-4l-3 3 1 3 3-1a4.5 4.5 0 0 1-6 4L7 20a2.1 2.1 0 0 1-3-3l8.5-8.5a4.5 4.5 0 0 1 2-2z"/>',pronty:'<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',mappa:'<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/>'};
+  const icon=(n)=>`<svg class="pv-nv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${ICON_PATHS[n]||ICON_PATHS.itinerario}</svg>`;
+  const initials=(name)=>String(name||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+  const avatar=(name)=>`<span class="pv-nv-avatar" aria-hidden="true">${esc(initials(name))}</span>`;
 
   function enabled() {
     try {
@@ -219,7 +224,7 @@
       .pv-nv-amount{font-size:1.7em!important;font-weight:800!important;text-align:center;min-height:68px!important}
       .pv-nv-pin{flex:none;min-height:48px;padding:10px 14px;border-radius:999px;border:1px solid rgba(20,52,58,.3);background:transparent;color:inherit;font:700 .85em inherit;cursor:pointer}
       .pv-nv-pin[aria-pressed="true"]{background:#007d82;border-color:#007d82;color:#fff}
-      .pv-nv-docrow{display:flex;gap:8px;align-items:stretch;margin:0 0 10px}
+      .pv-nv-docrow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:0 0 10px}
       .pv-nv-docrow .pv-nv-card{flex:1;margin:0;min-width:0}
 
       /* --- Revisione immersiva: dentro il viaggio --- */
@@ -302,6 +307,24 @@
       .pv-nv-phrase{border:1px solid rgba(20,52,58,.14);border-radius:18px;background:#fff;color:#102f36;padding:14px 16px;margin:0 0 10px}
       html[data-pv-theme="dark"] .pv-nv-phrase{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.18)}
       .pv-nv-phrase strong{display:block;font-size:1.12em;line-height:1.35;overflow-wrap:anywhere}
+      /*C*/
+.pv-nv :focus-visible{outline:3px solid #e07a3f;outline-offset:3px;border-radius:8px}.pv-nv h1{margin:6px 0 4px;font-size:2.05em;line-height:1.12;overflow-wrap:anywhere}.pv-nv-icon{width:22px;height:22px;flex:none;display:block}.pv-nv-bottomnav .pv-nv-sections button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;min-width:72px;padding:8px 12px;font-size:.82em}.pv-nv-mode button{font-size:.95em}.pv-nv-meta,.pv-nv-note{opacity:1;color:#33545c}html[data-pv-theme="dark"] .pv-nv-meta,html[data-pv-theme="dark"] .pv-nv-note{color:#c9dde1}.pv-nv-stat strong,.pv-nv-card strong,.pv-nv-sheet strong{font-variant-numeric:tabular-nums}.pv-nv-avatar{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#007d82;color:#fff;font-weight:800;flex:none}.pv-nv-person{display:flex;gap:12px;align-items:center}.pv-nv-votebar{height:10px;border-radius:99px;background:rgba(20,52,58,.14);overflow:hidden;margin-top:6px}html[data-pv-theme="dark"] .pv-nv-votebar{background:rgba(237,245,245,.18)}.pv-nv-votebar i{display:block;height:100%;background:linear-gradient(90deg,#007d82,#e07a3f)}.pv-nv-voters .pv-nv-avatar{width:28px;height:28px;font-size:.72em}.pv-nv-tl{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:stretch;margin:0 0 10px}.pv-nv-tl-time{font-weight:800;font-variant-numeric:tabular-nums;padding-top:16px;text-align:right;color:#00656a}html[data-pv-theme="dark"] .pv-nv-tl-time{color:#7fe3da}.pv-nv-tl .pv-nv-card{margin:0}.pv-nv-card .pv-nv-thumb{width:72px;height:72px;object-fit:cover;border-radius:14px;float:right;margin:0 0 8px 12px}html[data-pv-theme="dark"] .pv-nv-card[data-kind="booking"]{background:#2c2118}.pv-nv-map-legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.pv-nv-map-legend span{display:inline-flex;gap:7px;align-items:center;min-height:36px;padding:6px 11px;border-radius:999px;background:#fff;color:#102f36;font-weight:700;font-size:.85em}html[data-pv-theme="dark"] .pv-nv-map-legend span{background:#16282c;color:#edf5f5}.pv-nv-memory-photo{width:100%;height:190px;object-fit:cover;border-radius:16px;display:block;margin-bottom:10px}
+      /*D vita in viaggio*/
+      .pv-nv-mode{grid-template-columns:1fr 1fr 1fr}.pv-nv-mode button{min-height:64px;text-align:center}
+      .pv-nv-today{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+      .pv-nv-today .pv-nv-stat strong{font-size:1.15em;overflow-wrap:anywhere}
+      .pv-nv-estimate{margin:-2px 0 10px 62px;padding:8px 12px;border-radius:12px;background:rgba(0,125,130,.10);color:#33545c;font-size:.88em;line-height:1.45}
+      html[data-pv-theme="dark"] .pv-nv-estimate{background:rgba(45,212,191,.14);color:#c9dde1}
+      .pv-nv-dayjump{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .pv-nv-dayjump::-webkit-scrollbar{display:none}
+      .pv-nv-dayjump button{flex:none;min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid rgba(20,52,58,.25);background:#fff;color:#102f36;font-weight:700;font-size:.9em;font-family:inherit;cursor:pointer}
+      html[data-pv-theme="dark"] .pv-nv-dayjump button{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.3)}
+      .pv-nv-dayjump button[aria-current="date"]{background:#007d82;border-color:#007d82;color:#fff}
+      button.pv-nv-card{cursor:pointer}
+      .pv-nv-geo-result{display:block;width:100%;text-align:left;min-height:56px;margin:0 0 8px;padding:12px 14px;border-radius:14px;border:1px solid rgba(20,52,58,.25);background:#fff;color:#102f36;font:inherit;cursor:pointer;line-height:1.45}
+      html[data-pv-theme="dark"] .pv-nv-geo-result{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.3)}
+      .pv-nv-geo-result[aria-pressed="true"]{border-color:#007d82;box-shadow:0 0 0 2px #007d82 inset}
+      @media (max-width:380px){.pv-nv-today{grid-template-columns:1fr}.pv-nv-mode button{padding:10px 6px}}
         `;
   }
 
@@ -336,6 +359,8 @@
     prontyTranslated: "", prontyTranslateError: "",
     undo: null, highlight: null, highlightPending: false,
     showAll: { expenses: false, transfers: false, documents: false, memories: false, reminders: false },
+    geoCandidates: null, geoBusy: false, geoError: "", geoPin: null,
+    transferPreset: null, notifiedReminders: {},
   };
 
   let launchBtn = null;
@@ -560,7 +585,7 @@
     }
   }
   function compactHeaderHtml(trip) {
-    return `<div class="pv-nv-compact"><h2>${esc(trip.title || "Il tuo viaggio")}</h2>
+    return `<div class="pv-nv-compact"><h1>${esc(trip.title || "Il tuo viaggio")}</h1>
       <span>${esc([trip.destination, datesLabel(trip)].filter(Boolean).join(" · "))}</span></div>`;
   }
 
@@ -591,6 +616,10 @@
       } else mapNode = fresh;
     };
     const oldNavScroll = root.querySelector(".pv-nv-sections")?.scrollLeft || 0;
+    const activeEl = document.activeElement;
+    const focusKey = activeEl && root.contains(activeEl)
+      ? (activeEl.dataset.nvSection ? `section:${activeEl.dataset.nvSection}`
+        : activeEl.dataset.nv ? `nv:${activeEl.dataset.nv}` : "") : "";
     const trip = state.data?.trip;
     if (!trip) {
       root.innerHTML = `<div class="pv-nv-inner">
@@ -638,11 +667,11 @@
         <button type="button" data-nv="add-booking">+ Prenotazione</button>` : ""}
         ${state.view === "mappa"
           ? `<button type="button" data-nv="view-elenco">Elenco tappe</button>`
-          : `<button type="button" data-nv="view-mappa">🗺 Mappa</button>`}
+          : `<button type="button" data-nv="view-mappa">${icon("mappa")} Mappa</button>`}
       </div>
       ${selected ? sheetHtml(selected, timeline) : ""}
       ${selectedBooking ? bookingSheetHtml(selectedBooking) : ""}
-      ${state.view === "mappa" ? mapHtml(trip, timeline) : timelineHtml(timeline)}` : ""}
+      ${state.view === "mappa" ? mapHtml(trip, timeline) : timelineHtml(timeline, trip)}` : ""}
       ${state.section === "spese" ? expensesHtml(trip) : ""}
       ${state.section === "gruppo" ? groupHtml(trip) : ""}
       ${state.section === "lista" ? checklistHtml(trip) : ""}
@@ -657,12 +686,17 @@
     <nav class="pv-nv-bottomnav" aria-label="Menù sezioni del viaggio">
       <div class="pv-nv-sections" aria-label="Sezioni, scorri col dito per altre sezioni">
         ${navOrder().map(([id,label]) =>
-          `<button type="button" data-nv-section="${id}" aria-pressed="${state.section === id}">${label}</button>`).join("")}
+          `<button type="button" data-nv-section="${id}" aria-pressed="${state.section === id}">${icon(id)}<span>${label}</span></button>`).join("")}
       </div>
     </nav>`;
     restoreCover();
     restoreMap();
     bind();
+    if (focusKey && !state.form) {
+      const [fk, fv] = focusKey.split(":");
+      const sel = fk === "section" ? `[data-nv-section="${fv}"]` : `[data-nv="${fv}"]`;
+      root.querySelector(sel)?.focus({ preventScroll: true });
+    }
     const freshNav = root.querySelector(".pv-nv-sections");
     if (freshNav) freshNav.scrollLeft = oldNavScroll;
     if (state._lastNavSection !== state.section) {
@@ -749,13 +783,13 @@
         onerror="if(this.dataset.fallback){this.classList.add('pv-nv-loaded')}else{this.dataset.fallback='1';this.src='${esc(reserve)}'}">
       <div class="pv-nv-hero-txt">
         <small>${esc(trip.destination || "Il tuo viaggio")} · sei dentro il viaggio</small>
-        <h2>${esc(trip.title || "Il tuo viaggio")}</h2>
+        <h1>${esc(trip.title || "Il tuo viaggio")}</h1>
         <p>${esc([trip.destination, datesLabel(trip)].filter(Boolean).join(" · "))}</p>
         ${(() => { const pr = lib.tripProgress(trip, todayIso()); const nx = lib.nextUpView(trip, todayIso()).next;
-          return `<div class="pv-nv-chips"><span class="pv-nv-chip">⏳ ${esc(pr.label)}</span>
-          ${state.weather ? `<span class="pv-nv-chip">🌤 ${esc(state.weather.place || "")} ${state.weather.temp}° ${esc(state.weather.label || "")}</span>` : ""}
-          <span class="pv-nv-chip">📍 ${esc(lib.countLabel(counts.stops, "tappa", "tappe"))}</span>
-          <span class="pv-nv-chip">🎫 ${esc(lib.countLabel(counts.bookings, "prenotazione", "prenotazioni"))}</span></div>
+          return `<div class="pv-nv-chips"><span class="pv-nv-chip">${esc(pr.label)}</span>
+          ${state.weather ? `<span class="pv-nv-chip">${esc(state.weather.place || "")} ${state.weather.temp}° ${esc(state.weather.label || "")}</span>` : ""}
+          <span class="pv-nv-chip">${esc(lib.countLabel(counts.stops, "tappa", "tappe"))}</span>
+          <span class="pv-nv-chip">${esc(lib.countLabel(counts.bookings, "prenotazione", "prenotazioni"))}</span></div>
           ${pr.known && pr.pct > 0 ? `<div class="pv-nv-progress" role="progressbar" aria-valuenow="${pr.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso del viaggio"><i style="width:${pr.pct}%"></i></div>` : ""}
           ${nx ? `<p style="margin-top:12px"><strong>Prossima cosa:</strong> ${esc(nx.title)} · ${esc(dayLabel(nx.day))}${nx.time ? ` alle ${esc(nx.time)}` : ""}</p>` : ""}`; })()}
         ${coverCreditHtml(trip)}
@@ -826,28 +860,63 @@
       if (state.open && !state.form) render();
     }
   }
-  const NAV_LABELS = { itinerario: "Itinerario", spese: "Spese", gruppo: "Gruppo", lista: "Lista", soldi: "Soldi", documenti: "Documenti", ricordi: "Ricordi", strumenti: "Strumenti", pronty: "✨ Pronty" };
+  const NAV_LABELS = { itinerario: "Itinerario", spese: "Spese", gruppo: "Gruppo", lista: "Lista", soldi: "Soldi", documenti: "Documenti", ricordi: "Ricordi", strumenti: "Strumenti", pronty: "Pronty" };
   function navOrder() {
     // Ordine fisso: Prima/Durante non riordina mai il menu.
     return (lib.NAV_ORDER || lib.PHASE_NAV.prepara).map((id) => [id, NAV_LABELS[id]]);
   }
 
-  // 1) Oggi in viaggio, dai dati veri.
+  // Pacchetto D: Oggi vero (countdown, documenti fissati, spesa del
+  // giorno, promemoria con ora). Meteo dichiarato sotto, a parte.
   function oggiHtml(trip) {
-    const v = lib.todayView(trip, todayIso());
-    if (v.empty) {
-      return `<p><strong>Oggi in viaggio:</strong> nessuna tappa, prenotazione o spesa di oggi nei tuoi dati. Giornata libera, oppure aggiungi una tappa qui sotto.</p>`;
+    const v = lib.todayTrueView(trip, todayIso());
+    const pinned = v.pinnedDocs.length
+      ? v.pinnedDocs.slice(0, 4).map((d) => d.url
+        ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a>`
+        : esc(d.title)).join(" · ")
+      : "Nessun documento fissato: fissane uno in Documenti e lo ritrovi qui.";
+    const rems = v.remindersToday.length
+      ? v.remindersToday.slice(0, 4).map((r) =>
+        `${esc(r.title)}${r.time ? ` alle ${esc(r.time)}` : ""}${r.overdue ? " (scaduto)" : " (oggi)"}`).join("<br>")
+      : "Nessun promemoria per oggi.";
+    return `<p><strong>Oggi vero</strong> · ${esc(v.countdown)}</p>
+      <div class="pv-nv-today">
+        <div class="pv-nv-stat"><small>Prossima tappa</small><strong>${v.nextStop ? esc(v.nextStop.title) : "Nessuna"}</strong>
+          <span class="pv-nv-note">${v.nextStop ? esc([v.nextStop.isToday ? "oggi" : dayLabel(v.nextStop.day), v.nextStop.time && `alle ${v.nextStop.time}`].filter(Boolean).join(" ")) : "Nessuna prossima tappa in programma"}</span></div>
+        <div class="pv-nv-stat"><small>Spesa di oggi</small><strong>${esc(lib.formatEuroCents(v.spentTodayCents))}</strong>
+          <span class="pv-nv-note">${v.expensesTodayCount ? esc(lib.countLabel(v.expensesTodayCount, "spesa registrata", "spese registrate")) : "Nessuna spesa registrata oggi"}</span></div>
+        <div class="pv-nv-stat"><small>Prenotazione di oggi</small><strong>${v.bookingToday ? esc(v.bookingToday.title) : "Nessuna"}</strong>
+          <span class="pv-nv-note">${v.bookingToday?.time ? `alle ${esc(v.bookingToday.time)}` : "Nessuna prenotazione oggi"}</span></div>
+        <div class="pv-nv-stat"><small>Documenti fissati</small><strong>${v.pinnedDocs.length || "Nessuno"}</strong>
+          <span class="pv-nv-note">${pinned}</span></div>
+      </div>
+      <p><strong>Promemoria di oggi:</strong><br>${rems}</p>
+      ${notifyHtml()}`;
+  }
+  // Avvisi promemoria onesti: senza un server che sveglia il telefono
+  // a ora certa, l'avviso parte solo con l'app aperta o riaperta.
+  function notifyHtml() {
+    const perm = typeof Notification !== "undefined" ? Notification.permission : "unsupported";
+    if (perm === "granted") {
+      return `<p class="pv-nv-note">Avvisi attivi su questo telefono: quando apri l'app, i promemoria di oggi con l'ora già passata ti avvisano. A app chiusa iPhone non garantisce l'avviso per questa web app: l'ora resta scritta qui.</p>`;
     }
-    return `<p><strong>Oggi in viaggio</strong></p>
-      <p>${v.nextStop
-        ? `Prossima tappa: <strong>${esc(v.nextStop.title)}</strong>${v.nextStop.isToday ? " oggi" : ` ${esc(dayLabel(v.nextStop.day))}`}${v.nextStop.time ? ` alle ${esc(v.nextStop.time)}` : ""}.`
-        : "Nessuna prossima tappa in programma."}</p>
-      <p>${v.bookingToday
-        ? `Prenotazione di oggi: <strong>${esc(v.bookingToday.title)}</strong>${v.bookingToday.time ? ` alle ${esc(v.bookingToday.time)}` : ""}.`
-        : "Nessuna prenotazione oggi."}</p>
-      <p>${v.expensesTodayCount
-        ? `Spese di oggi: <strong>${esc(lib.formatEuroCents(v.spentTodayCents))}</strong> in ${esc(lib.countLabel(v.expensesTodayCount, "spesa", "spese"))}.`
-        : "Nessuna spesa registrata oggi."}</p>`;
+    if (perm === "unsupported") {
+      return `<p class="pv-nv-note">Questo telefono non supporta gli avvisi della web app: i promemoria con l'ora restano scritti qui in Oggi.</p>`;
+    }
+    return `<div class="pv-nv-row"><button type="button" data-nv="notify-on">Attiva avvisi promemoria su questo telefono</button></div>
+      <p class="pv-nv-note">Onestamente: l'avviso parte quando apri l'app (o la riapri dopo l'ora del promemoria). A app chiusa iPhone non garantisce avvisi a ora certa per questa web app.</p>`;
+  }
+  function checkReminderNotifications(trip) {
+    try {
+      if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      for (const r of lib.todayTrueView(trip, todayIso()).remindersToday) {
+        if (!r.time || r.time > hhmm || state.notifiedReminders[r.id]) continue;
+        state.notifiedReminders[r.id] = true;
+        new Notification("Promemoria viaggio", { body: `${r.title} · ore ${r.time}` });
+      }
+    } catch { /* avvisi facoltativi, promemoria resta in Oggi */ }
   }
 
   // 5) Promemoria preparazione con scadenze.
@@ -861,7 +930,7 @@
             data-done="${r.done}" ${canEdit() && (r.kind === "promemoria" || r.kind === "lista") ? "" : "disabled"} aria-pressed="${r.done}">
             <span class="box">${r.done ? "✓" : ""}</span>
             <span class="t"><strong>${esc(r.title)}</strong><br>
-            <span class="pv-nv-note">${esc(r.source)}${r.due ? ` · entro ${esc(dayLabel(r.due))}` : " · senza scadenza"}${r.overdue ? " · scaduto" : ""}</span></span>
+            <span class="pv-nv-note">${esc(r.source)}${r.due ? ` · entro ${esc(dayLabel(r.due))}` : " · senza scadenza"}${r.time ? ` alle ${esc(r.time)}` : ""}${r.overdue ? " · scaduto" : ""}</span></span>
           </button>
           ${canEdit() && r.editable ? `<button type="button" class="pv-nv-pin" data-nv-edit-reminder="${esc(r.id)}">Modifica</button>
           <button type="button" class="pv-nv-pin" data-crud="reminder:delete" data-crud-id="${esc(r.id)}">Cancella</button>` : ""}
@@ -984,7 +1053,8 @@
           <input type="checkbox" data-nv-idea="${esc(idea.id)}" ${state.prontySelected[idea.id] && !idea.already ? "checked" : ""} ${idea.already || !canEdit() ? "disabled" : ""}>
           <span><strong>${esc(idea.title)}</strong>
           <span class="pv-nv-meta">${esc(idea.kindLabel)} · ${idea.day ? esc(dayLabel(idea.day)) : "giorno da decidere"}${idea.already ? " · già in itinerario" : ""}</span></span>
-        </label>`).join("")}
+        </label>
+        ${canEdit() && !idea.already ? `<div class="pv-nv-row" style="margin:-4px 0 12px"><button type="button" data-nv-idea-add="${esc(idea.id)}">Aggiungi al viaggio</button></div>` : ""}`).join("")}
         ${canEdit() ? `<div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="pronty-add" ${state.busy ? "disabled" : ""}>Aggiungi selezionati</button>
         <button type="button" data-nv="pronty-retry">Cerca di nuovo</button></div>` : `<p class="pv-nv-note">Stai guardando in sola lettura: puoi leggere le idee, ma non aggiungerle.</p>`}`;
     } else if (tab === "chiedi") {
@@ -1230,14 +1300,15 @@
     return `<h3 class="pv-nv-h2">Strumenti del viaggio</h3>
       ${searchHtml(trip)}
       <section class="pv-nv-sheet"><h3>🧭 Esplora</h3>
-        <p>Idee per ${esc(trip.destination || "la destinazione")} dai tuoi dati: ${counts.stops} tappe già in programma. Chiedi a Pronty cosa aggiungere, senza uscire dal viaggio.</p>
-        <div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="pronty">✨ Chiedi a Pronty</button>
+        <p>Idee per ${esc(trip.destination || "la destinazione")} dai tuoi dati: ${counts.stops} tappe già in programma. Chiedi a Pronty cosa aggiungere, oppure tocca «Aggiungi al viaggio» su un luogo salvato qui sotto: diventa una tappa e il luogo salvato resta.</p>
+        <div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="pronty">${icon("pronty")} Chiedi a Pronty</button>
         <button type="button" data-nv="view-mappa">Vedi sulla mappa</button></div></section>
-      <h3 class="pv-nv-h2">📍 Luoghi salvati</h3>
+      <h3 class="pv-nv-h2">Luoghi salvati</h3>
       ${v.places.length ? v.places.map((pl) => `<div class="pv-nv-card${highlightClass("luogo", pl.id)}" role="article"${anchor("luogo", pl.id)}><strong>${esc(pl.title)}</strong>
         ${pl.detail ? `<span class="pv-nv-meta">${esc(pl.detail)}</span>` : ""}
         ${pl.url ? `<span class="pv-nv-meta"><a href="${esc(pl.url)}" target="_blank" rel="noopener">Apri luogo</a></span>` : ""}
         ${canEdit() ? `<span class="pv-nv-crud">
+          <button type="button" data-nv-place-add="${esc(pl.id)}">Aggiungi al viaggio</button>
           <button type="button" data-crud="place:edit" data-crud-id="${esc(pl.id)}" data-crud-source="${esc(pl.sourceKey)}">Modifica</button>
           <button type="button" data-crud="place:delete" data-crud-id="${esc(pl.id)}" data-crud-source="${esc(pl.sourceKey)}">Cancella</button>
         </span>` : ""}</div>`).join("")
@@ -1348,30 +1419,51 @@
     const auto = lib.tripPhase(trip, todayIso(), "");
     const view = lib.checklistView(trip);
     const money = lib.moneyView(trip);
-    const up = lib.nextUpView(trip, todayIso());
     const suggestions = lib.settlementSuggestions(trip);
+    const v = lib.todayTrueView(trip, todayIso());
+    const stats = lib.tripStats(trip);
+    const mem = lib.memoriesView(trip);
     const body = mode === "prepara" ? `
         <h3>Preparazione prima della partenza</h3>
-        <p>Tutto quello che serve prima di partire, in un posto solo.</p>
+        <p><strong>${esc(v.countdown)}</strong></p>
         <p>Lista ${view.done} di ${view.total} fatte${money.savings ? ` · risparmio ${esc(lib.formatEuroCents(Math.round(money.savings.savedEur * 100)))} su ${esc(lib.formatEuroCents(Math.round(money.savings.goalEur * 100)))}` : ""}${state.offlinePrep?.ready ? " · offline pronto" : ""}</p>
+        <p>${v.pinnedDocs.length
+          ? `Documenti fissati pronti: ${v.pinnedDocs.slice(0, 4).map((d) => esc(d.title)).join(" · ")}`
+          : "Nessun documento fissato: fissane uno in Documenti e lo ritrovi qui e in Oggi."}</p>
         <p class="pv-nv-note">Lista, documenti e soldi sono nelle sezioni del menu in basso, sempre nello stesso ordine: scorri col dito.</p>
-        ${remindersHtml(trip)}` : `
+        ${remindersHtml(trip)}`
+      : mode === "ricordi" ? `
+        <h3>Ricordi dopo il viaggio</h3>
+        <p><strong>${auto === "ricordi" ? esc(v.countdown) : "Stai guardando i Ricordi in anticipo: il viaggio non è ancora finito."}</strong></p>
+        <p>Hai registrato ${esc(lib.formatEuroCents(stats.spentCents))} di spese, ${stats.counts.stops} tappe e ${mem.memories.length} ${mem.memories.length === 1 ? "ricordo" : "ricordi"}${mem.diary ? ", con il diario scritto" : ""}.</p>
+        <p>${suggestions.length ? suggestions.length === 1 ? "Resta 1 rimborso da sistemare nel gruppo: lo trovi toccabile in Spese." : `Restano ${suggestions.length} rimborsi da sistemare nel gruppo: li trovi toccabili in Spese.` : "Saldi del gruppo in pari: niente da rimborsare."}</p>
+        <div class="pv-nv-row">
+          <button type="button" class="pv-nv-primary" data-nv-next="ricordi">Apri Ricordi e diario</button>
+          <button type="button" data-nv-next="spese">Vedi saldi e rimborsi</button>
+        </div>
+        <p class="pv-nv-note">Niente è stato cancellato a fine viaggio: tappe, spese, documenti e note restano qui.</p>`
+      : `
         <h3>Utile durante il viaggio</h3>
         ${oggiHtml(trip)}
         <p>${suggestions.length ? `${suggestions.length} ${suggestions.length === 1 ? "rimborso" : "rimborsi"} da sistemare nel gruppo.` : "Saldi del gruppo in pari."}</p>
         <p class="pv-nv-note">Mappa, documenti e saldi sono nelle sezioni del menu in basso; «+ Spesa» è il pulsante qui sopra il contenuto.</p>`;
+    const modeBtn = (id, label, small) =>
+      `<button type="button" data-nv-mode="${id}" aria-pressed="${mode === id}">${label}<small>${small}</small></button>`;
     return `<div class="pv-nv-mode" role="group" aria-label="Momento del viaggio">
-        <button type="button" data-nv-mode="prepara" aria-pressed="${mode === "prepara"}">Prima di partire<small>Preparazione prima della partenza</small></button>
-        <button type="button" data-nv-mode="durante" aria-pressed="${mode === "durante"}">Durante il viaggio<small>Utile durante il viaggio</small></button>
+        ${modeBtn("prepara", "Prima di partire", "Preparazione")}
+        ${modeBtn("durante", "Durante il viaggio", "Oggi vero")}
+        ${modeBtn("ricordi", "Ricordi", "Dopo il viaggio")}
       </div>
-      <section class="pv-nv-phase" aria-label="${mode === "prepara" ? "Preparazione prima della partenza" : "Utile durante il viaggio"}">
+      <section class="pv-nv-phase" aria-label="${mode === "prepara" ? "Preparazione prima della partenza" : mode === "ricordi" ? "Ricordi dopo il viaggio" : "Utile durante il viaggio"}">
         ${body}
-        ${weatherHtml(trip)}
+        ${mode === "ricordi" ? "" : weatherHtml(trip)}
         <p class="pv-nv-note">${state.modeOverride
-          ? "Scelta tua, ricordata per questo viaggio. Tocca l'altro pulsante per cambiare."
+          ? "Scelta tua, ricordata per questo viaggio. Tocca un altro pulsante per cambiare."
           : auto === "durante"
             ? "Sei nelle date del viaggio: ti mostro prima le cose utili adesso. Puoi cambiare sopra."
-            : "Prima della partenza: ti mostro prima la preparazione. Puoi cambiare sopra."}</p>
+            : auto === "ricordi"
+              ? "Il viaggio è finito: ti mostro prima i Ricordi. Puoi cambiare sopra, niente è cancellato."
+              : "Prima della partenza: ti mostro prima la preparazione. Puoi cambiare sopra."}</p>
       </section>`;
   }
 
@@ -1410,7 +1502,7 @@
     }
   }
 
-  function timelineHtml(timeline) {
+  function timelineHtml(timeline, trip = {}) {
     const visible = timeline.filter((d) => d.items.length || d.key);
     if (!visible.some((d) => d.items.length)) {
       return `<div class="pv-nv-empty"><strong>Nessuna tappa ancora.</strong><br>Tocca «+ Aggiungi tappa» per iniziare, oppure esplora idee con Pronty.</div>`;
@@ -1418,23 +1510,36 @@
     const personal = readPersonalBookings();
     const personalHtml = personal.length ? `<section class="pv-nv-day"><div class="pv-nv-day-head"><h3>Prenotazioni personali</h3><span>solo sul tuo telefono</span></div>
       ${personal.map((b) => `<div class="pv-nv-card" role="article"><span class="pv-nv-kind">Personale · ${esc(b.type || "Altro")}</span><strong>${esc(b.title || "Prenotazione")}</strong><span class="pv-nv-meta">${esc([b.date, b.reference && `rif. ${b.reference}`].filter(Boolean).join(" · "))} · solo sul tuo telefono, in sola lettura qui</span></div>`).join("")}</section>` : "";
+    const today = todayIso();
+    const jumpDays = visible.filter((d) => d.key);
+    const jumpHtml = jumpDays.length > 1 ? `<div class="pv-nv-dayjump" aria-label="Salta a un giorno">
+        ${jumpDays.some((d) => d.key === today)
+          ? `<button type="button" data-nv-dayjump="${today}" aria-current="date">Salta a oggi</button>` : ""}
+        ${jumpDays.map((d) => `<button type="button" data-nv-dayjump="${esc(d.key)}" ${d.key === today ? `aria-current="date"` : ""}>${esc(dayLabel(d.key))}</button>`).join("")}
+      </div>` : "";
     let shown = 0;
     const limit = state.showAllTimeline ? Infinity : 30;
     const daysHtml = visible.map((day) => {
       const items = day.items.filter(() => { shown += 1; return shown <= limit; });
       return `
-      <section class="pv-nv-day" aria-label="${esc(dayLabel(day.key))}">
+      <section class="pv-nv-day" data-nv-day="${esc(day.key)}" aria-label="${esc(dayLabel(day.key))}">
         <div class="pv-nv-day-head">
           <span class="pv-nv-dot" style="background:${day.color}"></span>
           <h3>${esc(dayLabel(day.key))}</h3>
           <span>${day.items.length} ${day.items.length === 1 ? "voce" : "voci"}</span>
         </div>
-        ${items.length ? items.map(({ kind, item, time }) => cardHtml(kind, item, time, day.color)).join("")
+        ${items.length ? items.map(({ kind, item, time }, idx) => {
+          const nextStop = items.slice(idx + 1).find((e) => e.kind === "stop");
+          const est = kind === "stop" && nextStop
+            ? lib.estimateBetweenStops(item, nextStop.item) : null;
+          return cardHtml(kind, item, time, day.color) +
+            (est ? `<p class="pv-nv-estimate">→ ${esc(nextStop.item.title || "Prossima tappa")}: ${esc(est.label)}.</p>` : "");
+        }).join("")
           : day.items.length ? "" : `<p class="pv-nv-note">Giorno libero: nessuna tappa.</p>`}
       </section>`;
     }).join("");
     const totalItems = visible.reduce((n, d) => n + d.items.length, 0);
-    return personalHtml + daysHtml + (totalItems > 30
+    return jumpHtml + personalHtml + daysHtml + (totalItems > 30
       ? `<div class="pv-nv-actions"><button type="button" data-nv="show-all">${state.showAllTimeline ? "Mostra meno" : `Mostra tutte le ${totalItems} voci`}</button></div>` : "");
   }
 
@@ -1443,20 +1548,20 @@
       const title = item.title || item.name || [item.from, item.to].filter(Boolean).join(" → ") || item.type || "Prenotazione";
       const meta = [time, item.type, item.address || item.location, item.reference || item.confirmation]
         .filter(Boolean).join(" · ");
-      return `<button type="button" class="pv-nv-card${highlightClass("prenotazione", item.id)}" style="border-left-color:${color}" data-nv-booking="${esc(item.id)}"${anchor("prenotazione", item.id)} aria-label="Apri prenotazione ${esc(title)}">
+      return `<div class="pv-nv-tl"><span class="pv-nv-tl-time">${esc(time || "—")}</span><button type="button" class="pv-nv-card${highlightClass("prenotazione", item.id)}" data-kind="booking" style="border-left-color:${color}" data-nv-booking="${esc(item.id)}"${anchor("prenotazione", item.id)} aria-label="Apri prenotazione ${esc(title)}">
         <span class="pv-nv-kind">Prenotazione · ${esc(item.type || "Altro")}</span>
         <strong>${esc(title)}</strong>
         ${meta ? `<span class="pv-nv-meta">${esc(meta)}</span>` : ""}
-      </button>`;
+      </button></div>`;
     }
     const photo = lib.stopPhoto(item);
     const meta = [time, item.category, item.address, lib.stopHours(item)].filter(Boolean).join(" · ");
-    return `<button type="button" class="pv-nv-card${highlightClass("tappa", item.id)}" style="border-left-color:${color}" data-nv-stop="${esc(item.id)}"${anchor("tappa", item.id)} aria-label="Apri tappa ${esc(item.title || "Tappa")}">
-      ${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : ""}
+    return `<div class="pv-nv-tl"><span class="pv-nv-tl-time">${esc(time || "—")}</span><button type="button" class="pv-nv-card${highlightClass("tappa", item.id)}" style="border-left-color:${color}" data-nv-stop="${esc(item.id)}"${anchor("tappa", item.id)} aria-label="Apri tappa ${esc(item.title || "Tappa")}">
+      ${photo ? `<img class="pv-nv-thumb" src="${esc(photo)}" alt="" loading="lazy">` : ""}
       <span class="pv-nv-kind">Tappa</span>
       <strong>${esc(item.title || "Tappa")}</strong>
       ${meta ? `<span class="pv-nv-meta">${esc(meta)}</span>` : ""}
-    </button>`;
+    </button></div>`;
   }
 
   function sheetHtml(stop, timeline) {
@@ -1469,13 +1574,14 @@
       ${photo ? `<img src="${esc(photo)}" alt="">` : ""}
       <h3>${esc(stop.title || "Tappa")}</h3>
       <p>${esc([dayLabel(day?.key || ""), lib.itemTime(stop), stop.category].filter(Boolean).join(" · "))}</p>
-      ${stop.address ? `<p>📍 ${esc(stop.address)}</p>` : ""}
+      ${stop.address ? `<p>${esc(stop.address)}</p>` : ""}
       ${lib.stopHours(stop) ? `<p>🕐 ${esc(lib.stopHours(stop))}</p>` : ""}
       ${notes ? `<p>${esc(notes)}</p>` : ""}
       <div class="pv-nv-row">
         ${point ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(point)}" target="_blank" rel="noopener">Indicazioni</a>` : ""}
         ${canEdit() ? `<button type="button" data-nv="edit">Modifica</button>
         <button type="button" data-crud="stop:delete" data-crud-id="${esc(stop.id)}">Cancella tappa</button>
+        <button type="button" data-nv="duplicate-stop">Duplica tappa</button>
         <button type="button" data-nv="up" aria-label="Sposta su">↑ Su</button>
         <button type="button" data-nv="down" aria-label="Sposta giù">↓ Giù</button>` : ""}
         <button type="button" data-nv="view-mappa">Vedi in mappa</button>
@@ -1492,6 +1598,7 @@
     if (kind === "checklist") return checklistFormHtml(trip);
     if (kind === "budget") return budgetFormHtml(trip);
     if (kind === "savings") return savingsFormHtml(trip);
+    if (kind === "savings-movement") return savingsMovementFormHtml(trip);
     if (kind === "memory") return memoryFormHtml(trip);
     if (kind === "cover") return coverFormHtml(trip);
     if (kind === "reminder") return reminderFormHtml(trip);
@@ -1616,13 +1723,16 @@
     const editing = state.form.mode === "edit"
       ? (trip.transfers || []).find((t) => String(t.id) === String(state.form.id)) : null;
     const suggestions = lib.settlementSuggestions(trip);
-    const first = editing ? null : suggestions[0];
+    const preset = !editing && state.transferPreset ? state.transferPreset : null;
+    const first = editing ? null : (preset
+      ? { from: preset.from, to: preset.to, amount: Number(preset.amount) || 0 }
+      : suggestions[0]);
     const options = (selected) => (trip.members || []).map((m) =>
       `<option value="${esc(m.id)}" ${String(m.id) === String(selected || "") ? "selected" : ""}>${esc(m.name || m.username || "Compagno")}</option>`).join("");
     const cents = editing ? Math.trunc(Number(editing.amountCents ?? editing.amount) || 0) : 0;
     return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="transfer" aria-label="${editing ? "Modifica rimborso" : "Registra rimborso"}">
       <h3>${editing ? "Modifica rimborso" : "Registra rimborso"}</h3>
-      ${first ? `<p class="pv-nv-note">Suggerito: ${esc(memberName(trip, first.from))} → ${esc(memberName(trip, first.to))} ${esc(lib.formatEuroCents(first.amount))}. Puoi cambiare.</p>` : ""}
+      ${first ? `<p class="pv-nv-note">${preset ? "Dal saldo che hai toccato" : "Suggerito"}: ${esc(memberName(trip, first.from))} → ${esc(memberName(trip, first.to))} ${esc(lib.formatEuroCents(first.amount))}. Controlla e salva, oppure cambia.</p>` : ""}
       <label for="pv-nv-t-from">Chi rimborsa?</label>
       <select id="pv-nv-t-from" name="from">${options(editing?.from || first?.from)}</select>
       <label for="pv-nv-t-to">Chi riceve?</label>
@@ -1716,6 +1826,13 @@
       <input id="pv-nv-time" name="time" type="time" value="${esc(lib.itemTime(editing || {}))}">
       <label for="pv-nv-address">Indirizzo (se lo sai)</label>
       <input id="pv-nv-address" name="address" maxlength="300" value="${esc(editing?.address || "")}" placeholder="Via, città…">
+      <input type="hidden" name="lat" value="${esc(lib.stopCoords(editing || {})?.lat ?? "")}">
+      <input type="hidden" name="lng" value="${esc(lib.stopCoords(editing || {})?.lng ?? "")}">
+      <div class="pv-nv-row"><button type="button" data-nv-geo="search">Cerca il luogo sulla mappa</button></div>
+      <p class="pv-nv-note" data-nv-geo-status>${lib.stopCoords(editing || {})
+        ? "Pin già salvato per questa tappa: cercalo di nuovo solo se vuoi spostarlo, poi conferma il nuovo punto."
+        : "Cerco il luogo per nome e indirizzo: il pin si salva solo quando tocchi tu il punto giusto qui sotto. Niente viene spostato da solo."}</p>
+      <div data-nv-geo-results></div>
       <label for="pv-nv-category">Tipo</label>
       <select id="pv-nv-category" name="category">
         ${categories.map((c) =>
@@ -1768,6 +1885,9 @@
       <input id="pv-nv-r-title" name="title" required maxlength="120" value="${esc(editing?.title || "")}" placeholder="Es. Rinnova il passaporto">
       <label for="pv-nv-r-due">Entro quando?</label>
       <input id="pv-nv-r-due" name="due" type="date" value="${esc(editing?.due || "")}">
+      <label for="pv-nv-r-time">A che ora? (facoltativo)</label>
+      <input id="pv-nv-r-time" name="time" type="time" value="${esc(editing?.time || "")}">
+      <p class="pv-nv-note">Con l'ora, il promemoria compare in «Oggi vero» e, se hai attivato gli avvisi, ti avvisa quando apri l'app dopo quell'ora. A app chiusa iPhone non garantisce avvisi a ora certa per questa web app.</p>
       <div class="pv-nv-row">
         <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : "Salva promemoria"}</button>
         <button type="button" data-nv="cancel-form">Annulla</button>
@@ -1857,10 +1977,13 @@
       ${(trip.members || []).map((m) => {
         const v = balances[String(m.id)] || 0;
         const label = v > 0 ? `deve ricevere ${lib.formatEuroCents(v)}` : v < 0 ? `deve dare ${lib.formatEuroCents(-v)}` : "in pari";
-        return `<div class="pv-nv-card" role="article"><strong>${esc(m.name || m.username || "Compagno")}</strong><span class="pv-nv-meta">${esc(label)}</span></div>`;
+        return `<div class="pv-nv-card" role="article"><div class="pv-nv-person">${avatar(m.name || m.username)}<div class="grow"><strong>${esc(m.name || m.username || "Compagno")}</strong><span class="pv-nv-meta">${esc(label)}</span></div></div></div>`;
       }).join("") || `<div class="pv-nv-empty">Nessun compagno ancora.</div>`}
-      ${suggestions.length ? `<h3 class="pv-nv-h2">Chi deve a chi</h3>` + suggestions.map((t) =>
-        `<div class="pv-nv-card" role="article"><strong>${esc(memberName(trip, t.from))} → ${esc(memberName(trip, t.to))}</strong><span class="pv-nv-meta">${esc(lib.formatEuroCents(t.amount))}</span></div>`).join("") : ""}
+      ${suggestions.length ? `<h3 class="pv-nv-h2">Chi deve a chi</h3>
+        <p class="pv-nv-note">${canEdit() ? "Tocca un rimborso per registrarlo già compilato: controlli e salvi." : "Sola lettura: vedi chi deve a chi, senza registrare rimborsi."}</p>` + suggestions.map((t) =>
+        canEdit()
+          ? `<button type="button" class="pv-nv-card" data-nv-settle="${esc(t.from)}|${esc(t.to)}|${t.amount}" aria-label="Registra rimborso da ${esc(memberName(trip, t.from))} a ${esc(memberName(trip, t.to))} di ${esc(lib.formatEuroCents(t.amount))}"><strong>${esc(memberName(trip, t.from))} → ${esc(memberName(trip, t.to))}</strong><span class="pv-nv-meta">${esc(lib.formatEuroCents(t.amount))} · tocca per registrare il rimborso</span></button>`
+          : `<div class="pv-nv-card" role="article"><strong>${esc(memberName(trip, t.from))} → ${esc(memberName(trip, t.to))}</strong><span class="pv-nv-meta">${esc(lib.formatEuroCents(t.amount))}</span></div>`).join("") : ""}
       <h3 class="pv-nv-h2">Ultime spese</h3>
       ${expenses.length ? (state.showAll.expenses ? expenses : expenses.slice(0, 30)).map((e) => {
         const cents = Math.trunc(Number.isFinite(e.amountCents) ? e.amountCents : Number(e.amount) || 0);
@@ -1978,12 +2101,14 @@
     return `<h3 class="pv-nv-h2">Compagni</h3>
       ${(trip.members || []).map((m) => {
         const v = balances[String(m.id)] || 0;
-        return `<div class="pv-nv-card${highlightClass("compagno", m.id)}" role="article"${anchor("compagno", m.id)}><strong>${esc(m.name || m.username || "Compagno")}${String(m.id) === me ? " (tu)" : ""}</strong>
-        <span class="pv-nv-meta">${esc(v > 0 ? `deve ricevere ${lib.formatEuroCents(v)}` : v < 0 ? `deve dare ${lib.formatEuroCents(-v)}` : "in pari")}</span>
+        const linkedInvite = (state.invites || []).find((inv) =>
+          String(inv.memberId || "") === String(m.id) && !inv.expired);
+        return `<div class="pv-nv-card${highlightClass("compagno", m.id)}" role="article"${anchor("compagno", m.id)}><div class="pv-nv-person">${avatar(m.name || m.username)}<div class="grow"><strong>${esc(m.name || m.username || "Compagno")}${String(m.id) === me ? " (tu)" : ""}</strong>
+        <span class="pv-nv-meta">${esc(v > 0 ? `deve ricevere ${lib.formatEuroCents(v)}` : v < 0 ? `deve dare ${lib.formatEuroCents(-v)}` : "in pari")}${linkedInvite ? ` · invito personale collegato (${linkedInvite.role === "editor" ? "può modificare" : "sola lettura e voto"}${linkedInvite.expiresAt ? `, scade il ${new Date(linkedInvite.expiresAt).toLocaleDateString("it-IT")}` : ""})` : ""}</span>
         ${canEdit() && isOwner() ? `<span class="pv-nv-crud">
           <button type="button" data-crud="member:edit" data-crud-id="${esc(m.id)}">Rinomina</button>
           <button type="button" data-crud="member:delete" data-crud-id="${esc(m.id)}">Rimuovi</button>
-        </span>` : ""}</div>`;
+        </span>` : ""}</div></div></div>`;
       }).join("") || `<div class="pv-nv-empty">Nessun compagno ancora.</div>`}
       <div class="pv-nv-actions">
         ${canEdit() && isOwner() ? `<button type="button" data-nv="add-member">+ Aggiungi compagno</button>` : ""}
@@ -1995,14 +2120,19 @@
           <h3>${esc(poll.title || "Votazione")}</h3>
           ${poll.description ? `<p>${esc(poll.description)}</p>` : ""}
           <p class="pv-nv-note">${poll.status === "closed" ? "Votazione chiusa" : "Votazione aperta"}${me ? (isPersonalViewer() ? " · con la sola lettura puoi votare" : "") : " · per votare devi essere tra i compagni"}</p>
+          <p><strong>${esc(lib.pollResultView(poll).label)}</strong></p>
           <div class="pv-nv-row">
-          ${(poll.options || []).map((o) => {
-            const votes = (o.votes || []).length;
-            const mine = me && (o.votes || []).map(String).some((v) => myVoterAliases(trip).includes(v));
-            return (canEdit() || isPersonalViewer()) && me && poll.status !== "closed"
-              ? `<button type="button" class="${mine ? "pv-nv-primary" : ""}" data-nv-vote="${esc(poll.id)}|${esc(o.id)}">${esc(o.label)} · ${votes}${mine ? " · il tuo voto" : ""}</button>`
-              : `<span class="pv-nv-kind">${esc(o.label)} · ${votes} voti</span>`;
-          }).join("")}
+${(poll.options || []).map((o) => {
+const votes = (o.votes || []).length;
+const totalVotes = Math.max(1, (poll.options || []).reduce((n, x) => n + (x.votes || []).length, 0));
+const pct = Math.round((votes / totalVotes) * 100);
+const mine = me && (o.votes || []).map(String).some((v) => myVoterAliases(trip).includes(v));
+const voterNames=(o.votes||[]).map(v=>(trip.members||[]).find(m=>String(m.id)===String(v))?.name||"Compagno");
+const btn = (canEdit() || isPersonalViewer()) && me && poll.status !== "closed"
+? `<button type="button" class="${mine ? "pv-nv-primary" : ""}" data-nv-vote="${esc(poll.id)}|${esc(o.id)}"><span>${esc(o.label)}${mine ? " · il tuo voto" : ""}</span><strong>${votes} · ${pct}%</strong></button>`
+: `<span class="pv-nv-kind">${esc(o.label)} · ${votes} voti · ${pct}%</span>`;
+return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${pct}%"><i style="width:${pct}%"></i></div>${voterNames.length ? `<div class="pv-nv-voters">${voterNames.slice(0, 8).map((n) => avatar(n)).join("")}</div>` : ""}</div>`;
+}).join("")}
           </div>
           ${canEdit() ? `<div class="pv-nv-crud">
             <button type="button" data-crud="poll:toggle" data-crud-id="${esc(poll.id)}">${poll.status === "closed" ? "Riapri votazione" : "Chiudi votazione"}</button>
@@ -2031,6 +2161,10 @@
   function moneyHtml(trip) {
     const m = lib.moneyView(trip);
     const s = m.savings;
+    const pace = lib.savingsPaceView(trip, todayIso());
+    const cats = lib.preventivoCategoriesView(trip);
+    const currencies = lib.currenciesView(trip);
+    const eur = (v) => esc(lib.formatEuroCents(Math.round(v * 100)));
     const savedPct = s?.goalEur ? Math.min(100, Math.round((s.savedEur / s.goalEur) * 100)) : 0;
     return `<h3 class="pv-nv-h2">Soldi del viaggio</h3>
       <div class="pv-nv-money">
@@ -2043,19 +2177,55 @@
         ${m.remainingCents >= 0 ? `Restano <strong>${esc(lib.formatEuroCents(m.remainingCents))}</strong>.` : `Sei oltre di <strong>${esc(lib.formatEuroCents(-m.remainingCents))}</strong>.`}</p>
         ${m.preventivoCents && m.budgetCents ? `<p class="pv-nv-note">Preventivo salvato ${esc(lib.formatEuroCents(m.preventivoCents))} · budget personale ${esc(lib.formatEuroCents(m.budgetCents))}.</p>` : ""}
       </section>` : `<div class="pv-nv-empty">Imposta un budget qui sotto oppure salva un preventivo completo: poi vedrai il confronto con le spese reali.</div>`}
+      ${cats.length ? `<section class="pv-nv-sheet" aria-label="Preventivo salvato per categoria">
+        <h3>Preventivo salvato per categoria</h3>
+        <p class="pv-nv-note">Voci del preventivo già salvato nel viaggio, raggruppate. «Speso» conta solo le spese reali della stessa categoria.</p>
+        ${cats.map((c) => `<p><strong>${esc(c.label)}</strong> · preventivo ${esc(lib.formatEuroCents(c.preventivoCents))} · speso ${esc(lib.formatEuroCents(c.spentCents))} (${c.usedPct}%) · ${c.remainingCents >= 0 ? `restano ${esc(lib.formatEuroCents(c.remainingCents))}` : `oltre di ${esc(lib.formatEuroCents(-c.remainingCents))}`}</p>
+          <div class="pv-nv-bar"><i style="width:${Math.min(100, c.usedPct || 0)}%"></i></div>`).join("")}
+      </section>` : ""}
+      ${currencies.length ? `<section class="pv-nv-sheet" aria-label="Valute delle spese">
+        <h3>Valute</h3>
+        ${currencies.map((c) => `<p><strong>${esc(c.code)}</strong> · ${esc(lib.countLabel(c.count, "spesa", "spese"))} · in euro ${esc(lib.formatEuroCents(c.eurCents))}${c.code !== "EUR" && c.localAmount ? ` · importo locale dichiarato ${esc(String(c.localAmount).replace(".", ","))} ${esc(c.code)}` : ""}</p>`).join("")}
+        <p class="pv-nv-note">Il totale in euro viene dagli importi salvati. Per le altre valute il cambio lo scrivi tu nella spesa: non invento tassi.</p>
+      </section>` : ""}
       <div class="pv-nv-actions">
         ${canEdit() ? `<button type="button" data-nv="edit-budget">Imposta budget</button>` : ""}
         <button type="button" data-nv="preventivo">Preventivo e confronto</button>
       </div>
       <h3 class="pv-nv-h2">Risparmio</h3>
-      ${s ? `<section class="pv-nv-sheet"><h3>${esc(lib.formatEuroCents(Math.round(s.savedEur * 100)))} su ${esc(lib.formatEuroCents(Math.round(s.goalEur * 100)))}</h3>
+      ${s ? `<section class="pv-nv-sheet"><h3>${eur(s.savedEur)} su ${eur(s.goalEur)}</h3>
         <div class="pv-nv-bar"><i style="width:${savedPct}%"></i></div>
         <p>${savedPct}% dell'obiettivo${s.deadline ? ` · entro ${esc(dayLabel(s.deadline))}` : ""}. Importo scritto da te, nessun collegamento alla banca.</p>
-        ${canEdit() ? `<div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="edit-savings">Aggiorna risparmio</button></div>` : ""}
-      </section>` : `<div class="pv-nv-empty"><strong>Nessun obiettivo di risparmio.</strong><br>${canEdit() ? "Impostalo qui: quanto hai messo da parte e quanto vuoi raggiungere." : ""}</div>
+        ${pace?.reached ? `<p><strong>Obiettivo raggiunto.</strong> Complimenti: il resto è margine.</p>`
+          : pace ? `<p>Mancano <strong>${eur(pace.remainingEur)}</strong>${pace.weeksLeft ? ` in ${pace.weeksLeft} ${pace.weeksLeft === 1 ? "settimana" : "settimane"}: servono circa <strong>${eur(pace.perWeekNeededEur)} a settimana</strong>` : ""}.</p>
+          ${pace.pacePerWeekEur != null ? `<p>Il tuo ritmo vero, dai movimenti registrati nelle ultime 4 settimane: <strong>${eur(pace.pacePerWeekEur)} a settimana</strong>${pace.perWeekNeededEur ? (pace.pacePerWeekEur >= pace.perWeekNeededEur ? " · sei in linea con l'obiettivo." : " · sotto il ritmo che serve: aggiungi qualcosa o sposta la scadenza.") : "."}</p>`
+            : `<p class="pv-nv-note">Registra i movimenti settimanali qui sotto e vedrai il tuo ritmo vero, non una stima inventata.</p>`}` : ""}
+        ${pace?.weekly?.length ? `<h3 style="margin-top:16px">Movimenti per settimana</h3>
+          ${pace.weekly.map((w) => `<p>Settimana del ${esc(dayLabel(w.weekStart))}: <strong>${w.totalEur >= 0 ? "+" : "−"}${eur(Math.abs(w.totalEur))}</strong> in ${esc(lib.countLabel(w.count, "movimento", "movimenti"))}</p>`).join("")}` : ""}
+        ${pace?.movements?.length ? `<h3 style="margin-top:16px">Ultimi movimenti</h3>
+          ${pace.movements.slice(0, 10).map((mv) => `<p>${esc(dayLabel(mv.date))}: <strong>${mv.amountEur >= 0 ? "+" : "−"}${eur(Math.abs(mv.amountEur))}</strong>${mv.note ? ` · ${esc(mv.note)}` : ""}</p>`).join("")}` : ""}
+        ${canEdit() ? `<div class="pv-nv-row">
+          <button type="button" class="pv-nv-primary" data-nv="add-savings-movement">+ Movimento settimanale</button>
+          <button type="button" data-nv="edit-savings">Aggiorna obiettivo</button></div>` : ""}
+      </section>` : `<div class="pv-nv-empty"><strong>Nessun obiettivo di risparmio.</strong><br>${canEdit() ? "Impostalo qui: quanto hai messo da parte e quanto vuoi raggiungere. Poi registri i movimenti settimana per settimana." : ""}</div>
         ${canEdit() ? `<div class="pv-nv-actions"><button type="button" class="pv-nv-primary" data-nv="edit-savings">Imposta risparmio</button></div>` : ""}`}`;
   }
-
+  function savingsMovementFormHtml(trip) {
+    const pace = lib.savingsPaceView(trip, todayIso());
+    return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="savings-movement" aria-label="Movimento di risparmio">
+      <h3>Movimento settimanale</h3>
+      <p class="pv-nv-note">${pace ? `Ora hai messo da parte ${esc(lib.formatEuroCents(Math.round(pace.savedEur * 100)))} su ${esc(lib.formatEuroCents(Math.round(pace.goalEur * 100)))}.` : ""}
+      Scrivi quanto hai messo da parte questa settimana: si aggiunge alla storia e aggiorna il totale. Se hai tolto soldi, scrivi un numero negativo.</p>
+      <label for="pv-nv-sm-amount">Importo in euro</label>
+      <input id="pv-nv-sm-amount" name="amountEur" required inputmode="decimal" placeholder="Es. 67">
+      <label for="pv-nv-sm-date">Data</label>
+      <input id="pv-nv-sm-date" name="date" type="date" value="${esc(todayIso())}">
+      <label for="pv-nv-sm-note">Nota (facoltativo)</label>
+      <input id="pv-nv-sm-note" name="note" maxlength="200" placeholder="Es. Settimana 3">
+      <div class="pv-nv-row"><button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : "Salva movimento"}</button>
+      <button type="button" data-nv="cancel-form">Annulla</button></div>
+    </form>`;
+  }
 
   function nextActionHtml(trip) {
     const a = state.nextAction;
@@ -2122,6 +2292,7 @@
         ${crudButtons("diary", "diary", { delLabel: "Cancella diario" })}</section>` : ""}
       ${view.memories.length ? (state.showAll.memories ? view.memories : view.memories.slice(0, 40)).map((m) =>
         `<div class="pv-nv-card${highlightClass("ricordo", m.id)}" role="article"${anchor("ricordo", m.id)}><span class="pv-nv-kind">Ricordo${m.day ? ` · ${esc(dayLabel(m.day))}` : ""}</span>
+          ${m.photo ? `<img class="pv-nv-memory-photo" src="${esc(m.photo)}" alt="Foto ricordo" loading="lazy" onerror="this.remove()">` : ""}
           <strong>${esc(m.text || "Foto del viaggio")}</strong>
           ${m.photo ? `<span class="pv-nv-meta"><a href="${esc(m.photo)}" target="_blank" rel="noopener">Apri foto</a></span>` : ""}
           ${crudButtons("memory", m.id)}</div>`).join("") +
@@ -2172,12 +2343,11 @@
         ${d.url
           ? `<a class="pv-nv-card" href="${esc(d.url)}" target="_blank" rel="noopener"><strong>${esc(d.title)}</strong><span class="pv-nv-meta">${esc(d.category || d.source)}${d.due ? ` · entro ${esc(dayLabel(d.due))}` : ""}</span></a>`
           : `<div class="pv-nv-card" role="article"><strong>${esc(d.title)}</strong><span class="pv-nv-meta">${esc(d.category || d.source)}${d.due ? ` · entro ${esc(dayLabel(d.due))}` : ""}</span></div>`}
-        ${canEdit() ? `<button type="button" class="pv-nv-pin" data-nv-pin="${esc(d.key)}" aria-pressed="${d.pinned}">${d.pinned ? "📌 Fissato" : "Fissa in cima"}</button>
+        ${canEdit() ? `<button type="button" class="pv-nv-pin" data-nv-pin="${esc(d.key)}" aria-pressed="${d.pinned}">${d.pinned ? "Fissato" : "Fissa in cima"}</button>
         <button type="button" class="pv-nv-pin" data-crud="document:edit" data-crud-id="${esc(d.key)}" data-crud-source="${esc(d.sourceKey)}" data-crud-docid="${esc(d.docId)}" data-crud-sourcelabel="${esc(d.source)}">Modifica</button>
         <button type="button" class="pv-nv-pin" data-crud="document:delete" data-crud-id="${esc(d.key)}" data-crud-source="${esc(d.sourceKey)}" data-crud-docid="${esc(d.docId)}" data-crud-sourcelabel="${esc(d.source)}">Cancella</button>` : ""}
       </div>`;
-    return `${reliabilityHtml(trip)}
-      <h3 class="pv-nv-h2">Documenti rapidi fissati</h3>
+    return `<h3 class="pv-nv-h2">Documenti rapidi fissati</h3>
       ${view.pinned.length ? view.pinned.map(docRow).join("")
         : `<p class="pv-nv-note">Nessun documento fissato. Tocca «Fissa in cima» su un documento qui sotto: resterà in cima e sarà dichiarato nella preparazione senza connessione.</p>`}
       <h3 class="pv-nv-h2">Assicurazione</h3>
@@ -2197,6 +2367,7 @@
         <button type="button" class="pv-nv-primary" data-nv="ics">Scarica per il calendario</button>
       </div>
       <p class="pv-nv-note">Il file calendario (.ics) contiene partenza, ritorno, prenotazioni e tappe: su iPhone aprilo per aggiungerlo al Calendario, oppure salvalo in File.</p>
+      ${reliabilityHtml(trip)}
       ${phrasesHtml(trip)}`;
   }
 
@@ -2345,6 +2516,7 @@
         <iframe class="pv-nv-map" title="Mappa delle tappe" src="${esc(mapPageUrl())}"></iframe>
         <div class="pv-nv-map-loading" data-nv-map-loading role="status"><span data-nv-map-loading-text>Sto caricando la mappa…</span><button type="button" data-nv="map-retry" hidden>Riprova mappa</button></div>
       </div>
+      ${points.length ? `<div class="pv-nv-map-legend" aria-label="Legenda colori per giorno">${[...new Map(points.map((pt) => [pt.day, pt.color])).entries()].map(([day, color]) => `<span><i class="pv-nv-dot" style="background:${esc(color)}"></i>${esc(day)}</span>`).join("")}</div>` : ""}
       <p class="pv-nv-map-note">${points.length
         ? `${esc(lib.countLabel(points.length, "tappa", "tappe"))} sulla mappa, colori per giorno. Tocca un segnaposto per il nome.`
         : stops
@@ -2543,6 +2715,106 @@
     render(); root.scrollTo({ top: 0 });
   }
 
+  // Geocodifica con conferma pin: cerca, mostra i punti trovati,
+  // salva le coordinate solo dopo il tocco di conferma. Lavora nel
+  // modulo aperto senza ri-disegnarlo: quello che hai scritto resta.
+  async function geoSearch(el) {
+    const form = el.closest("form");
+    if (!form) return;
+    const status = form.querySelector("[data-nv-geo-status]");
+    const box = form.querySelector("[data-nv-geo-results]");
+    const title = form.querySelector('[name="title"]')?.value || "";
+    const address = form.querySelector('[name="address"]')?.value || "";
+    const dest = state.data?.trip?.destination || "";
+    const query = [address, title, dest].filter(Boolean).join(", ").trim();
+    if (!query) {
+      if (status) status.textContent = "Scrivi prima nome o indirizzo della tappa, poi tocca di nuovo «Cerca il luogo sulla mappa».";
+      return;
+    }
+    el.disabled = true;
+    if (status) status.textContent = `Cerco «${query}» su OpenStreetMap…`;
+    try {
+      const res = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q=${encodeURIComponent(query)}`,
+        { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(12000) });
+      const rows = await res.json().catch(() => []);
+      if (!res.ok) throw new Error("geo");
+      const candidates = lib.parseGeocodeCandidates(rows);
+      if (!candidates.length) {
+        if (box) box.innerHTML = "";
+        if (status) status.textContent = "Nessun punto trovato per questo nome. Controlla nome e indirizzo e tocca Riprova: la tappa si salva anche senza pin.";
+        el.textContent = "Riprova cerca il luogo";
+        return;
+      }
+      if (status) status.textContent = "Tocca il punto giusto per confermare il pin: solo allora le coordinate si salvano con la tappa.";
+      if (box) box.innerHTML = candidates.map((c) =>
+        `<button type="button" class="pv-nv-geo-result" data-nv-geo-pin="${c.lat}|${c.lng}" aria-pressed="false">
+          <strong>Conferma questo pin</strong><br>${esc(c.label)}<br>
+          <span class="pv-nv-note">Coordinate ${c.lat.toFixed(5)}, ${c.lng.toFixed(5)} · fonte OpenStreetMap</span></button>`).join("");
+    } catch {
+      if (status) status.textContent = "Ricerca del luogo non riuscita. Controlla la connessione e tocca Riprova: la tappa si salva anche senza pin, niente è perso.";
+      el.textContent = "Riprova cerca il luogo";
+    } finally {
+      el.disabled = false;
+    }
+  }
+  function geoConfirm(el) {
+    const form = el.closest("form");
+    if (!form) return;
+    const [lat, lng] = String(el.dataset.nvGeoPin || "").split("|");
+    const latInput = form.querySelector('[name="lat"]');
+    const lngInput = form.querySelector('[name="lng"]');
+    if (latInput) latInput.value = lat || "";
+    if (lngInput) lngInput.value = lng || "";
+    form.querySelectorAll("[data-nv-geo-pin]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b === el)));
+    const status = form.querySelector("[data-nv-geo-status]");
+    if (status) status.textContent = "Pin confermato da te: le coordinate si salvano con la tappa quando tocchi «Salva tappa».";
+  }
+  // Esplora: luogo salvato -> tappa (il luogo salvato resta).
+  async function placeAddToTrip(placeId) {
+    if (!canEdit() || state.busy) return;
+    const trip = state.data.trip;
+    const today = todayIso();
+    const day = isDayInTrip(trip, today) ? today : (trip.start || "");
+    try {
+      const { trip: next, stop, duplicate, place } = lib.placeToStop(trip, placeId, day,
+        window.crypto?.randomUUID ? crypto.randomUUID() : `stop-${Date.now().toString(36)}`);
+      if (duplicate) {
+        state.notice = `«${place.title}» è già in itinerario quel giorno: non ho creato un doppione.`;
+        render(); return;
+      }
+      await saveWithUndo(next, { stopsDelta: 1 }, `«${place.title}» aggiunto all'itinerario`);
+      state.selectedId = String(stop.id);
+      state.section = "itinerario"; state.view = "elenco";
+      state.notice = `Fatto: «${place.title}» è ora una tappa${day ? ` del ${dayLabel(day)}` : ""}. Il luogo salvato resta in Strumenti.`;
+    } catch (err) {
+      state.error = err?.message || "Aggiunta non riuscita. Tocca Riprova: i tuoi dati sono al sicuro.";
+    }
+    render();
+  }
+  function isDayInTrip(trip, day) {
+    return Boolean(day && trip?.start && trip?.end && day >= trip.start && day <= trip.end);
+  }
+  // Pronty: un luogo solo, con un tocco, senza selezionare tutto.
+  async function prontyAddOne(ideaId) {
+    if (!canEdit() || state.busy) return;
+    const { trip: next, added, skipped } = lib.addProntyIdeas(
+      state.data.trip, state.prontyIdeas || [], [ideaId],
+      () => (window.crypto?.randomUUID ? crypto.randomUUID() : `stop-${Date.now().toString(36)}`));
+    try {
+      if (!added) {
+        state.notice = "Questo luogo è già in itinerario: non ho creato un doppione.";
+      } else {
+        await saveWithUndo(next, { stopsDelta: added }, "luogo aggiunto all'itinerario");
+        state.notice = "Aggiunto al viaggio: lo trovi in Itinerario nel menu in basso.";
+      }
+      state.prontyIdeas = lib.prontyIdeasView(state.data.trip, state.prontyIdeas || []);
+    } catch (err) {
+      state.error = err?.message || "Aggiunta non riuscita. Tocca Riprova.";
+    }
+    render();
+  }
+
   async function act(action, el) {
     state.error = "";
     try {
@@ -2579,6 +2851,7 @@
       if (action === "add-checklist") { state.formScroll = true; state.form = { kind: "checklist", mode: "add" }; render(); root.querySelector("#pv-nv-c-title")?.focus({ preventScroll: true }); return; }
       if (action === "edit-budget") { state.formScroll = true; state.form = { kind: "budget", mode: "edit" }; render(); return; }
       if (action === "edit-savings") { state.formScroll = true; state.form = { kind: "savings", mode: "edit" }; render(); return; }
+      if (action === "add-savings-movement") { if (!canEdit()) return; state.formScroll = true; state.form = { kind: "savings-movement", mode: "add" }; render(); root.querySelector("#pv-nv-sm-amount")?.focus({ preventScroll: true }); return; }
       if (action === "cover") { state.formScroll = true; state.form = { kind: "cover", mode: "edit" }; render(); return; }
       if (action === "cover-remove") {
         const { trip: next } = lib.setCoverChoice(state.data.trip, "");
@@ -2653,7 +2926,7 @@
       if (action === "insurance") return openOldSection("insurance");
       if (action === "documents") return openOldSection("documents");
       if (action === "ics") return await downloadIcs();
-      if (action === "cancel-form") { state.form = null; return render(); }
+      if (action === "cancel-form") { state.form = null; state.transferPreset = null; return render(); }
       if (action === "close-sheet") { state.selectedId = ""; return render(); }
       if (action === "up" || action === "down") {
         if (state.busy) return;
@@ -2663,6 +2936,27 @@
         render();
         root.querySelector(".pv-nv-sheet")?.scrollIntoView({ block: "center" });
         return;
+      }
+      if (action === "duplicate-stop") {
+        if (!canEdit() || state.busy) return;
+        const { trip: next, stop } = lib.duplicateStop(state.data.trip, state.selectedId,
+          window.crypto?.randomUUID ? crypto.randomUUID() : `stop-${Date.now().toString(36)}`);
+        await saveWithUndo(next, { stopsDelta: 1 }, `tappa duplicata: «${stop.title}»`);
+        state.selectedId = String(stop.id);
+        state.notice = `Tappa duplicata come «${stop.title}»: modifica giorno e ora se serve. L'originale è intatta.`;
+        return render();
+      }
+      if (action === "notify-on") {
+        if (typeof Notification === "undefined") {
+          state.notice = "Questo telefono non supporta gli avvisi della web app: i promemoria restano in Oggi.";
+          return render();
+        }
+        const perm = await Notification.requestPermission();
+        state.notice = perm === "granted"
+          ? "Avvisi attivi: quando apri l'app, i promemoria di oggi con l'ora passata ti avvisano."
+          : "Avvisi non attivati: i promemoria con l'ora restano scritti in Oggi.";
+        if (perm === "granted") checkReminderNotifications(state.data.trip);
+        return render();
       }
       if (action === "pronty") { openPronty("idee"); return; }
       if (action === "pronty-close") {
@@ -2785,7 +3079,7 @@
       setTimeout(() => el.classList.remove("pv-nv-tapped"), 350);
     }, { passive: true });
     root.addEventListener("click", (event) => {
-      const el = event.target.closest("[data-nv],[data-nv-section],[data-nv-mode],[data-nv-theme],[data-nv-text],[data-nv-next],[data-nv-booking],[data-nv-stop],[data-nv-check],[data-nv-vote],[data-nv-version],[data-nv-pin],[data-nv-reminder],[data-nv-edit-reminder],[data-nv-edit-phrase],[data-nv-result],[data-nv-delete-check],[data-nv-revoke],[data-nv-pronty-tab],[data-nv-pronty-q],[data-nv-pronty-sit],[data-nv-pronty-speak],[data-nv-pronty-copy],[data-crud],[data-nv-showall]");
+      const el = event.target.closest("[data-nv],[data-nv-section],[data-nv-mode],[data-nv-theme],[data-nv-text],[data-nv-next],[data-nv-booking],[data-nv-stop],[data-nv-check],[data-nv-vote],[data-nv-version],[data-nv-pin],[data-nv-reminder],[data-nv-edit-reminder],[data-nv-edit-phrase],[data-nv-result],[data-nv-delete-check],[data-nv-revoke],[data-nv-pronty-tab],[data-nv-pronty-q],[data-nv-pronty-sit],[data-nv-pronty-speak],[data-nv-pronty-copy],[data-crud],[data-nv-showall],[data-nv-dayjump],[data-nv-geo],[data-nv-geo-pin],[data-nv-settle],[data-nv-place-add],[data-nv-idea-add]");
       if (!el || el.disabled) return;
       const d = el.dataset;
       if (d.nvProntyTab) { openPronty(d.nvProntyTab); return; }
@@ -2798,6 +3092,24 @@
         }).catch(() => { state.notice = "Copia non disponibile: leggi la frase qui sopra."; render(); });
         return;
       }
+      if (d.nvDayjump) {
+        state.showAllTimeline = true;
+        render();
+        requestAnimationFrame(() => root.querySelector(`[data-nv-day="${CSS.escape(d.nvDayjump)}"]`)
+          ?.scrollIntoView({ block: "start", behavior: "smooth" }));
+        return;
+      }
+      if (d.nvGeo) return void geoSearch(el);
+      if (d.nvGeoPin) return geoConfirm(el);
+      if (d.nvSettle) {
+        if (!canEdit()) return;
+        const [from, to, amount] = String(d.nvSettle).split("|");
+        state.transferPreset = { from, to, amount };
+        state.formScroll = true; state.form = { kind: "transfer", mode: "add" };
+        state.section = "spese"; render(); return;
+      }
+      if (d.nvPlaceAdd) return void placeAddToTrip(d.nvPlaceAdd);
+      if (d.nvIdeaAdd) return void prontyAddOne(d.nvIdeaAdd);
       if (d.crud) return void crudAction(d.crud, el);
       if (d.nvShowall) { state.showAll[d.nvShowall] = !state.showAll[d.nvShowall]; render(); return; }
       if (d.nv) return void act(d.nv, el);
@@ -2817,6 +3129,7 @@
         state.scrollToContent = true;
         render();
         if (d.nvSection === "gruppo" && isOwner() && state.invites === null) void loadInvites();
+        if (d.nvSection === "pronty" && state.prontyTab === "idee" && !state.prontyIdeas && !state.prontyBusy) void loadProntyIdeas();
         return;
       }
       if (d.nvRevoke) {
@@ -3299,6 +3612,11 @@
         await saveTrip(next, {});
         state.undo = null;
         state.section = "soldi";
+      } else if (kind === "savings-movement") {
+        const { trip: next, movement } = lib.addSavingsMovement(trip,
+          { amountEur: get("amountEur"), date: get("date"), note: get("note") }, newId("mov"));
+        await saveWithUndo(next, {}, `movimento di risparmio ${movement.amountEur >= 0 ? "+" : ""}${String(movement.amountEur).replace(".", ",")} €`);
+        state.section = "soldi";
       } else if (kind === "savings") {
         const { trip: next } = lib.setSavings(trip, { savedEur: get("savedEur"), goalEur: get("goalEur"), deadline: get("deadline") });
         await saveTrip(next, {});
@@ -3310,7 +3628,7 @@
         state.undo = null;
         state.notice = "Copertina aggiornata: ora vedi la tua foto in cima al viaggio. Rimuovendola torno alla foto automatica.";
       } else if (kind === "reminder") {
-        const input = { title: get("title"), due: get("due") };
+        const input = { title: get("title"), due: get("due"), time: get("time") };
         if (editing) {
           const { trip: next } = lib.editPrepReminder(trip, state.form.id, input);
           await saveWithUndo(next, {}, "promemoria aggiornato");
@@ -3415,7 +3733,8 @@
         state.section = "ricordi";
       } else if (!editing) {
         const input = { title: get("title"), day: get("day"), time: get("time"),
-          address: get("address"), category: get("category"), notes: get("notes") };
+          address: get("address"), category: get("category"), notes: get("notes"),
+          lat: get("lat"), lng: get("lng") };
         const { trip: next, stop, duplicate } = lib.addStop(trip, input, newId("stop"));
         if (duplicate) {
           state.notice = "Tappa già presente con stesso nome, giorno e ora: non ho creato un doppione.";
@@ -3425,11 +3744,13 @@
         }
       } else {
         const input = { title: get("title"), day: get("day"), time: get("time"),
-          address: get("address"), category: get("category"), notes: get("notes") };
+          address: get("address"), category: get("category"), notes: get("notes"),
+          lat: get("lat"), lng: get("lng") };
         const { trip: next } = lib.editStop(trip, state.form.stopId, input);
         await saveWithUndo(next, {}, "tappa aggiornata");
       }
       state.form = null;
+      state.transferPreset = null;
       state.busy = false;
       render();
       root.scrollTo({ top: 0 });
@@ -3504,16 +3825,17 @@
     state.error = "";
     try {
       const savedMode = localStorage.getItem(lib?.MODE_KEY_PREFIX ? lib.MODE_KEY_PREFIX + (tripAuth()?.id || "") : "");
-      state.modeOverride = savedMode === "prepara" || savedMode === "durante" ? savedMode : "";
+      state.modeOverride = ["prepara", "durante", "ricordi"].includes(savedMode) ? savedMode : "";
     } catch { state.modeOverride = ""; }
     render();
     try {
       await importLib();
       try {
         const savedMode = localStorage.getItem(lib.MODE_KEY_PREFIX + (tripAuth()?.id || ""));
-        state.modeOverride = savedMode === "prepara" || savedMode === "durante" ? savedMode : "";
+        state.modeOverride = ["prepara", "durante", "ricordi"].includes(savedMode) ? savedMode : "";
       } catch { /* automatico dalle date */ }
       await fetchTrip();
+      checkReminderNotifications(state.data.trip);
       void loadCover();
       void loadWeather();
       try {

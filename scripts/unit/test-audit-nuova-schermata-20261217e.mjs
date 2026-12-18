@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Audit nuova schermata (2026-12-17, stamp 20261217o): segnalazione
+// Audit nuova schermata (2026-12-17, stamp 20261218a): segnalazione
 // Andrea su iPhone — niente immagine iniziale, pulsanti non subito
 // reattivi, mappa che non carica. Copertina, feedback tocco, header
 // mappa same-origin, sezioni Prepara/Durante, dati intatti.
@@ -71,13 +71,14 @@ const trip = { title: "Prova", destination: "Roma", start: "2027-06-01", end: "2
 ok("fase automatica prima/durante/dopo",
   tripPhase(trip, "2027-05-01") === "prepara" &&
   tripPhase(trip, "2027-06-02") === "durante" &&
-  tripPhase(trip, "2027-07-01") === "prepara");
+  tripPhase(trip, "2027-07-01") === "ricordi"); // Pacchetto D: dopo la fine, Ricordi
 ok("scelta manuale vince sulle date",
   tripPhase(trip, "2027-06-02", "prepara") === "prepara" &&
   tripPhase(trip, "2027-05-01", "durante") === "durante");
 ok("nav per fase senza doppioni",
   new Set(PHASE_NAV.prepara).size === 9 && new Set(PHASE_NAV.durante).size === 9 &&
-  JSON.stringify(PHASE_NAV.prepara) === JSON.stringify(PHASE_NAV.durante)); // Pacchetto A: menu fisso
+  JSON.stringify(PHASE_NAV.prepara) === JSON.stringify(PHASE_NAV.durante) &&
+  JSON.stringify(PHASE_NAV.ricordi) === JSON.stringify(PHASE_NAV.prepara)); // menu fisso anche in Ricordi
 ok("sezioni con parole di Andrea",
   /Preparazione prima della partenza/.test(suite) && /Utile durante il viaggio/.test(suite) &&
   /data-nv-mode/.test(suite));
@@ -93,7 +94,7 @@ ok("font valido niente zoom iOS", !/px inherit/.test(suite));
 ok("solo schermata nuova", !/Vecchia schermata|Prova nuova schermata/.test(suite) && /sei dentro il viaggio/.test(suite));
 ok("copia servita identica stamp e", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("stamp coerenti e", shellVerCoerente(read("account.js")) &&
-  read("index.html").includes("20261217o") && read("sw.js").includes("20261217o"));
+  read("index.html").includes("20261218a") && read("sw.js").includes("20261218a"));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\naudit nuova schermata 20261217o ok");
+console.log("\naudit nuova schermata 20261218a ok");
