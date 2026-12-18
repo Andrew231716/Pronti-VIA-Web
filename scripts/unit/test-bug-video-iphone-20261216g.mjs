@@ -56,7 +56,7 @@ ok(magic.includes("Il preventivo ci mette troppo") && magic.includes('id="pv-tp-
 ok(magic.includes("La tua quota del preventivo") && magic.includes("Diverso dal risparmio") || magic.includes("una cosa diversa"), "numeri chiariti");
 ok(ux.includes("__personalBookings: readPrivateBookings"), "home legge personali");
 ok(ux.includes("data-pv-dupe") || ux.includes("pvDupe"), "dedupe valigia DOM");
-ok(read("index.html").includes("20261218a"), "stamp corrente");
+ok(read("index.html").includes("20261218b"), "stamp corrente");
 ok(read("assets/ux-suite-20261216b.js") === ux, "copia live ux identica");
 ok(read("assets/magic-extras-20261120s.js") === magic, "copia live magic identica");
 ok(read("assets/destination-theme-20261119u.js") === dest, "copia live dest identica");
