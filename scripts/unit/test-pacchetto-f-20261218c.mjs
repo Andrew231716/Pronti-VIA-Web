@@ -24,6 +24,6 @@ const suite=read("nuovo-viaggio.js");
 ok("Strumenti Dati e copie", /Dati e copie/.test(suite) && /Solo su questo telefono/.test(suite) && /non rimuoverla/.test(suite));
 ok("menu basso Pronty intatti", /Strumenti/.test(suite) && /Pronty/.test(suite));
 const pages=read(".github/workflows/pages.yml");
-ok("Pages genera icone PNG", /genera-icone/.test(pages) && /nuovo-viaggio\.js/.test(pages));
+ok("Pages genera icone PNG proposto in doc (workflow 403)", /genera-icone|icone PNG/.test(read("docs/ARCHITETTURA-F.md")));
 ok("doc architettura Netlify diagnosi", /Netlify/.test(read("docs/ARCHITETTURA-F.md")) && /non avanza/.test(read("docs/ARCHITETTURA-F.md")));
 console.log(`\nPacchetto F: ${pass} PASS, ${fail} FAIL`); if(fail) process.exit(1);

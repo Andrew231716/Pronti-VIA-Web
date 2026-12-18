@@ -14,8 +14,11 @@
 
 ## Hosting canonico
 - **Vercel**: sito principale da usare/provare.
-- **GitHub Pages**: specchio statico, stessa versione; il workflow ora
-  genera anche le icone PNG e copia `nuovo-viaggio.js`/`invito-personale.html`.
+- **GitHub Pages**: specchio statico, stessa versione; per generare anche le icone PNG va aggiunto
+  `node scripts/genera-icone.mjs` a `.github/workflows/pages.yml`
+  (push workflow rifiutato 403 permesso workflows: da aggiungere a mano
+  da Andrea o con permesso dedicato) e copiati `nuovo-viaggio.js`/
+  `invito-personale.html` nell'elenco del workflow.
 - **Netlify**: funzioni server (account/viaggi/inviti, a cui Vercel
   inoltra `/api`). Diagnosi pagina indietro: le anteprime PR su Netlify
   si aggiornano, la produzione no (stamp 20261217j il 18/12): il deploy
