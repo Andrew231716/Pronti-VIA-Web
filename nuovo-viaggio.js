@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261218b";
+  const STAMP = "20261218c";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -1362,6 +1362,11 @@
       <section class="pv-nv-sheet"><h3>Attività del viaggio</h3>
         <p>${counts.stops} tappe · ${counts.bookings} prenotazioni · ${counts.expenses} spese · ${counts.checklist} voci lista · ${counts.members} compagni. Tutto qui, in un posto solo.</p></section>
       ${templatesHtml(trip)}
+      <section class="pv-nv-sheet"><h3>Dati e copie</h3>
+        <p>Versione <strong>20261218c</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
+        <p><strong>Solo su questo telefono:</strong> documenti personali, pin personali, i tuoi modelli e la prova senza account. <strong>Condivisi col gruppo:</strong> tappe, prenotazioni, spese, lista, compagni, documenti condivisi, note e ricordi.</p>
+        <p class="pv-nv-note">I tuoi dati non si cancellano mai senza conferma e anteprima. Se vedi una versione vecchia, chiudi e riapri l'app: non rimuoverla e riaggiungerla.</p>
+      </section>
       <section class="pv-nv-sheet"><h3>Importa da file</h3>
         <p>Copia Pronti? VIA! (.json) o foglio .csv di spese/tappe: prima vedi l'anteprima con conteggi e conflitti, poi scegli tu. Niente viene scritto prima.</p>
         <div class="pv-nv-row"><button type="button" data-nv-next="documenti">Vai a Copie e import</button></div>

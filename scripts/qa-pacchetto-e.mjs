@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// QA Pacchetto E (2026-12-18, stamp 20261218b): Chrome vero 390/360,
+// QA Pacchetto E (2026-12-18, stamp 20261218c): Chrome vero 390/360,
 // Preventivo dettagliato, cassaforte documenti, import anteprima,
 // modelli, foto ricordo, viewer. Screenshot /tmp/pv-pacchetto-e.
 // Non prova: iPhone reale, tastiera iOS, foglio condivisione iOS.
