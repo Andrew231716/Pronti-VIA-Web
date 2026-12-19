@@ -47,11 +47,11 @@ ok("vecchie sezioni dentro la nuova", /Solo schermata nuova: le vecchie sezioni 
   !/__pvOpenTripSection/.test(suite));
 ok("prepara durante integrate", /Preparazione prima della partenza/.test(suite) &&
   /Utile durante il viaggio/.test(suite));
-ok("copia servita identica", read("assets/nuovo-viaggio-20261218c.js") === suite);
-ok("asset live i precedente h", existsSync("assets/nuovo-viaggio-20261218c.js") &&
-  existsSync("assets/nuovo-viaggio-20261218b.js") &&
+ok("copia servita identica", read("assets/nuovo-viaggio-20261219a.js") === suite);
+ok("asset live i precedente h", existsSync("assets/nuovo-viaggio-20261219a.js") &&
+  existsSync("assets/nuovo-viaggio-20261218c.js") &&
   !existsSync("assets/nuovo-viaggio-20261217h.js"));
-ok("stamp i coerenti", read("index.html").includes("20261218c") &&
-  read("sw.js").includes("20261218c") && suite.includes('STAMP = "20261218c"'));
+ok("stamp i coerenti", read("index.html").includes("20261219a") &&
+  read("sw.js").includes("20261219a") && suite.includes('STAMP = "20261219a"'));
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\nimmersiva solo nuova 20261218c ok");
+console.log("\nimmersiva solo nuova 20261219a ok");

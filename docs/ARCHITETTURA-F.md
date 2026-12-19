@@ -34,3 +34,37 @@
   `conflittoRiepilogo` mostrano cosa cambia prima di scrivere.
 - Chiavi locali preservate, nessuna migrazione, dati mai cancellati
   senza conferma/anteprima/copia. Mai rimuovere/riaggiungere la web app.
+
+## Rotazione chiave vecchi link (2026-12-19, stamp 20261219a)
+- Gruppo → «Cambia chiave e revoca i vecchi link»: anteprima conseguenze,
+  Annulla prima, conferma esplicita. Solo proprietario con chiave corrente;
+  bloccata con modifiche in attesa o conflitto da risolvere.
+- Server: livello di rotazione sopra archivio nativo/store/Supabase.
+  Nuova chiave totale e nuova chiave di sola lettura; le vecchie ricevono
+  401 `LINK_REVOKED`, anche ripubblicazione offline e landing `/invito/:id`.
+  Dati e revisione intatti. Inviti personali aggiornati alla nuova chiave
+  (permessi/scadenze invariati); se l'aggiornamento inviti fallisce, la
+  rotazione viene annullata (rollback) e tutto resta come prima.
+- Questo telefono viene aggiornato da solo (hash, copia locale, lista
+  recenti/account locale). Altro telefono: aprire dall'account dopo la
+  sincronizzazione; vecchi link e copie di sicurezza con la vecchia chiave
+  non aprono piu' il viaggio online. Senza connessione una copia gia' sul
+  telefono di chi aveva il vecchio link puo' restare leggibile offline:
+  la revoca vale per l'accesso online.
+- Attivazione Andrea dopo il merge: aprire il viaggio su Vercel, Gruppo →
+  «Cambia chiave e revoca i vecchi link», leggere l'anteprima, confermare,
+  verificare di restare dentro e che un invito personale funzioni ancora.
+  Mai rimuovere/riaggiungere la web app: chiudere e riaprire per aggiornare.
+
+## GitHub Pages icone PNG: passo manuale preciso
+Il push di `.github/workflows/pages.yml` e' rifiutato (403 permesso
+workflows). Andrea, da github.com → repository Pronti-VIA-Web →
+`.github/workflows/pages.yml` → matita (Edit):
+1. Nello step «Prepare static site», prima di `mkdir -p site`, aggiungere:
+   `node scripts/genera-icone.mjs`
+2. Nell'elenco `for f in ...` aggiungere `nuovo-viaggio.js invito-personale.html`
+   (dopo `account.js account.css`).
+3. Commit su `main`, poi Actions → «Deploy GitHub Pages» → verificare verde
+   e che `assets/pronti-via-icon-512.png` risponda 200 su Pages.
+Finche' non fatto, Pages puo' servire PNG icona vecchi; Vercel li rigenera
+gia' in build (`buildCommand` in `vercel.json`).

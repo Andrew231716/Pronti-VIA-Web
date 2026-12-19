@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// QA Pacchetto D (2026-12-18, stamp 20261218c): Chrome vero 390/360,
+// QA Pacchetto D (2026-12-18, stamp 20261219a): Chrome vero 390/360,
 // Oggi vero, Ricordi, duplica, pin confermato, saldi toccabili,
 // risparmio movimenti, luogo/Pronty aggiungi, viewer. Screenshot /tmp/pv-pacchetto-d.
 // Non prova: iPhone reale, tastiera iOS, foglio condivisione iOS.

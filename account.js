@@ -767,7 +767,7 @@ function ensureUi() {
     return;
   }
 
-  const brandMark = `<img class="pv-account-mark" src="./brand/pronti-via-icona.svg?v=20261218c" alt="" aria-hidden="true">`;
+  const brandMark = `<img class="pv-account-mark" src="./brand/pronti-via-icona.svg?v=20261219a" alt="" aria-hidden="true">`;
 
   const gate = document.createElement("div");
   gate.id = "pv-account-gate";
@@ -1630,29 +1630,29 @@ const APP_MODULE = "/assets/index-loadfix-20261120w.js";
    non vengono rieseguiti). */
 const LAZY_STYLES = [
   "/assets/index-JJ3bX5VS.css",
-  "/travel-diary.css?v=20261218c",
+  "/travel-diary.css?v=20261219a",
 ];
 /* Fase 1 fluidita': nucleo leggero prima della SPA (navigazione, strumenti,
    gruppo, tema). Le suite pesanti (Pronty, spese, preventivo, assicurazione,
    app-suite) partono in idle dopo il primo disegno o al primo tocco che le
    richiede: l'avvio non aspetta piu' ~820 KB di codice non ancora usato. */
 const CORE_SCRIPTS = [
-  "/assets/ux-suite-20261216b.js?v=20261218c",
-  "/assets/pv-platform-20261118c.js?v=20261218c",
-  "/assets/destination-theme-20261119u.js?v=20261218c",
+  "/assets/ux-suite-20261216b.js?v=20261219a",
+  "/assets/pv-platform-20261118c.js?v=20261219a",
+  "/assets/destination-theme-20261119u.js?v=20261219a",
   // Fase 0+1: nuova schermata viaggio a fianco della vecchia
   // (interruttore spento di default, ripiego immediato).
-  "/assets/nuovo-viaggio-20261218c.js?v=20261218c",
+  "/assets/nuovo-viaggio-20261219a.js?v=20261219a",
 ];
 const EXTRA_SCRIPTS = [
-  "/assets/magic-extras-20261120s.js?v=20261218c",
-  "/assets/expense-suite-20261111m.js?v=20261218c",
-  "/assets/expense-splitwise-20261111o.js?v=20261218c",
-  "/assets/app-suite-20261118h.js?v=20261218c",
-  "/assets/preventivo-islanda-20261117e.js?v=20261218c",
-  "/assets/assicurazione-20261120w.js?v=20261218c",
+  "/assets/magic-extras-20261120s.js?v=20261219a",
+  "/assets/expense-suite-20261111m.js?v=20261219a",
+  "/assets/expense-splitwise-20261111o.js?v=20261219a",
+  "/assets/app-suite-20261118h.js?v=20261219a",
+  "/assets/preventivo-islanda-20261117e.js?v=20261219a",
+  "/assets/assicurazione-20261120w.js?v=20261219a",
   "/places-suggest.js?v=20261120v",
-  "/trip-notifications.js?v=20261218c",
+  "/trip-notifications.js?v=20261219a",
 ];
 const LAZY_SCRIPTS = [...CORE_SCRIPTS, ...EXTRA_SCRIPTS];
 const lazyLoaded = new Set();
@@ -1690,9 +1690,9 @@ function ensureAppSuites() {
       // se non caricano, la home resta quella di prima, niente blocco.
       try {
         const [nextAction, saveState, shared] = await Promise.all([
-          import("./lib/next-action.mjs?v=20261218c"),
-          import("./lib/sync-state.mjs?v=20261218c"),
-          import("./lib/shared-helpers.mjs?v=20261218c"),
+          import("./lib/next-action.mjs?v=20261219a"),
+          import("./lib/sync-state.mjs?v=20261219a"),
+          import("./lib/shared-helpers.mjs?v=20261219a"),
         ]);
         window.__pvShared = shared;
         window.__pvPickNextAction = nextAction.pickNextAction;
@@ -2254,7 +2254,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261218c";
+const SHELL_VER = "20261219a";
 
 async function ensureFreshShell() {
   try {

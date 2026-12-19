@@ -12,6 +12,54 @@ const parse = (response) => JSON.parse(response.body || "{}");
 const failure = (json, status, error) => json(status, { error });
 const durable = { source: "blobs", local: false, durable: true };
 
+// Rotazione chiave totale (2026-12-19): livello server sopra qualsiasi
+// archivio viaggio (nativo, store, Supabase). La chiave originale resta
+// solo lato server come chiave interna; fuori valgono solo le nuove.
+// Cosi' i vecchi link distribuiti smettono di funzionare senza toccare
+// dati, revisione o inviti personali (ownerKey aggiornato alla nuova).
+export async function readRotation(id) {
+  const stored = await readAccess(`rotation:${id}`);
+  const data = stored?.data;
+  return data?.active && data.keyHash && data.underlyingKey ? { ...data, _stored: stored } : null;
+}
+export function rotationRole(rotation, token) {
+  if (!rotation || !token) return "";
+  if (digest(token) === rotation.keyHash) return "owner";
+  if (rotation.viewHash && digest(token) === rotation.viewHash) return "viewer";
+  return "";
+}
+// Traduce una chiave esterna nella chiave interna dell'archivio.
+// Ritorna null se la rotazione e' attiva e la chiave e' vecchia/estranea.
+export async function resolveTripKey(id, token) {
+  const rotation = await readRotation(id);
+  if (!rotation) return { key: token, rotation: null, role: "" };
+  const role = rotationRole(rotation, token);
+  if (!role) return null;
+  return {
+    key: role === "owner" ? rotation.underlyingKey : (rotation.underlyingViewToken || rotation.underlyingKey),
+    rotation, role,
+  };
+}
+// La risposta non deve mai restituire le chiavi interne dopo la rotazione.
+export function sanitizeRotatedBody(bodyText, rotation, role, externalKey, externalView) {
+  if (!rotation) return bodyText;
+  try {
+    const data = JSON.parse(bodyText || "{}");
+    if (!data || typeof data !== "object") return bodyText;
+    if ("key" in data) {
+      if (role === "owner" && (externalKey || rotation.key)) data.key = externalKey || rotation.key;
+      else delete data.key;
+    }
+    if ("viewToken" in data) {
+      if (externalView || rotation.viewToken) data.viewToken = externalView || rotation.viewToken;
+      else delete data.viewToken;
+    }
+    data.keyRotated = true;
+    data.keyGeneration = rotation.generation || 1;
+    return JSON.stringify(data);
+  } catch { return bodyText; }
+}
+
 export async function handleNativeTrip({ event, id, sub, token, json }) {
   const method = event.httpMethod;
   const body = ["POST", "PUT", "PATCH"].includes(method) ? JSON.parse(event.body || "{}") : {};
@@ -118,14 +166,62 @@ export async function handlePersonalAccess({ event, id, sub, token, json, reques
     const stored = await readAccess(slot);
     const invites = stored?.data?.invites || [];
     const revoked = stored?.data?.revoked || [];
+    const rotation = await readRotation(id);
     if (method === "GET") {
       const now = Date.now();
       return json(200, { invites: invites.map(({ id, name, role, createdAt, expiresAt, memberId }) => ({
         id, name, role, createdAt, expiresAt: expiresAt || null, memberId: memberId || "",
         expired: Boolean(expiresAt && now > Date.parse(expiresAt)),
-      })), revoked });
+      })), revoked, rotation: rotation
+        ? { active: true, generation: rotation.generation || 1, rotatedAt: rotation.rotatedAt || null }
+        : { active: false, generation: 0, rotatedAt: null } });
     }
     const body = JSON.parse(event.body || "{}");
+    if (method === "POST" && body.action === "rotate-keys") {
+      // Solo il proprietario con la chiave totale corrente. Conferma
+      // esplicita obbligatoria: conseguenze mostrate prima in Gruppo.
+      if (body.confirm !== true) return failure(json, 400, "Conferma la rotazione per continuare.");
+      if (rotation && rotationRole(rotation, token) !== "owner") {
+        return failure(json, 403, "Questo link è stato revocato: chiedi un invito personale.");
+      }
+      const newKey = secret();
+      const newViewToken = secret();
+      const next = {
+        active: true,
+        generation: (rotation?.generation || 0) + 1,
+        rotatedAt: new Date().toISOString(),
+        underlyingKey: rotation?.underlyingKey || token,
+        underlyingViewToken: rotation?.underlyingViewToken || data.viewToken || "",
+        key: newKey, viewToken: newViewToken,
+        keyHash: digest(newKey), viewHash: digest(newViewToken),
+      };
+      const rotationStored = rotation?._stored || await readAccess(`rotation:${id}`);
+      if (!await writeAccess(`rotation:${id}`, next, rotationStored)) {
+        return failure(json, 409, "La chiave è cambiata nel frattempo. Ricarica e riprova: niente è stato revocato.");
+      }
+      // Inviti personali intatti: puntano alla nuova chiave. Se questo
+      // passo fallisce, si torna indietro (rollback) e i vecchi link
+      // restano come prima: mai proprietario fuori, mai inviti rotti.
+      if (stored?.data && invites.length) {
+        const updatedInvites = { ...stored.data, ownerKey: newKey, invites, revoked };
+        if (!await writeAccess(slot, updatedInvites, stored)) {
+          const current = await readAccess(`rotation:${id}`);
+          const restored = rotation
+            ? { ...rotation, _stored: undefined }
+            : { active: false, generation: 0, rotatedAt: null };
+          delete restored._stored;
+          const rolledBack = await writeAccess(`rotation:${id}`, restored, current).catch(() => false);
+          return failure(json, 409, rolledBack
+            ? "Rotazione annullata per sicurezza: inviti e vecchi link sono come prima. Riprova."
+            : "Rotazione riuscita ma inviti da riallineare: riapri Gruppo e tocca Riprova inviti.");
+        }
+      }
+      return json(200, {
+        ok: true, key: newKey, viewToken: newViewToken,
+        generation: next.generation, rotatedAt: next.rotatedAt,
+        invitesPreserved: invites.length,
+      });
+    }
     if (method === "POST") {
       const name = typeof body.name === "string" ? body.name.trim() : "";
       if (!name || name.length > 80 || !roles.has(body.role)) return failure(json, 400, "Indica nome e permesso.");
