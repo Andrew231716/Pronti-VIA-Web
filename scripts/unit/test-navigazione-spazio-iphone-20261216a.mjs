@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Navigazione e spazio su iPhone: barra a 4 aree, «Altro», schede
+// Navigazione e spazio su iPhone: barra bozza a 5 aree, «Altro», schede
 // sezioni compatte, copertina compatta, barre in alto più basse.
 import { readFileSync } from "node:fs";
 import { queryWired, liveQuery, shellVerCoerente, cacheVersionata, assetMirrors } from "./stamp-helpers.mjs";
@@ -20,12 +20,12 @@ const index = readFileSync("index.html", "utf8");
 const notFound = readFileSync("404.html", "utf8");
 const sw = readFileSync("sw.js", "utf8");
 
-// --- Barra in basso: esattamente 4 aree con etichette intere ---
+// --- Barra in basso bozza approvata: 5 aree con etichette intere ---
 const navInner = account.match(/pv-primary-nav-inner[\s\S]*?id="pv-more-panel"/)?.[0] || "";
 const labels = [...navInner.matchAll(/pv-nav-label">([^<]+)</g)].map((m) => m[1]);
 ok(
-  "barra con 4 aree: Inizio, Viaggio, Gruppo, Altro",
-  JSON.stringify(labels) === JSON.stringify(["Inizio", "Viaggio", "Gruppo", "Altro"]),
+  "barra bozza con 5 aree: Inizio, Viaggi, Viaggio, Gruppo, Altro",
+  JSON.stringify(labels) === JSON.stringify(["Inizio", "Viaggi", "Viaggio", "Gruppo", "Altro"]),
   labels.join(" · ")
 );
 ok(
@@ -61,7 +61,7 @@ ok(
 );
 ok(
   "stato attivo: Preventivo/Impostazioni/Profilo evidenziano Altro",
-  /NAV_ALIAS = \{ budget: "more", settings: "more", profile: "more", trips: "trip"/.test(account) &&
+  /NAV_ALIAS = \{ budget: "more", settings: "more", profile: "more", viaggi: "trips"/.test(account) &&
     /setNavCurrent\("budget"\)/.test(account)
 );
 ok(

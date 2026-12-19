@@ -1828,7 +1828,7 @@ html[data-pv-dest="gh"]:not([data-pv-theme="dark"]) #root :is(.eyebrow, .pv-sect
   }
 }
 
-/* ===== Design immersivo: Inizio cartolina (20261219b) ===== */
+/* ===== Design immersivo: Inizio cartolina (20261219c) ===== */
 #root main.app-shell>.pv-home-resume{position:relative;isolation:isolate;overflow:hidden;border:0!important;border-radius:32px!important;min-height:min(64dvh,560px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:22px!important;margin:6px 0 18px!important;color:#fff!important;background:linear-gradient(160deg,#007d82,#06323d)!important;box-shadow:0 26px 60px rgba(8,50,56,.34)}
 #root .pv-home-resume::before{content:"";position:absolute;inset:0;z-index:-2;width:auto!important;height:auto!important;aspect-ratio:auto!important;max-height:none!important;margin:0!important;background:#173b30 url("./coast.jpg") center/cover no-repeat;transform:scale(1.04)}
 #root .pv-home-resume.pv-resume-accra::before{background-image:url("./assets/ghana-collage.webp")}
@@ -1861,3 +1861,94 @@ html[data-pv-dest="gh"]:not([data-pv-theme="dark"]) #root :is(.eyebrow, .pv-sect
 .recent-trips .pv-home-seg{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
 .recent-trips .pv-home-seg::-webkit-scrollbar{display:none}
 .recent-trips .pv-home-seg button{flex:none}
+
+/* ===== Bozza approvata 20261219c: Inizio, Viaggi, modali, form ===== */
+#root .app-shell{background:var(--bozza-paper,#fbf7ee);color:var(--bozza-ink,#17302c)}
+/* Inizio: foto a tutto schermo, destinazione, foglio vetro */
+#root main.app-shell>.pv-home-resume{position:relative;isolation:isolate;overflow:hidden;width:100vw;margin:0 calc(50% - 50vw) 0!important;border:0!important;border-radius:0!important;min-height:calc(100dvh - 96px);display:flex;flex-direction:column;justify-content:flex-end;gap:0;padding:calc(84px + env(safe-area-inset-top,0px)) 0 calc(118px + env(safe-area-inset-bottom,0px))!important;color:#fff!important;background:var(--bozza-teal-deep,#07332f)!important;box-shadow:none}
+#root .pv-home-resume::before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--pv-home-cover,url("./coast.jpg"));background-size:cover;background-position:center;transform:none}
+#root .pv-home-resume::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,51,47,.55),rgba(7,51,47,0) 30%,rgba(7,51,47,.18) 52%,rgba(7,51,47,.78) 86%,rgba(7,51,47,.94))}
+.pv-home-dest{padding:0 22px;color:#fff}
+.pv-home-place{display:flex;align-items:center;gap:10px;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--bozza-gold-soft,#f6c877);text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.pv-home-place::before{content:"";width:26px;height:2px;background:var(--bozza-gold,#e9a13b);flex:none}
+.pv-home-trip-title{margin:8px 0 4px;font-size:2.45rem;line-height:1.05;font-weight:800;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.5);overflow-wrap:anywhere}
+.pv-home-dates{margin:0;font-weight:600;opacity:.95;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.pv-home-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pv-home-chips span{min-height:36px;display:inline-flex;align-items:center;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(8px);font-size:.82rem;font-weight:700;color:#fff}
+.pv-home-sheet{margin:20px 14px 0;padding:20px;border-radius:30px;background:var(--bozza-glass,rgba(251,247,238,.86));backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);color:var(--bozza-ink,#17302c);box-shadow:var(--bozza-shadow,0 18px 40px rgba(7,51,47,.2));display:grid;gap:10px}
+.pv-home-sheet .pv-resume-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pv-home-sheet .pv-next-kicker{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--bozza-terra,#c85a32)!important}
+.pv-home-sheet .pv-save-chip{background:transparent!important;color:var(--bozza-teal,#0b4f4a)!important;border:0;padding:0;font-size:.85rem;font-weight:800;backdrop-filter:none}
+html[data-pv-theme="dark"] .pv-home-sheet .pv-save-chip{color:#7fd1c0!important}
+.pv-home-sheet h3{margin:0;font-size:1.45rem;line-height:1.15;color:var(--bozza-ink,#17302c)!important;text-shadow:none}
+.pv-home-sheet p{margin:0;color:var(--bozza-muted,#52665f)!important;line-height:1.55;text-shadow:none}
+.pv-home-sheet>a.button{width:100%;min-height:54px;border-radius:18px!important;background:linear-gradient(135deg,#0e665e,var(--bozza-teal,#0b4f4a))!important;color:#fff!important;display:flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none;box-shadow:0 12px 26px rgba(11,79,74,.3)}
+.pv-home-sheet .pv-home-actions-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.pv-home-sheet .pv-home-actions-row :is(button,a){min-height:52px;border-radius:18px!important;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;padding:10px 8px;text-align:center;white-space:normal}
+.pv-home-sheet .pv-home-new-btn{background:var(--bozza-card,#fff)!important;color:var(--bozza-ink,#17302c)!important;border:1.5px solid var(--bozza-line,rgba(23,48,44,.14))!important;backdrop-filter:none}
+.pv-home-sheet [data-pv-pronty-ctx="home"]{background:linear-gradient(135deg,var(--bozza-gold,#e9a13b),#d9822b)!important;color:#2c1a05!important;border:0!important;box-shadow:0 10px 22px rgba(217,130,43,.35)}
+.pv-home-sheet .pv-home-demo-btn{grid-column:1/-1;background:transparent!important;color:var(--bozza-muted,#52665f)!important;border:1.5px dashed var(--bozza-line,rgba(23,48,44,.2))!important}
+body:not(.pv-trip-open) #root .recent-trips{display:none!important}
+/* I tuoi viaggi: cartoline fotografiche toccabili */
+.pv-ux-modal .pv-ux-sheet{background:var(--bozza-paper,#fbf7ee)!important;color:var(--bozza-ink,#17302c)!important;border-radius:30px 30px 0 0!important;padding:22px 20px calc(118px + env(safe-area-inset-bottom,0px))!important;box-shadow:0 -18px 50px rgba(7,51,47,.28)}
+.pv-ux-modal .pv-ux-sheet h2{font-size:2rem;font-weight:800;margin:0 56px 4px 0;color:var(--bozza-ink,#17302c)}
+.pv-ux-modal .pv-ux-close{width:46px;height:46px;min-height:46px;border-radius:16px;background:var(--bozza-chip,#eef3ec);color:var(--bozza-ink,#17302c);border:1px solid var(--bozza-line,rgba(23,48,44,.14))}
+.pv-trips-sheet-note{margin:0 0 16px;color:var(--bozza-muted,#52665f);line-height:1.5}
+.pv-trips-sheet-actions{position:absolute;top:18px;right:74px;margin:0!important}
+.pv-trips-sheet-actions .pv-trips-new{width:52px;height:52px;min-height:52px;padding:0;border-radius:18px!important;background:linear-gradient(135deg,var(--bozza-gold,#e9a13b),#d9822b)!important;color:#2c1a05!important;font-size:0;box-shadow:0 10px 22px rgba(217,130,43,.35)}
+.pv-trips-sheet-actions .pv-trips-new::before{content:"+";font-size:1.7rem;font-weight:800;line-height:1}
+.pv-trip-manage-list{display:grid;gap:16px}
+.pv-trip-manage-row{position:relative;display:block!important;min-height:300px;padding:0!important;overflow:hidden;border-radius:28px!important;border:0!important;background:var(--bozza-teal-deep,#07332f)!important;box-shadow:var(--bozza-shadow,0 18px 40px rgba(7,51,47,.2))!important;color:#fff!important}
+.pv-trip-manage-row:not(:first-child){min-height:230px}
+.pv-trip-manage-row .pv-trip-cover-img{position:absolute;inset:0;width:100%!important;height:100%!important;margin:0!important;border-radius:0!important;object-fit:cover}
+.pv-trip-manage-row::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,51,47,.28),rgba(7,51,47,0) 38%,rgba(7,51,47,.88));pointer-events:none}
+.pv-trip-manage-row .grow{position:absolute;z-index:1;left:20px;right:96px;bottom:18px;color:#fff}
+.pv-trip-manage-row strong{display:block;font-size:1.55rem!important;line-height:1.12;color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.55);overflow-wrap:anywhere}
+.pv-trip-manage-row .pv-trip-meta{display:block;margin-top:5px;color:rgba(255,255,255,.94)!important;font-weight:600;line-height:1.4;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.pv-trip-manage-row .pv-ux-ghost{position:absolute;z-index:2;right:16px;bottom:16px;min-width:64px;min-height:48px;padding:11px 16px;border-radius:999px!important;background:linear-gradient(135deg,var(--bozza-gold,#e9a13b),#d9822b)!important;color:#2c1a05!important;border:0!important;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.pv-trip-manage-row button.danger{position:absolute;z-index:2;top:14px;right:14px;width:46px!important;height:46px!important;border-radius:16px!important;background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.45)!important;color:#fff!important;backdrop-filter:blur(10px)}
+.pv-ux-actions{display:grid;gap:10px;margin-top:16px}
+.pv-ux-actions .pv-ux-ghost{min-height:52px;border-radius:18px;background:var(--bozza-card,#fff);color:var(--bozza-ink,#17302c);border:1.5px solid var(--bozza-line,rgba(23,48,44,.14));font-weight:700}
+/* Schede/form/stati vuoti ovunque: carta, radius 24, testo leggibile */
+#root .app-shell :is(.booking-card,.panel,.card,.stop-card,.budget-card,.expense-row,.empty-state,.edit-form,.notes-paper,.saved-card,.check-row){background:var(--bozza-card,#fff)!important;color:var(--bozza-ink,#17302c)!important;border:1px solid var(--bozza-line,rgba(23,48,44,.14))!important;border-radius:24px!important;box-shadow:0 8px 24px rgba(7,51,47,.07);padding:18px}
+.pv-ux-sheet :is(.pv-ux-card,.pv-menu-grid button,.pv-empty-state,.pv-import-group){background:var(--bozza-card,#fff)!important;color:var(--bozza-ink,#17302c)!important;border:1px solid var(--bozza-line,rgba(23,48,44,.14))!important;border-radius:24px!important;box-shadow:0 8px 24px rgba(7,51,47,.07);padding:18px;text-align:left}
+.pv-ux-sheet :is(p,span,small){line-height:1.55}
+.pv-ux-sheet h3{font-size:1.2rem;color:var(--bozza-ink,#17302c)}
+.recent-trips .pv-trip-card{position:relative;min-height:260px;border-radius:28px!important;overflow:hidden;color:#fff!important;background:var(--bozza-teal-deep,#07332f)!important}
+.recent-trips .pv-trip-card .pv-trip-thumb{position:absolute;inset:0;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;background-size:cover!important;background-position:center!important}
+.recent-trips .pv-trip-card .pv-trip-body{position:absolute;z-index:1;left:20px;right:20px;bottom:18px;padding:0!important;color:#fff}
+.recent-trips .pv-trip-card strong{font-size:1.5rem;color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.recent-trips .pv-trip-card .pv-trip-meta{color:rgba(255,255,255,.94)!important}
+@media (max-width:380px){.pv-home-trip-title{font-size:2.1rem}.pv-home-sheet{margin-inline:10px;padding:16px}.pv-trip-manage-row{min-height:260px}}
+
+/* Bozza 20261219c — priorità sulle vecchie regole tecniche */
+@media (max-width:720px){
+  body:not(.pv-trip-open) #root main.app-shell{padding:0!important;margin:0!important;max-width:none!important}
+  body:not(.pv-trip-open) #root .topbar{display:none!important}
+}
+#pv-account-chip{background:linear-gradient(180deg,rgba(7,51,47,.62),rgba(7,51,47,0))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;box-shadow:none!important}
+#pv-account-chip .pv-account-chip-who,#pv-account-chip .pv-account-chip-who strong{color:#fff!important}
+#pv-primary-nav .pv-primary-nav-inner{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;background:var(--bozza-glass,rgba(251,247,238,.86))!important;backdrop-filter:blur(20px) saturate(1.4)!important;-webkit-backdrop-filter:blur(20px) saturate(1.4)!important}
+#pv-primary-nav .pv-primary-nav-inner .pv-nav-item{min-height:60px!important;border-radius:22px!important;color:var(--bozza-muted,#52665f)!important}
+#pv-primary-nav .pv-primary-nav-inner .pv-nav-item.is-active{background:var(--bozza-teal,#0b4f4a)!important;color:#fff!important}
+#root .pv-home-resume .pv-home-sheet :is(h3){color:var(--bozza-ink,#17302c)!important;text-shadow:none!important;font-size:1.45rem!important}
+#root .pv-home-resume .pv-home-sheet :is(p){color:var(--bozza-muted,#52665f)!important;text-shadow:none!important}
+#root .pv-home-resume .pv-home-sheet .pv-next-kicker{color:var(--bozza-terra,#c85a32)!important;text-shadow:none!important}
+#root .pv-home-resume .pv-home-sheet .pv-save-chip{background:transparent!important;color:var(--bozza-teal,#0b4f4a)!important;border:0!important;padding:0!important;backdrop-filter:none!important}
+html[data-pv-theme="dark"] #root .pv-home-resume .pv-home-sheet .pv-save-chip{color:#7fd1c0!important}
+#root .pv-home-resume .pv-home-sheet>a.button{width:100%!important;align-self:stretch!important;min-height:54px!important;border-radius:18px!important;background:linear-gradient(135deg,#0e665e,var(--bozza-teal,#0b4f4a))!important;color:#fff!important}
+#root .pv-home-resume .pv-home-sheet .pv-home-actions-row{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+#root .pv-home-resume .pv-home-sheet .pv-home-actions-row :is(button,a){width:100%!important;min-height:52px!important;border-radius:18px!important;padding:10px 8px!important}
+#root .pv-home-resume .pv-home-sheet .pv-home-new-btn{background:var(--bozza-card,#fff)!important;color:var(--bozza-ink,#17302c)!important;border:1.5px solid var(--bozza-line,rgba(23,48,44,.14))!important;backdrop-filter:none!important}
+#root .pv-home-resume .pv-home-sheet [data-pv-pronty-ctx="home"]{background:linear-gradient(135deg,var(--bozza-gold,#e9a13b),#d9822b)!important;color:#2c1a05!important;border:0!important;backdrop-filter:none!important}
+#root .pv-home-resume .pv-home-dest :is(h2,p){color:#fff!important}
+.pv-ux-modal .pv-ux-sheet .pv-trip-manage-row{width:100%!important}
+.pv-ux-modal .pv-ux-sheet .pv-trip-manage-row .pv-trip-cover-img{position:absolute!important}
+[role="dialog"]{border-radius:30px 30px 0 0}
+
+.pv-ux-modal .pv-ux-sheet .pv-trip-manage-row img.pv-trip-cover-img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important}
+body.pv-nv-open #pv-primary-nav{display:block!important;z-index:99996}
+
+body.pv-dest-theme-ready #pv-primary-nav .pv-primary-nav-inner .pv-nav-item.is-active{background:#0b4f4a!important;color:#fff!important}
+body.pv-dest-theme-ready #pv-primary-nav .pv-primary-nav-inner .pv-nav-item.is-active .pv-nav-ico{background:transparent!important;color:#fff!important;box-shadow:none!important}
+.pv-ux-modal .pv-ux-sheet .pv-trips-sheet-actions .button.pv-trips-new{background:linear-gradient(135deg,#e9a13b,#d9822b)!important;color:#2c1a05!important}

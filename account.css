@@ -1383,7 +1383,7 @@ html[data-pv-theme="dark"] #pv-trial-banner #pv-trial-create { background: #007d
 #pv-account-gate button,#pv-account-gate input{min-height:48px}
 #pv-account-gate :focus-visible{outline:3px solid #e07a3f;outline-offset:3px}
 
-/* ===== Design immersivo tutta l'app (20261219b, bozza approvata) =====
+/* ===== Design immersivo tutta l'app (20261219c, bozza approvata) =====
    Una sola lingua: foto, vetro, cartoline, pulsanti a pillola coerenti.
    Solo aspetto: dati, chiavi e funzioni invariati. */
 :root{--pv-radius:24px;--pv-radius-s:16px;--pv-primary:#00656a;--pv-primary-2:#007d82;--pv-warm:#b85c14;--pv-card:#fff;--pv-card-ink:#102f36;--pv-card-muted:#3a545b;--pv-glass-strong:rgba(255,255,255,.92)}
@@ -1419,3 +1419,56 @@ html[data-pv-theme="dark"] #pv-primary-nav .pv-nav-item.is-active{color:#7fe3da!
 #pv-more-panel{border-radius:30px;background:var(--pv-glass-strong);box-shadow:0 24px 60px rgba(8,42,48,.28)}
 #pv-more-panel .pv-more-item{border-radius:20px;background:var(--pv-card);color:var(--pv-card-ink)}
 @media (prefers-reduced-motion:reduce){#root :is(.button,button):active{transform:none}}
+
+/* ===== Bozza approvata 20261219c: sistema unico =====
+   Token bozza: petrolio/oro/terracotta/sabbia/carta, vetro, radius ampi.
+   Testo Extra scala la tipografia (rem), non ingrandisce i controlli. */
+:root{--bozza-teal:#0b4f4a;--bozza-teal-deep:#07332f;--bozza-gold:#e9a13b;--bozza-gold-soft:#f6c877;--bozza-terra:#c85a32;--bozza-sand:#f4ead9;--bozza-paper:#fbf7ee;--bozza-ink:#17302c;--bozza-muted:#52665f;--bozza-card:#fff;--bozza-chip:#eef3ec;--bozza-line:rgba(23,48,44,.14);--bozza-glass:rgba(251,247,238,.86);--bozza-shadow:0 18px 40px rgba(7,51,47,.20)}
+html[data-pv-theme="dark"]{--bozza-paper:#0c1715;--bozza-card:#152420;--bozza-ink:#eef3ec;--bozza-muted:#a7bab2;--bozza-chip:#1d322c;--bozza-sand:#1d322c;--bozza-line:rgba(238,243,236,.14);--bozza-glass:rgba(18,34,30,.86);--bozza-shadow:0 18px 40px rgba(0,0,0,.45)}
+html{font-size:calc(16px * var(--pv-text-zoom,1))}
+@supports (zoom:1){#root,#pv-plat-panel,#pv-magic-panel,#pv-ux-modal .pv-ux-sheet,#pv-more-panel,#pv-account-gate .pv-account-card{zoom:1}}
+body{font-family:ui-rounded,"SF Pro Rounded",-apple-system,"Segoe UI",sans-serif;background:var(--bozza-paper);color:var(--bozza-ink)}
+body.pv-account-ready{background:var(--bozza-paper);padding-top:0}
+h1,h2,h3{letter-spacing:-.02em}
+/* Una sola intestazione su Inizio: saluto + ingranaggio sopra la foto */
+#pv-account-chip{position:fixed;top:0;left:0;right:0;z-index:99994;height:auto;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 26px;background:linear-gradient(180deg,rgba(7,51,47,.62),rgba(7,51,47,0))!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;color:#fff;pointer-events:none}
+#pv-account-chip .pv-account-chip-main{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:720px;margin:0 auto}
+#pv-account-chip .pv-account-chip-who{display:grid;gap:1px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+#pv-account-chip .pv-account-chip-who small{font-size:.8rem;font-weight:600;opacity:.92}
+#pv-account-chip .pv-account-chip-who strong{color:#fff}
+#pv-account-chip .pv-account-chip-where{font-size:1.05rem;font-weight:800}
+#pv-account-chip-hint{pointer-events:auto;width:46px;height:46px;min-height:46px;border-radius:16px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;backdrop-filter:blur(10px);cursor:pointer}
+body.pv-trip-open #pv-account-chip{display:none!important}
+@media (max-width:720px){body:not(.pv-trip-open) #root .topbar{display:none!important}}
+/* Pulsanti bozza: 54px, radius 18, primario petrolio / oro / ghost */
+#root .button,#root button.button,.pv-ux-sheet .button,#pv-more-panel .pv-more-item,#pv-account-gate .pv-account-submit{min-height:54px;border-radius:18px!important;font-weight:700;font-size:1rem;padding:12px 18px}
+#root .button:not(.secondary):not(.danger),.pv-ux-sheet .button:not(.secondary):not(.danger){background:linear-gradient(135deg,#0e665e,var(--bozza-teal))!important;color:#fff!important;border:0!important;box-shadow:0 12px 26px rgba(11,79,74,.30)}
+#root .button.secondary,.pv-ux-sheet .button.secondary{background:var(--bozza-card)!important;color:var(--bozza-ink)!important;border:1.5px solid var(--bozza-line)!important;box-shadow:none}
+#root :is(input,select,textarea),.pv-ux-sheet :is(input,select,textarea),#pv-account-gate input{min-height:52px;border-radius:16px!important;border:1.5px solid var(--bozza-line)!important;background:var(--bozza-card)!important;color:var(--bozza-ink)!important;font-size:1rem;padding:12px 14px;box-sizing:border-box}
+#root :focus-visible,.pv-ux-sheet :focus-visible,#pv-primary-nav :focus-visible,#pv-account-gate :focus-visible{outline:3px solid var(--bozza-gold);outline-offset:2px}
+/* Menu basso bozza: vetro galleggiante, 5 voci, attiva petrolio pieno */
+#pv-primary-nav{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:0;z-index:99996}
+#pv-primary-nav .pv-primary-nav-inner{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px;border-radius:30px;background:var(--bozza-glass);border:1px solid rgba(255,255,255,.5);box-shadow:var(--bozza-shadow);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4)}
+#pv-primary-nav .pv-nav-item{min-height:60px;border-radius:22px;padding:6px 2px;gap:2px;color:var(--bozza-muted);font-size:.74rem;font-weight:700}
+#pv-primary-nav .pv-nav-ico{width:26px;height:26px;border-radius:10px;background:transparent!important;box-shadow:none!important}
+#pv-primary-nav .pv-nav-item.is-active{background:var(--bozza-teal)!important;color:#fff!important;box-shadow:0 10px 22px rgba(11,79,74,.35)}
+#pv-primary-nav .pv-nav-item.is-active .pv-nav-ico{color:#fff;transform:none}
+html[data-pv-theme="dark"] #pv-primary-nav .pv-nav-item{color:var(--bozza-muted)}
+html[data-pv-theme="dark"] #pv-primary-nav .pv-nav-item.is-active{background:var(--bozza-teal)!important;color:#fff!important}
+body.pv-primary-nav-ready{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+/* Altro: foglio vetro sopra il menu */
+#pv-more-panel{left:14px;right:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));border-radius:30px;background:var(--bozza-glass);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:var(--bozza-shadow);color:var(--bozza-ink);padding:18px}
+#pv-more-panel .pv-more-title{font-size:1.6rem;font-weight:800;margin:0 0 4px}
+#pv-more-panel .pv-more-item{border-radius:20px!important;background:var(--bozza-card);color:var(--bozza-ink);border:1px solid var(--bozza-line);width:100%;text-align:left;margin-top:10px}
+#pv-more-panel .pv-more-close{min-height:50px;border-radius:16px;width:100%;margin-top:12px;background:transparent;border:1.5px solid var(--bozza-line);color:var(--bozza-ink);font-weight:700}
+/* Accesso: foto piena + foglio vetro */
+#pv-account-gate{background:linear-gradient(180deg,rgba(7,51,47,.30),rgba(7,51,47,.78) 78%),url("./assets/ghana-collage.webp") center/cover no-repeat var(--bozza-teal-deep);color:var(--bozza-ink)}
+#pv-account-gate .pv-account-card{background:var(--bozza-glass);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-radius:30px;box-shadow:var(--bozza-shadow);color:var(--bozza-ink)}
+@media (max-width:720px){#pv-account-gate .pv-account-card{border-radius:30px 30px 0 0}}
+#pv-account-gate .pv-account-submit{background:linear-gradient(135deg,#0e665e,var(--bozza-teal));color:#fff;border:0}
+#pv-account-gate .pv-trial-start{min-height:54px;border-radius:18px;background:linear-gradient(135deg,var(--bozza-gold),#d9822b);color:#2c1a05;border:0;font-weight:800;width:100%}
+/* Pannelli vecchie suite (Gruppo, Preventivo, Pronty vecchio): stessa lingua */
+#pv-plat-panel,#pv-magic-panel,#pv-preventivo-root .pv-prev-shell{background:var(--bozza-paper)!important;color:var(--bozza-ink)!important}
+#pv-plat-panel :is(.pv-plat-card,.pv-plat-stat),#pv-magic-panel :is(.pv-magic-card,.card){background:var(--bozza-card)!important;color:var(--bozza-ink)!important;border:1px solid var(--bozza-line)!important;border-radius:24px!important;box-shadow:0 8px 24px rgba(7,51,47,.07)}
+#pv-plat-panel button,#pv-magic-panel button{min-height:50px;border-radius:16px}
+@media (prefers-reduced-motion:reduce){#pv-primary-nav .pv-primary-nav-inner{animation:none}}

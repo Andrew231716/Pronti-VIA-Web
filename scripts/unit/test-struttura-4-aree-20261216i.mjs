@@ -21,8 +21,8 @@ const dest = readFileSync("destination-theme.js", "utf8");
 // Barra 4 aree
 const navInner = account.match(/pv-primary-nav-inner[\s\S]*?id="pv-more-panel"/)?.[0] || "";
 const labels = [...navInner.matchAll(/pv-nav-label">([^<]+)</g)].map((m) => m[1]);
-ok("barra 4 aree Inizio Viaggio Gruppo Altro", JSON.stringify(labels) === JSON.stringify(["Inizio", "Viaggio", "Gruppo", "Altro"]), labels.join(" · "));
-ok("niente scheda Pronty ne Viaggi in barra", !/pv-nav-ai|data-nav="ai"|>Viaggi</.test(navInner));
+ok("barra bozza 5 aree Inizio Viaggi Viaggio Gruppo Altro", JSON.stringify(labels) === JSON.stringify(["Inizio", "Viaggi", "Viaggio", "Gruppo", "Altro"]), labels.join(" · "));
+ok("niente scheda Pronty in barra, Viaggi bozza presente", !/pv-nav-ai|data-nav="ai"/.test(navInner) && />Viaggi</.test(navInner));
 ok("griglia 4 colonne etichette 12px touch 56", /repeat\(4, minmax\(0, 1fr\)\)/.test(accountCss) && /repeat\(4, minmax\(0, 1fr\)\)/.test(diary) && /font: 650 0\.75rem\/1\.1 inherit/.test(accountCss) && /#pv-primary-nav \.pv-nav-item \{[^}]*min-height: 56px/.test(accountCss));
 ok("icone barra stabili col tema", /icone barra stabili/.test(dest) && !/"pv-nav-home": theme\.icons/.test(dest));
 ok("aree lib coerenti", AREAS.map(a => a.label).join() === "Inizio,Viaggio,Gruppo,Altro");
