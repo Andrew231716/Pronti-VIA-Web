@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fase 3 affidabilità (2026-12-17, stamp 20261219a): prepara offline
+// Fase 3 affidabilità (2026-12-17, stamp 20261219b): prepara offline
 // voce per voce, tre stati salvataggio, coda senza doppioni, conflitto
 // guidato senza sovrascrittura silenziosa, prova/backup/PDF/versioni.
 import { readFileSync, statSync } from "node:fs";
@@ -102,15 +102,15 @@ ok("ritorno ai Viaggi, niente vecchia", /← Viaggi/.test(suite) && !/Vecchia sc
 
 // Avvio leggero: precache sotto budget esistente, suite non in precache pesante
 const precache = sw.match(/const PRECACHE = \[([\s\S]*?)\];/)?.[1] || "";
-ok("precache senza suite nuova pesante", !precache.includes("nuovo-viaggio-20261219a.js") && precache.includes("lib/nuovo-viaggio.mjs?v=20261219a"));
+ok("precache senza suite nuova pesante", !precache.includes("nuovo-viaggio-20261219b.js") && precache.includes("lib/nuovo-viaggio.mjs?v=20261219b"));
 ok("suite Fase 3 peso contenuto", statSync("nuovo-viaggio.js").size < 295000 /* Pacchetto E: completezza nella sola schermata nuova, fuori precache */, `${statSync("nuovo-viaggio.js").size} byte`);
 
 // Copia servita e stamp c
-ok("suite collegata stamp c", account.includes("/assets/nuovo-viaggio-20261219a.js?v=20261219a"));
+ok("suite collegata stamp c", account.includes("/assets/nuovo-viaggio-20261219b.js?v=20261219b"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("suite raggiungibile offline", assetWired("nuovo-viaggio"));
 ok("ux copia identica", assetMirrors("ux-suite", "ux-suite.js"));
-ok("stamp coerenti c", shellVerCoerente(account) && read("index.html").includes("20261219a") && sw.includes("20261219a"));
+ok("stamp coerenti c", shellVerCoerente(account) && read("index.html").includes("20261219b") && sw.includes("20261219b"));
 ok("conteggi fixture intatti", tripCounts(trip).stops === 30 && trip.campoSconosciuto.resta === true);
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }

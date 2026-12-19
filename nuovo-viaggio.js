@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261219a";
+  const STAMP = "20261219b";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -325,6 +325,26 @@
       html[data-pv-theme="dark"] .pv-nv-geo-result{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.3)}
       .pv-nv-geo-result[aria-pressed="true"]{border-color:#007d82;box-shadow:0 0 0 2px #007d82 inset}
       @media (max-width:380px){.pv-nv-today{grid-template-columns:1fr}.pv-nv-mode button{padding:10px 6px}}
+      /* Design immersivo 20261219b: vetro, cartoline, pulsanti coerenti */
+      .pv-nv{--nv-primary:#00656a;--nv-warm:#b85c14}
+      .pv-nv-hero{border-radius:0 0 36px 36px;box-shadow:0 28px 64px rgba(8,50,56,.36)}
+      .pv-nv-card,.pv-nv-sheet,.pv-nv-check,.pv-nv-phrase,.pv-nv-idea{border-radius:24px!important;border-color:rgba(20,52,58,.08)!important;box-shadow:0 12px 32px rgba(8,50,56,.10)!important}
+      html[data-pv-theme="dark"] .pv-nv-card,html[data-pv-theme="dark"] .pv-nv-sheet{box-shadow:0 12px 32px rgba(0,0,0,.30)!important}
+      .pv-nv :is(.pv-nv-btn,button.pv-nv-primary){min-height:54px;border-radius:999px!important;font-weight:900}
+      .pv-nv-btn:not(.pv-nv-ghost){background:linear-gradient(135deg,#007d82,#00656a)!important;color:#fff!important;border:0!important;box-shadow:0 10px 24px rgba(0,101,106,.28)}
+      .pv-nv-ghost{background:rgba(255,255,255,.88)!important;color:#102f36!important;border:1px solid rgba(20,52,58,.20)!important}
+      html[data-pv-theme="dark"] .pv-nv-ghost{background:rgba(28,52,58,.94)!important;color:#edf5f5!important;border-color:rgba(237,245,245,.24)!important}
+      .pv-nv-chip{border-radius:999px!important;min-height:44px}
+      .pv-nv-bottomnav{left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:30px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.92);box-shadow:0 20px 52px rgba(8,42,48,.28)}
+      html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(16,38,44,.94);border-color:rgba(237,245,245,.18)}
+      .pv-nv-bottomnav .pv-nv-sections button{border-radius:22px!important;min-height:64px}
+      .pv-nv-bottomnav .pv-nv-sections button[aria-pressed="true"]{background:linear-gradient(160deg,rgba(0,125,130,.18),rgba(224,122,63,.16))!important;color:#00656a!important;border-color:transparent!important}
+      html[data-pv-theme="dark"] .pv-nv-bottomnav .pv-nv-sections button[aria-pressed="true"]{background:rgba(45,212,191,.18)!important;color:#7fe3da!important}
+      .pv-nv-sticky{background:rgba(255,255,255,.88)!important;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-radius:0 0 24px 24px}
+      html[data-pv-theme="dark"] .pv-nv-sticky{background:rgba(13,32,38,.90)!important}
+      .pv-nv :is(input,select,textarea){border-radius:16px!important;min-height:52px}
+      .pv-nv-fab{border-radius:999px!important;min-height:56px;box-shadow:0 14px 34px rgba(138,61,14,.34)}
+
         `;
   }
 
@@ -1364,7 +1384,7 @@
         <p>${counts.stops} tappe · ${counts.bookings} prenotazioni · ${counts.expenses} spese · ${counts.checklist} voci lista · ${counts.members} compagni. Tutto qui, in un posto solo.</p></section>
       ${templatesHtml(trip)}
       <section class="pv-nv-sheet"><h3>Dati e copie</h3>
-        <p>Versione <strong>20261219a</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
+        <p>Versione <strong>20261219b</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
         <p><strong>Solo su questo telefono:</strong> documenti personali, pin personali, i tuoi modelli e la prova senza account. <strong>Condivisi col gruppo:</strong> tappe, prenotazioni, spese, lista, compagni, documenti condivisi, note e ricordi.</p>
         <p class="pv-nv-note">I tuoi dati non si cancellano mai senza conferma e anteprima. Se vedi una versione vecchia, chiudi e riapri l'app: non rimuoverla e riaggiungerla.</p>
       </section>

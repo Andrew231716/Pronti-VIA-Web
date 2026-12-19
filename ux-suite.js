@@ -7,7 +7,7 @@
   window.__pvUxSuiteBound = true;
 
   const STYLE_ID = "pv-ux-suite-css";
-  const STYLE_VER = "20261219a";
+  const STYLE_VER = "20261219b";
   const ACTIVITY_KEY = "viavia-activity-v1";
   const REVISIONS_KEY = "viavia-trip-revisions-v1";
   const ONBOARD_KEY = "viavia-onboard-v1";
@@ -1221,10 +1221,27 @@
       .pv-tools-group:first-child h3{margin-top:0}
       /* Inizio essenziale: niente filtri/scorciatoie duplicate */
       body:not(.pv-trip-open) #root .pv-home-seg{display:none!important}
-      /* --- Contrasti e lista viaggi (20261219a) ---Causa testi invisibili: in scuro --pv-ink diventa chiaro maschede/fogli restavano bianchi. Qui fondo e testo cambianoinsieme, in scuro e in chiaro, anche con testo grande. */.pv-onboard-brand{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.pv-onboard-brand img{width:52px;height:52px;border-radius:14px;object-fit:cover;flex:none}.pv-onboard-brand p{margin:0;line-height:1.45}.pv-trip-manage-row{flex-wrap:wrap;background:#fff;color:#102f36}.pv-trip-manage-row .pv-trip-thumb-img{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none}.pv-trip-manage-row .grow{flex:1 1 150px}.pv-trip-manage-row strong{color:#102f36;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3}.pv-trip-manage-row span{color:#3a545b;overflow-wrap:anywhere;line-height:1.4}.pv-trip-manage-row .pv-ux-ghost{flex:none;min-width:68px;min-height:48px;padding:12px 16px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;font-weight:800}.pv-trip-manage-row button.danger{width:48px;height:48px;border-radius:14px}.pv-trips-sheet-actions .button{min-height:52px}.pv-empty-state{background:#f7fbfb;color:#102f36}.pv-ux-sheet{color:#102f36}html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-sheet{background:linear-gradient(180deg,#17333a 0%,#10262c 100%);color:#edf5f5;border-top-color:rgba(237,245,245,.2)}html[data-pv-theme="dark"] .pv-ux-sheet h2,html[data-pv-theme="dark"] .pv-ux-sheet h3,html[data-pv-theme="dark"] .pv-ux-sheet strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-ux-sheet p{color:#d7e6e8}html[data-pv-theme="dark"] .pv-onboard-steps > div{background:#1a2d32;border-color:rgba(237,245,245,.18);color:#edf5f5}html[data-pv-theme="dark"] .pv-onboard-steps strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-onboard-steps .pv-onboard-emo{background:#123a3e;border-color:rgba(237,245,245,.2)}html[data-pv-theme="dark"] #pv-ux-modal .pv-trip-manage-row{background:#1a2d32!important;border-color:rgba(237,245,245,.18);color:#edf5f5}html[data-pv-theme="dark"] .pv-trip-manage-row strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-trip-manage-row span{color:#c5d6da}html[data-pv-theme="dark"] .pv-empty-state{background:#1a2d32;color:#edf5f5;border-color:rgba(237,245,245,.3)}html[data-pv-theme="dark"] .pv-empty-state h3{color:#edf5f5}html[data-pv-theme="dark"] .pv-empty-state p{color:#c5d6da}html[data-pv-theme="dark"] .pv-ux-list li,html[data-pv-theme="dark"] .pv-ux-card{background:#1a2d32;border-color:rgba(237,245,245,.16);color:#edf5f5}html[data-pv-theme="dark"] .pv-import-trip-list label,html[data-pv-theme="dark"] .pv-import-file,html[data-pv-theme="dark"] .pv-import-hint{background:#1a2d32;color:#edf5f5}html[data-pv-theme="dark"] .pv-import-trip-list span{color:#c5d6da}html[data-pv-theme="dark"] .pv-home-resume{background:#16282c;color:#edf5f5}html[data-pv-theme="dark"] .pv-home-resume h3{color:#edf5f5}html[data-pv-theme="dark"] .pv-next-action p{color:#c5d6da}html[data-pv-theme="dark"] .recent-trips .pv-trip-card{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.16)}html[data-pv-theme="dark"] .recent-trips .pv-trip-card strong{color:#edf5f5}html[data-pv-theme="dark"] .recent-trips .pv-trip-card .pv-trip-meta{color:#c5d6da}html[data-pv-theme="dark"] .recent-trips .pv-home-seg{background:rgba(237,245,245,.12)}html[data-pv-theme="dark"] .recent-trips .pv-home-seg button{color:#d7e6e8}html[data-pv-theme="dark"] .recent-trips .pv-home-seg button.on{background:#edf5f5;color:#0b2c2e}html[data-pv-theme="dark"] .pv-menu-grid button{background:#1a2d32;color:#edf5f5;border-color:rgba(237,245,245,.18)}html[data-pv-theme="dark"] .pv-menu-grid button strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-menu-grid button span{color:#c5d6da}
+      /* --- Contrasti e lista viaggi (20261219b) ---Causa testi invisibili: in scuro --pv-ink diventa chiaro maschede/fogli restavano bianchi. Qui fondo e testo cambianoinsieme, in scuro e in chiaro, anche con testo grande. */.pv-onboard-brand{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.pv-onboard-brand img{width:52px;height:52px;border-radius:14px;object-fit:cover;flex:none}.pv-onboard-brand p{margin:0;line-height:1.45}.pv-trip-manage-row{flex-wrap:wrap;background:#fff;color:#102f36}.pv-trip-manage-row .pv-trip-thumb-img{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none}.pv-trip-manage-row .grow{flex:1 1 150px}.pv-trip-manage-row strong{color:#102f36;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3}.pv-trip-manage-row span{color:#3a545b;overflow-wrap:anywhere;line-height:1.4}.pv-trip-manage-row .pv-ux-ghost{flex:none;min-width:68px;min-height:48px;padding:12px 16px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;font-weight:800}.pv-trip-manage-row button.danger{width:48px;height:48px;border-radius:14px}.pv-trips-sheet-actions .button{min-height:52px}.pv-empty-state{background:#f7fbfb;color:#102f36}.pv-ux-sheet{color:#102f36}html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-sheet{background:linear-gradient(180deg,#17333a 0%,#10262c 100%);color:#edf5f5;border-top-color:rgba(237,245,245,.2)}html[data-pv-theme="dark"] .pv-ux-sheet h2,html[data-pv-theme="dark"] .pv-ux-sheet h3,html[data-pv-theme="dark"] .pv-ux-sheet strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-ux-sheet p{color:#d7e6e8}html[data-pv-theme="dark"] .pv-onboard-steps > div{background:#1a2d32;border-color:rgba(237,245,245,.18);color:#edf5f5}html[data-pv-theme="dark"] .pv-onboard-steps strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-onboard-steps .pv-onboard-emo{background:#123a3e;border-color:rgba(237,245,245,.2)}html[data-pv-theme="dark"] #pv-ux-modal .pv-trip-manage-row{background:#1a2d32!important;border-color:rgba(237,245,245,.18);color:#edf5f5}html[data-pv-theme="dark"] .pv-trip-manage-row strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-trip-manage-row span{color:#c5d6da}html[data-pv-theme="dark"] .pv-empty-state{background:#1a2d32;color:#edf5f5;border-color:rgba(237,245,245,.3)}html[data-pv-theme="dark"] .pv-empty-state h3{color:#edf5f5}html[data-pv-theme="dark"] .pv-empty-state p{color:#c5d6da}html[data-pv-theme="dark"] .pv-ux-list li,html[data-pv-theme="dark"] .pv-ux-card{background:#1a2d32;border-color:rgba(237,245,245,.16);color:#edf5f5}html[data-pv-theme="dark"] .pv-import-trip-list label,html[data-pv-theme="dark"] .pv-import-file,html[data-pv-theme="dark"] .pv-import-hint{background:#1a2d32;color:#edf5f5}html[data-pv-theme="dark"] .pv-import-trip-list span{color:#c5d6da}html[data-pv-theme="dark"] .pv-home-resume{background:#16282c;color:#edf5f5}html[data-pv-theme="dark"] .pv-home-resume h3{color:#edf5f5}html[data-pv-theme="dark"] .pv-next-action p{color:#c5d6da}html[data-pv-theme="dark"] .recent-trips .pv-trip-card{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.16)}html[data-pv-theme="dark"] .recent-trips .pv-trip-card strong{color:#edf5f5}html[data-pv-theme="dark"] .recent-trips .pv-trip-card .pv-trip-meta{color:#c5d6da}html[data-pv-theme="dark"] .recent-trips .pv-home-seg{background:rgba(237,245,245,.12)}html[data-pv-theme="dark"] .recent-trips .pv-home-seg button{color:#d7e6e8}html[data-pv-theme="dark"] .recent-trips .pv-home-seg button.on{background:#edf5f5;color:#0b2c2e}html[data-pv-theme="dark"] .pv-menu-grid button{background:#1a2d32;color:#edf5f5;border-color:rgba(237,245,245,.18)}html[data-pv-theme="dark"] .pv-menu-grid button strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-menu-grid button span{color:#c5d6da}
       /* Pacchetto C sistema visivo */
       .pv-trip-manage-row .pv-trip-cover-img{width:84px;height:84px;border-radius:16px;object-fit:cover}
-      .recent-trips .pv-trip-card .pv-trip-thumb{background-image:url("./brand/pronti-via-icona.svg?v=20261219a");background-size:cover;background-position:center}
+      .recent-trips .pv-trip-card .pv-trip-thumb{background-image:url("./brand/pronti-via-icona.svg?v=20261219b");background-size:cover;background-position:center}
+      /* Design immersivo 20261219b: viaggi cartolina, fogli vetro, pulsanti pillola */
+      .pv-ux-modal .pv-ux-sheet{border-radius:32px 32px 0 0!important;background:rgba(250,252,252,.97)!important;box-shadow:0 -22px 70px rgba(6,35,40,.34)}
+      html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-sheet{background:rgba(16,38,44,.97)!important}
+      .pv-trip-manage-list{gap:16px}
+      .pv-trip-manage-row{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"photo photo" "body open" "trash open";gap:12px;padding:0 16px 16px!important;overflow:hidden;border-radius:28px!important;border:0!important;box-shadow:0 18px 44px rgba(8,50,56,.18)!important}
+      .pv-trip-manage-row .pv-trip-cover-img{grid-area:photo;width:calc(100% + 32px)!important;height:168px!important;margin:0 -16px;border-radius:0!important;object-fit:cover}
+      .pv-trip-manage-row .grow{grid-area:body;align-self:center}
+      .pv-trip-manage-row strong{font-size:1.18rem!important;letter-spacing:-.02em}
+      .pv-trip-manage-row .pv-ux-ghost{grid-area:open;align-self:center;min-height:54px!important;border-radius:999px!important;background:linear-gradient(135deg,#007d82,#00656a)!important;color:#fff!important;border:0!important;padding:13px 22px!important;box-shadow:0 10px 24px rgba(0,101,106,.28)}
+      .pv-trip-manage-row button.danger{grid-area:trash;width:52px!important;height:52px!important;border-radius:999px!important}
+      .pv-trips-sheet-actions .button{width:100%;border-radius:999px!important;min-height:56px}
+      .recent-trips .pv-trip-card{border-radius:28px!important;box-shadow:0 16px 40px rgba(8,50,56,.16)!important}
+      .recent-trips .pv-trip-card .pv-trip-thumb{border-radius:22px}
+      .pv-ux-sheet :is(.button,button.pv-ux-ghost){border-radius:999px!important;min-height:52px}
+      .pv-menu-grid button,.pv-ux-card,.pv-empty-state{border-radius:24px!important;box-shadow:0 10px 30px rgba(8,50,56,.09)}
+      .pv-ux-sheet :is(input,select,textarea){border-radius:16px!important;min-height:52px}
+
       .pv-ux-modal button,.pv-ux-modal a{min-height:44px}
       .pv-ux-modal :focus-visible{outline:3px solid #e07a3f;outline-offset:3px}
       .pv-trip-meta{color:#33545c!important}
@@ -2026,9 +2043,9 @@
                  const when = [fmtDay(start), fmtDay(end)].filter(Boolean).join(" – ");
                  const status = overview?.status || (record ? "Salvato solo qui" : "Salvato online");
                  const meta = [dest, when, status].filter(Boolean).join(" · ");
-                const coverSrc = localTrip?.meta?.coverChoice || localTrip?.cover || localTrip?.coverImage || localTrip?.meta?.coverAuto?.src || cardMeta.cover || "./brand/pronti-via-icona.svg?v=20261219a";
+                const coverSrc = localTrip?.meta?.coverChoice || localTrip?.cover || localTrip?.coverImage || localTrip?.meta?.coverAuto?.src || cardMeta.cover || "./brand/pronti-via-icona.svg?v=20261219b";
                  return `<div class="pv-trip-manage-row" data-idx="${i}">
-                   <img class="pv-trip-thumb-img pv-trip-cover-img" src="${escapeHtml(coverSrc)}" alt="" aria-hidden="true" loading="lazy" onerror="this.src='./brand/pronti-via-icona.svg?v=20261219a'">
+                   <img class="pv-trip-thumb-img pv-trip-cover-img" src="${escapeHtml(coverSrc)}" alt="" aria-hidden="true" loading="lazy" onerror="this.src='./brand/pronti-via-icona.svg?v=20261219b'">
                    <div class="grow">
                      <strong>${escapeHtml(t.title || localTrip?.title || "Viaggio")}</strong>
                      <span class="pv-trip-meta">${escapeHtml(meta)}</span>
@@ -3971,24 +3988,24 @@
   const OFFLINE_SUITE_FILES = [
     "index.html",
     "assets/index-JJ3bX5VS.css",
-    "travel-diary.css?v=20261219a",
+    "travel-diary.css?v=20261219b",
     "assets/index-loadfix-20261120w.js",
-    "assets/magic-extras-20261120s.js?v=20261219a",
-    "assets/expense-suite-20261111m.js?v=20261219a",
-    "assets/expense-splitwise-20261111o.js?v=20261219a",
-    "assets/app-suite-20261118h.js?v=20261219a",
-    "assets/preventivo-islanda-20261117e.js?v=20261219a",
-    "assets/ux-suite-20261216b.js?v=20261219a",
-    "assets/assicurazione-20261120w.js?v=20261219a",
-    "assets/pv-platform-20261118c.js?v=20261219a",
-    "assets/destination-theme-20261119u.js?v=20261219a",
+    "assets/magic-extras-20261120s.js?v=20261219b",
+    "assets/expense-suite-20261111m.js?v=20261219b",
+    "assets/expense-splitwise-20261111o.js?v=20261219b",
+    "assets/app-suite-20261118h.js?v=20261219b",
+    "assets/preventivo-islanda-20261117e.js?v=20261219b",
+    "assets/ux-suite-20261216b.js?v=20261219b",
+    "assets/assicurazione-20261120w.js?v=20261219b",
+    "assets/pv-platform-20261118c.js?v=20261219b",
+    "assets/destination-theme-20261119u.js?v=20261219b",
     "places-suggest.js?v=20261120v",
-    "trip-notifications.js?v=20261219a",
-    "lib/next-action.mjs?v=20261219a",
-    "lib/sync-state.mjs?v=20261219a",
-    "lib/offline-ghana.mjs?v=20261219a",
-    "lib/shared-helpers.mjs?v=20261219a",
-    "lib/structure-4aree.mjs?v=20261219a",
+    "trip-notifications.js?v=20261219b",
+    "lib/next-action.mjs?v=20261219b",
+    "lib/sync-state.mjs?v=20261219b",
+    "lib/offline-ghana.mjs?v=20261219b",
+    "lib/shared-helpers.mjs?v=20261219b",
+    "lib/structure-4aree.mjs?v=20261219b",
     "lib/bugfix-helpers.mjs",
     "vendor/leaflet/leaflet.css",
     "vendor/leaflet/leaflet.js",
@@ -4259,7 +4276,7 @@
     openModal(
       "Come muoverti in Pronti? VIA!",
       `<div class="pv-onboard-brand">
-        <img src="./brand/pronti-via-icona.svg?v=20261219a" alt="" aria-hidden="true">
+        <img src="./brand/pronti-via-icona.svg?v=20261219b" alt="" aria-hidden="true">
         <p>La finestra sul viaggio è la nuova icona, anche dentro l'app. Dentro un viaggio le sezioni sono nel <strong>menu in basso</strong>: scorri col dito per vederle tutte.</p>
       </div>
       <div class="pv-onboard-steps">
