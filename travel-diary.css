@@ -1827,3 +1827,37 @@ html[data-pv-dest="gh"]:not([data-pv-theme="dark"]) #root :is(.eyebrow, .pv-sect
     font-size: 1.15rem;
   }
 }
+
+/* ===== Design immersivo: Inizio cartolina (20261219b) ===== */
+#root main.app-shell>.pv-home-resume{position:relative;isolation:isolate;overflow:hidden;border:0!important;border-radius:32px!important;min-height:min(64dvh,560px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:22px!important;margin:6px 0 18px!important;color:#fff!important;background:linear-gradient(160deg,#007d82,#06323d)!important;box-shadow:0 26px 60px rgba(8,50,56,.34)}
+#root .pv-home-resume::before{content:"";position:absolute;inset:0;z-index:-2;width:auto!important;height:auto!important;aspect-ratio:auto!important;max-height:none!important;margin:0!important;background:#173b30 url("./coast.jpg") center/cover no-repeat;transform:scale(1.04)}
+#root .pv-home-resume.pv-resume-accra::before{background-image:url("./assets/ghana-collage.webp")}
+#root .pv-home-resume::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,35,40,.06) 30%,rgba(6,35,40,.58) 62%,rgba(6,35,40,.94))}
+#root .pv-home-resume :is(h3,p,.pv-next-kicker){color:#fff!important;text-shadow:0 2px 16px rgba(0,0,0,.45)}
+#root .pv-home-resume h3{font-size:clamp(1.7rem,7vw,2.4rem)!important;line-height:1.08!important;letter-spacing:-.03em;margin:0!important}
+#root .pv-home-resume p{font-size:1.02rem!important;line-height:1.5!important;margin:0!important;opacity:.96}
+#root .pv-home-resume .pv-next-kicker{letter-spacing:.12em;text-transform:uppercase;font-weight:900;font-size:.78rem}
+#root .pv-home-resume .pv-save-chip{background:rgba(255,255,255,.20)!important;color:#fff!important;border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(10px);border-radius:999px;padding:7px 12px;font-weight:800}
+#root .pv-home-resume .pv-home-actions-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+#root .pv-home-resume :is(a.button,button){min-height:54px!important;border-radius:999px!important;padding:13px 20px!important;display:inline-flex;align-items:center;justify-content:center;font-weight:900;text-decoration:none}
+#root .pv-home-resume>a.button{background:#fff!important;color:#06323d!important;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+#root .pv-home-resume .pv-home-actions-row :is(a,button){background:rgba(255,255,255,.18)!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;backdrop-filter:blur(12px)}
+/* Schede e campi della vecchia cornice, stessa lingua */
+#root .app-shell :is(.booking-card,.panel,.card){border-radius:24px!important;box-shadow:0 10px 30px rgba(10,50,56,.09)}
+#root .app-shell .field :is(input,select,textarea){border-radius:16px!important;min-height:52px}
+#root .recent-trips .pv-trip-card{border-radius:26px!important;overflow:hidden}
+@media (max-width:380px){#root main.app-shell>.pv-home-resume{min-height:58dvh;padding:18px!important}}
+/* Design immersivo: azioni Inizio compatte e viaggi recenti cartolina */
+#root .pv-home-resume :is(a.button,button){font-size:1rem!important;min-height:52px!important;padding:12px 18px!important;width:auto!important;align-self:flex-start}
+#root .pv-home-resume .pv-home-actions-row{align-items:center}
+#root .pv-home-resume .pv-pronty-home-btn,#root .pv-home-resume [data-pv-pronty]{align-self:flex-start}
+.recent-trips .pv-home-seg{border-radius:999px!important;padding:5px!important}
+.recent-trips .pv-home-seg button{min-height:46px;border-radius:999px!important;font-size:.95rem!important;padding:10px 14px!important}
+.recent-trips .pv-recent-row{align-items:stretch}
+.recent-trips .pv-trip-card{display:grid!important;grid-template-columns:1fr;gap:0!important;padding:0 16px 16px!important;overflow:hidden;text-align:left}
+.recent-trips .pv-trip-card .pv-trip-thumb{width:calc(100% + 32px)!important;min-height:150px!important;height:150px!important;margin:0 -16px 12px;border-radius:0!important;background-size:cover!important;background-position:center!important}
+.recent-trips .pv-trip-card .pv-trip-body{padding:0!important}
+.recent-trips .pv-trip-card strong{font-size:1.18rem!important}
+.recent-trips .pv-home-seg{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+.recent-trips .pv-home-seg::-webkit-scrollbar{display:none}
+.recent-trips .pv-home-seg button{flex:none}

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Otto proposte nuova schermata (2026-12-17, stamp 20261219a):
+// Otto proposte nuova schermata (2026-12-17, stamp 20261219b):
 // Oggi, spesa 3 tocchi, documenti fissati, copertina scelta,
 // promemoria, ricerca, meteo Open-Meteo + frasi, mappa offline
 // chiara. Fixture generica, nessun dato personale, conteggi intatti.
@@ -149,8 +149,8 @@ ok("prepara/durante mantenute", /Preparazione prima della partenza/.test(suite) 
 ok("solo schermata nuova", !/Vecchia schermata/.test(suite) && /← Viaggi/.test(suite));
 ok("copia servita identica stamp f", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("stamp coerenti f", shellVerCoerente(read("account.js")) &&
-  read("index.html").includes("20261219a") && read("sw.js").includes("20261219a") &&
-  suite.includes('STAMP = "20261219a"'));
+  read("index.html").includes("20261219b") && read("sw.js").includes("20261219b") &&
+  suite.includes('STAMP = "20261219b"'));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\nproposte nuova schermata 20261219a ok");
+console.log("\nproposte nuova schermata 20261219b ok");
