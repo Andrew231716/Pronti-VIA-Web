@@ -5,6 +5,7 @@
  * humans are sent to /#trip=…&key=…&s=n:…
  */
 import { createKv } from "./_store.mjs";
+import { readRotation, rotationRole } from "./_trip-access.mjs";
 
 const shareKv = createKv("pronti-via-shares");
 
@@ -84,7 +85,7 @@ function buildInviteCopy(preview) {
   };
 }
 
-function renderInviteHtml({ origin, shareId, record, missing }) {
+function renderInviteHtml({ origin, shareId, record, missing, revoked = false }) {
   const trip = record?.trip && typeof record.trip === "object" ? record.trip : {};
   const preview = {
     title: trip.title || record?.title || "Viaggio",
@@ -96,7 +97,7 @@ function renderInviteHtml({ origin, shareId, record, missing }) {
   const tripId = String(record?.id || "").trim();
   const accessKey = String(record?.key || record?.viewToken || "").trim();
   // Pacchetto A: la landing dichiara il permesso PRIMA di entrare.
-  // I vecchi link con chiave totale restano validi ma dichiarati.
+  // Dopo la rotazione chiave i vecchi link sono revocati (vedi handler).
   const isTotalKey = Boolean(record?.key && accessKey === record.key);
   const permissionText = isTotalKey
     ? "Attenzione: questo è un vecchio link. Chi lo apre potrà modificare tutto il viaggio, senza scadenza né revoca personale. Per inviti sicuri chiedi un link personale da Gruppo."
@@ -109,9 +110,11 @@ function renderInviteHtml({ origin, shareId, record, missing }) {
   const image = `${origin}/assets/pronti-via-apple-180.png`;
   const canonical = `${origin}/invito/${encodeURIComponent(shareId)}`;
 
-  if (missing || !tripId) {
-    const fallbackTitle = "Invito non trovato · Pronti? VIA!";
-    const fallbackDesc = "Questo invito non è più disponibile o è scaduto.";
+  if (missing || revoked || !tripId) {
+    const fallbackTitle = revoked ? "Link revocato · Pronti? VIA!" : "Invito non trovato · Pronti? VIA!";
+    const fallbackDesc = revoked
+      ? "Il proprietario ha cambiato la chiave del viaggio: questo vecchio link non funziona più. Chiedi un invito personale da Gruppo."
+      : "Questo invito non è più disponibile o è scaduto.";
     return `<!doctype html>
 <html lang="it">
 <head>
@@ -140,7 +143,7 @@ function renderInviteHtml({ origin, shareId, record, missing }) {
 </head>
 <body>
   <main class="card">
-    <h1>Invito non disponibile</h1>
+    <h1>${revoked ? "Link revocato" : "Invito non disponibile"}</h1>
     <p>${escapeHtml(fallbackDesc)}</p>
     <p><a href="${escapeHtml(origin + "/")}">Torna a Pronti? VIA!</a></p>
   </main>
@@ -240,12 +243,20 @@ export async function handler(event) {
     }
   }
 
-  const html = renderInviteHtml({ origin, shareId: shareId || "unknown", record, missing });
+  let revoked = false;
+  if (record?.id) {
+    try {
+      const rotation = await readRotation(String(record.id));
+      const accessKey = String(record.key || record.viewToken || "").trim();
+      if (rotation && !rotationRole(rotation, accessKey)) revoked = true;
+    } catch { /* landing resta dichiarata, l'API rifiuta la vecchia chiave */ }
+  }
+  const html = renderInviteHtml({ origin, shareId: shareId || "unknown", record: revoked ? null : record, missing, revoked });
   return {
-    statusCode: missing ? 404 : 200,
+    statusCode: missing || revoked ? 404 : 200,
     headers: {
       "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": missing ? "no-store" : "public, max-age=120",
+      "Cache-Control": missing || revoked ? "no-store" : "public, max-age=120",
       "Referrer-Policy": "no-referrer",
     },
     body: html,

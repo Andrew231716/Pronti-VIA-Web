@@ -6,6 +6,7 @@
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { createKv } from "./_store.mjs";
 import { corsHeadersFor as buildCors } from "../../lib/cors.mjs";
+import { readRotation, rotationRole } from "./_trip-access.mjs";
 
 function corsHeadersFor(event) {
   return buildCors(event, {
@@ -92,6 +93,15 @@ function safeEqual(a, b) {
 /** Public GET payload (Pacchetto A): solo anteprima minima.
  * Mai viaggio intero, chiave totale, viewToken o revokeToken:
  * chi ha il link pubblico vede titolo, destinazione e date. */
+
+async function isShareOwner(record, bearer) {
+  if (!bearer) return false;
+  if (safeEqual(bearer, record.revokeToken)) return true;
+  const rotation = record?.id ? await readRotation(String(record.id)).catch(() => null) : null;
+  if (rotation) return rotationRole(rotation, bearer) === "owner";
+  return safeEqual(bearer, record.key) || safeEqual(bearer, record.editKey);
+}
+
 function publicRecord(record) {
   const trip = record?.trip && typeof record.trip === "object" ? record.trip : {};
   const title = trip.title || record?.title || "Viaggio";
@@ -190,11 +200,7 @@ export async function handler(event) {
         return json(404, { error: "Snapshot scaduto." }, corsHeaders);
       }
       const bearer = getBearer(event);
-      const owner =
-        bearer &&
-        (safeEqual(bearer, record.revokeToken) ||
-          safeEqual(bearer, record.key) ||
-          safeEqual(bearer, record.editKey));
+      const owner = await isShareOwner(record, bearer);
       if (owner) {
         const { revokeToken: _rt, ...own } = record;
         return json(200, { ...own, canEdit: true }, corsHeaders);
@@ -208,11 +214,7 @@ export async function handler(event) {
       const record = await shareKv.getJSON(`share:${id}`);
       if (!record) return json(404, { error: "Snapshot non trovato." }, corsHeaders);
       const bearer = getBearer(event);
-      const ok =
-        bearer &&
-        (safeEqual(bearer, record.revokeToken) ||
-          safeEqual(bearer, record.key) ||
-          safeEqual(bearer, record.editKey));
+      const ok = await isShareOwner(record, bearer);
       if (!ok) return json(403, { error: "Revoca non autorizzata." }, corsHeaders);
       await shareKv.del(`share:${id}`);
       return json(200, { ok: true, deleted: id }, corsHeaders);

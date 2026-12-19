@@ -3,7 +3,7 @@
  * When Supabase is down, durable store keeps create/get/put working for Pages clients.
  */
 import { AsyncLocalStorage } from "node:async_hooks";
-import { handleNativeTrip, handlePersonalAccess, isNativeTrip, isPersonalKey } from "./_trip-access.mjs";
+import { handleNativeTrip, handlePersonalAccess, isNativeTrip, isPersonalKey, readRotation, resolveTripKey, rotationRole, sanitizeRotatedBody } from "./_trip-access.mjs";
 import { randomBytes, randomUUID } from "node:crypto";
 import { createKv } from "./_store.mjs";
 import {
@@ -325,19 +325,55 @@ export async function handler(event) {
     const [, , id = "", sub = ""] = path.split("/");
     const token = getBearer(event);
     try {
-      if (id && (sub === "access" || isPersonalKey(token))) {
+      // Rotazione: traduce la chiave esterna corrente in quella interna
+      // e rifiuta le vecchie. Vale per proprietario, sola lettura e per
+      // gli inviti personali (la cui ownerKey e' la chiave corrente).
+      const rotatedRequest = async (method, key, body, targetPath) => {
+        const resolved = await resolveTripKey(id, key);
+        if (!resolved) {
+          return json(401, { error: "Questo link è stato revocato dal proprietario. Chiedi un invito personale da Gruppo.", code: "LINK_REVOKED" });
+        }
+        const result = await requestTrip({
+          httpMethod: method,
+          headers: Object.fromEntries(Object.entries(event.headers || {})
+            .filter(([name]) => !["content-length", "host"].includes(name.toLowerCase()))
+            .concat([["authorization", `Bearer ${resolved.key}`]])),
+          vercelAccess: event.vercelAccess,
+          body: body !== undefined ? (typeof body === "string" ? body : JSON.stringify(body)) : event.body,
+          rawQuery: event.rawQuery,
+        }, targetPath || `/trips/${id}${sub ? `/${sub}` : ""}`);
+        if (resolved.rotation && result.body) {
+          return { ...result, body: sanitizeRotatedBody(result.body, resolved.rotation, resolved.role, key, "") };
+        }
+        return result;
+      };
+      if (id && id !== "publish-offline" && (sub === "access" || isPersonalKey(token))) {
         return await handlePersonalAccess({
           event, id, sub, token, json,
-          requestTrip: (method, key, body) => requestTrip({
-            httpMethod: method, headers: { authorization: `Bearer ${key}` },
-            vercelAccess: event.vercelAccess,
-            body: body ? JSON.stringify(body) : undefined,
-          }, `/trips/${id}`),
+          requestTrip: (method, key, body) => rotatedRequest(method, key, body, `/trips/${id}`),
         });
       }
       if (id === "publish-offline" && !sub && event.httpMethod === "POST") {
+        // Ripubblicazione offline con vecchia chiave: bloccata dopo la
+        // rotazione, altrimenti restituirebbe la chiave interna.
+        let publishId = "";
+        try { publishId = JSON.parse(event.body || "{}")?.pvPublish?.id || ""; } catch { /* handler valida */ }
+        const rotation = publishId ? await readRotation(publishId) : null;
+        if (rotation) {
+          if (rotationRole(rotation, token) !== "owner") {
+            return json(403, { error: "Questo link è stato revocato dal proprietario. Chiedi un invito personale da Gruppo.", code: "LINK_REVOKED" });
+          }
+          const body = JSON.parse(event.body || "{}");
+          body.pvPublish = { ...body.pvPublish, viewToken: rotation.underlyingViewToken || body.pvPublish.viewToken };
+          const result = await handleNativeTrip({
+            event: { ...event, body: JSON.stringify(body) }, id: "", sub,
+            token: rotation.underlyingKey, json,
+          });
+          return { ...result, body: sanitizeRotatedBody(result.body, rotation, "owner", token, "") };
+        }
         return await handleNativeTrip({ event, id: "", sub, token, json });
       }
+      if (id) return await rotatedRequest(event.httpMethod, token, undefined, path);
       return await requestTrip(event, path);
     } catch (err) {
       if (err instanceof SyntaxError) return json(400, { error: "Dati non validi." });

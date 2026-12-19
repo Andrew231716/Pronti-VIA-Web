@@ -1941,8 +1941,9 @@
   }
 
   function isManagedTripRequest(suffix, init) {
-    return /^\/trips\/(?:pv-|publish-offline(?:$|\?))|^\/trips\/[^/]+\/access(?:$|\?)/.test(suffix) ||
-      (suffix.startsWith("/trips/") && isPersonalKey(bearerKey(init)));
+    // Ogni singolo viaggio passa dal controllo rotazione: anche i vecchi
+    // link legacy devono risultare revocati dopo il cambio chiave.
+    return /^\/trips\/[^/?]+(?:\/|$|\?)/.test(suffix);
   }
 
   async function remoteTrips(suffix, init) {
@@ -2111,7 +2112,7 @@
       }
 
       // Prefer same-origin reverse proxy when available (Netlify / local).
-      if (sameOriginApiProxy && !isPersonalKey(key) && !tripIdHint.startsWith("pv-")) {
+      if (sameOriginApiProxy && !isPersonalKey(key) && !tripIdHint) {
         try {
           const res = await Promise.race([
             originalFetch(input, writeInit),
@@ -2266,6 +2267,11 @@
           } catch {
             /* ignore */
           }
+        }
+        // Link revocato dalla rotazione: niente ripiego sulla copia locale.
+        if (!res.ok && res.status === 401) {
+          const data = await res.clone().json().catch(() => ({}));
+          if (data.code === "LINK_REVOKED") return res;
         }
         // Cloud 404/403 for GET → try local copy before surfacing error.
         if (!res.ok && method === "GET" && !isPersonalKey(key)) {

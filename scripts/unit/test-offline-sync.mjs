@@ -24,7 +24,7 @@ test("Pages retries the newest offline edit with its original server revision", 
   const window = {
     async fetch(target, init) {
       if (!navigator.onLine) throw new Error("Offline");
-      if (target !== `https://pronti-via-k7es.netlify.app${url}`) throw new Error("Unexpected route");
+      if (target !== `https://pronti-via.vercel.app/api/trip-access?path=${encodeURIComponent(url)}`) throw new Error(`Unexpected route ${target}`);
       if (init.method === "GET") return Response.json({ trip: { title: "Online" }, revision: 3, canEdit: true });
       const { trip, revision, actorMemberId } = JSON.parse(init.body);
       uploads.push({ trip, revision, actorMemberId });

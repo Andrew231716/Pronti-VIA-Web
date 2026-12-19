@@ -35,7 +35,7 @@ const sw = read("sw.js");
 ok("sw precache icone nuove query k, stamp j intatto",
   sw.includes("favicon.svg?v=20261217k") &&
   sw.includes("pronti-via-icon-192.png?v=20261217k") &&
-  sw.includes("20261218c"));
+  sw.includes("20261219a"));
 // GitHub Pages: il workflow non e' modificabile dal connettore (403),
 // la generazione li' resta da aggiungere; Netlify e Vercel la eseguono.
 ok("build rigenerano PNG da sorgente (netlify/vercel)",

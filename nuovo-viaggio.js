@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261218c";
+  const STAMP = "20261219a";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -353,6 +353,7 @@
     weather: null, weatherBusy: false, weatherError: "",
     coverAuto: null, coverAlternatives: [], coverBusy: false, coverError: "", coverPlaceKey: "",
     invites: null, invitesError: "", inviteLink: "", inviteBusy: false, scrollToContent: false,
+    rotation: null, rotationConfirm: false, rotationBusy: false,
     prontyTab: "idee", prontyReturn: "strumenti", prontyIdeas: null, prontyBusy: false,
     prontyError: "", prontySelected: {}, prontyChat: [], prontyChatBusy: false,
     prontyPhrases: null, prontyPhraseBusy: false, prontySituation: "essential",
@@ -1363,7 +1364,7 @@
         <p>${counts.stops} tappe · ${counts.bookings} prenotazioni · ${counts.expenses} spese · ${counts.checklist} voci lista · ${counts.members} compagni. Tutto qui, in un posto solo.</p></section>
       ${templatesHtml(trip)}
       <section class="pv-nv-sheet"><h3>Dati e copie</h3>
-        <p>Versione <strong>20261218c</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
+        <p>Versione <strong>20261219a</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
         <p><strong>Solo su questo telefono:</strong> documenti personali, pin personali, i tuoi modelli e la prova senza account. <strong>Condivisi col gruppo:</strong> tappe, prenotazioni, spese, lista, compagni, documenti condivisi, note e ricordi.</p>
         <p class="pv-nv-note">I tuoi dati non si cancellano mai senza conferma e anteprima. Se vedi una versione vecchia, chiudi e riapri l'app: non rimuoverla e riaggiungerla.</p>
       </section>
@@ -2078,6 +2079,7 @@
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !Array.isArray(data.invites)) throw new Error("inviti");
       state.invites = data.invites;
+      state.rotation = data.rotation || null;
       state.invitesError = "";
     } catch {
       state.invitesError = "Non riesco a leggere gli inviti ora. Controlla la connessione e tocca Riprova inviti.";
@@ -2139,7 +2141,22 @@
               <button type="button" class="pv-nv-pin" data-nv-revoke="${esc(inv.id)}">Revoca</button>
             </div>`).join("")
           : `<p class="pv-nv-note">Nessun invito personale attivo.</p>`}
-        <p class="pv-nv-note">I vecchi link con la chiave totale, se ne hai mandati in passato, restano tecnicamente validi e non si possono revocare da qui: per i nuovi inviti usa solo questi link personali.</p>
+        <h3 style="margin-top:18px">Vecchi link con la chiave totale</h3>
+        ${state.rotation?.active ? `<p class="pv-nv-note">Chiave già cambiata${state.rotation.rotatedAt ? ` il ${esc(new Date(state.rotation.rotatedAt).toLocaleDateString("it-IT"))}` : ""}: i link vecchi non funzionano più. Gli inviti personali qui sopra restano validi.</p>` : `<p class="pv-nv-note">Se in passato hai mandato un link con la chiave totale, chi lo ha può ancora modificare tutto. Cambiando chiave, quei link smettono di funzionare subito.</p>`}
+        ${state.rotationConfirm ? `<section class="pv-nv-sheet" aria-label="Conferma cambio chiave">
+          <p><strong>Prima di confermare, ecco cosa succede:</strong></p>
+          <ul>
+            <li>I vecchi link con la chiave totale e quelli di sola lettura <strong>smettono di funzionare subito</strong>.</li>
+            <li>Tu resti dentro: questo telefono viene aggiornato da solo, dati e viaggio intatti.</li>
+            <li>Gli inviti personali attivi (${(state.invites || []).length}) <strong>restano validi</strong>, con gli stessi permessi e scadenze.</li>
+            <li>Su un altro tuo telefono apri il viaggio dall'account dopo la sincronizzazione: i vecchi link salvati lì non funzioneranno.</li>
+            <li>Non si torna alla vecchia chiave: se serve, potrai cambiare chiave di nuovo.</li>
+          </ul>
+          <div class="pv-nv-row">
+            <button type="button" class="pv-nv-primary" data-nv="rotate-confirm" ${state.rotationBusy ? "disabled" : ""}>${state.rotationBusy ? "Cambio chiave…" : "Sì, cambia chiave e revoca i vecchi link"}</button>
+            <button type="button" data-nv="rotate-cancel" ${state.rotationBusy ? "disabled" : ""}>Annulla</button>
+          </div>
+        </section>` : `<div class="pv-nv-row"><button type="button" data-nv="rotate-keys">${state.rotation?.active ? "Cambia di nuovo la chiave" : "Cambia chiave e revoca i vecchi link"}</button></div>`}
       </section>`;
   }
 
@@ -2987,6 +3004,74 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
     render();
   }
 
+
+  function updateLocalKeys(newKey, newViewToken) {
+    const id = state.auth.id;
+    const oldKey = state.auth.key;
+    const patch = (value) => {
+      if (!value || typeof value !== "object") return value;
+      if (Array.isArray(value)) return value.map(patch);
+      const out = { ...value };
+      if (String(out.id || out.trip || "") === String(id)) {
+        if (out.key === oldKey || out.key) out.key = newKey;
+        if ("viewToken" in out) out.viewToken = newViewToken;
+      }
+      for (const k of Object.keys(out)) out[k] = patch(out[k]);
+      return out;
+    };
+    for (const storeKey of ["viavia-local-trips-v1", "viavia-recent-links-v1", "viavia-account-v1", "viavia-accounts-db-v1"]) {
+      try {
+        const raw = localStorage.getItem(storeKey);
+        if (raw) localStorage.setItem(storeKey, JSON.stringify(patch(JSON.parse(raw))));
+      } catch { /* copia locale non aggiornata: resta l'account online */ }
+    }
+    try {
+      const params = new URLSearchParams(String(location.hash || "").replace(/^#/, ""));
+      params.set("trip", id); params.set("key", newKey); params.delete("s");
+      history.replaceState(null, "", `#${params.toString()}`);
+    } catch { /* hash resta, state.auth e' gia' nuovo */ }
+    state.auth = { id, key: newKey };
+    if (state.data) state.data = { ...state.data, key: newKey, viewToken: newViewToken };
+  }
+
+  async function rotateKeys() {
+    if (!isOwner() || state.rotationBusy) return;
+    if (queueInfo().count > 0 || state.conflict) {
+      state.error = "Prima lascia partire le modifiche in attesa (o risolvi il conflitto): poi cambia chiave, così niente resta bloccato con la vecchia.";
+      state.rotationConfirm = false; render(); return;
+    }
+    state.rotationBusy = true; render();
+    try {
+      const res = await fetch(`/api/trips/${encodeURIComponent(state.auth.id)}/access`, {
+        method: "POST", cache: "no-store",
+        headers: { Authorization: `Bearer ${state.auth.key}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "rotate-keys", confirm: true }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !/^[a-f0-9]{64}$/.test(data.key || "")) {
+        throw new Error(data.error || "rotazione");
+      }
+      updateLocalKeys(data.key, data.viewToken || "");
+      state.rotation = { active: true, generation: data.generation, rotatedAt: data.rotatedAt };
+      state.rotationConfirm = false;
+      state.invites = null;
+      state.notice = `Chiave cambiata: i vecchi link non funzionano più. Tu sei ancora dentro e gli inviti personali (${data.invitesPreserved || 0}) restano validi.`;
+      render();
+      await loadInvites();
+      // Prova vera con la nuova chiave, senza uscire dal viaggio.
+      await fetchTrip();
+      render();
+    } catch (err) {
+      state.error = err?.message && err.message !== "rotazione"
+        ? err.message
+        : "Cambio chiave non riuscito. Controlla la connessione e tocca Riprova: niente è stato revocato.";
+      render();
+    } finally {
+      state.rotationBusy = false;
+      render();
+    }
+  }
+
   async function act(action, el) {
     state.error = "";
     try {
@@ -2999,6 +3084,9 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
         mapNode = null; state.mapAck = false;
         state.scrollToMap = true; render(); return; }
       if (action === "show-all") { state.showAllTimeline = !state.showAllTimeline; return render(); }
+      if (action === "rotate-keys") { state.rotationConfirm = true; return render(); }
+      if (action === "rotate-cancel") { state.rotationConfirm = false; state.notice = "Cambio chiave annullato: tutto come prima."; return render(); }
+      if (action === "rotate-confirm") return await rotateKeys();
       if (action === "undo") return await undoLast();
       if (action === "undo-close") { state.undo = null; return render(); }
       if (action === "edit-trip") { if (!canEdit()) return; state.formScroll = true; state.form = { kind: "trip", mode: "edit" }; state.section = "strumenti"; return render(); }
