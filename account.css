@@ -1383,7 +1383,7 @@ html[data-pv-theme="dark"] #pv-trial-banner #pv-trial-create { background: #007d
 #pv-account-gate button,#pv-account-gate input{min-height:48px}
 #pv-account-gate :focus-visible{outline:3px solid #e07a3f;outline-offset:3px}
 
-/* ===== Design immersivo tutta l'app (20261219c, bozza approvata) =====
+/* ===== Design immersivo tutta l'app (20261220a, bozza approvata) =====
    Una sola lingua: foto, vetro, cartoline, pulsanti a pillola coerenti.
    Solo aspetto: dati, chiavi e funzioni invariati. */
 :root{--pv-radius:24px;--pv-radius-s:16px;--pv-primary:#00656a;--pv-primary-2:#007d82;--pv-warm:#b85c14;--pv-card:#fff;--pv-card-ink:#102f36;--pv-card-muted:#3a545b;--pv-glass-strong:rgba(255,255,255,.92)}
@@ -1420,7 +1420,7 @@ html[data-pv-theme="dark"] #pv-primary-nav .pv-nav-item.is-active{color:#7fe3da!
 #pv-more-panel .pv-more-item{border-radius:20px;background:var(--pv-card);color:var(--pv-card-ink)}
 @media (prefers-reduced-motion:reduce){#root :is(.button,button):active{transform:none}}
 
-/* ===== Bozza approvata 20261219c: sistema unico =====
+/* ===== Bozza approvata 20261220a: sistema unico =====
    Token bozza: petrolio/oro/terracotta/sabbia/carta, vetro, radius ampi.
    Testo Extra scala la tipografia (rem), non ingrandisce i controlli. */
 :root{--bozza-teal:#0b4f4a;--bozza-teal-deep:#07332f;--bozza-gold:#e9a13b;--bozza-gold-soft:#f6c877;--bozza-terra:#c85a32;--bozza-sand:#f4ead9;--bozza-paper:#fbf7ee;--bozza-ink:#17302c;--bozza-muted:#52665f;--bozza-card:#fff;--bozza-chip:#eef3ec;--bozza-line:rgba(23,48,44,.14);--bozza-glass:rgba(251,247,238,.86);--bozza-shadow:0 18px 40px rgba(7,51,47,.20)}
@@ -1472,3 +1472,7 @@ body.pv-primary-nav-ready{padding-bottom:calc(104px + env(safe-area-inset-bottom
 #pv-plat-panel :is(.pv-plat-card,.pv-plat-stat),#pv-magic-panel :is(.pv-magic-card,.card){background:var(--bozza-card)!important;color:var(--bozza-ink)!important;border:1px solid var(--bozza-line)!important;border-radius:24px!important;box-shadow:0 8px 24px rgba(7,51,47,.07)}
 #pv-plat-panel button,#pv-magic-panel button{min-height:50px;border-radius:16px}
 @media (prefers-reduced-motion:reduce){#pv-primary-nav .pv-primary-nav-inner{animation:none}}
+
+/* Layout strutturale 20261220a: dentro il viaggio niente intestazione
+   Inizio ne pulsante tema sopra hero/salvataggio. */
+body.pv-nv-open #pv-account-chip,body.pv-nv-open #pv-theme-toggle{display:none!important}
