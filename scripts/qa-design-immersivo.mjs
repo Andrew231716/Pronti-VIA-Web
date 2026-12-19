@@ -233,7 +233,7 @@ await context.addInitScript((seedTrip) => {
   if (!localStorage.getItem("viavia-onboard-v1")) {
     localStorage.setItem("viavia-onboard-v1", JSON.stringify({ done: true, ver: "20261217l" }));
   }
-  localStorage.setItem("viavia-trip-card-meta:qa-trip-1", JSON.stringify({destination:"Accra, Ghana",start:"2027-08-01",end:"2027-08-13",cover:"./assets/ghana-collage.webp"}));
+  localStorage.setItem("viavia-trip-card-meta:qa-trip-1", JSON.stringify({destination:"Accra, Ghana",start:"2027-08-01",end:"2027-08-13",cover:""}));
   localStorage.setItem("viavia-recent-links-v1", JSON.stringify([{ id: "qa-trip-1", key: "qa-key-1", title: seedTrip.title }]));
 }, trip);
 let shotsOk = 0;
@@ -258,34 +258,62 @@ try {
   const heroH = await page.evaluate(() => document.querySelector(".pv-home-resume").getBoundingClientRect().height);
   ok("copertina Inizio grande", heroH > 420, String(Math.round(heroH)));
   ok("overflow Inizio 390", (await overflowAll()) <= 1);
+  const home = await page.evaluate(() => { const q=(s)=>document.querySelector(s); const r=(e)=>e?.getBoundingClientRect();
+    return { topbar: getComputedStyle(q("#root .topbar")).display, chipColor: getComputedStyle(q(".pv-account-chip-who")).color,
+      chipTop: r(q("#pv-account-chip")).top, resumeTop: r(q(".pv-home-resume")).top,
+      nav: [...document.querySelectorAll("#pv-primary-nav .pv-nav-item")].map(e=>e.textContent.trim()),
+      navH: r(q("#pv-primary-nav .pv-primary-nav-inner")).height,
+      primaryH: r(q(".pv-home-sheet>a.button")).height, primaryR: getComputedStyle(q(".pv-home-sheet>a.button")).borderRadius,
+      sheetR: getComputedStyle(q(".pv-home-sheet")).borderRadius,
+      actions: [...document.querySelectorAll(".pv-home-actions-row :is(button,a)")].map(e=>Math.round(r(e).height)).filter(h=>h>0) }; });
+  ok("Inizio una intestazione, chip su foto", home.topbar==="none" && home.chipColor==="rgb(255, 255, 255)" && home.resumeTop<=1, JSON.stringify(home));
+  ok("menu basso 5 voci bozza", home.nav.join("|")==="Inizio|Viaggi|Viaggio|Gruppo|Altro" && home.navH>=72 && home.navH<=92, JSON.stringify(home.nav));
+  ok("pulsanti Inizio proporzioni bozza", home.primaryH>=50 && home.primaryH<=58 && home.primaryR==="18px" && home.sheetR==="30px" && home.actions.every(h=>h>=48&&h<=56), JSON.stringify(home));
   await shot("01-inizio-390");
   // I tuoi viaggi
-  const clicked = await page.evaluate(() => { const els=[...document.querySelectorAll("a,button")].filter(e=>e.textContent.trim()==="I tuoi viaggi"); els[0]?.click(); return els.length; });
+  const clicked = await page.evaluate(() => { const el=document.querySelector("#pv-nav-trips"); el?.click(); return el?1:0; });
   await wait(1200);
   body = await page.evaluate(() => document.body.textContent);
   ok("I tuoi viaggi cartolina", clicked>0 && body.includes("Congresso internazionale Ghana") && body.includes("Apri"));
-  const coverH = await page.evaluate(() => (document.querySelector(".pv-trip-cover-img")||document.querySelector(".recent-trips .pv-trip-thumb"))?.getBoundingClientRect().height || 0);
-  ok("foto cartolina alta", coverH > 120, String(Math.round(coverH)));
+  const cover = await page.evaluate(() => { const img=document.querySelector(".pv-trip-cover-img"); const row=document.querySelector(".pv-trip-manage-row");
+    return { h: img?.getBoundingClientRect().height||0, src: img?.getAttribute("src")||"", rowH: row?.getBoundingClientRect().height||0,
+      rowR: row?getComputedStyle(row).borderRadius:"", openH: document.querySelector(".pv-trip-manage-row .pv-ux-ghost")?.getBoundingClientRect().height||0 }; });
+  ok("foto Ghana cartolina senza cache", cover.h>240 && cover.src.includes("ghana-collage") && cover.rowR==="28px" && cover.openH>=44 && cover.openH<=54, JSON.stringify(cover));
   await shot("02-tuoi-viaggi-390");
   await page.evaluate(() => (document.querySelector(".pv-trip-manage-row .pv-ux-ghost")||document.querySelector(".recent-trips .pv-trip-card"))?.click());
   await page.waitForSelector("#pv-nuova-schermata .pv-nv-hero", { timeout: 20000 });
   await wait(1400);
+  await page.evaluate(() => document.querySelector("[data-as-close]")?.click());
+  await wait(400);
   const tapSection = async (sec) => {
-    await page.evaluate((x) => document.querySelector(`[data-nv-section="${x}"]`).scrollIntoView({ inline: "center", block: "nearest", behavior: "instant" }), sec);
+    await page.evaluate((x) => document.querySelector(`[data-nv-section="${x}"]`).click(), sec);
+    await wait(900);
+    await page.evaluate(() => document.querySelector(".pv-nv-content")?.scrollIntoView({ block: "start", behavior: "instant" }));
     await wait(300);
-    const pt = await page.evaluate((x) => { const r = document.querySelector(`[data-nv-section="${x}"]`).getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, sec);
-    await page.touchscreen.tap(pt.x, pt.y); await wait(900);
   };
   const overflow = () => page.evaluate(() => Math.max(0, ...[...document.querySelectorAll(".pv-nv-inner *")].filter((e) => !e.closest(".pv-nv-bottomnav, .pv-nv-dayjump")).map((e) => e.getBoundingClientRect().right)) - innerWidth);
   await shot("03-viaggio-hero-390");
-  for (const [sec,label] of [["itinerario","Itinerario"],["spese","Spese"],["gruppo","Gruppo"],["documenti","Documenti"],["pronty","Pronty"]]) {
+  for (const [sec,label] of [["itinerario","Itinerario"],["lista","Lista"],["spese","Spese"],["gruppo","Gruppo"],["soldi","Soldi"],["documenti","Documenti"],["ricordi","Ricordi"],["strumenti","Strumenti"],["pronty","Pronty"]]) {
     await tapSection(sec);
     const t = await page.evaluate(() => document.querySelector("#pv-nuova-schermata").textContent);
-    ok(`sezione ${label} apre`, t.length > 80 && (await overflow()) <= 1);
+    const active = await page.evaluate(() => document.querySelector('[data-nv-section][aria-pressed="true"]')?.dataset.nvSection);
+    const modalHidden = await page.evaluate(() => document.getElementById("pv-ux-modal")?.hidden !== false);
+    ok(`sezione ${label} apre`, t.length > 80 && active === sec && modalHidden && (await overflow()) <= 1, `attiva=${active} modaleChiusa=${modalHidden}`);
     await shot(`04-${sec}-390`);
   }
-  const nav = await page.evaluate(() => { const n=document.querySelector(".pv-nv-bottomnav"); const r=n.getBoundingClientRect(); const cs=getComputedStyle(n); return {bottom: innerHeight-r.bottom, radius: cs.borderRadius, touch: getComputedStyle(n.querySelector(".pv-nv-sections")).touchAction}; });
-  ok("menu vetro galleggiante dito", nav.bottom >= 8 && nav.radius.includes("30px") && nav.touch.includes("pan-x"), JSON.stringify(nav));
+  const nav = await page.evaluate(() => { const n=document.querySelector("#pv-primary-nav .pv-primary-nav-inner"); const r=n.getBoundingClientRect();
+    const tabs=[...document.querySelectorAll("[data-nv-section]")];
+    return { bottom: innerHeight-r.bottom, radius: getComputedStyle(n).borderRadius, items: document.querySelectorAll("#pv-primary-nav .pv-nav-item").length,
+      tabs: tabs.length, tabH: Math.max(...tabs.map(e=>e.getBoundingClientRect().height)), active: document.querySelector('[data-nv-section][aria-pressed="true"]')?.dataset.nvSection }; });
+  ok("menu basso vetro + tab pillola bozza", nav.bottom>=8 && nav.bottom<=20 && nav.radius==="30px" && nav.items===5 && nav.tabs===9 && nav.tabH<=52, JSON.stringify(nav));
+  // Form spesa + modale invito/rotazione visibili e proporzionati
+  await tapSection("spese");
+  await page.evaluate(() => document.querySelector(".pv-nv-fab")?.click()); await wait(700);
+  const form = await page.evaluate(() => { const f=document.querySelector(".pv-nv-form"); const inp=f?.querySelector("input");
+    return { open: Boolean(f), inputH: inp?.getBoundingClientRect().height||0, overflow: Math.max(0,document.documentElement.scrollWidth-innerWidth) }; });
+  ok("form spesa bozza", form.open && form.inputH>=48 && form.overflow<=1, JSON.stringify(form));
+  await shot("04b-form-spesa-390");
+  await page.evaluate(() => [...document.querySelectorAll(".pv-nv-form button")].find(e=>/annulla|chiudi/i.test(e.textContent))?.click()); await wait(500);
   // Scuro + Extra + 360
   await page.evaluate(() => { localStorage.setItem("viavia-theme-v1", JSON.stringify({ mode: "dark" })); localStorage.setItem("viavia-text-size-v1", JSON.stringify({ size: "extra" })); });
   await page.setViewportSize({ width: 360, height: 740 });

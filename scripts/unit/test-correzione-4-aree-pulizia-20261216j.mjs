@@ -46,7 +46,7 @@ ok("Saldi e rimborsi visibile in Gruppo", (plat.match(/Saldi e rimborsi/g) || []
 
 // 6. Sovrapposizioni e leggibilita'
 ok("barra account opaca chiaro/scuro", /#pv-account-chip \{[\s\S]*?background: #ffffff;/.test(accountCss) && /html\[data-pv-theme="dark"\] #pv-account-chip \{\n  background: #16282c;/.test(accountCss));
-ok("barra opaca anche nel tema Gruppo", /#pv-account-chip\{[\s\S]*?background: var\(--pv-plat-card\) !important; \/\* opaca/.test(plat));
+ok("intestazione su foto anche nel tema Gruppo", /#pv-account-chip\{[\s\S]*?background: linear-gradient\(180deg,rgba\(7,51,47/.test(plat));
 ok("riquadro partenza a destra opaco, non sul titolo", /#root \.pv-cover-countdown \{[\s\S]*?right: \.75rem;[\s\S]*?background: rgb\(8 24 22 \/ \.88\);/.test(diary));
 ok("countdown CSS una copia sola", !/\.pv-cover-countdown\{/.test(magic) && /#root \.pv-cover-countdown/.test(diary));
 ok("titolo copertina con velo e ombra", /cover-content \{\n  \/\* Velo scuro/.test(diary) && /text-shadow: 0 1px 4px/.test(diary));
@@ -54,7 +54,7 @@ ok("titolo copertina con velo e ombra", /cover-content \{\n  \/\* Velo scuro/.te
 // Pulizia interna: helper condivisi veri e usati
 ok("escapeHtml condiviso", escapeHtml('<a x="1">&') === "&lt;a x=&quot;1&quot;&gt;&amp;");
 ok("readJson condiviso", readJson({ getItem: () => '{"a":1}' }, "k", null).a === 1 && readJson({ getItem: () => "{" }, "k", 7) === 7);
-ok("candidati import da assets", libImportCandidates("offline-ghana.mjs", "https://x.test/", "20261219b")[0] === "../lib/offline-ghana.mjs?v=20261219b");
+ok("candidati import da assets", libImportCandidates("offline-ghana.mjs", "https://x.test/", "20261219c")[0] === "../lib/offline-ghana.mjs?v=20261219c");
 ok("dedupe condiviso", dedupeRowKey(" Documenti ", "", false) === "cat:documenti" && dedupeRowKey("Maglietta", "abbigliamento", true) === "maglietta|abbigliamento|done");
 ok("chip salvataggio condivisa", saveStateChip("Salvato online").state === "online" && saveStateChip("").state === "waiting");
 ok("rinomine semplici condivise", simpleLabel("Valigia") === "Lista" && simpleLabel("Spese di gruppo") === "Spese");
@@ -65,8 +65,8 @@ ok("Leaflet solo in map.html rinviata", !/leaflet/i.test(account) && /Leaflet vi
 
 // Mappa funzioni completa (26) e stamp/copie
 ok("mappa 26 funzioni senza doppioni", FUNCTION_MAP.length === 26 && new Set(FUNCTION_MAP.map((f) => f.id)).size === 26, `${FUNCTION_MAP.length} funzioni`);
-ok("stamp j coerenti", shellVerCoerente(account) && read("index.html").includes("20261219b") && sw.includes("20261219b") && !read("index.html").includes("20261216i"));
-ok("lib nuovi in precache e offline", sw.includes("lib/shared-helpers.mjs?v=20261219b") && ux.includes("lib/structure-4aree.mjs?v=20261219b"));
+ok("stamp j coerenti", shellVerCoerente(account) && read("index.html").includes("20261219c") && sw.includes("20261219c") && !read("index.html").includes("20261216i"));
+ok("lib nuovi in precache e offline", sw.includes("lib/shared-helpers.mjs?v=20261219c") && ux.includes("lib/structure-4aree.mjs?v=20261219c"));
 for (const [name, root] of [["ux-suite", "ux-suite.js"], ["pv-platform", "pv-platform.js"], ["destination-theme", "destination-theme.js"], ["magic-extras", "magic-extras.js"]]) {
   ok(`copia live ${name} identica`, assetMirrors(name, root));
 }

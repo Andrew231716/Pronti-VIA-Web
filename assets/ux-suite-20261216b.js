@@ -7,7 +7,7 @@
   window.__pvUxSuiteBound = true;
 
   const STYLE_ID = "pv-ux-suite-css";
-  const STYLE_VER = "20261219b";
+  const STYLE_VER = "20261219c";
   const ACTIVITY_KEY = "viavia-activity-v1";
   const REVISIONS_KEY = "viavia-trip-revisions-v1";
   const ONBOARD_KEY = "viavia-onboard-v1";
@@ -1221,24 +1221,24 @@
       .pv-tools-group:first-child h3{margin-top:0}
       /* Inizio essenziale: niente filtri/scorciatoie duplicate */
       body:not(.pv-trip-open) #root .pv-home-seg{display:none!important}
-      /* --- Contrasti e lista viaggi (20261219b) ---Causa testi invisibili: in scuro --pv-ink diventa chiaro maschede/fogli restavano bianchi. Qui fondo e testo cambianoinsieme, in scuro e in chiaro, anche con testo grande. */.pv-onboard-brand{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.pv-onboard-brand img{width:52px;height:52px;border-radius:14px;object-fit:cover;flex:none}.pv-onboard-brand p{margin:0;line-height:1.45}.pv-trip-manage-row{flex-wrap:wrap;background:#fff;color:#102f36}.pv-trip-manage-row .pv-trip-thumb-img{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none}.pv-trip-manage-row .grow{flex:1 1 150px}.pv-trip-manage-row strong{color:#102f36;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3}.pv-trip-manage-row span{color:#3a545b;overflow-wrap:anywhere;line-height:1.4}.pv-trip-manage-row .pv-ux-ghost{flex:none;min-width:68px;min-height:48px;padding:12px 16px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;font-weight:800}.pv-trip-manage-row button.danger{width:48px;height:48px;border-radius:14px}.pv-trips-sheet-actions .button{min-height:52px}.pv-empty-state{background:#f7fbfb;color:#102f36}.pv-ux-sheet{color:#102f36}html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-sheet{background:linear-gradient(180deg,#17333a 0%,#10262c 100%);color:#edf5f5;border-top-color:rgba(237,245,245,.2)}html[data-pv-theme="dark"] .pv-ux-sheet h2,html[data-pv-theme="dark"] .pv-ux-sheet h3,html[data-pv-theme="dark"] .pv-ux-sheet strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-ux-sheet p{color:#d7e6e8}html[data-pv-theme="dark"] .pv-onboard-steps > div{background:#1a2d32;border-color:rgba(237,245,245,.18);color:#edf5f5}html[data-pv-theme="dark"] .pv-onboard-steps strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-onboard-steps .pv-onboard-emo{background:#123a3e;border-color:rgba(237,245,245,.2)}html[data-pv-theme="dark"] #pv-ux-modal .pv-trip-manage-row{background:#1a2d32!important;border-color:rgba(237,245,245,.18);color:#edf5f5}html[data-pv-theme="dark"] .pv-trip-manage-row strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-trip-manage-row span{color:#c5d6da}html[data-pv-theme="dark"] .pv-empty-state{background:#1a2d32;color:#edf5f5;border-color:rgba(237,245,245,.3)}html[data-pv-theme="dark"] .pv-empty-state h3{color:#edf5f5}html[data-pv-theme="dark"] .pv-empty-state p{color:#c5d6da}html[data-pv-theme="dark"] .pv-ux-list li,html[data-pv-theme="dark"] .pv-ux-card{background:#1a2d32;border-color:rgba(237,245,245,.16);color:#edf5f5}html[data-pv-theme="dark"] .pv-import-trip-list label,html[data-pv-theme="dark"] .pv-import-file,html[data-pv-theme="dark"] .pv-import-hint{background:#1a2d32;color:#edf5f5}html[data-pv-theme="dark"] .pv-import-trip-list span{color:#c5d6da}html[data-pv-theme="dark"] .pv-home-resume{background:#16282c;color:#edf5f5}html[data-pv-theme="dark"] .pv-home-resume h3{color:#edf5f5}html[data-pv-theme="dark"] .pv-next-action p{color:#c5d6da}html[data-pv-theme="dark"] .recent-trips .pv-trip-card{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.16)}html[data-pv-theme="dark"] .recent-trips .pv-trip-card strong{color:#edf5f5}html[data-pv-theme="dark"] .recent-trips .pv-trip-card .pv-trip-meta{color:#c5d6da}html[data-pv-theme="dark"] .recent-trips .pv-home-seg{background:rgba(237,245,245,.12)}html[data-pv-theme="dark"] .recent-trips .pv-home-seg button{color:#d7e6e8}html[data-pv-theme="dark"] .recent-trips .pv-home-seg button.on{background:#edf5f5;color:#0b2c2e}html[data-pv-theme="dark"] .pv-menu-grid button{background:#1a2d32;color:#edf5f5;border-color:rgba(237,245,245,.18)}html[data-pv-theme="dark"] .pv-menu-grid button strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-menu-grid button span{color:#c5d6da}
+      /* --- Contrasti e lista viaggi (20261219c) ---Causa testi invisibili: in scuro --pv-ink diventa chiaro maschede/fogli restavano bianchi. Qui fondo e testo cambianoinsieme, in scuro e in chiaro, anche con testo grande. */.pv-onboard-brand{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.pv-onboard-brand img{width:52px;height:52px;border-radius:14px;object-fit:cover;flex:none}.pv-onboard-brand p{margin:0;line-height:1.45}.pv-trip-manage-row{flex-wrap:wrap;background:#fff;color:#102f36}.pv-trip-manage-row .pv-trip-thumb-img{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none}.pv-trip-manage-row .grow{flex:1 1 150px}.pv-trip-manage-row strong{color:#102f36;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3}.pv-trip-manage-row span{color:#3a545b;overflow-wrap:anywhere;line-height:1.4}.pv-trip-manage-row .pv-ux-ghost{flex:none;min-width:68px;min-height:48px;padding:12px 16px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;font-weight:800}.pv-trip-manage-row button.danger{width:48px;height:48px;border-radius:14px}.pv-trips-sheet-actions .button{min-height:52px}.pv-empty-state{background:#f7fbfb;color:#102f36}.pv-ux-sheet{color:#102f36}html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-sheet{background:linear-gradient(180deg,#17333a 0%,#10262c 100%);color:#edf5f5;border-top-color:rgba(237,245,245,.2)}html[data-pv-theme="dark"] .pv-ux-sheet h2,html[data-pv-theme="dark"] .pv-ux-sheet h3,html[data-pv-theme="dark"] .pv-ux-sheet strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-ux-sheet p{color:#d7e6e8}html[data-pv-theme="dark"] .pv-onboard-steps > div{background:#1a2d32;border-color:rgba(237,245,245,.18);color:#edf5f5}html[data-pv-theme="dark"] .pv-onboard-steps strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-onboard-steps .pv-onboard-emo{background:#123a3e;border-color:rgba(237,245,245,.2)}html[data-pv-theme="dark"] #pv-ux-modal .pv-trip-manage-row{background:#1a2d32!important;border-color:rgba(237,245,245,.18);color:#edf5f5}html[data-pv-theme="dark"] .pv-trip-manage-row strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-trip-manage-row span{color:#c5d6da}html[data-pv-theme="dark"] .pv-empty-state{background:#1a2d32;color:#edf5f5;border-color:rgba(237,245,245,.3)}html[data-pv-theme="dark"] .pv-empty-state h3{color:#edf5f5}html[data-pv-theme="dark"] .pv-empty-state p{color:#c5d6da}html[data-pv-theme="dark"] .pv-ux-list li,html[data-pv-theme="dark"] .pv-ux-card{background:#1a2d32;border-color:rgba(237,245,245,.16);color:#edf5f5}html[data-pv-theme="dark"] .pv-import-trip-list label,html[data-pv-theme="dark"] .pv-import-file,html[data-pv-theme="dark"] .pv-import-hint{background:#1a2d32;color:#edf5f5}html[data-pv-theme="dark"] .pv-import-trip-list span{color:#c5d6da}html[data-pv-theme="dark"] .pv-home-resume{background:#16282c;color:#edf5f5}html[data-pv-theme="dark"] .pv-home-resume h3{color:#edf5f5}html[data-pv-theme="dark"] .pv-next-action p{color:#c5d6da}html[data-pv-theme="dark"] .recent-trips .pv-trip-card{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.16)}html[data-pv-theme="dark"] .recent-trips .pv-trip-card strong{color:#edf5f5}html[data-pv-theme="dark"] .recent-trips .pv-trip-card .pv-trip-meta{color:#c5d6da}html[data-pv-theme="dark"] .recent-trips .pv-home-seg{background:rgba(237,245,245,.12)}html[data-pv-theme="dark"] .recent-trips .pv-home-seg button{color:#d7e6e8}html[data-pv-theme="dark"] .recent-trips .pv-home-seg button.on{background:#edf5f5;color:#0b2c2e}html[data-pv-theme="dark"] .pv-menu-grid button{background:#1a2d32;color:#edf5f5;border-color:rgba(237,245,245,.18)}html[data-pv-theme="dark"] .pv-menu-grid button strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-menu-grid button span{color:#c5d6da}
       /* Pacchetto C sistema visivo */
       .pv-trip-manage-row .pv-trip-cover-img{width:84px;height:84px;border-radius:16px;object-fit:cover}
-      .recent-trips .pv-trip-card .pv-trip-thumb{background-image:url("./brand/pronti-via-icona.svg?v=20261219b");background-size:cover;background-position:center}
-      /* Design immersivo 20261219b: viaggi cartolina, fogli vetro, pulsanti pillola */
-      .pv-ux-modal .pv-ux-sheet{border-radius:32px 32px 0 0!important;background:rgba(250,252,252,.97)!important;box-shadow:0 -22px 70px rgba(6,35,40,.34)}
-      html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-sheet{background:rgba(16,38,44,.97)!important}
+      .recent-trips .pv-trip-card .pv-trip-thumb{background-image:url("./brand/pronti-via-icona.svg?v=20261219c");background-size:cover;background-position:center}
+      /* Design immersivo 20261219c: viaggi cartolina, fogli vetro, pulsanti pillola */
+      .pv-ux-modal .pv-ux-sheet{border-radius:30px 30px 0 0!important;background:#fbf7ee!important;color:#17302c!important;box-shadow:0 -18px 50px rgba(7,51,47,.28)}
+      html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-sheet{background:#0c1715!important;color:#eef3ec!important}
       .pv-trip-manage-list{gap:16px}
-      .pv-trip-manage-row{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"photo photo" "body open" "trash open";gap:12px;padding:0 16px 16px!important;overflow:hidden;border-radius:28px!important;border:0!important;box-shadow:0 18px 44px rgba(8,50,56,.18)!important}
-      .pv-trip-manage-row .pv-trip-cover-img{grid-area:photo;width:calc(100% + 32px)!important;height:168px!important;margin:0 -16px;border-radius:0!important;object-fit:cover}
-      .pv-trip-manage-row .grow{grid-area:body;align-self:center}
-      .pv-trip-manage-row strong{font-size:1.18rem!important;letter-spacing:-.02em}
-      .pv-trip-manage-row .pv-ux-ghost{grid-area:open;align-self:center;min-height:54px!important;border-radius:999px!important;background:linear-gradient(135deg,#007d82,#00656a)!important;color:#fff!important;border:0!important;padding:13px 22px!important;box-shadow:0 10px 24px rgba(0,101,106,.28)}
-      .pv-trip-manage-row button.danger{grid-area:trash;width:52px!important;height:52px!important;border-radius:999px!important}
-      .pv-trips-sheet-actions .button{width:100%;border-radius:999px!important;min-height:56px}
+      .pv-trip-manage-row{position:relative;display:block!important;min-height:300px;padding:0!important;overflow:hidden;border-radius:28px!important;border:0!important;background:#07332f!important;color:#fff!important;box-shadow:0 18px 40px rgba(7,51,47,.2)!important}.pv-trip-manage-row:not(:first-child){min-height:230px}
+      .pv-trip-manage-row .pv-trip-cover-img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:0!important;object-fit:cover!important}
+      .pv-trip-manage-row .grow{position:absolute;z-index:1;left:20px;right:96px;bottom:18px;color:#fff}.pv-trip-manage-row::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,51,47,.28),rgba(7,51,47,0) 38%,rgba(7,51,47,.88));pointer-events:none}
+      .pv-trip-manage-row strong{display:block;font-size:1.55rem!important;line-height:1.12;letter-spacing:-.02em;color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.55)}.pv-trip-manage-row .pv-trip-meta{display:block;margin-top:5px;color:rgba(255,255,255,.94)!important;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+      .pv-trip-manage-row .pv-ux-ghost{position:absolute;z-index:2;right:16px;bottom:16px;min-width:64px;min-height:48px!important;border-radius:999px!important;background:linear-gradient(135deg,#e9a13b,#d9822b)!important;color:#2c1a05!important;border:0!important;padding:11px 16px!important;font-weight:800}
+      .pv-trip-manage-row button.danger{position:absolute;z-index:2;top:14px;right:14px;width:46px!important;height:46px!important;border-radius:16px!important;background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.45)!important;color:#fff!important;backdrop-filter:blur(10px)}
+      .pv-trips-sheet-actions{position:absolute;top:18px;right:74px}.pv-trips-sheet-actions .button.pv-trips-new{width:52px;height:52px;min-height:52px;padding:0;border-radius:18px!important;background:linear-gradient(135deg,#e9a13b,#d9822b)!important;color:#2c1a05!important;font-size:0}.pv-trips-sheet-actions .button::before{content:"+";font-size:1.7rem;font-weight:800}
       .recent-trips .pv-trip-card{border-radius:28px!important;box-shadow:0 16px 40px rgba(8,50,56,.16)!important}
       .recent-trips .pv-trip-card .pv-trip-thumb{border-radius:22px}
-      .pv-ux-sheet :is(.button,button.pv-ux-ghost){border-radius:999px!important;min-height:52px}
+      .pv-ux-sheet :is(.button,button.pv-ux-ghost){border-radius:18px!important;min-height:52px}
       .pv-menu-grid button,.pv-ux-card,.pv-empty-state{border-radius:24px!important;box-shadow:0 10px 30px rgba(8,50,56,.09)}
       .pv-ux-sheet :is(input,select,textarea){border-radius:16px!important;min-height:52px}
 
@@ -2012,10 +2012,21 @@
     toast("Apri «Nuovo viaggio» da Inizio", "warn");
   }
 
+  // Bozza approvata: foto destinazione reale anche senza cache salvata.
+  function pvCoverFor(destination, title, localTrip, cardMeta) {
+    const chosen = localTrip?.meta?.coverChoice || localTrip?.cover || localTrip?.coverImage ||
+      localTrip?.meta?.coverAuto?.src || cardMeta?.cover || "";
+    if (chosen && !/pronti-via-icona\.svg/.test(chosen)) return chosen;
+    const dest = `${destination || ""} ${title || ""}`;
+    if (/\b(accra|ghana)\b/i.test(dest)) return "./assets/ghana-collage.webp";
+    if (/islanda|iceland|reykjav|akureyr/i.test(dest)) return "./iceland.svg";
+    return "./coast.jpg";
+  }
+
   function openManageTrips() {
     const links = readRecentLinks();
     const headerActions = `<div class="pv-trips-sheet-actions">
-         <button type="button" class="button" data-ux-new-trip>+ Nuovo viaggio</button>
+         <button type="button" class="button pv-trips-new" data-ux-new-trip aria-label="Nuovo viaggio" title="Nuovo viaggio">+ Nuovo viaggio</button>
        </div>`;
     const body =
       links.length === 0
@@ -2027,7 +2038,7 @@
            </div>
            <div class="pv-ux-actions"><button type="button" class="pv-ux-ghost" data-ux-close>Chiudi</button></div>`
         : `${headerActions}
-           <p class="pv-trips-sheet-note" style="margin:0 0 10px;font-size:.9rem;line-height:1.45">Tocca Apri per entrare nel viaggio. Il cestino rimuove quel viaggio, con conferma prima.</p>
+           <p class="pv-trips-sheet-note">Tocca una cartolina per entrare nel viaggio.</p>
            <div class="pv-trip-manage-list">
              ${links
                .map((t, i) => {
@@ -2043,9 +2054,9 @@
                  const when = [fmtDay(start), fmtDay(end)].filter(Boolean).join(" – ");
                  const status = overview?.status || (record ? "Salvato solo qui" : "Salvato online");
                  const meta = [dest, when, status].filter(Boolean).join(" · ");
-                const coverSrc = localTrip?.meta?.coverChoice || localTrip?.cover || localTrip?.coverImage || localTrip?.meta?.coverAuto?.src || cardMeta.cover || "./brand/pronti-via-icona.svg?v=20261219b";
+                const coverSrc = pvCoverFor(dest, t.title || localTrip?.title, localTrip, cardMeta);
                  return `<div class="pv-trip-manage-row" data-idx="${i}">
-                   <img class="pv-trip-thumb-img pv-trip-cover-img" src="${escapeHtml(coverSrc)}" alt="" aria-hidden="true" loading="lazy" onerror="this.src='./brand/pronti-via-icona.svg?v=20261219b'">
+                   <img class="pv-trip-thumb-img pv-trip-cover-img" src="${escapeHtml(coverSrc)}" alt="" aria-hidden="true" loading="lazy" onerror="this.onerror=null;this.src='./coast.jpg'">
                    <div class="grow">
                      <strong>${escapeHtml(t.title || localTrip?.title || "Viaggio")}</strong>
                      <span class="pv-trip-meta">${escapeHtml(meta)}</span>
@@ -2063,6 +2074,15 @@
         root.querySelector("[data-ux-new-trip]")?.addEventListener("click", (ev) => {
           ev.preventDefault();
           triggerSpaNewTrip();
+        });
+        root.querySelectorAll(".pv-trip-manage-row").forEach((row) => {
+          row.addEventListener("click", (ev) => {
+            if (ev.target.closest("button[data-del]")) return;
+            const link = row.querySelector("a.pv-ux-ghost");
+            if (!link) return;
+            closeModal();
+            if (!ev.target.closest("a.pv-ux-ghost")) link.click();
+          });
         });
         root.querySelectorAll("button[data-del]").forEach((btn) => {
           btn.addEventListener("click", async () => {
@@ -2129,8 +2149,9 @@
           const params0 = new URLSearchParams(new URL(card.href, location.href).hash.slice(1));
           const rec0 = (readJson("viavia-local-trips-v1", {}) || {})[params0.get("trip")];
           const lt0 = rec0?.trip;
-          const cover0 = lt0?.meta?.coverChoice || lt0?.cover || lt0?.coverImage || lt0?.meta?.coverAuto?.src || "";
-          if (cover0) { thumb.style.backgroundImage = `url("${String(cover0).replace(/"/g, "")}")`; thumb.classList.add("pv-trip-thumb-photo"); }
+          const meta0 = readJson(`viavia-trip-card-meta:${params0.get("trip")}`, null) || {};
+          const cover0 = pvCoverFor(lt0?.destination || meta0.destination, lt0?.title || title, lt0, meta0);
+          thumb.style.backgroundImage = `url("${String(cover0).replace(/"/g, "")}")`; thumb.classList.add("pv-trip-thumb-photo");
         } catch { /* riserva icona */ }
         const body = document.createElement("div");
         body.className = "pv-trip-body";
@@ -2228,6 +2249,50 @@
       demoBtn.textContent = open ? "Chiudi l'esempio" : "Guarda un viaggio di esempio";
   }
 
+  function ensureHomeBozza(resume) {
+    let dest = resume.querySelector(".pv-home-dest");
+    if (!dest) {
+      dest = document.createElement("div");
+      dest.className = "pv-home-dest";
+      dest.innerHTML = '<span class="pv-home-place"></span><h2 class="pv-home-trip-title"></h2><p class="pv-home-dates"></p><div class="pv-home-chips"></div>';
+      resume.prepend(dest);
+    }
+    let sheet = resume.querySelector(".pv-home-sheet");
+    if (!sheet) {
+      sheet = document.createElement("div");
+      sheet.className = "pv-home-sheet";
+      resume.appendChild(sheet);
+    }
+    for (const sel of [".pv-resume-top", "h3", ":scope > p", ":scope > a.button", ".pv-home-actions-row"]) {
+      const node = resume.querySelector(sel);
+      if (node && node.parentElement !== sheet) sheet.appendChild(node);
+    }
+    const pronty = resume.querySelector('[data-pv-pronty-ctx="home"]');
+    const actions = sheet.querySelector(".pv-home-actions-row");
+    if (pronty && actions && pronty.parentElement !== actions) actions.appendChild(pronty);
+    return { dest, sheet };
+  }
+  function setHomeDest(resume, { place = "", title = "", dates = "", chips = [], cover = "" } = {}) {
+    const { dest } = ensureHomeBozza(resume);
+    dest.querySelector(".pv-home-place").textContent = place;
+    dest.querySelector(".pv-home-trip-title").textContent = title;
+    dest.querySelector(".pv-home-dates").textContent = dates;
+    dest.querySelector(".pv-home-chips").innerHTML = chips.filter(Boolean)
+      .map((c) => `<span>${escapeHtml(c)}</span>`).join("");
+    if (cover) resume.style.setProperty("--pv-home-cover", `url("${String(cover).replace(/"/g, "")}")`);
+  }
+  function homeChips(trip) {
+    const chips = [];
+    const start = String(trip?.start || "").slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(start)) {
+      const days = Math.ceil((new Date(start + "T12:00:00") - new Date(new Date().toLocaleDateString("sv-SE") + "T12:00:00")) / 86400000);
+      chips.push(days > 1 ? `Mancano ${days} giorni` : days === 1 ? "Si parte domani" : days === 0 ? "Si parte oggi" : "Viaggio in corso");
+    }
+    const people = Array.isArray(trip?.members) ? trip.members.length : 0;
+    if (people > 1) chips.push(`Gruppo di ${people}`);
+    return chips;
+  }
+
   function renderHomeResume() {
     const existing = document.querySelector("#root .pv-home-resume");
     const host = document.querySelector("#root main.app-shell");
@@ -2309,6 +2374,9 @@
       setText(".pv-save-chip", chip.text);
       resume.querySelector(".pv-save-chip")?.setAttribute("data-save-state", chip.state);
       ensureProntyButton(resume, "home");
+      setHomeDest(resume, { place: trip.destination || entry.destination || "Il tuo viaggio",
+        title: trip.title || entry.title || "Il tuo viaggio", dates,
+        chips: homeChips(trip), cover: pvCoverFor(trip.destination || entry.destination, trip.title || entry.title, trip, null) });
       setText("h3", trip.title || entry.title || "Il tuo viaggio");
       setText("p", [trip.destination || entry.destination, dates, "Tocca Apri per continuare da dove eri."].filter(Boolean).join(" · "));
       if (link.textContent !== "Apri il viaggio") link.textContent = "Apri il viaggio";
@@ -2346,6 +2414,9 @@
     setText(".pv-save-chip", chip.text);
     resume.querySelector(".pv-save-chip")?.setAttribute("data-save-state", chip.state);
     ensureProntyButton(resume, "home");
+    setHomeDest(resume, { place: trip.destination || "Il tuo viaggio",
+      title: trip.title || "Il tuo viaggio", dates, chips: homeChips(trip),
+      cover: pvCoverFor(trip.destination, trip.title, trip, null) });
     setText("h3", action.title);
     setText("p", [action.detail, dates].filter(Boolean).join(" · "));
     if (link.textContent !== action.cta) link.textContent = action.cta;
@@ -2489,7 +2560,7 @@
       bar = document.createElement("div");
       bar.id = "pv-trips-sheet-bar";
       bar.className = "pv-trips-sheet-actions";
-      bar.innerHTML = `<button type="button" class="button" data-ux-new-trip>+ Nuovo viaggio</button>`;
+      bar.innerHTML = `<button type="button" class="button pv-trips-new" data-ux-new-trip aria-label="Nuovo viaggio" title="Nuovo viaggio">+ Nuovo viaggio</button>`;
       host.prepend(bar);
       bar.querySelector("[data-ux-new-trip]")?.addEventListener("click", (ev) => {
         ev.preventDefault();
@@ -3988,24 +4059,24 @@
   const OFFLINE_SUITE_FILES = [
     "index.html",
     "assets/index-JJ3bX5VS.css",
-    "travel-diary.css?v=20261219b",
+    "travel-diary.css?v=20261219c",
     "assets/index-loadfix-20261120w.js",
-    "assets/magic-extras-20261120s.js?v=20261219b",
-    "assets/expense-suite-20261111m.js?v=20261219b",
-    "assets/expense-splitwise-20261111o.js?v=20261219b",
-    "assets/app-suite-20261118h.js?v=20261219b",
-    "assets/preventivo-islanda-20261117e.js?v=20261219b",
-    "assets/ux-suite-20261216b.js?v=20261219b",
-    "assets/assicurazione-20261120w.js?v=20261219b",
-    "assets/pv-platform-20261118c.js?v=20261219b",
-    "assets/destination-theme-20261119u.js?v=20261219b",
+    "assets/magic-extras-20261120s.js?v=20261219c",
+    "assets/expense-suite-20261111m.js?v=20261219c",
+    "assets/expense-splitwise-20261111o.js?v=20261219c",
+    "assets/app-suite-20261118h.js?v=20261219c",
+    "assets/preventivo-islanda-20261117e.js?v=20261219c",
+    "assets/ux-suite-20261216b.js?v=20261219c",
+    "assets/assicurazione-20261120w.js?v=20261219c",
+    "assets/pv-platform-20261118c.js?v=20261219c",
+    "assets/destination-theme-20261119u.js?v=20261219c",
     "places-suggest.js?v=20261120v",
-    "trip-notifications.js?v=20261219b",
-    "lib/next-action.mjs?v=20261219b",
-    "lib/sync-state.mjs?v=20261219b",
-    "lib/offline-ghana.mjs?v=20261219b",
-    "lib/shared-helpers.mjs?v=20261219b",
-    "lib/structure-4aree.mjs?v=20261219b",
+    "trip-notifications.js?v=20261219c",
+    "lib/next-action.mjs?v=20261219c",
+    "lib/sync-state.mjs?v=20261219c",
+    "lib/offline-ghana.mjs?v=20261219c",
+    "lib/shared-helpers.mjs?v=20261219c",
+    "lib/structure-4aree.mjs?v=20261219c",
     "lib/bugfix-helpers.mjs",
     "vendor/leaflet/leaflet.css",
     "vendor/leaflet/leaflet.js",
@@ -4276,7 +4347,7 @@
     openModal(
       "Come muoverti in Pronti? VIA!",
       `<div class="pv-onboard-brand">
-        <img src="./brand/pronti-via-icona.svg?v=20261219b" alt="" aria-hidden="true">
+        <img src="./brand/pronti-via-icona.svg?v=20261219c" alt="" aria-hidden="true">
         <p>La finestra sul viaggio è la nuova icona, anche dentro l'app. Dentro un viaggio le sezioni sono nel <strong>menu in basso</strong>: scorri col dito per vederle tutte.</p>
       </div>
       <div class="pv-onboard-steps">

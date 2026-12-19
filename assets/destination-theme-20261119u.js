@@ -894,13 +894,13 @@
         background: #24383d !important;
       }
       body.pv-dest-theme-ready #pv-account-chip .pv-account-chip-who{
-        color: var(--pv-plat-muted) !important;
+        color: #fff !important;
       }
       body.pv-dest-theme-ready #pv-account-chip strong{
-        color: var(--pv-plat-ink) !important;
+        color: #fff !important;
       }
       body.pv-dest-theme-ready #pv-account-chip .pv-account-chip-hint{
-        color: var(--pv-dest-teal) !important;
+        color: #fff !important;
       }
       html[data-pv-theme="dark"] #pv-dest-theme-badge{
         color: #eef6f7;

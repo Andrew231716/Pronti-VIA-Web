@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fase 4 preparata ma NON attiva (2026-12-17, stamp 20261219b):
+// Fase 4 preparata ma NON attiva (2026-12-17, stamp 20261219c):
 // interruttore predefinita spento di default, ricordi/numeri/archivio,
 // aspetto con chiavi esistenti, pulizia sicura, dati intatti.
 import { readFileSync, existsSync, statSync } from "node:fs";
@@ -107,22 +107,22 @@ ok("copia sicurezza una sola entrata", (suite.match(/data-nv="backup"/g) || []).
 ok("riepilogo PDF una sola entrata", (suite.match(/data-nv="summary-pdf"/g) || []).length === 1);
 ok("asset storico e rimosso, live g e precedente f presenti",
   !existsSync("assets/nuovo-viaggio-20261217d.js") &&
-  existsSync("assets/nuovo-viaggio-20261219b.js") &&
-  existsSync("assets/nuovo-viaggio-20261219a.js") &&
+  existsSync("assets/nuovo-viaggio-20261219c.js") &&
+  existsSync("assets/nuovo-viaggio-20261219b.js") && !existsSync("assets/nuovo-viaggio-20261219a.js") &&
   !existsSync("assets/nuovo-viaggio-20261217f.js"));
 ok("nessuna cancellazione dati nella suite", (suite.match(/method: "DELETE"/g) || []).length === 1 &&
   !/localStorage\.removeItem\("(viavia|pv-(?!nuova))/.test(suite));
 
 // Copia servita e stamp d
-ok("suite collegata stamp d", account.includes("/assets/nuovo-viaggio-20261219b.js?v=20261219b"));
+ok("suite collegata stamp d", account.includes("/assets/nuovo-viaggio-20261219c.js?v=20261219c"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("suite raggiungibile offline", assetWired("nuovo-viaggio"));
 ok("ux copia identica", assetMirrors("ux-suite", "ux-suite.js"));
-ok("stamp coerenti d", shellVerCoerente(account) && read("index.html").includes("20261219b") && sw.includes("20261219b"));
+ok("stamp coerenti d", shellVerCoerente(account) && read("index.html").includes("20261219c") && sw.includes("20261219c"));
 const precache = sw.match(/const PRECACHE = \[([\s\S]*?)\];/)?.[1] || "";
-ok("precache leggera con lib d", !precache.includes("nuovo-viaggio-20261219b.js") &&
-  precache.includes("lib/nuovo-viaggio.mjs?v=20261219b"));
-ok("suite peso contenuto", statSync("nuovo-viaggio.js").size < 295000 /* Pacchetto E: completezza nella sola schermata nuova, fuori precache */, `${statSync("nuovo-viaggio.js").size} byte`);
+ok("precache leggera con lib d", !precache.includes("nuovo-viaggio-20261219c.js") &&
+  precache.includes("lib/nuovo-viaggio.mjs?v=20261219c"));
+ok("suite peso contenuto", statSync("nuovo-viaggio.js").size < 300000 /* Design bozza: sistema visivo nella sola schermata nuova, fuori precache */, `${statSync("nuovo-viaggio.js").size} byte`);
 ok("conteggi fixture intatti", tripCounts(trip).stops === 2 && trip.campoSconosciuto.resta === true);
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }

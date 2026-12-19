@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261219a";
+  const STAMP = "20261219c";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -194,7 +194,7 @@
       .pv-nv-choice{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
       .pv-nv-choice button{min-height:48px;padding:11px 16px;border-radius:999px;border:1px solid rgba(20,52,58,.25);background:transparent;color:inherit;font-weight:700;font-size:0.875em;font-family:inherit;cursor:pointer}
       .pv-nv-choice button[aria-pressed="true"]{background:#007d82;border-color:#007d82;color:#fff}
-      body.pv-nv-open #pv-primary-nav,body.pv-nv-open .pv-prev-launch,body.pv-nv-open #pv-magic-root{display:none!important}
+      body.pv-nv-open .pv-prev-launch,body.pv-nv-open #pv-magic-root{display:none!important}
       .pv-nv button,.pv-nv a,.pv-nv-launch{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       .pv-nv button:active,.pv-nv a:active{filter:brightness(.92)}
       .pv-nv .pv-nv-tapped{outline:3px solid rgba(0,125,130,.55);outline-offset:2px;filter:brightness(.94)}
@@ -325,6 +325,76 @@
       html[data-pv-theme="dark"] .pv-nv-geo-result{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.3)}
       .pv-nv-geo-result[aria-pressed="true"]{border-color:#007d82;box-shadow:0 0 0 2px #007d82 inset}
       @media (max-width:380px){.pv-nv-today{grid-template-columns:1fr}.pv-nv-mode button{padding:10px 6px}}
+      /* Design immersivo 20261219c: vetro, cartoline, pulsanti coerenti */
+      .pv-nv{--nv-primary:#00656a;--nv-warm:#b85c14}
+      .pv-nv-hero{border-radius:0 0 36px 36px;box-shadow:0 28px 64px rgba(8,50,56,.36)}
+      .pv-nv-card,.pv-nv-sheet,.pv-nv-check,.pv-nv-phrase,.pv-nv-idea{border-radius:24px!important;border-color:rgba(20,52,58,.08)!important;box-shadow:0 12px 32px rgba(8,50,56,.10)!important}
+      html[data-pv-theme="dark"] .pv-nv-card,html[data-pv-theme="dark"] .pv-nv-sheet{box-shadow:0 12px 32px rgba(0,0,0,.30)!important}
+      .pv-nv :is(.pv-nv-btn,button.pv-nv-primary){min-height:54px;border-radius:999px!important;font-weight:900}
+      .pv-nv-btn:not(.pv-nv-ghost){background:linear-gradient(135deg,#007d82,#00656a)!important;color:#fff!important;border:0!important;box-shadow:0 10px 24px rgba(0,101,106,.28)}
+      .pv-nv-ghost{background:rgba(255,255,255,.88)!important;color:#102f36!important;border:1px solid rgba(20,52,58,.20)!important}
+      html[data-pv-theme="dark"] .pv-nv-ghost{background:rgba(28,52,58,.94)!important;color:#edf5f5!important;border-color:rgba(237,245,245,.24)!important}
+      .pv-nv-chip{border-radius:999px!important;min-height:44px}
+      .pv-nv-bottomnav{left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:30px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.92);box-shadow:0 20px 52px rgba(8,42,48,.28)}
+      html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(16,38,44,.94);border-color:rgba(237,245,245,.18)}
+      .pv-nv-bottomnav .pv-nv-sections button{border-radius:22px!important;min-height:64px}
+      .pv-nv-bottomnav .pv-nv-sections button[aria-pressed="true"]{background:linear-gradient(160deg,rgba(0,125,130,.18),rgba(224,122,63,.16))!important;color:#00656a!important;border-color:transparent!important}
+      html[data-pv-theme="dark"] .pv-nv-bottomnav .pv-nv-sections button[aria-pressed="true"]{background:rgba(45,212,191,.18)!important;color:#7fe3da!important}
+      .pv-nv-sticky{background:rgba(255,255,255,.88)!important;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-radius:0 0 24px 24px}
+      html[data-pv-theme="dark"] .pv-nv-sticky{background:rgba(13,32,38,.90)!important}
+      .pv-nv :is(input,select,textarea){border-radius:16px!important;min-height:52px}
+      .pv-nv-fab{border-radius:999px!important;min-height:56px;box-shadow:0 14px 34px rgba(138,61,14,.34)}
+
+      /* ===== Bozza approvata 20261219c: dentro il viaggio ===== */
+      .pv-nv{--bozza-teal:#0b4f4a;--bozza-teal-deep:#07332f;--bozza-gold:#e9a13b;--bozza-gold-soft:#f6c877;--bozza-terra:#c85a32;--bozza-sand:#f4ead9;--bozza-paper:#fbf7ee;--bozza-ink:#17302c;--bozza-muted:#52665f;--bozza-card:#fff;--bozza-chip:#eef3ec;--bozza-line:rgba(23,48,44,.14);background:var(--bozza-paper);color:var(--bozza-ink);font-family:ui-rounded,"SF Pro Rounded",-apple-system,"Segoe UI",sans-serif}
+      html[data-pv-theme="dark"] .pv-nv{--bozza-paper:#0c1715;--bozza-card:#152420;--bozza-ink:#eef3ec;--bozza-muted:#a7bab2;--bozza-chip:#1d322c;--bozza-sand:#1d322c;--bozza-line:rgba(238,243,236,.14)}
+      .pv-nv-inner{display:flex;flex-direction:column;max-width:720px;padding:0 20px calc(118px + env(safe-area-inset-bottom,0px))}
+      .pv-nv-sticky{order:0;position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:16px;right:16px;z-index:70;margin:0;padding:0;background:transparent!important;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0}
+      .pv-nv-sticky .pv-nv-brand{display:none}
+      .pv-nv-back{width:46px;height:46px;min-height:46px;padding:0;border-radius:16px;background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.45)!important;color:#fff!important;backdrop-filter:blur(10px);font-size:0}
+      .pv-nv-back::before{content:"←";font-size:1.25rem;font-weight:800}
+      .pv-nv-sticky .pv-nv-save{margin-left:auto;max-width:none;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.4);color:#fff!important;backdrop-filter:blur(10px);font-size:.8em}
+      .pv-nv-hero{order:1;position:relative;min-height:340px;margin:0 -20px;border-radius:0;box-shadow:none;display:flex;align-items:flex-end;overflow:hidden}
+      .pv-nv-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none;animation:none}
+      .pv-nv-hero-txt{position:relative;z-index:1;width:100%;padding:110px 20px 18px;background:linear-gradient(180deg,rgba(7,51,47,.42),rgba(7,51,47,0) 34%,rgba(7,51,47,.55) 72%,var(--bozza-paper) 100%)}
+      .pv-nv-hero small{color:var(--bozza-gold-soft);letter-spacing:.12em}
+      .pv-nv-hero :is(h1,h2){margin:6px 0 4px;font-size:2.1em;line-height:1.05;color:#fff!important;text-shadow:0 3px 18px rgba(0,0,0,.55)}
+      .pv-nv-hero p{color:#fff;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+      .pv-nv-chip{min-height:38px;padding:7px 12px;background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.4)!important;color:#fff!important;backdrop-filter:blur(8px)}
+      .pv-nv-cover-credit{color:rgba(255,255,255,.92)}
+      .pv-nv-bottomnav{order:2;position:static;left:auto;right:auto;bottom:auto;padding:14px 0 4px;border:0;border-radius:0;background:transparent!important;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+      .pv-nv-bottomnav .pv-nv-sections{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding:0;max-width:none}
+      .pv-nv-bottomnav .pv-nv-sections button{flex:0 1 auto;min-height:46px;min-width:0;padding:8px 16px;border-radius:999px!important;border:1.5px solid var(--bozza-line)!important;background:var(--bozza-card)!important;color:var(--bozza-ink)!important;flex-direction:row;gap:7px;font-size:.92em;font-weight:700;box-shadow:none}
+      .pv-nv-bottomnav .pv-nv-sections button[aria-pressed="true"]{background:var(--bozza-teal)!important;color:#fff!important;border-color:var(--bozza-teal)!important}
+      .pv-nv-bottomnav .pv-nv-icon{width:19px;height:19px}
+      .pv-nv-inner>.pv-nv-note{display:none}
+      .pv-nv-content{order:3;scroll-margin-top:16px;scroll-margin-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+      .pv-nv-fab{order:4;position:fixed;right:18px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:99991;min-height:54px;padding:13px 20px;border-radius:18px!important;background:linear-gradient(135deg,#d9822b,var(--bozza-terra))!important;color:#fff!important;border:0!important;font-weight:800;box-shadow:0 14px 30px rgba(200,90,50,.38)}
+      .pv-nv :is(.pv-nv-card,.pv-nv-sheet,.pv-nv-check,.pv-nv-phrase,.pv-nv-idea,.pv-nv-stat){background:var(--bozza-card)!important;color:var(--bozza-ink)!important;border:1px solid var(--bozza-line)!important;border-radius:24px!important;box-shadow:0 8px 24px rgba(7,51,47,.07)!important;padding:18px}
+      .pv-nv h1,.pv-nv-h2{font-size:1.45em;line-height:1.12;color:var(--bozza-ink)}
+      .pv-nv-sheet h3,.pv-nv-card strong{color:var(--bozza-ink)}
+      .pv-nv-meta,.pv-nv-note,.pv-nv-sheet p,.pv-nv-card p{color:var(--bozza-muted)!important;line-height:1.55}
+      .pv-nv-kind{background:var(--bozza-chip)!important;color:var(--bozza-teal)!important}
+      html[data-pv-theme="dark"] .pv-nv-kind{color:#7fd1c0!important}
+      .pv-nv :is(.pv-nv-btn,button.pv-nv-primary){min-height:54px;border-radius:18px!important;font-weight:700;padding:12px 18px}
+      .pv-nv-btn:not(.pv-nv-ghost){background:linear-gradient(135deg,#0e665e,var(--bozza-teal))!important;color:#fff!important;border:0!important;box-shadow:0 12px 26px rgba(11,79,74,.3)}
+      .pv-nv-ghost{background:var(--bozza-card)!important;color:var(--bozza-ink)!important;border:1.5px solid var(--bozza-line)!important}
+      .pv-nv-row{display:flex;flex-wrap:wrap;gap:10px}
+      .pv-nv-row :is(button,a){min-height:52px;border-radius:18px!important;padding:11px 16px;font-weight:700}
+      .pv-nv-mode{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;border-radius:20px;background:var(--bozza-chip)}
+      .pv-nv-mode button{min-height:52px;border-radius:15px!important;border:0!important;background:transparent;color:var(--bozza-muted);font-weight:700;padding:8px 4px}
+      .pv-nv-mode button[aria-pressed="true"]{background:var(--bozza-card)!important;color:var(--bozza-ink)!important;box-shadow:0 4px 14px rgba(7,51,47,.12)}
+      .pv-nv :is(input,select,textarea){min-height:52px;border-radius:16px!important;border:1.5px solid var(--bozza-line)!important;background:var(--bozza-card)!important;color:var(--bozza-ink)!important;padding:12px 14px;font-size:1em}
+      .pv-nv-form label{color:var(--bozza-ink);font-weight:700}
+      .pv-nv-tl-time{color:var(--bozza-teal)}
+      .pv-nv-avatar{background:linear-gradient(135deg,var(--bozza-gold),var(--bozza-terra));color:#fff;border:2.5px solid var(--bozza-card)}
+      .pv-nv-map-wrap{border-radius:24px;overflow:hidden;border:1px solid var(--bozza-line)}
+      .pv-nv-hero .pv-nv-row button{min-height:46px;padding:9px 15px;border-radius:999px!important;background:rgba(7,51,47,.58)!important;border:1px solid rgba(255,255,255,.45)!important;color:#fff!important;backdrop-filter:blur(10px);font-size:.9em}
+      .pv-nv .pv-nv-row :is(button,a){border-radius:18px!important}
+      .pv-nv-card>.pv-nv-btn,.pv-nv-sheet>.pv-nv-btn{width:100%}
+      .pv-nv-empty,.pv-nv-error{background:var(--bozza-card)!important;color:var(--bozza-ink)!important;border:1.5px dashed var(--bozza-line)!important;border-radius:24px!important;padding:22px 18px}
+      @media (max-width:380px){.pv-nv-inner{padding-inline:16px}.pv-nv-hero{margin-inline:-16px;min-height:320px}.pv-nv-hero :is(h1,h2){font-size:1.95em}.pv-nv-bottomnav .pv-nv-sections button{padding-inline:13px}}
+
         `;
   }
 
@@ -700,7 +770,7 @@
       ${state.section === "strumenti" ? toolsHtml(trip) : ""}
       ${state.section === "pronty" ? prontyHtml(trip) : ""}`}
       </div>
-      <p class="pv-nv-note">Sei dentro il viaggio: stessi dati di sempre, nessuna cancellazione. «← Viaggi» torna alla lista dei tuoi viaggi. Le sezioni sono nel menu in basso: scorri col dito per vederle tutte.</p>
+      <p class="pv-nv-note">Sei dentro il viaggio: stessi dati di sempre, nessuna cancellazione. «← Viaggi» torna alla lista dei tuoi viaggi. Le sezioni sono nelle pillole qui sotto, il menu principale è in basso.</p>
     </div>
     <nav class="pv-nv-bottomnav" aria-label="Menù sezioni del viaggio">
       <div class="pv-nv-sections" aria-label="Sezioni, scorri col dito per altre sezioni">
@@ -1364,7 +1434,7 @@
         <p>${counts.stops} tappe · ${counts.bookings} prenotazioni · ${counts.expenses} spese · ${counts.checklist} voci lista · ${counts.members} compagni. Tutto qui, in un posto solo.</p></section>
       ${templatesHtml(trip)}
       <section class="pv-nv-sheet"><h3>Dati e copie</h3>
-        <p>Versione <strong>20261219a</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
+        <p>Versione <strong>20261219c</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
         <p><strong>Solo su questo telefono:</strong> documenti personali, pin personali, i tuoi modelli e la prova senza account. <strong>Condivisi col gruppo:</strong> tappe, prenotazioni, spese, lista, compagni, documenti condivisi, note e ricordi.</p>
         <p class="pv-nv-note">I tuoi dati non si cancellano mai senza conferma e anteprima. Se vedi una versione vecchia, chiudi e riapri l'app: non rimuoverla e riaggiungerla.</p>
       </section>
@@ -1477,7 +1547,7 @@
         <p>${v.pinnedDocs.length
           ? `Documenti fissati pronti: ${v.pinnedDocs.slice(0, 4).map((d) => esc(d.title)).join(" · ")}`
           : "Nessun documento fissato: fissane uno in Documenti e lo ritrovi qui e in Oggi."}</p>
-        <p class="pv-nv-note">Lista, documenti e soldi sono nelle sezioni del menu in basso, sempre nello stesso ordine: scorri col dito.</p>
+        <p class="pv-nv-note">Lista, documenti e soldi sono nelle sezioni qui sopra, sempre nello stesso ordine.</p>
         ${remindersHtml(trip)}`
       : mode === "ricordi" ? `
         <h3>Ricordi dopo il viaggio</h3>
@@ -1493,7 +1563,7 @@
         <h3>Utile durante il viaggio</h3>
         ${oggiHtml(trip)}
         <p>${suggestions.length ? `${suggestions.length} ${suggestions.length === 1 ? "rimborso" : "rimborsi"} da sistemare nel gruppo.` : "Saldi del gruppo in pari."}</p>
-        <p class="pv-nv-note">Mappa, documenti e saldi sono nelle sezioni del menu in basso; «+ Spesa» è il pulsante qui sopra il contenuto.</p>`;
+        <p class="pv-nv-note">Mappa, documenti e saldi sono nelle sezioni qui sopra; «+ Spesa» è il pulsante arancione.</p>`;
     const modeBtn = (id, label, small) =>
       `<button type="button" data-nv-mode="${id}" aria-pressed="${mode === id}">${label}<small>${small}</small></button>`;
     return `<div class="pv-nv-mode" role="group" aria-label="Momento del viaggio">
@@ -2362,7 +2432,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
     rootEl.classList.toggle("dark", dark);
     try { window.dispatchEvent(new CustomEvent("pv-theme-changed", { detail: { mode: m, dark } })); } catch { /* ok */ }
   }
-  const TEXT_SIZES = { sm: ["Piccolo", "0.9"], md: ["Normale", "1"], lg: ["Grande", "1.125"], xl: ["Extra", "1.25"] };
+  const TEXT_SIZES = { sm: ["Piccolo", "0.9"], md: ["Normale", "1"], lg: ["Grande", "1.125"], xl: ["Extra", "1.1875"] };
   function textSize() {
     const v = readJsonKey("viavia-text-size-v1")?.size;
     return TEXT_SIZES[v] ? v : "md";
@@ -2995,7 +3065,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
         state.notice = "Questo luogo è già in itinerario: non ho creato un doppione.";
       } else {
         await saveWithUndo(next, { stopsDelta: added }, "luogo aggiunto all'itinerario");
-        state.notice = "Aggiunto al viaggio: lo trovi in Itinerario nel menu in basso.";
+        state.notice = "Aggiunto al viaggio: lo trovi in Itinerario.";
       }
       state.prontyIdeas = lib.prontyIdeasView(state.data.trip, state.prontyIdeas || []);
     } catch (err) {
@@ -3245,7 +3315,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
         await saveWithUndo(next, { stopsDelta: added }, `aggiunti ${added} luoghi all'itinerario`);
         state.prontyIdeas = lib.prontyIdeasView(state.data.trip, state.prontyIdeas || []);
         state.prontySelected = {};
-        state.notice = `Aggiunti ${added} ${added === 1 ? "luogo" : "luoghi"} all'itinerario${skipped ? `, ${skipped} già presenti saltati` : ""}. Li trovi in Itinerario nel menu in basso.`;
+        state.notice = `Aggiunti ${added} ${added === 1 ? "luogo" : "luoghi"} all'itinerario${skipped ? `, ${skipped} già presenti saltati` : ""}. Li trovi in Itinerario.`;
         return render();
       }
       if (action === "explore") return openOldSection("explore");

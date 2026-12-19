@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pacchetto C sistema visivo (stamp 20261219b), fixture generiche.
+// Pacchetto C sistema visivo (stamp 20261219c), fixture generiche.
 import { readFileSync, existsSync } from "node:fs";
 let failed=0; const ok=(n,c)=>{console.log(`${c?"PASS":"FAIL"}  ${n}`); if(!c)failed++;};
 const read=p=>readFileSync(p,"utf8");
@@ -14,7 +14,7 @@ ok("ricordi foto prima", suite.includes("pv-nv-memory-photo"));
 ok("mappa legenda pin padding", suite.includes("pv-nv-map-legend") && map.includes("padding: [56, 56]"));
 ok("lista viaggi copertine", ux.includes("pv-trip-cover-img") && ux.includes("coverSrc") && ux.includes("pv-trip-thumb-photo"));
 ok("accesso foglio basso immersivo", acc.includes("Pacchetto C: accesso immersivo") && acc.includes("92dvh"));
-ok("copia servita identica stamp o", existsSync("assets/nuovo-viaggio-20261219b.js") && read("assets/nuovo-viaggio-20261219b.js")===suite && suite.includes('STAMP = "20261219b"'));
+ok("copia servita identica stamp o", existsSync("assets/nuovo-viaggio-20261219c.js") && read("assets/nuovo-viaggio-20261219c.js")===suite && suite.includes('STAMP = "20261219c"'));
 ok("ux servita identica", read("assets/ux-suite-20261216b.js")===ux);
-console.log(`\npacchetto C 20261219b ${failed?"FAIL "+failed:"ok"}`);
+console.log(`\npacchetto C 20261219c ${failed?"FAIL "+failed:"ok"}`);
 process.exit(failed?1:0);
