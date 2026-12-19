@@ -1828,7 +1828,7 @@ html[data-pv-dest="gh"]:not([data-pv-theme="dark"]) #root :is(.eyebrow, .pv-sect
   }
 }
 
-/* ===== Design immersivo: Inizio cartolina (20261219c) ===== */
+/* ===== Design immersivo: Inizio cartolina (20261220a) ===== */
 #root main.app-shell>.pv-home-resume{position:relative;isolation:isolate;overflow:hidden;border:0!important;border-radius:32px!important;min-height:min(64dvh,560px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:22px!important;margin:6px 0 18px!important;color:#fff!important;background:linear-gradient(160deg,#007d82,#06323d)!important;box-shadow:0 26px 60px rgba(8,50,56,.34)}
 #root .pv-home-resume::before{content:"";position:absolute;inset:0;z-index:-2;width:auto!important;height:auto!important;aspect-ratio:auto!important;max-height:none!important;margin:0!important;background:#173b30 url("./coast.jpg") center/cover no-repeat;transform:scale(1.04)}
 #root .pv-home-resume.pv-resume-accra::before{background-image:url("./assets/ghana-collage.webp")}
@@ -1862,7 +1862,7 @@ html[data-pv-dest="gh"]:not([data-pv-theme="dark"]) #root :is(.eyebrow, .pv-sect
 .recent-trips .pv-home-seg::-webkit-scrollbar{display:none}
 .recent-trips .pv-home-seg button{flex:none}
 
-/* ===== Bozza approvata 20261219c: Inizio, Viaggi, modali, form ===== */
+/* ===== Bozza approvata 20261220a: Inizio, Viaggi, modali, form ===== */
 #root .app-shell{background:var(--bozza-paper,#fbf7ee);color:var(--bozza-ink,#17302c)}
 /* Inizio: foto a tutto schermo, destinazione, foglio vetro */
 #root main.app-shell>.pv-home-resume{position:relative;isolation:isolate;overflow:hidden;width:100vw;margin:0 calc(50% - 50vw) 0!important;border:0!important;border-radius:0!important;min-height:calc(100dvh - 96px);display:flex;flex-direction:column;justify-content:flex-end;gap:0;padding:calc(84px + env(safe-area-inset-top,0px)) 0 calc(118px + env(safe-area-inset-bottom,0px))!important;color:#fff!important;background:var(--bozza-teal-deep,#07332f)!important;box-shadow:none}
@@ -1921,7 +1921,7 @@ body:not(.pv-trip-open) #root .recent-trips{display:none!important}
 .recent-trips .pv-trip-card .pv-trip-meta{color:rgba(255,255,255,.94)!important}
 @media (max-width:380px){.pv-home-trip-title{font-size:2.1rem}.pv-home-sheet{margin-inline:10px;padding:16px}.pv-trip-manage-row{min-height:260px}}
 
-/* Bozza 20261219c — priorità sulle vecchie regole tecniche */
+/* Bozza 20261220a — priorità sulle vecchie regole tecniche */
 @media (max-width:720px){
   body:not(.pv-trip-open) #root main.app-shell{padding:0!important;margin:0!important;max-width:none!important}
   body:not(.pv-trip-open) #root .topbar{display:none!important}

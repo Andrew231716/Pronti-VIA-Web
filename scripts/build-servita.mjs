@@ -17,13 +17,13 @@ for (const [src, dst] of MODULI_SERVITI) {
 // Stamp unico nei file serviti
 for (const f of ["index.html", "sw.js", "account.js"]) {
   const t = readFileSync(f, "utf8");
-  const ok = t.includes(STAMP) && !/20261219b/.test(t);
+  const ok = t.includes(STAMP) && !/20261219c/.test(t);
   console.log(`${ok ? "OK " : "STAMP?"} ${f} stamp ${STAMP}`);
   if (!ok) fail++;
 }
 // Nessun asset storico non riferito oltre la precedente di nuovo-viaggio
 const keep = new Set(MODULI_SERVITI.map(([, d]) => d.split("/")[1]));
-keep.add("nuovo-viaggio-20261219b.js"); // precedente, ripiego
+keep.add("nuovo-viaggio-20261219c.js"); // precedente, ripiego
 const storici = readdirSync("assets").filter((f) => /-\d{8}[a-z]*\.js$/.test(f) && !keep.has(f) && f !== "index-loadfix-20261120w.js" && f !== "index-loadfix-20261120v.js");
 console.log(storici.length ? `STORICI: ${storici.join(", ")}` : "OK  nessun asset storico oltre la precedente");
 if (storici.length) fail++;

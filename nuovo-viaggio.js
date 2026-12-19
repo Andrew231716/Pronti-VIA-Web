@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261219c";
+  const STAMP = "20261220a";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -325,7 +325,7 @@
       html[data-pv-theme="dark"] .pv-nv-geo-result{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.3)}
       .pv-nv-geo-result[aria-pressed="true"]{border-color:#007d82;box-shadow:0 0 0 2px #007d82 inset}
       @media (max-width:380px){.pv-nv-today{grid-template-columns:1fr}.pv-nv-mode button{padding:10px 6px}}
-      /* Design immersivo 20261219c: vetro, cartoline, pulsanti coerenti */
+      /* Design immersivo 20261220a: vetro, cartoline, pulsanti coerenti */
       .pv-nv{--nv-primary:#00656a;--nv-warm:#b85c14}
       .pv-nv-hero{border-radius:0 0 36px 36px;box-shadow:0 28px 64px rgba(8,50,56,.36)}
       .pv-nv-card,.pv-nv-sheet,.pv-nv-check,.pv-nv-phrase,.pv-nv-idea{border-radius:24px!important;border-color:rgba(20,52,58,.08)!important;box-shadow:0 12px 32px rgba(8,50,56,.10)!important}
@@ -345,7 +345,7 @@
       .pv-nv :is(input,select,textarea){border-radius:16px!important;min-height:52px}
       .pv-nv-fab{border-radius:999px!important;min-height:56px;box-shadow:0 14px 34px rgba(138,61,14,.34)}
 
-      /* ===== Bozza approvata 20261219c: dentro il viaggio ===== */
+      /* ===== Bozza approvata 20261220a: dentro il viaggio ===== */
       .pv-nv{--bozza-teal:#0b4f4a;--bozza-teal-deep:#07332f;--bozza-gold:#e9a13b;--bozza-gold-soft:#f6c877;--bozza-terra:#c85a32;--bozza-sand:#f4ead9;--bozza-paper:#fbf7ee;--bozza-ink:#17302c;--bozza-muted:#52665f;--bozza-card:#fff;--bozza-chip:#eef3ec;--bozza-line:rgba(23,48,44,.14);background:var(--bozza-paper);color:var(--bozza-ink);font-family:ui-rounded,"SF Pro Rounded",-apple-system,"Segoe UI",sans-serif}
       html[data-pv-theme="dark"] .pv-nv{--bozza-paper:#0c1715;--bozza-card:#152420;--bozza-ink:#eef3ec;--bozza-muted:#a7bab2;--bozza-chip:#1d322c;--bozza-sand:#1d322c;--bozza-line:rgba(238,243,236,.14)}
       .pv-nv-inner{display:flex;flex-direction:column;max-width:720px;padding:0 20px calc(118px + env(safe-area-inset-bottom,0px))}
@@ -394,6 +394,28 @@
       .pv-nv-card>.pv-nv-btn,.pv-nv-sheet>.pv-nv-btn{width:100%}
       .pv-nv-empty,.pv-nv-error{background:var(--bozza-card)!important;color:var(--bozza-ink)!important;border:1.5px dashed var(--bozza-line)!important;border-radius:24px!important;padding:22px 18px}
       @media (max-width:380px){.pv-nv-inner{padding-inline:16px}.pv-nv-hero{margin-inline:-16px;min-height:320px}.pv-nv-hero :is(h1,h2){font-size:1.95em}.pv-nv-bottomnav .pv-nv-sections button{padding-inline:13px}}
+      /* ===== Layout strutturale 20261220a: niente sovrapposizioni =====
+         Ordine nel flusso: hero/compact, avvisi, tab sezioni sticky,
+         contenuto. Il menu principale resta fisso in basso e il
+         pulsante Spesa galleggia sopra di lui senza coprirlo. */
+      .pv-nv-inner{position:relative;padding-bottom:calc(216px + env(safe-area-inset-bottom,0px))}
+      .pv-nv-sticky{z-index:5}
+      .pv-nv-hero{order:1;min-height:322px}
+      .pv-nv-compact{order:1;padding:calc(66px + env(safe-area-inset-top,0px)) 2px 4px}
+      .pv-nv-inner>.pv-nv-error,.pv-nv-inner>.pv-nv-sheet,.pv-nv-inner>.pv-nv-undo{order:2;margin-top:14px}
+      .pv-nv-bottomnav{order:3;position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:40;margin:12px -6px 2px;padding:7px;border-radius:26px;background:var(--bozza-glass,rgba(251,247,238,.9));border:1px solid var(--bozza-line);box-shadow:0 14px 34px rgba(7,51,47,.16);backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35)}
+      html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
+      .pv-nv-bottomnav .pv-nv-sections{display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;overflow-y:hidden;padding:1px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}
+      .pv-nv-bottomnav .pv-nv-sections::-webkit-scrollbar{display:none;width:0;height:0}
+      .pv-nv-bottomnav .pv-nv-sections button{flex:0 0 auto;min-height:46px;padding:8px 15px;touch-action:pan-x pan-y}
+      .pv-nv-content{order:4;padding-top:10px;scroll-margin-top:calc(84px + env(safe-area-inset-top,0px));scroll-margin-bottom:calc(216px + env(safe-area-inset-bottom,0px))}
+      .pv-nv-fab{bottom:calc(112px + env(safe-area-inset-bottom,0px));right:max(18px,env(safe-area-inset-right,0px));min-height:52px;padding:12px 19px;font-size:.98em}
+      .pv-nv-hero-txt{padding-top:88px}
+      .pv-nv-chip{min-height:34px;padding:6px 11px;font-size:.82em}
+      .pv-nv-hero .pv-nv-row button{min-height:44px;padding:8px 14px;font-size:.88em}
+      .pv-nv-cover-credit{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+      .pv-nv-form{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px));scroll-margin-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+      @media (max-width:380px){.pv-nv-hero{min-height:304px}.pv-nv-fab{right:14px}}
 
         `;
   }
@@ -771,13 +793,13 @@
       ${state.section === "pronty" ? prontyHtml(trip) : ""}`}
       </div>
       <p class="pv-nv-note">Sei dentro il viaggio: stessi dati di sempre, nessuna cancellazione. «← Viaggi» torna alla lista dei tuoi viaggi. Le sezioni sono nelle pillole qui sotto, il menu principale è in basso.</p>
-    </div>
     <nav class="pv-nv-bottomnav" aria-label="Menù sezioni del viaggio">
       <div class="pv-nv-sections" aria-label="Sezioni, scorri col dito per altre sezioni">
         ${navOrder().map(([id,label]) =>
           `<button type="button" data-nv-section="${id}" aria-pressed="${state.section === id}">${icon(id)}<span>${label}</span></button>`).join("")}
       </div>
-    </nav>`;
+    </nav>
+    </div>`;
     restoreCover();
     restoreMap();
     bind();
@@ -1434,7 +1456,7 @@
         <p>${counts.stops} tappe · ${counts.bookings} prenotazioni · ${counts.expenses} spese · ${counts.checklist} voci lista · ${counts.members} compagni. Tutto qui, in un posto solo.</p></section>
       ${templatesHtml(trip)}
       <section class="pv-nv-sheet"><h3>Dati e copie</h3>
-        <p>Versione <strong>20261219c</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
+        <p>Versione <strong>20261220a</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
         <p><strong>Solo su questo telefono:</strong> documenti personali, pin personali, i tuoi modelli e la prova senza account. <strong>Condivisi col gruppo:</strong> tappe, prenotazioni, spese, lista, compagni, documenti condivisi, note e ricordi.</p>
         <p class="pv-nv-note">I tuoi dati non si cancellano mai senza conferma e anteprima. Se vedi una versione vecchia, chiudi e riapri l'app: non rimuoverla e riaggiungerla.</p>
       </section>
