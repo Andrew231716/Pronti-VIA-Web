@@ -767,7 +767,7 @@ function ensureUi() {
     return;
   }
 
-  const brandMark = `<img class="pv-account-mark" src="./brand/pronti-via-icona.svg?v=20261220e" alt="" aria-hidden="true">`;
+  const brandMark = `<img class="pv-account-mark" src="./brand/pronti-via-icona.svg?v=20261220f" alt="" aria-hidden="true">`;
 
   const gate = document.createElement("div");
   gate.id = "pv-account-gate";
@@ -990,6 +990,7 @@ function ensureUi() {
   function setMoreOpen(open, { restore = false } = {}) {
     if (!morePanel || !moreBtn) return;
     morePanel.hidden = !open;
+    document.body.classList.toggle("pv-more-open", open);
     moreBtn.setAttribute("aria-expanded", String(open));
     if (open) setNavCurrent("more");
     else if (restore) setNavCurrent(navBeforeMore || "home");
@@ -1099,8 +1100,20 @@ function ensureUi() {
 
   nav.querySelector("#pv-nav-budget").addEventListener("click", () => {
     setNavCurrent("budget");
+    // Dentro un viaggio «Preventivo» è il preventivo dettagliato in Soldi,
+    // in primo piano nella schermata del viaggio; fuori resta il generale.
+    const inTrip = document.body.classList.contains("pv-nv-open") ||
+      /(?:^|[#&])trip=/.test(location.hash || "");
+    if (inTrip && typeof window.__pvNuovaSchermata?.openSection === "function") {
+      void window.__pvNuovaSchermata.openSection("soldi");
+      return;
+    }
     if (typeof window.__pvOpenPreventivo === "function") window.__pvOpenPreventivo();
-    else whenSuitesReady(() => window.__pvOpenPreventivo?.());
+    else whenSuitesReady(() => {
+      if (inTrip && typeof window.__pvNuovaSchermata?.openSection === "function") {
+        void window.__pvNuovaSchermata.openSection("soldi");
+      } else window.__pvOpenPreventivo?.();
+    });
   });
   nav.querySelector("#pv-nav-settings").addEventListener("click", () => {
     setNavCurrent("settings");
@@ -1644,29 +1657,29 @@ const APP_MODULE = "/assets/index-loadfix-20261120w.js";
    non vengono rieseguiti). */
 const LAZY_STYLES = [
   "/assets/index-JJ3bX5VS.css",
-  "/travel-diary.css?v=20261220e",
+  "/travel-diary.css?v=20261220f",
 ];
 /* Fase 1 fluidita': nucleo leggero prima della SPA (navigazione, strumenti,
    gruppo, tema). Le suite pesanti (Pronty, spese, preventivo, assicurazione,
    app-suite) partono in idle dopo il primo disegno o al primo tocco che le
    richiede: l'avvio non aspetta piu' ~820 KB di codice non ancora usato. */
 const CORE_SCRIPTS = [
-  "/assets/ux-suite-20261216b.js?v=20261220e",
-  "/assets/pv-platform-20261118c.js?v=20261220e",
-  "/assets/destination-theme-20261119u.js?v=20261220e",
+  "/assets/ux-suite-20261216b.js?v=20261220f",
+  "/assets/pv-platform-20261118c.js?v=20261220f",
+  "/assets/destination-theme-20261119u.js?v=20261220f",
   // Fase 0+1: nuova schermata viaggio a fianco della vecchia
   // (interruttore spento di default, ripiego immediato).
-  "/assets/nuovo-viaggio-20261220e.js?v=20261220e",
+  "/assets/nuovo-viaggio-20261220f.js?v=20261220f",
 ];
 const EXTRA_SCRIPTS = [
-  "/assets/magic-extras-20261120s.js?v=20261220e",
-  "/assets/expense-suite-20261111m.js?v=20261220e",
-  "/assets/expense-splitwise-20261111o.js?v=20261220e",
-  "/assets/app-suite-20261118h.js?v=20261220e",
-  "/assets/preventivo-islanda-20261117e.js?v=20261220e",
-  "/assets/assicurazione-20261120w.js?v=20261220e",
+  "/assets/magic-extras-20261120s.js?v=20261220f",
+  "/assets/expense-suite-20261111m.js?v=20261220f",
+  "/assets/expense-splitwise-20261111o.js?v=20261220f",
+  "/assets/app-suite-20261118h.js?v=20261220f",
+  "/assets/preventivo-islanda-20261117e.js?v=20261220f",
+  "/assets/assicurazione-20261120w.js?v=20261220f",
   "/places-suggest.js?v=20261120v",
-  "/trip-notifications.js?v=20261220e",
+  "/trip-notifications.js?v=20261220f",
 ];
 const LAZY_SCRIPTS = [...CORE_SCRIPTS, ...EXTRA_SCRIPTS];
 const lazyLoaded = new Set();
@@ -1704,9 +1717,9 @@ function ensureAppSuites() {
       // se non caricano, la home resta quella di prima, niente blocco.
       try {
         const [nextAction, saveState, shared] = await Promise.all([
-          import("./lib/next-action.mjs?v=20261220e"),
-          import("./lib/sync-state.mjs?v=20261220e"),
-          import("./lib/shared-helpers.mjs?v=20261220e"),
+          import("./lib/next-action.mjs?v=20261220f"),
+          import("./lib/sync-state.mjs?v=20261220f"),
+          import("./lib/shared-helpers.mjs?v=20261220f"),
         ]);
         window.__pvShared = shared;
         window.__pvPickNextAction = nextAction.pickNextAction;
@@ -2268,7 +2281,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261220e";
+const SHELL_VER = "20261220f";
 
 async function ensureFreshShell() {
   try {
