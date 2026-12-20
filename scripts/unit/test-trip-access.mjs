@@ -75,7 +75,7 @@ test("personal access is scoped, revocable and never returns the owner's credent
   assert.equal(edited.status, 200);
   assert.equal(edited.data.key, undefined);
   assert.equal(edited.data.trip.title, "Firenze");
-  assert.deepEqual(edited.data.trip.meta.roles, trip.meta.roles);
+  assert.equal(edited.data.trip.meta.roles, undefined); // ruoli: solo proprietario
   assert.equal(edited.data.trip.meta.pinnedNote, "Portare i biglietti");
   assert.equal(edited.data.trip.meta.packingAssignments.bag, "owner-id");
   assert.equal(edited.data.trip.meta.bookingDocuments.flight[0].title, "Voucher");

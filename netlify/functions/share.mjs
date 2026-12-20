@@ -6,7 +6,7 @@
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { createKv } from "./_store.mjs";
 import { corsHeadersFor as buildCors } from "../../lib/cors.mjs";
-import { readRotation, rotationRole } from "./_trip-access.mjs";
+import { readRotation, rotationRole, stripPersonalTrip } from "./_trip-access.mjs";
 
 function corsHeadersFor(event) {
   return buildCors(event, {
@@ -169,6 +169,8 @@ export async function handler(event) {
       const { key: _recordKey, editKey: _recordEditKey, revokeToken: _recordRevoke, viewToken: _recordView, ...safeRecord } = record;
       const stored = {
         ...safeRecord,
+        // Snapshot condiviso: mai dati personali del proprietario.
+        ...(safeRecord.trip ? { trip: stripPersonalTrip(safeRecord.trip) } : {}),
         // Chiave solo lato server per revoca del proprietario; mai in GET pubblico.
         key: getBearer(event) || body.tripKey || "",
         revokeToken,

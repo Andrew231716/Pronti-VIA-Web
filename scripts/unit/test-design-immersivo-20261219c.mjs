@@ -1,8 +1,8 @@
 import { readFileSync, existsSync } from "node:fs";
 let fail=0; const ok=(n,c)=>{console.log(`${c?"PASS":"FAIL"}  ${n}`); if(!c)fail++;};
 const read=f=>readFileSync(f,"utf8");
-ok("stamp c", read("lib/architettura.mjs").includes('STAMP = "20261220b"'));
-ok("asset servito c identico", existsSync("assets/nuovo-viaggio-20261220b.js") && read("assets/nuovo-viaggio-20261220b.js")===read("nuovo-viaggio.js"));
+ok("stamp c", read("lib/architettura.mjs").includes('STAMP = "20261220c"'));
+ok("asset servito c identico", existsSync("assets/nuovo-viaggio-20261220c.js") && read("assets/nuovo-viaggio-20261220c.js")===read("nuovo-viaggio.js"));
 ok("ux servita identica", read("assets/ux-suite-20261216b.js")===read("ux-suite.js"));
 ok("token bozza", read("account.css").includes("--bozza-teal:#0b4f4a") && read("account.css").includes("--bozza-gold:#e9a13b") && read("account.css").includes("--bozza-paper:#fbf7ee"));
 ok("inizio una intestazione foglio vetro", read("travel-diary.css").includes(".pv-home-sheet") && read("travel-diary.css").includes("body:not(.pv-trip-open) #root .topbar{display:none!important}"));
@@ -14,8 +14,8 @@ ok("pulsanti radius 18", read("account.css").includes("border-radius:18px!import
 ok("testo Extra tipografia non zoom layout", read("account.css").includes("html{font-size:calc(16px * var(--pv-text-zoom,1))}") && read("account.js").includes('zoom: "1.1875"'));
 ok("scuro bozza", read("account.css").includes("--bozza-paper:#0c1715") && read("nuovo-viaggio.js").includes('html[data-pv-theme="dark"] .pv-nv'));
 ok("safe-area menu", read("account.css").includes("safe-area-inset-bottom"));
-ok("rotazione intatta", read("nuovo-viaggio.js").includes("Cambia chiave e revoca"));
-ok("inviti intatti", read("nuovo-viaggio.js").includes("link personale"));
+ok("rotazione intatta", read("lib/nuovo-viaggio.mjs").includes("Cambia chiave e revoca"));
+ok("inviti intatti", read("lib/nuovo-viaggio.mjs").includes("link personale"));
 ok("dati chiavi non toccate design", !read("account.css").includes("localStorage.removeItem"));
 if(fail) process.exit(1);
-console.log("design uguale bozza 20261220b: 16 controlli");
+console.log("design uguale bozza 20261220c: 16 controlli");

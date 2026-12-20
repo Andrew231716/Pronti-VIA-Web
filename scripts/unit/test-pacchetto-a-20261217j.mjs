@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pacchetto A (2026-12-17, stamp 20261220b): sblocco navigazione e
+// Pacchetto A (2026-12-17, stamp 20261220c): sblocco navigazione e
 // sicurezza link. Inviti viewer/editor/revoca/scadenza simulati con
 // i veri handler Netlify su KV temporaneo; fixture generiche.
 import { readFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
@@ -15,6 +15,7 @@ const ok = (name, cond, extra = "") => {
 };
 const read = (p) => readFileSync(p, "utf8");
 const suite = read("nuovo-viaggio.js");
+const libSuite = read("lib/nuovo-viaggio.mjs");
 const shim = read("api-shim.js");
 const ux = read("ux-suite.js");
 
@@ -54,19 +55,19 @@ ok("lista viaggi non tagliata", /grid-template-columns:minmax\(0,1fr\)/.test(ux)
 // Sicurezza: sorgenti
 ok("Invita crea link personale, mai chiave totale", /invito-personale#trip=/.test(suite) &&
   !/action === "invite"[\s\S]{0,300}key=\$\{encodeURIComponent\(state\.auth\.key\)\}/.test(suite));
-ok("permesso predefinito sola lettura, scadenza scelta", /value="viewer" selected/.test(suite) &&
-  /expiresInDays/.test(suite) && /data-nv-revoke/.test(suite));
+ok("permesso predefinito sola lettura, scadenza scelta", /roleRadio\("viewer", "Sola lettura"/.test(libSuite) && /name="role"/.test(libSuite) && /checked/.test(libSuite) &&
+  /expiresInDays/.test(suite) && /data-nv-revoke/.test(libSuite));
 ok("niente snapshot automatico ne terzi", !/setInterval/.test(shim) && !/publishBytebin/.test(shim) &&
   /chiave totale del viaggio: non lo copio/.test(shim));
 ok("codice 6 caratteri rimosso dalla UX", !/makeInviteCode/.test(ux) && /non si usa più/.test(ux));
 ok("landing personale dichiara permesso", existsSync("invito-personale.html") &&
   /potrai leggere il viaggio e votare/.test(read("invito-personale.html")) &&
   /potrai modificare il viaggio/.test(read("invito-personale.html")));
-ok("copie servite identiche", read("assets/nuovo-viaggio-20261220b.js") === suite &&
+ok("copie servite identiche", read("assets/nuovo-viaggio-20261220c.js") === suite &&
   read("assets/api-shim-20261119f.js") === shim && read("assets/ux-suite-20261216b.js") === ux &&
   read("assets/pv-platform-20261118c.js") === read("pv-platform.js"));
-ok("stamp j coerente", suite.includes('STAMP = "20261220b"') && read("index.html").includes("20261220b") &&
-  read("sw.js").includes("20261220b") && read("account.js").includes("nuovo-viaggio-20261220b.js?v=20261220b"));
+ok("stamp j coerente", suite.includes('STAMP = "20261220c"') && read("index.html").includes("20261220c") &&
+  read("sw.js").includes("20261220c") && read("account.js").includes("nuovo-viaggio-20261220c.js?v=20261220c"));
 
 // Backend simulato: inviti, voto viewer, revoca, scadenza, share pubblico
 const dir = mkdtempSync(join(tmpdir(), "pv-pacchetto-a-"));
@@ -167,4 +168,4 @@ try {
 }
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\npacchetto A 20261220b ok");
+console.log("\npacchetto A 20261220c ok");

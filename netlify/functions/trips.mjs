@@ -3,7 +3,7 @@
  * When Supabase is down, durable store keeps create/get/put working for Pages clients.
  */
 import { AsyncLocalStorage } from "node:async_hooks";
-import { handleNativeTrip, handlePersonalAccess, isNativeTrip, isPersonalKey, readRotation, resolveTripKey, rotationRole, sanitizeRotatedBody } from "./_trip-access.mjs";
+import { handleNativeTrip, handlePersonalAccess, isNativeTrip, isPersonalKey, readRotation, resolveTripKey, rotationRole, sanitizeGuestBody, sanitizeRotatedBody, stripPersonalTrip } from "./_trip-access.mjs";
 import { randomBytes, randomUUID } from "node:crypto";
 import { createKv } from "./_store.mjs";
 import {
@@ -204,7 +204,7 @@ async function storeHandler(event, path) {
       id: record.id,
       key: canEdit ? record.key : undefined,
       viewToken: record.viewToken,
-      trip: record.trip,
+      trip: canEdit ? record.trip : stripPersonalTrip(record.trip),
       revision: record.revision || 1,
       canEdit: !!canEdit,
       local: false,
@@ -342,10 +342,11 @@ export async function handler(event) {
           body: body !== undefined ? (typeof body === "string" ? body : JSON.stringify(body)) : event.body,
           rawQuery: event.rawQuery,
         }, targetPath || `/trips/${id}${sub ? `/${sub}` : ""}`);
-        if (resolved.rotation && result.body) {
-          return { ...result, body: sanitizeRotatedBody(result.body, resolved.rotation, resolved.role, key, "") };
+        let outBody = result.body ? sanitizeGuestBody(result.body) : result.body;
+        if (resolved.rotation && outBody) {
+          outBody = sanitizeRotatedBody(outBody, resolved.rotation, resolved.role, key, "");
         }
-        return result;
+        return outBody === result.body ? result : { ...result, body: outBody };
       };
       if (id && id !== "publish-offline" && (sub === "access" || isPersonalKey(token))) {
         return await handlePersonalAccess({

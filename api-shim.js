@@ -846,11 +846,14 @@
   }
 
   function slimShareRecord(record, shareKey) {
-    const key = String(shareKey || "");
-    const isEdit = Boolean(key && key === record.key);
+    // Snapshot/link inline: mai lista, budget, risparmio, assicurazione,
+    // promemoria tuoi o ruoli. Restano salvati sul telefono/proprietario.
+    const meta = { ...(record.trip?.meta || {}) };
+    for (const f of ["savings", "insurance", "prepReminders", "roles", "blockedMembers", "offlinePrep"]) delete meta[f];
+    if (Array.isArray(meta.pinnedDocs)) meta.pinnedDocs = meta.pinnedDocs.filter((k) => !String(k).startsWith("personal:"));
     return {
       id: record.id,
-      trip: { ...record.trip, budget: 0 },
+      trip: { ...record.trip, budget: 0, checklist: [], meta },
       revision: record.revision || 1,
       updated: record.updated,
       viewToken: "",
