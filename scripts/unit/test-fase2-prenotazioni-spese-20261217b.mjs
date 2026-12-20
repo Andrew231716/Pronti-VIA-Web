@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fase 2 (2026-12-17, stamp 20261220f): prenotazioni modificabili,
+// Fase 2 (2026-12-17, stamp 20261220g): prenotazioni modificabili,
 // spesa rapida con divisione e valuta dichiarata, saldi/rimborsi,
 // lista senza doppioni in lettura, preventivo/risparmio, votazioni,
 // assicurazione/documenti/calendario raggiungibili. Dati mai cancellati.
@@ -118,7 +118,7 @@ ok("voto spostato senza doppioni, identità vecchia schermata", poll.options[0].
 
 // Suite: sezioni, spesa sempre visibile, italiano, nessuna cancellazione
 ok("sezioni Fase 2", ["itinerario", "spese", "gruppo", "lista", "soldi", "documenti"].every((id) => suite.includes(`"${id}"`)));
-ok("spesa rapida sempre visibile", /pv-nv-fab/.test(suite) && /\+ Spesa/.test(suite));
+ok("spesa rapida in Spese e Panoramica", /pv-nv-add-expense/.test(suite) && /\+ Spesa/.test(suite));
 ok("prenotazione modificabile in linea del tempo", /add-booking/.test(suite) && /edit-booking/.test(suite) && /data-nv-booking/.test(suite));
 ok("personali solo telefono dichiarate", /Prenotazioni personali/.test(suite) && /vis\("telefono"\)/.test(suite) && /Solo questo telefono/.test(libSuite));
 ok("saldi chi deve a chi", /Chi deve a chi/.test(suite) && /Registra rimborso/.test(suite));
@@ -131,11 +131,11 @@ ok("errori modulo senza perdere testo", /form\.prepend\(box\)/.test(suite) && /R
 ok("ritorno ai Viaggi, niente vecchia", /← Viaggi/.test(suite) && !/Vecchia schermata/.test(suite));
 
 // Copia servita e stamp
-ok("suite collegata stamp b", account.includes("/assets/nuovo-viaggio-20261220f.js?v=20261220f"));
+ok("suite collegata stamp b", account.includes("/assets/nuovo-viaggio-20261220g.js?v=20261220g"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("suite raggiungibile offline", assetWired("nuovo-viaggio"));
-ok("lib precache stamp b", sw.includes("lib/nuovo-viaggio.mjs?v=20261220f"));
-ok("stamp coerenti b", shellVerCoerente(account) && read("index.html").includes("20261220f") && sw.includes("20261220f"));
+ok("lib precache stamp b", sw.includes("lib/nuovo-viaggio.mjs?v=20261220g"));
+ok("stamp coerenti b", shellVerCoerente(account) && read("index.html").includes("20261220g") && sw.includes("20261220g"));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
 console.log("\nTutti i controlli Fase 2 superati.");

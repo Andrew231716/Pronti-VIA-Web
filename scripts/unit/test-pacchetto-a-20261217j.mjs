@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pacchetto A (2026-12-17, stamp 20261220f): sblocco navigazione e
+// Pacchetto A (2026-12-17, stamp 20261220g): sblocco navigazione e
 // sicurezza link. Inviti viewer/editor/revoca/scadenza simulati con
 // i veri handler Netlify su KV temporaneo; fixture generiche.
 import { readFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
@@ -32,9 +32,9 @@ const lum = (hex) => {
     .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 };
-const fabBg = suite.match(/\.pv-nv-fab\{position:static[^}]*background:(#[0-9a-f]{6})/i)?.[1] || "";
+const fabBg = suite.match(/\.pv-nv-add-expense\{[^}]*background:(#[0-9a-f]{6})/i)?.[1] || "";
 const contrast = (1.05) / (lum(fabBg || "#ffffff") + 0.05);
-ok("FAB contestuale contrasto >=4.5", contrast >= 4.5 && /showFab = canEdit\(\) && !state\.form/.test(suite),
+ok("+ Spesa in contenuto contrasto >=4.5", contrast >= 4.5 && (suite.match(/pv-nv-add-expense" data-nv="add-expense"/g) || []).length === 2,
   `${fabBg} ${contrast.toFixed(2)}`);
 ok("niente doppie entrate spesa/documenti/gruppo", !/pv-nv-quick/.test(suite) &&
   !/Vai ai saldi/.test(suite) && !/Assicurazione qui sopra/.test(suite));
@@ -63,11 +63,11 @@ ok("codice 6 caratteri rimosso dalla UX", !/makeInviteCode/.test(ux) && /non si 
 ok("landing personale dichiara permesso", existsSync("invito-personale.html") &&
   /potrai leggere il viaggio e votare/.test(read("invito-personale.html")) &&
   /potrai modificare il viaggio/.test(read("invito-personale.html")));
-ok("copie servite identiche", read("assets/nuovo-viaggio-20261220f.js") === suite &&
+ok("copie servite identiche", read("assets/nuovo-viaggio-20261220g.js") === suite &&
   read("assets/api-shim-20261119f.js") === shim && read("assets/ux-suite-20261216b.js") === ux &&
   read("assets/pv-platform-20261118c.js") === read("pv-platform.js"));
-ok("stamp j coerente", suite.includes('STAMP = "20261220f"') && read("index.html").includes("20261220f") &&
-  read("sw.js").includes("20261220f") && read("account.js").includes("nuovo-viaggio-20261220f.js?v=20261220f"));
+ok("stamp j coerente", suite.includes('STAMP = "20261220g"') && read("index.html").includes("20261220g") &&
+  read("sw.js").includes("20261220g") && read("account.js").includes("nuovo-viaggio-20261220g.js?v=20261220g"));
 
 // Backend simulato: inviti, voto viewer, revoca, scadenza, share pubblico
 const dir = mkdtempSync(join(tmpdir(), "pv-pacchetto-a-"));
@@ -168,4 +168,4 @@ try {
 }
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\npacchetto A 20261220f ok");
+console.log("\npacchetto A 20261220g ok");

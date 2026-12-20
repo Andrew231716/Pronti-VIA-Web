@@ -1,20 +1,20 @@
-// Layout strutturale 20261220f: niente sovrapposizioni header/tab/menu/Spesa.
+// Layout strutturale 20261220g: niente sovrapposizioni header/tab/menu/Spesa.
 import { readFileSync, existsSync } from "node:fs";
 const read = (f) => readFileSync(f, "utf8");
 let fail = 0;
 const ok = (name, pass) => { console.log(`${pass ? "PASS" : "FAIL"}  ${name}`); if (!pass) fail++; };
 const nv = read("nuovo-viaggio.js"), acc = read("account.css"), ux = read("ux-suite.js");
-ok("stamp 20261220f", read("lib/architettura.mjs").includes('STAMP = "20261220f"'));
-ok("asset servito identico", existsSync("assets/nuovo-viaggio-20261220f.js") && read("assets/nuovo-viaggio-20261220f.js") === nv);
-ok("precedente ripiego resta", existsSync("assets/nuovo-viaggio-20261220e.js") && !existsSync("assets/nuovo-viaggio-20261219b.js"));
+ok("stamp 20261220g", read("lib/architettura.mjs").includes('STAMP = "20261220g"'));
+ok("asset servito identico", existsSync("assets/nuovo-viaggio-20261220g.js") && read("assets/nuovo-viaggio-20261220g.js") === nv);
+ok("precedente ripiego resta", existsSync("assets/nuovo-viaggio-20261220f.js") && !existsSync("assets/nuovo-viaggio-20261219b.js"));
 ok("tab sezioni dentro il flusso inner", nv.indexOf('class="pv-nv-bottomnav"') > nv.indexOf('class="pv-nv-content"') && nv.includes(".pv-nv-bottomnav{order:3;position:sticky"));
 ok("tab una riga scorrevole dito", nv.includes("flex-wrap:nowrap") && nv.includes("touch-action:pan-x pan-y"));
 ok("contenuto dopo tab con spazio menu", nv.includes(".pv-nv-content{order:4") && nv.includes("padding-bottom:calc(216px"));
-ok("Spesa sopra menu principale", nv.includes(".pv-nv-fab{bottom:calc(112px"));
+ok("Spesa fuori menu sezioni", nv.includes("pv-nv-add-expense") && !nv.includes('class="pv-nv-fab"'));
 ok("chip e tema nascosti nel viaggio", acc.includes("body.pv-nv-open #pv-account-chip,body.pv-nv-open #pv-theme-toggle{display:none!important}"));
 ok("attivo Viaggio con schermata immersiva", ux.includes('document.body.classList.contains("pv-nv-open") ? "trip" : "home"'));
 ok("inTrip include pv-nv-open", (ux.match(/pv-nv-open/g) || []).length >= 3);
 ok("hero compatta chip piccoli", nv.includes(".pv-nv-hero{order:1;min-height:322px}") && nv.includes(".pv-nv-chip{min-height:34px"));
 ok("attribuzione foto non tagliata", nv.includes(".pv-nv-cover-credit{white-space:normal;overflow:visible"));
-console.log("layout strutturale 20261220f: 12 controlli");
+console.log("layout strutturale 20261220g: 12 controlli");
 if (fail) process.exit(1);
