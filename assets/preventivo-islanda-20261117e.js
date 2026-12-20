@@ -384,7 +384,12 @@
   }
 
   function uid() {
-    return crypto.randomUUID();
+    // randomUUID manca fuori da contesto sicuro / Safari vecchi: senza
+    // ripiego openPreventivo moriva in silenzio e non usciva nulla.
+    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+      return crypto.randomUUID();
+    }
+    return `pv-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
   }
 
   function nowIso() {
@@ -1643,7 +1648,7 @@
       document.head.appendChild(style);
     }
     style.textContent = `
-      #${ROOT_ID}{position:fixed;inset:0;z-index:90;display:none;font-family:inherit;pointer-events:none}
+      #${ROOT_ID}{position:fixed;inset:0;z-index:100030;display:none;font-family:inherit;pointer-events:none}
       #${ROOT_ID}.open{display:block}
       #${ROOT_ID} .pv-prev-scrim{position:fixed;inset:0;background:rgba(8,24,28,.34);backdrop-filter:blur(2px);pointer-events:auto}
       #${ROOT_ID} .pv-prev-shell{
@@ -1823,6 +1828,18 @@
         #${ROOT_ID} .pv-budget-line-edit{grid-template-columns:1fr 1fr; }
         #${ROOT_ID} .pv-budget-line-edit .del{grid-column:1 / -1}
       }
+      /* Contrasto riquadri 20261220f: bordo netto in Chiaro, carta scura
+         distinta dal foglio in Scuro (niente schede bianche accecanti). */
+      #${ROOT_ID} :is(.pv-prev-card,.pv-stat,.pv-budget-line,.pv-esim-card){border:1.5px solid rgba(23,48,44,.4);box-shadow:0 8px 22px rgba(7,51,47,.12)}
+      #${ROOT_ID} .pv-prev-body{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+      html[data-pv-theme="dark"] #${ROOT_ID} :is(.pv-prev-card,.pv-stat,.pv-budget-line,.pv-esim-card,.pv-quick button){background:#21382e;border-color:rgba(238,243,236,.45);color:#eef3ec}
+      html[data-pv-theme="dark"] #${ROOT_ID} :is(.pv-prev-card h2,.pv-stat strong,.pv-quick button strong){color:#eef3ec}
+      html[data-pv-theme="dark"] #${ROOT_ID} :is(.pv-prev-card p,.pv-prev-muted,.pv-stat span,.pv-quick button span,.pv-status,label.pv-field){color:#c9dcd2}
+      html[data-pv-theme="dark"] #${ROOT_ID} :is(input,select,textarea){background:#2d4a3c;color:#eef3ec;border-color:rgba(238,243,236,.45)}
+      html[data-pv-theme="dark"] #${ROOT_ID} :is(.pv-prev-nav button,.pv-prev-subnav button,.pv-prev-actions .ghost){background:#21382e;color:#eef3ec;border-color:rgba(238,243,236,.45)}
+      html[data-pv-theme="dark"] #${ROOT_ID} :is(.pv-prev-nav button.active,.pv-prev-subnav button.active){background:#0e665e;color:#fff;border-color:#7fd1c0}
+      html[data-pv-theme="dark"] #${ROOT_ID} .pv-callout{background:#2d4a3c;border-color:rgba(238,243,236,.45);color:#eef3ec}
+      html[data-pv-theme="dark"] #${ROOT_ID} :is(th,td){border-bottom-color:rgba(238,243,236,.25)}
     `;
     style.dataset.pvReady = VERSION;
   }
@@ -1947,6 +1964,18 @@
 
   async function openPreventivo() {
     ensureStyles();
+    try {
+      await openPreventivoInner();
+    } catch {
+      // Mai un tocco che non fa uscire nulla: apri comunque un preventivo
+      // vuoto con messaggio chiaro, senza toccare i dati salvati.
+      try { initWorkingState("", null); } catch { /* stato di partenza */ }
+      state.status = "Non sono riuscito a caricare il preventivo salvato: ecco un preventivo vuoto, i tuoi dati non sono stati toccati.";
+      setOpen(true);
+    }
+  }
+
+  async function openPreventivoInner() {
     const auth = tripAuth();
     if (auth) {
       const saved = loadStateForTrip(auth.id);
