@@ -422,7 +422,7 @@ body.pv-account-ready{
 #pv-account-chip .pv-account-chip-hint{ color: #fff !important; }
 /* Bottom nav = Gruppo tab-group language (track + active pill) */
 #pv-primary-nav .pv-primary-nav-inner{
-  background: rgba(251,247,238,.86) !important;
+  background: #fbf7ee !important;
   border: 1px solid var(--pv-plat-border) !important;
   box-shadow: var(--pv-plat-shadow), 0 1px 0 var(--pv-plat-panel-edge) inset !important;
   backdrop-filter: blur(18px) saturate(1.25);
@@ -578,7 +578,7 @@ html[data-pv-theme="dark"] #pv-primary-nav .pv-primary-nav-inner .pv-nav-item{
   color: #c5d6da !important;
 }
 html[data-pv-theme="dark"] #pv-primary-nav .pv-primary-nav-inner{
-  background: rgba(18,34,30,.86) !important;
+  background: #10201c !important;
   border-color: rgba(231, 242, 243, 0.16) !important;
 }
 html[data-pv-theme="dark"] #pv-primary-nav .pv-nav-item.is-active{
@@ -613,7 +613,7 @@ html[data-pv-theme="dark"] #pv-account-chip{
 }
 #root .main-tabs,
 #root [role="tablist"]{
-  background: rgba(251,247,238,.86) !important;
+  background: #fbf7ee !important;
   border-radius: 16px !important;
   padding: 4px !important;
   border: 1px solid var(--pv-plat-border) !important;

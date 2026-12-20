@@ -1,12 +1,12 @@
-// Layout strutturale 20261220a: niente sovrapposizioni header/tab/menu/Spesa.
+// Layout strutturale 20261220b: niente sovrapposizioni header/tab/menu/Spesa.
 import { readFileSync, existsSync } from "node:fs";
 const read = (f) => readFileSync(f, "utf8");
 let fail = 0;
 const ok = (name, pass) => { console.log(`${pass ? "PASS" : "FAIL"}  ${name}`); if (!pass) fail++; };
 const nv = read("nuovo-viaggio.js"), acc = read("account.css"), ux = read("ux-suite.js");
-ok("stamp 20261220a", read("lib/architettura.mjs").includes('STAMP = "20261220a"'));
-ok("asset servito identico", existsSync("assets/nuovo-viaggio-20261220a.js") && read("assets/nuovo-viaggio-20261220a.js") === nv);
-ok("precedente ripiego resta", existsSync("assets/nuovo-viaggio-20261219c.js") && !existsSync("assets/nuovo-viaggio-20261219b.js"));
+ok("stamp 20261220b", read("lib/architettura.mjs").includes('STAMP = "20261220b"'));
+ok("asset servito identico", existsSync("assets/nuovo-viaggio-20261220b.js") && read("assets/nuovo-viaggio-20261220b.js") === nv);
+ok("precedente ripiego resta", existsSync("assets/nuovo-viaggio-20261220a.js") && !existsSync("assets/nuovo-viaggio-20261219b.js"));
 ok("tab sezioni dentro il flusso inner", nv.indexOf('class="pv-nv-bottomnav"') > nv.indexOf('class="pv-nv-content"') && nv.includes(".pv-nv-bottomnav{order:3;position:sticky"));
 ok("tab una riga scorrevole dito", nv.includes("flex-wrap:nowrap") && nv.includes("touch-action:pan-x pan-y"));
 ok("contenuto dopo tab con spazio menu", nv.includes(".pv-nv-content{order:4") && nv.includes("padding-bottom:calc(216px"));
@@ -16,5 +16,5 @@ ok("attivo Viaggio con schermata immersiva", ux.includes('document.body.classLis
 ok("inTrip include pv-nv-open", (ux.match(/pv-nv-open/g) || []).length >= 3);
 ok("hero compatta chip piccoli", nv.includes(".pv-nv-hero{order:1;min-height:322px}") && nv.includes(".pv-nv-chip{min-height:34px"));
 ok("attribuzione foto non tagliata", nv.includes(".pv-nv-cover-credit{white-space:normal;overflow:visible"));
-console.log("layout strutturale 20261220a: 12 controlli");
+console.log("layout strutturale 20261220b: 12 controlli");
 if (fail) process.exit(1);

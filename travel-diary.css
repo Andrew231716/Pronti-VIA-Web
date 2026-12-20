@@ -928,7 +928,7 @@ html[data-pv-theme="dark"] #pv-primary-nav .pv-primary-nav-inner .pv-nav-item.is
   color: var(--pv-account-teal, #5eead4) !important;
 }
 html[data-pv-theme="dark"][data-pv-dest="gh"] #pv-primary-nav .pv-primary-nav-inner {
-  background: rgba(22, 40, 44, 0.94) !important;
+  background: #10201c !important;
 }
 
 /* Keep the trip sections next to the cover and distinguish the active one. */
@@ -1828,7 +1828,7 @@ html[data-pv-dest="gh"]:not([data-pv-theme="dark"]) #root :is(.eyebrow, .pv-sect
   }
 }
 
-/* ===== Design immersivo: Inizio cartolina (20261220a) ===== */
+/* ===== Design immersivo: Inizio cartolina (20261220b) ===== */
 #root main.app-shell>.pv-home-resume{position:relative;isolation:isolate;overflow:hidden;border:0!important;border-radius:32px!important;min-height:min(64dvh,560px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:22px!important;margin:6px 0 18px!important;color:#fff!important;background:linear-gradient(160deg,#007d82,#06323d)!important;box-shadow:0 26px 60px rgba(8,50,56,.34)}
 #root .pv-home-resume::before{content:"";position:absolute;inset:0;z-index:-2;width:auto!important;height:auto!important;aspect-ratio:auto!important;max-height:none!important;margin:0!important;background:#173b30 url("./coast.jpg") center/cover no-repeat;transform:scale(1.04)}
 #root .pv-home-resume.pv-resume-accra::before{background-image:url("./assets/ghana-collage.webp")}
@@ -1862,7 +1862,7 @@ html[data-pv-dest="gh"]:not([data-pv-theme="dark"]) #root :is(.eyebrow, .pv-sect
 .recent-trips .pv-home-seg::-webkit-scrollbar{display:none}
 .recent-trips .pv-home-seg button{flex:none}
 
-/* ===== Bozza approvata 20261220a: Inizio, Viaggi, modali, form ===== */
+/* ===== Bozza approvata 20261220b: Inizio, Viaggi, modali, form ===== */
 #root .app-shell{background:var(--bozza-paper,#fbf7ee);color:var(--bozza-ink,#17302c)}
 /* Inizio: foto a tutto schermo, destinazione, foglio vetro */
 #root main.app-shell>.pv-home-resume{position:relative;isolation:isolate;overflow:hidden;width:100vw;margin:0 calc(50% - 50vw) 0!important;border:0!important;border-radius:0!important;min-height:calc(100dvh - 96px);display:flex;flex-direction:column;justify-content:flex-end;gap:0;padding:calc(84px + env(safe-area-inset-top,0px)) 0 calc(118px + env(safe-area-inset-bottom,0px))!important;color:#fff!important;background:var(--bozza-teal-deep,#07332f)!important;box-shadow:none}
@@ -1921,7 +1921,7 @@ body:not(.pv-trip-open) #root .recent-trips{display:none!important}
 .recent-trips .pv-trip-card .pv-trip-meta{color:rgba(255,255,255,.94)!important}
 @media (max-width:380px){.pv-home-trip-title{font-size:2.1rem}.pv-home-sheet{margin-inline:10px;padding:16px}.pv-trip-manage-row{min-height:260px}}
 
-/* Bozza 20261220a — priorità sulle vecchie regole tecniche */
+/* Bozza 20261220b — priorità sulle vecchie regole tecniche */
 @media (max-width:720px){
   body:not(.pv-trip-open) #root main.app-shell{padding:0!important;margin:0!important;max-width:none!important}
   body:not(.pv-trip-open) #root .topbar{display:none!important}
@@ -1952,3 +1952,29 @@ body.pv-nv-open #pv-primary-nav{display:block!important;z-index:99996}
 body.pv-dest-theme-ready #pv-primary-nav .pv-primary-nav-inner .pv-nav-item.is-active{background:#0b4f4a!important;color:#fff!important}
 body.pv-dest-theme-ready #pv-primary-nav .pv-primary-nav-inner .pv-nav-item.is-active .pv-nav-ico{background:transparent!important;color:#fff!important;box-shadow:none!important}
 .pv-ux-modal .pv-ux-sheet .pv-trips-sheet-actions .button.pv-trips-new{background:linear-gradient(135deg,#e9a13b,#d9822b)!important;color:#2c1a05!important}
+
+
+/* ===== Audit layout 20261220b: Inizio/Viaggi/modali proporzionati ===== */
+#root main.app-shell>.pv-home-resume{min-height:calc(100dvh - 82px);padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))!important}
+.pv-home-trip-title{font-size:clamp(2rem,10vw,2.65rem)!important;line-height:1.05!important}
+.pv-home-sheet{margin:16px 12px 0;padding:17px;border-radius:26px;background:var(--bozza-paper,#fbf7ee);backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-pv-theme="dark"] .pv-home-sheet{background:#152420}
+.pv-home-sheet h3{font-size:1.28rem!important}
+#root .pv-home-resume .pv-home-sheet>a.button{min-height:50px!important;border-radius:16px!important}
+#root .pv-home-resume .pv-home-sheet .pv-home-actions-row :is(button,a){min-height:48px!important;border-radius:16px!important}
+.pv-ux-modal .pv-ux-sheet{padding:18px 16px calc(98px + env(safe-area-inset-bottom,0px))!important}
+.pv-ux-modal .pv-ux-sheet h2{font-size:1.55rem}
+.pv-trip-manage-row{min-height:260px}
+.pv-trip-manage-row:not(:first-child){min-height:210px}
+.pv-trip-manage-row strong{font-size:1.35rem!important}
+.pv-trip-manage-row .pv-ux-ghost{min-height:46px;padding:10px 15px}
+.recent-trips .pv-trip-card{min-height:230px}
+.recent-trips .pv-trip-card strong{font-size:1.35rem}
+@media (max-width:380px){.pv-trip-manage-row{min-height:236px}.pv-home-sheet{margin-inline:10px;padding:15px}}
+
+#pv-primary-nav .pv-primary-nav-inner{padding:6px!important;border-radius:26px!important;background:var(--bozza-paper,#fbf7ee)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-pv-theme="dark"] #pv-primary-nav .pv-primary-nav-inner{background:#10201c!important}
+#pv-primary-nav .pv-primary-nav-inner .pv-nav-item{min-height:54px!important;border-radius:19px!important}
+.pv-ux-modal .pv-ux-sheet .pv-trip-manage-row{min-height:260px!important}
+.pv-ux-modal .pv-ux-sheet .pv-trip-manage-row:not(:first-child){min-height:210px!important}
+@media (max-width:380px){.pv-ux-modal .pv-ux-sheet .pv-trip-manage-row{min-height:236px!important}}
