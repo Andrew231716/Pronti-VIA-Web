@@ -94,5 +94,5 @@ test("UI Gruppo e instradamento dichiarano conseguenze e revoca", () => {
   assert.doesNotMatch(suite, /restano tecnicamente validi e non si possono revocare/);
   assert.match(shim, /Ogni singolo viaggio passa dal controllo rotazione/);
   assert.match(shim, /LINK_REVOKED/);
-  assert.equal(readFileSync("assets/nuovo-viaggio-20261220f.js", "utf8"), readFileSync("nuovo-viaggio.js", "utf8"));
+  assert.equal(readFileSync("assets/nuovo-viaggio-20261220g.js", "utf8"), readFileSync("nuovo-viaggio.js", "utf8"));
 });

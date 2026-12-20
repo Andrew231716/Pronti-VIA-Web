@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261220f";
+  const STAMP = "20261220g";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -406,13 +406,13 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
 .pv-nv-inner{padding-inline:16px;padding-bottom:calc(188px + env(safe-area-inset-bottom,0px))}.pv-nv-back{width:44px;height:44px;min-height:44px;background:#07332f!important;border-color:rgba(255,255,255,.55)!important;color:#fff!important;}.pv-nv-sticky .pv-nv-save{background:#07332f!important;border-color:rgba(255,255,255,.55)!important;color:#fff!important;;font-weight:700}.pv-nv-sticky .pv-nv-save[data-state="waiting"]{background:#7a4b00!important;color:#fff!important}.pv-nv-hero{min-height:300px;margin-inline:-16px}.pv-nv-hero :is(h1,h2){font-size:1.85em}.pv-nv-compact{padding-top:calc(62px + env(safe-area-inset-top,0px))}.pv-nv-compact h2{font-size:1.28em}.pv-nv-bottomnav{margin:10px -2px 2px;padding:6px;border-radius:22px;background:var(--bozza-paper)!important;backdrop-filter:none;-webkit-backdrop-filter:none}html[data-pv-theme="dark"] .pv-nv-bottomnav{background:#10201c!important}.pv-nv-bottomnav .pv-nv-sections button{min-height:44px;padding:8px 13px;font-size:.9em}.pv-nv-tre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.pv-nv-tre button{min-height:64px;border-radius:16px;border:1.5px solid var(--bozza-line);background:var(--bozza-card);color:var(--bozza-ink);font-family:inherit;text-align:left;padding:10px 12px;cursor:pointer}.pv-nv-tre strong{display:block}.pv-nv-tre span{display:block;margin-top:3px;color:var(--bozza-muted);font-size:.85em;line-height:1.3}.pv-nv-content{padding-top:8px;scroll-margin-top:calc(76px + env(safe-area-inset-top,0px));scroll-margin-bottom:calc(188px + env(safe-area-inset-bottom,0px))}.pv-nv h1,.pv-nv-h2{font-size:1.28em;margin:16px 2px 9px}.pv-nv :is(.pv-nv-card,.pv-nv-sheet,.pv-nv-check,.pv-nv-phrase,.pv-nv-idea,.pv-nv-stat){border-radius:20px!important;padding:15px 16px}.pv-nv-sheet h3{font-size:1.12em}.pv-nv :is(.pv-nv-btn,button.pv-nv-primary){min-height:50px;padding:11px 16px;border-radius:16px!important}.pv-nv-row :is(button,a){min-height:46px;padding:10px 14px;border-radius:15px!important}.pv-nv-crud{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pv-nv-crud button{flex:0 1 auto;align-self:flex-start;min-height:44px;height:44px;padding:8px 14px;border-radius:14px;background:var(--bozza-card);color:var(--bozza-ink);font-size:.9em}.pv-nv-docrow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:0 0 14px}.pv-nv-docrow>:is(.pv-nv-check,.pv-nv-card,.pv-nv-phrase,.pv-nv-sheet){flex:1 1 100%!important;width:100%;min-width:0;margin:0!important}.pv-nv-docrow>.pv-nv-pin{flex:0 1 auto;align-self:flex-start;width:auto;height:44px;min-height:44px;padding:8px 14px;border-radius:14px;background:var(--bozza-card);color:var(--bozza-ink);border:1.5px solid var(--bozza-line);font-size:.9em;line-height:1.2}.pv-nv-check{gap:11px;min-height:54px}.pv-nv-check .box{width:27px;height:27px;border-radius:8px}.pv-nv-check .t{flex:1;min-width:0;line-height:1.4;overflow-wrap:anywhere}#pv-primary-nav .pv-primary-nav-inner{border-radius:26px!important;background:#fbf7ee!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html[data-pv-theme="dark"] #pv-primary-nav .pv-primary-nav-inner{background:#10201c!important}#pv-primary-nav .pv-primary-nav-inner .pv-nav-item.is-active{background:#0b4f4a!important;color:#fff!important}.pv-nv-avatar{background:#0b4f4a!important;color:#fff!important}.pv-nv-fab{background:#b84a1f!important;bottom:calc(98px + env(safe-area-inset-bottom,0px));min-height:50px;padding:11px 17px;border-radius:16px!important}.pv-nv :is(input,select,textarea){min-height:50px}.pv-nv button[disabled]{opacity:.72;color:var(--bozza-muted)}.pv-nv :is(input,textarea)::placeholder{color:var(--bozza-muted);opacity:1}@media (max-width:380px){.pv-nv-inner{padding-inline:14px}.pv-nv-hero{margin-inline:-14px;min-height:286px}.pv-nv-hero :is(h1,h2){font-size:1.72em}}
 .pv-nv input[type=file]{max-width:100%}
 .pv-nv-vis{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.78em;line-height:1.35;color:#fff;background:#00656a;vertical-align:middle}.pv-nv-vis[data-vis="soloTu"]{background:#8a3d0e}.pv-nv-vis[data-vis="telefono"]{background:#33545c}.pv-nv-scopes{display:grid;gap:8px;margin:10px 0;border:0;padding:0}.pv-nv-scopes legend{font-weight:800;margin-bottom:8px}.pv-nv-scope{display:flex;gap:12px;align-items:flex-start;min-height:52px;padding:12px 14px;border:1.5px solid rgba(20,52,58,.35);border-radius:16px;cursor:pointer;background:#fff;color:#102f36}html[data-pv-theme="dark"] .pv-nv-scope{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.4)}.pv-nv-scope input{width:26px;height:26px;flex:none;accent-color:#007d82;margin-top:2px}.pv-nv-scope small{display:block;font-weight:600;line-height:1.45;margin-top:2px}.pv-nv-scope:has(input:checked){border-color:#007d82;outline:2px solid #007d82}.pv-nv-invite-preview{border:1.5px solid #007d82;border-radius:16px;padding:12px 16px;margin:10px 0;line-height:1.5}.pv-nv-invite-preview ul{margin:4px 0 10px;padding-left:22px}.pv-nv-preview-banner{order:3;border:3px solid #8a3d0e;border-radius:20px;padding:14px 16px;margin:12px 0;background:#fdf0d8;color:#4a2405;line-height:1.5}html[data-pv-theme="dark"] .pv-nv-preview-banner{background:#3d2f10;color:#ffe9bd}
-/* ===== Contrasto riquadri + layout alto (20261220f) =====
+/* ===== Contrasto riquadri + layout alto (20261220g) =====
    Segnalazione iPhone Scuro: barra scura rettangolare in alto (la regola
    scura .pv-nv-sticky vinceva su quella trasparente), riquadri quasi
-   uguali allo sfondo in ogni sezione, «+ Spesa» fisso sopra testi/tab.
+   uguali allo sfondo in ogni sezione, «+ Spesa» che ingombrava il menu sezioni.
    Qui: intestazione trasparente con sole pillole solide, carta piu
    chiara/scura rispetto alla pagina, bordo netto, schede annidate con
-   tono diverso, «+ Spesa» agganciato alla barra delle sezioni. */
+   tono diverso, «+ Spesa» dentro Spese e Panoramica, fuori dal menu sezioni. */
 .pv-nv{--bozza-paper:#efdfc0;--bozza-card:#ffffff;--bozza-card-2:#dfe9d2;--bozza-chip:#dde8d2;--bozza-line:rgba(23,48,44,.45);--bozza-muted:#3d564d;background:var(--bozza-paper)!important}
 html[data-pv-theme="dark"] .pv-nv{--bozza-paper:#07110e;--bozza-card:#21382e;--bozza-card-2:#2d4a3c;--bozza-chip:#2d4a3c;--bozza-line:rgba(238,243,236,.45);--bozza-muted:#c9dcd2;background:var(--bozza-paper)!important}
 .pv-nv-sticky,html[data-pv-theme="dark"] .pv-nv-sticky{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important}
@@ -430,7 +430,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:var(--bozza-card)!importa
 .pv-nv-bottomnav .pv-nv-sections button{background:var(--bozza-card-2)!important;border:1.5px solid var(--bozza-line)!important}
 .pv-nv-bottomnav .pv-nv-sections button[aria-pressed="true"]{background:var(--bozza-teal)!important;border-color:var(--bozza-teal)!important;color:#fff!important}
 html[data-pv-theme="dark"] .pv-nv-bottomnav .pv-nv-sections button[aria-pressed="true"]{background:#0e665e!important;border-color:#7fd1c0!important;color:#fff!important}
-.pv-nv-fab{position:static!important;flex:none;margin:0;min-height:48px;padding:10px 15px;border:2px solid rgba(255,255,255,.65)!important;border-radius:16px!important;background:#b84a1f!important;color:#fff!important;font-weight:800;white-space:nowrap;box-shadow:0 10px 24px rgba(138,61,14,.4)}
+.pv-nv-add-expense{min-height:50px;padding:11px 18px;border:2px solid rgba(255,255,255,.65)!important;border-radius:16px!important;background:#b84a1f!important;color:#fff!important;font-weight:800;white-space:nowrap;box-shadow:0 10px 24px rgba(138,61,14,.35);cursor:pointer;font-family:inherit}
 .pv-nv :is(.pv-nv-ghost,.pv-nv-crud button,.pv-nv-docrow>.pv-nv-pin,.pv-nv-row button:not(.pv-nv-primary),.pv-nv-row a){background:var(--bozza-card)!important;border:1.5px solid var(--bozza-line)!important}
 .pv-nv :is(input,select,textarea){background:var(--bozza-card)!important;border:1.5px solid var(--bozza-line)!important}
 .pv-nv-sheet :is(input,select,textarea),.pv-nv-card :is(input,select,textarea){background:var(--bozza-card-2)!important}
@@ -792,7 +792,6 @@ html[data-pv-theme="dark"] .pv-nv-votebar{background:rgba(238,243,236,.32)}
   refreshSaveLabel();
   const saveState = state.saveLabel === "Salvato online" ? "online" : state.saveLabel === "Salvato solo qui" ? "local" : "waiting";
   const isHome = state.section === "itinerario" && !state.form;
-  const showFab = canEdit() && !state.form && (state.section === "itinerario" || state.section === "spese");
   root.innerHTML = `<div class="pv-nv-inner">
   <div class="pv-nv-sticky">
   <img class="pv-nv-brand" src="./brand/pronti-via-icona.svg?v=${STAMP}" alt="" aria-hidden="true">
@@ -841,7 +840,6 @@ html[data-pv-theme="dark"] .pv-nv-votebar{background:rgba(238,243,236,.32)}
   ${navOrder().map(([id,label]) =>
           `<button type="button" data-nv-section="${id}" aria-pressed="${state.section === id}">${icon(id)}<span>${label}</span></button>`).join("")}
   </div>
-  ${showFab ? `<button type="button" class="pv-nv-fab" data-nv="add-expense">+ Spesa</button>` : ""}
   </nav>
   </div>`;
   restoreCover();
@@ -1497,7 +1495,7 @@ html[data-pv-theme="dark"] .pv-nv-votebar{background:rgba(238,243,236,.32)}
   <p>${counts.stops} tappe · ${counts.bookings} prenotazioni · ${counts.expenses} spese · ${counts.checklist} voci lista · ${counts.members} compagni. Tutto qui, in un posto solo.</p></section>
   ${templatesHtml(trip)}
   <section class="pv-nv-sheet"><h3>Dati e condivisione</h3>
-  <p>Versione <strong>20261220f</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
+  <p>Versione <strong>20261220g</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
   <p>${vis("telefono")} lista e valigia, budget, documenti e pin personali, prenotazioni e note personali, i tuoi modelli. ${vis("soloTu")} risparmio, assicurazione e promemoria tuoi: non vengono mandati agli invitati. ${vis("gruppo")} tappe, prenotazioni del viaggio, spese, preventivo, compagni, documenti condivisi, note del viaggio e ricordi.</p>
   <p class="pv-nv-note">I tuoi dati non si cancellano mai senza conferma e anteprima. Se vedi una versione vecchia, chiudi e riapri l'app: non rimuoverla e riaggiungerla.</p>
   </section>
@@ -1632,7 +1630,7 @@ html[data-pv-theme="dark"] .pv-nv-votebar{background:rgba(238,243,236,.32)}
   <h3>Utile durante il viaggio</h3>
   ${oggiHtml(trip)}
   <p>${suggestions.length ? `${suggestions.length} ${suggestions.length === 1 ? "rimborso" : "rimborsi"} da sistemare nel gruppo.` : "Saldi del gruppo in pari."}</p>
-  <p class="pv-nv-note">Mappa, documenti e saldi sono nelle sezioni qui sopra; «+ Spesa» è il pulsante arancione.</p>`;
+  <p class="pv-nv-note">Mappa, documenti e saldi sono nelle sezioni qui sopra; per una spesa usa il pulsante arancione qui sotto.</p>`;
   const modeBtn = (id, label, small) =>
       `<button type="button" data-nv-mode="${id}" aria-pressed="${mode === id}">${label}<small>${small}</small></button>`;
   return `<div class="pv-nv-mode" role="group" aria-label="Momento del viaggio">
@@ -1645,6 +1643,7 @@ html[data-pv-theme="dark"] .pv-nv-votebar{background:rgba(238,243,236,.32)}
   <button type="button" data-nv-next="documenti"><strong>Documenti</strong><span>${v.pinnedDocs.length ? `${v.pinnedDocs.length} fissati` : "Nessuno fissato"}</span></button>
   <button type="button" data-nv-next="spese"><strong>Spese</strong><span>${suggestions.length ? `${suggestions.length} rimborsi` : "Saldi in pari"}</span></button>
   </div>
+  ${canEdit() ? `<div class="pv-nv-actions"><button type="button" class="pv-nv-add-expense" data-nv="add-expense">+ Spesa</button></div>` : ""}
   <section class="pv-nv-phase" aria-label="${mode === "prepara" ? "Preparazione prima della partenza" : mode === "ricordi" ? "Ricordi dopo il viaggio" : "Utile durante il viaggio"}">
   ${body}
   ${mode === "ricordi" ? "" : weatherHtml(trip)}
@@ -2179,9 +2178,9 @@ html[data-pv-theme="dark"] .pv-nv-votebar{background:rgba(238,243,236,.32)}
   <div class="pv-nv-stat"><small>Rimborsi da fare</small><strong>${suggestions.length}</strong><span class="pv-nv-note">${suggestions.length ? "vedi sotto chi deve a chi" : "tutti in pari"}</span></div>
   </div>
   <div class="pv-nv-actions">
-  ${canEdit() ? `<button type="button" data-nv="add-transfer">Registra rimborso</button>` : ""}
+  ${canEdit() ? `<button type="button" class="pv-nv-add-expense" data-nv="add-expense">+ Spesa</button>
+  <button type="button" data-nv="add-transfer">Registra rimborso</button>` : ""}
   </div>
-  <p class="pv-nv-note">Per una nuova spesa tocca «+ Spesa» qui sopra.</p>
   <h3 class="pv-nv-h2">Saldi</h3>
   ${(trip.members || []).map((m) => {
   const v = balances[String(m.id)] || 0;
@@ -2203,7 +2202,7 @@ html[data-pv-theme="dark"] .pv-nv-votebar{background:rgba(238,243,236,.32)}
   ${e.receipt ? `<img class="pv-nv-receipt-preview" src="${esc(e.receipt)}" alt="Foto scontrino">` : ""}
   ${crudButtons("expense", e.id)}</div>`;
   }).join("") + showAllButton("expenses", expenses.length, 30, "spese")
-  : `<div class="pv-nv-empty"><strong>Nessuna spesa ancora.</strong><br>Tocca «+ Spesa» qui sopra: importo, chi ha pagato, divisione.</div>`}
+  : `<div class="pv-nv-empty"><strong>Nessuna spesa ancora.</strong><br>Tocca «+ Spesa» qui sopra in Spese: importo, chi ha pagato, divisione.</div>`}
   ${(trip.transfers || []).length ? `<h3 class="pv-nv-h2">Rimborsi registrati</h3>` +
   (state.showAll.transfers ? (trip.transfers || []).slice().reverse()
   : (trip.transfers || []).slice().reverse().slice(0, 15)).map((t) =>

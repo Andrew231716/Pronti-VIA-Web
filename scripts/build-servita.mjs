@@ -23,7 +23,7 @@ for (const f of ["index.html", "sw.js", "account.js"]) {
 }
 // Nessun asset storico non riferito oltre la precedente di nuovo-viaggio
 const keep = new Set(MODULI_SERVITI.map(([, d]) => d.split("/")[1]));
-keep.add("nuovo-viaggio-20261220e.js"); // precedente, ripiego
+keep.add("nuovo-viaggio-20261220f.js"); // precedente, ripiego
 const storici = readdirSync("assets").filter((f) => /-\d{8}[a-z]*\.js$/.test(f) && !keep.has(f) && f !== "index-loadfix-20261120w.js" && f !== "index-loadfix-20261120v.js");
 console.log(storici.length ? `STORICI: ${storici.join(", ")}` : "OK  nessun asset storico oltre la precedente");
 if (storici.length) fail++;

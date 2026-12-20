@@ -1,4 +1,4 @@
-// Contrasto riquadri + layout alto + Preventivo 20261220f
+// Contrasto riquadri + layout alto + Preventivo 20261220g
 // Segnalazioni iPhone Scuro (stamp e): barra scura rettangolare in alto,
 // «+» viaggi sopra il testo, Preventivo da Altro che non apriva nulla,
 // «+ Spesa» sopra tab/testi, riquadri quasi uguali allo sfondo ovunque.
@@ -31,9 +31,11 @@ ok("preventivo in viaggio va a Soldi", account.includes('openSection("soldi")') 
 ok("altro modale con velo", account.includes('classList.toggle("pv-more-open"') && css.includes("body.pv-more-open #pv-more-panel{box-shadow:0 0 0 100vmax"));
 ok("hero compatta", nv.includes(".pv-nv-hero .pv-nv-chip{min-height:32px") && nv.includes(".pv-nv-hero .pv-nv-row button{min-height:40px"));
 
-// 4. «+ Spesa» agganciato alla barra sezioni, non fisso sopra i testi
-ok("spesa nella barra sezioni", /pv-nv-sections[\s\S]{0,400}pv-nv-fab" data-nv="add-expense"/.test(nv));
-ok("spesa non fissa", nv.includes(".pv-nv-fab{position:static!important;flex:none"));
+// 4. «+ Spesa» fuori dal menu sezioni (segnalazione Andrea stamp g):
+//    dentro Spese in alto e azione rapida in Panoramica
+ok("spesa fuori dal menu sezioni", !/pv-nv-bottomnav[\s\S]{0,600}data-nv="add-expense"/.test(nv.split("pv-nv-bottomnav")[1] || ""));
+ok("spesa in Spese e Panoramica", (nv.match(/pv-nv-add-expense" data-nv="add-expense"/g) || []).length === 2);
+ok("spesa non fissa", nv.includes(".pv-nv-add-expense{min-height:50px") && !nv.includes('class="pv-nv-fab"'));
 
 // 5. Contrasto riquadri ogni sezione, Chiaro e Scuro
 ok("token carta scura distinta", nv.includes("--bozza-paper:#07110e;--bozza-card:#21382e") && css.includes("--bozza-paper:#07110e;--bozza-card:#21382e"));
@@ -46,12 +48,12 @@ ok("preventivo viaggio schede scure", magic.includes('html[data-pv-theme="dark"]
 ok("altro e menu contrastati", css.includes("#pv-more-panel .pv-more-item{background:var(--bozza-card);border:1.5px") && css.includes("#pv-primary-nav .pv-primary-nav-inner{background:var(--bozza-card)!important"));
 
 // Stamp e copia servita
-ok("stamp f precedente e storico d via budget",
-  read("lib/architettura.mjs").includes('STAMP = "20261220f"') &&
+ok("stamp g precedente f e storico e via budget",
+  read("lib/architettura.mjs").includes('STAMP = "20261220g"') &&
+  existsSync("assets/nuovo-viaggio-20261220g.js") &&
   existsSync("assets/nuovo-viaggio-20261220f.js") &&
-  existsSync("assets/nuovo-viaggio-20261220e.js") &&
-  !existsSync("assets/nuovo-viaggio-20261220d.js") &&
-  read("assets/nuovo-viaggio-20261220f.js") === nv &&
+  !existsSync("assets/nuovo-viaggio-20261220e.js") &&
+  read("assets/nuovo-viaggio-20261220g.js") === nv &&
   statSync("nuovo-viaggio.js").size < 300000);
-console.log(`\ncontrasto layout preventivo 20261220f: ${failed ? `FAIL ${failed}` : "tutto ok"}`);
+console.log(`\ncontrasto layout preventivo 20261220g: ${failed ? `FAIL ${failed}` : "tutto ok"}`);
 process.exit(failed ? 1 : 0);
