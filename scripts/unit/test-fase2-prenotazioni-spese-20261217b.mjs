@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fase 2 (2026-12-17, stamp 20261220b): prenotazioni modificabili,
+// Fase 2 (2026-12-17, stamp 20261220c): prenotazioni modificabili,
 // spesa rapida con divisione e valuta dichiarata, saldi/rimborsi,
 // lista senza doppioni in lettura, preventivo/risparmio, votazioni,
 // assicurazione/documenti/calendario raggiungibili. Dati mai cancellati.
@@ -19,6 +19,7 @@ function ok(name, cond, detail = "") {
 }
 const read = (f) => readFileSync(f, "utf8");
 const suite = read("nuovo-viaggio.js");
+const libSuite = read("lib/nuovo-viaggio.mjs");
 const account = read("account.js");
 const sw = read("sw.js");
 
@@ -119,22 +120,22 @@ ok("voto spostato senza doppioni, identità vecchia schermata", poll.options[0].
 ok("sezioni Fase 2", ["itinerario", "spese", "gruppo", "lista", "soldi", "documenti"].every((id) => suite.includes(`"${id}"`)));
 ok("spesa rapida sempre visibile", /pv-nv-fab/.test(suite) && /\+ Spesa/.test(suite));
 ok("prenotazione modificabile in linea del tempo", /add-booking/.test(suite) && /edit-booking/.test(suite) && /data-nv-booking/.test(suite));
-ok("personali sola lettura dichiarate", /Prenotazioni personali/.test(suite) && /sola lettura qui/.test(suite));
+ok("personali solo telefono dichiarate", /Prenotazioni personali/.test(suite) && /vis\("telefono"\)/.test(suite) && /Solo questo telefono/.test(libSuite));
 ok("saldi chi deve a chi", /Chi deve a chi/.test(suite) && /Registra rimborso/.test(suite));
-ok("gruppo inviti e votazioni", /Invita compagni/.test(suite) && /data-nv-vote/.test(suite));
+ok("gruppo inviti e votazioni", /Invita compagni/.test(libSuite) && /data-nv-vote/.test(suite));
 ok("lista cancellazione voce con conferma", /data-nv-delete-check/.test(suite) && /Cancellare questa voce/.test(suite));
 ok("soldi confronto e risparmio", /Confronto preventivo e spese/.test(suite) && /nessun collegamento alla banca/.test(suite));
 ok("assicurazione documenti calendario", /Assicurazione/.test(suite) && /Scarica per il calendario/.test(suite) && /ics\.mjs/.test(suite));
 ok("nessuna cancellazione nella suite", (suite.match(/method: "DELETE"/g) || []).length === 1 && !/localStorage\.removeItem\("(viavia|pv-(?!nuova))/.test(suite));
-ok("errori modulo senza perdere testo", /senza perdere quello che hai scritto/.test(suite) && /Riprova a salvare/.test(suite));
+ok("errori modulo senza perdere testo", /form\.prepend\(box\)/.test(suite) && /Riprova a salvare/.test(suite));
 ok("ritorno ai Viaggi, niente vecchia", /← Viaggi/.test(suite) && !/Vecchia schermata/.test(suite));
 
 // Copia servita e stamp
-ok("suite collegata stamp b", account.includes("/assets/nuovo-viaggio-20261220b.js?v=20261220b"));
+ok("suite collegata stamp b", account.includes("/assets/nuovo-viaggio-20261220c.js?v=20261220c"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("suite raggiungibile offline", assetWired("nuovo-viaggio"));
-ok("lib precache stamp b", sw.includes("lib/nuovo-viaggio.mjs?v=20261220b"));
-ok("stamp coerenti b", shellVerCoerente(account) && read("index.html").includes("20261220b") && sw.includes("20261220b"));
+ok("lib precache stamp b", sw.includes("lib/nuovo-viaggio.mjs?v=20261220c"));
+ok("stamp coerenti b", shellVerCoerente(account) && read("index.html").includes("20261220c") && sw.includes("20261220c"));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
 console.log("\nTutti i controlli Fase 2 superati.");

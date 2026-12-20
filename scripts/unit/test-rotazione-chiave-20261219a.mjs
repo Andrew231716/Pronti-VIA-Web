@@ -85,7 +85,7 @@ test("rotazione revoca vecchi link, proprietario e inviti personali restano", as
 });
 
 test("UI Gruppo e instradamento dichiarano conseguenze e revoca", () => {
-  const suite = readFileSync("nuovo-viaggio.js", "utf8");
+  const suite = readFileSync("nuovo-viaggio.js", "utf8") + readFileSync("lib/nuovo-viaggio.mjs", "utf8");
   const shim = readFileSync("api-shim.js", "utf8");
   assert.match(suite, /Cambia chiave e revoca i vecchi link/);
   assert.match(suite, /Prima di confermare, ecco cosa succede/);
@@ -94,5 +94,5 @@ test("UI Gruppo e instradamento dichiarano conseguenze e revoca", () => {
   assert.doesNotMatch(suite, /restano tecnicamente validi e non si possono revocare/);
   assert.match(shim, /Ogni singolo viaggio passa dal controllo rotazione/);
   assert.match(shim, /LINK_REVOKED/);
-  assert.equal(readFileSync("assets/nuovo-viaggio-20261220b.js", "utf8"), suite);
+  assert.equal(readFileSync("assets/nuovo-viaggio-20261220c.js", "utf8"), readFileSync("nuovo-viaggio.js", "utf8"));
 });

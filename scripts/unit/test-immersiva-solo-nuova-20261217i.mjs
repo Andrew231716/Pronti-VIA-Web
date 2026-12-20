@@ -43,15 +43,15 @@ ok("cancella prenotazione solo quella", deleteBooking(trip, "b1").trip.bookings.
 ok("cancella voce lista solo quella", deleteChecklistItem(trip, "c1").trip.checklist.length === 0);
 ok("mappa sincronizzata resta in mappa", /resta in mappa/.test(suite) && /Vedi in mappa/.test(suite) &&
   /viavia-pin/.test(suite));
-ok("vecchie sezioni dentro la nuova", /Solo schermata nuova: le vecchie sezioni vivono qui dentro/.test(suite) &&
+ok("vecchie sezioni dentro la nuova", /function defaultOn\(\) \{ return true; \}/.test(suite) &&
   !/__pvOpenTripSection/.test(suite));
 ok("prepara durante integrate", /Preparazione prima della partenza/.test(suite) &&
   /Utile durante il viaggio/.test(suite));
-ok("copia servita identica", read("assets/nuovo-viaggio-20261220b.js") === suite);
-ok("asset live i precedente h", existsSync("assets/nuovo-viaggio-20261220b.js") &&
-  existsSync("assets/nuovo-viaggio-20261220a.js") &&
+ok("copia servita identica", read("assets/nuovo-viaggio-20261220c.js") === suite);
+ok("asset live i precedente h", existsSync("assets/nuovo-viaggio-20261220c.js") &&
+  existsSync("assets/nuovo-viaggio-20261220b.js") &&
   !existsSync("assets/nuovo-viaggio-20261217h.js"));
-ok("stamp i coerenti", read("index.html").includes("20261220b") &&
-  read("sw.js").includes("20261220b") && suite.includes('STAMP = "20261220b"'));
+ok("stamp i coerenti", read("index.html").includes("20261220c") &&
+  read("sw.js").includes("20261220c") && suite.includes('STAMP = "20261220c"'));
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\nimmersiva solo nuova 20261220b ok");
+console.log("\nimmersiva solo nuova 20261220c ok");

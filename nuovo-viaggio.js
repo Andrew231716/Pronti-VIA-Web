@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261220b";
+  const STAMP = "20261220c";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -404,6 +404,8 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
 .pv-nv-form{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px));scroll-margin-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 @media (max-width:380px){.pv-nv-hero{min-height:304px}.pv-nv-fab{right:14px}}
 .pv-nv-inner{padding-inline:16px;padding-bottom:calc(188px + env(safe-area-inset-bottom,0px))}.pv-nv-back{width:44px;height:44px;min-height:44px;background:#07332f!important;border-color:rgba(255,255,255,.55)!important;color:#fff!important;}.pv-nv-sticky .pv-nv-save{background:#07332f!important;border-color:rgba(255,255,255,.55)!important;color:#fff!important;;font-weight:700}.pv-nv-sticky .pv-nv-save[data-state="waiting"]{background:#7a4b00!important;color:#fff!important}.pv-nv-hero{min-height:300px;margin-inline:-16px}.pv-nv-hero :is(h1,h2){font-size:1.85em}.pv-nv-compact{padding-top:calc(62px + env(safe-area-inset-top,0px))}.pv-nv-compact h2{font-size:1.28em}.pv-nv-bottomnav{margin:10px -2px 2px;padding:6px;border-radius:22px;background:var(--bozza-paper)!important;backdrop-filter:none;-webkit-backdrop-filter:none}html[data-pv-theme="dark"] .pv-nv-bottomnav{background:#10201c!important}.pv-nv-bottomnav .pv-nv-sections button{min-height:44px;padding:8px 13px;font-size:.9em}.pv-nv-content{padding-top:8px;scroll-margin-top:calc(76px + env(safe-area-inset-top,0px));scroll-margin-bottom:calc(188px + env(safe-area-inset-bottom,0px))}.pv-nv h1,.pv-nv-h2{font-size:1.28em;margin:16px 2px 9px}.pv-nv :is(.pv-nv-card,.pv-nv-sheet,.pv-nv-check,.pv-nv-phrase,.pv-nv-idea,.pv-nv-stat){border-radius:20px!important;padding:15px 16px}.pv-nv-sheet h3{font-size:1.12em}.pv-nv :is(.pv-nv-btn,button.pv-nv-primary){min-height:50px;padding:11px 16px;border-radius:16px!important}.pv-nv-row :is(button,a){min-height:46px;padding:10px 14px;border-radius:15px!important}.pv-nv-crud{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pv-nv-crud button{flex:0 1 auto;align-self:flex-start;min-height:44px;height:44px;padding:8px 14px;border-radius:14px;background:var(--bozza-card);color:var(--bozza-ink);font-size:.9em}.pv-nv-docrow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:0 0 14px}.pv-nv-docrow>:is(.pv-nv-check,.pv-nv-card,.pv-nv-phrase,.pv-nv-sheet){flex:1 1 100%!important;width:100%;min-width:0;margin:0!important}.pv-nv-docrow>.pv-nv-pin{flex:0 1 auto;align-self:flex-start;width:auto;height:44px;min-height:44px;padding:8px 14px;border-radius:14px;background:var(--bozza-card);color:var(--bozza-ink);border:1.5px solid var(--bozza-line);font-size:.9em;line-height:1.2}.pv-nv-check{gap:11px;min-height:54px}.pv-nv-check .box{width:27px;height:27px;border-radius:8px}.pv-nv-check .t{flex:1;min-width:0;line-height:1.4;overflow-wrap:anywhere}#pv-primary-nav .pv-primary-nav-inner{border-radius:26px!important;background:#fbf7ee!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html[data-pv-theme="dark"] #pv-primary-nav .pv-primary-nav-inner{background:#10201c!important}#pv-primary-nav .pv-primary-nav-inner .pv-nav-item.is-active{background:#0b4f4a!important;color:#fff!important}.pv-nv-avatar{background:#0b4f4a!important;color:#fff!important}.pv-nv-fab{background:#b84a1f!important;bottom:calc(98px + env(safe-area-inset-bottom,0px));min-height:50px;padding:11px 17px;border-radius:16px!important}.pv-nv :is(input,select,textarea){min-height:50px}.pv-nv button[disabled]{opacity:.72;color:var(--bozza-muted)}.pv-nv :is(input,textarea)::placeholder{color:var(--bozza-muted);opacity:1}@media (max-width:380px){.pv-nv-inner{padding-inline:14px}.pv-nv-hero{margin-inline:-14px;min-height:286px}.pv-nv-hero :is(h1,h2){font-size:1.72em}}
+.pv-nv input[type=file]{max-width:100%}
+.pv-nv-vis{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.78em;line-height:1.35;color:#fff;background:#00656a;vertical-align:middle}.pv-nv-vis[data-vis="soloTu"]{background:#8a3d0e}.pv-nv-vis[data-vis="telefono"]{background:#33545c}.pv-nv-scopes{display:grid;gap:8px;margin:10px 0;border:0;padding:0}.pv-nv-scopes legend{font-weight:800;margin-bottom:8px}.pv-nv-scope{display:flex;gap:12px;align-items:flex-start;min-height:52px;padding:12px 14px;border:1.5px solid rgba(20,52,58,.35);border-radius:16px;cursor:pointer;background:#fff;color:#102f36}html[data-pv-theme="dark"] .pv-nv-scope{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.4)}.pv-nv-scope input{width:26px;height:26px;flex:none;accent-color:#007d82;margin-top:2px}.pv-nv-scope small{display:block;font-weight:600;line-height:1.45;margin-top:2px}.pv-nv-scope:has(input:checked){border-color:#007d82;outline:2px solid #007d82}.pv-nv-invite-preview{border:1.5px solid #007d82;border-radius:16px;padding:12px 16px;margin:10px 0;line-height:1.5}.pv-nv-invite-preview ul{margin:4px 0 10px;padding-left:22px}.pv-nv-preview-banner{order:3;border:3px solid #8a3d0e;border-radius:20px;padding:14px 16px;margin:12px 0;background:#fdf0d8;color:#4a2405;line-height:1.5}html[data-pv-theme="dark"] .pv-nv-preview-banner{background:#3d2f10;color:#ffe9bd}
         `;
   }
 
@@ -431,7 +433,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
     searchQuery: "",
     weather: null, weatherBusy: false, weatherError: "",
     coverAuto: null, coverAlternatives: [], coverBusy: false, coverError: "", coverPlaceKey: "",
-    invites: null, invitesError: "", inviteLink: "", inviteBusy: false, scrollToContent: false,
+    invites: null, invitesError: "", inviteLink: "", inviteBusy: false, scrollToContent: false, preview: null, inviteDraft: { name: "", role: "viewer", days: 30, memberId: "" },
     rotation: null, rotationConfirm: false, rotationBusy: false,
     prontyTab: "idee", prontyReturn: "strumenti", prontyIdeas: null, prontyBusy: false,
     prontyError: "", prontySelected: {}, prontyChat: [], prontyChatBusy: false,
@@ -495,6 +497,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
     try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; }
   }
   function personalFiles() {
+    if (state.preview) return [];
     const db = readJsonKey("viavia-local-trip-files-v1");
     const rows = db && typeof db === "object" ? db[state.auth?.id] : null;
     return Array.isArray(rows) ? rows : [];
@@ -506,10 +509,12 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
     localStorage.setItem("viavia-local-trip-files-v1", JSON.stringify(next));
   }
   function personalPins() {
+    if (state.preview) return [];
     const rows = readJsonKey(`pv-nv-personal-pins:${state.auth?.id || ""}`);
     return Array.isArray(rows) ? rows.map(String) : [];
   }
   function savedTemplates() {
+    if (state.preview) return [];
     return lib.sanitizeSavedTemplates(readJsonKey("pv-nv-trip-templates-v1") || []);
   }
   function queueInfo() {
@@ -552,6 +557,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
   }
 
   async function saveTrip(nextTrip, deltas = {}, beforeTrip = null) {
+    if (state.preview) throw new Error("Anteprima come un amico: niente viene salvato davvero. Esci dall'anteprima per modificare.");
     if (typeof deltas === "number") deltas = { stopsDelta: deltas };
     const before = lib.tripCounts(beforeTrip || state.data.trip);
     const after = lib.tripCounts(nextTrip);
@@ -601,8 +607,6 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
 
   const cloneTrip = (trip) => JSON.parse(JSON.stringify(trip || {}));
 
-  // Salva e offre Annulla immediato: lo snapshot precedente resta qui
-  // finche' Andrea non chiude il banner o fa un'altra modifica.
   async function saveWithUndo(nextTrip, deltas, label) {
     const snapshot = cloneTrip(state.data.trip);
     await saveTrip(nextTrip, deltas);
@@ -639,7 +643,6 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
     </section>`;
   }
 
-  // Ancora per la ricerca: la voce trovata si evidenzia e ci si arriva.
   function anchor(kind, id) {
     return ` data-nv-anchor="${esc(kind)}:${esc(id)}"`;
   }
@@ -662,14 +665,16 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
   }
 
   function canEdit() {
+    if (state.preview) return state.preview === "editor";
     return state.data?.canEdit !== false;
   }
   function isPersonalViewer() {
-    return state.data?.personalRole === "viewer";
+    return state.preview === "viewer" || state.data?.personalRole === "viewer";
   }
   function isOwner() {
-    return canEdit() && !state.data?.personalRole;
+    return !state.preview && canEdit() && !state.data?.personalRole;
   }
+  const vis = (k) => lib?.visBadge ? lib.visBadge(k) : "";
   function scrollActiveNav() {
     const nav = root?.querySelector(".pv-nv-sections");
     const active = nav?.querySelector('button[aria-pressed="true"]');
@@ -718,7 +723,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
     const focusKey = activeEl && root.contains(activeEl)
       ? (activeEl.dataset.nvSection ? `section:${activeEl.dataset.nvSection}`
         : activeEl.dataset.nv ? `nv:${activeEl.dataset.nv}` : "") : "";
-    const trip = state.data?.trip;
+    const trip = state.preview && state.data?.trip ? lib.friendPreviewTrip(state.data.trip) : state.data?.trip;
     if (!trip) {
       root.innerHTML = `<div class="pv-nv-inner">
         <div class="pv-nv-top"><button type="button" class="pv-nv-back" data-nv="close">← Viaggi</button></div>
@@ -747,6 +752,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
       </div>
       ${isHome ? heroHtml(trip, counts) : compactHeaderHtml(trip)}
       ${state.error ? `<div class="pv-nv-error" role="alert">${esc(state.error)}<br><button type="button" data-nv="retry">Riprova</button></div>` : ""}
+      ${state.preview ? lib.previewBannerHtml(state.preview) : ""}
       ${state.notice ? `<section class="pv-nv-sheet" role="status"><p>${esc(state.notice)}</p></section>` : ""}
       ${undoHtml()}
       ${conflictHtml()}
@@ -915,7 +921,6 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
       state.coverPlaceKey = place.key;
       if (!force) { if (state.open && !state.form) render(); return; }
     }
-    // fallisce resta cache o riserva con Riprova foto.
     state.coverBusy = true;
     state.coverError = "";
     if (state.open && !state.form) render();
@@ -960,12 +965,9 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
   }
   const NAV_LABELS = { itinerario: "Itinerario", spese: "Spese", gruppo: "Gruppo", lista: "Lista", soldi: "Soldi", documenti: "Documenti", ricordi: "Ricordi", strumenti: "Strumenti", pronty: "Pronty" };
   function navOrder() {
-    // Ordine fisso: Prima/Durante non riordina mai il menu.
     return (lib.NAV_ORDER || lib.PHASE_NAV.prepara).map((id) => [id, NAV_LABELS[id]]);
   }
 
-  // Pacchetto D: Oggi vero (countdown, documenti fissati, spesa del
-  // giorno, promemoria con ora). Meteo dichiarato sotto, a parte.
   function oggiHtml(trip) {
     const v = lib.todayTrueView(trip, todayIso());
     const pinned = v.pinnedDocs.length
@@ -991,8 +993,6 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
       <p><strong>Promemoria di oggi:</strong><br>${rems}</p>
       ${notifyHtml()}`;
   }
-  // Avvisi promemoria onesti: senza un server che sveglia il telefono
-  // a ora certa, l'avviso parte solo con l'app aperta o riaperta.
   function notifyHtml() {
     const perm = typeof Notification !== "undefined" ? Notification.permission : "unsupported";
     if (perm === "granted") {
@@ -1017,11 +1017,10 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
     } catch { /* avvisi facoltativi, promemoria resta in Oggi */ }
   }
 
-  // 5) Promemoria preparazione con scadenze.
   function remindersHtml(trip) {
     const rows = lib.prepRemindersView(trip, todayIso());
     const shown = state.showAll.reminders ? rows : rows.slice(0, 12);
-    return `<h3 class="pv-nv-h2">Promemoria e scadenze</h3>
+    return `<h3 class="pv-nv-h2">Promemoria e scadenze ${vis("soloTu")}</h3>
       ${rows.length ? shown.map((r) => `
         <div class="pv-nv-docrow${highlightClass("promemoria", r.id)}"${anchor("promemoria", r.id)}>
           <button type="button" class="pv-nv-check" style="flex:1;margin:0" data-nv-reminder="${esc(r.id)}" data-kind="${esc(r.kind)}"
@@ -1037,7 +1036,6 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
       ${canEdit() ? `<div class="pv-nv-row"><button type="button" data-nv="add-reminder">+ Aggiungi promemoria</button></div>` : ""}`;
   }
 
-  // 7) Meteo vero Open-Meteo, luogo/data/ora dichiarati.
   function weatherHtml(trip) {
     const target = lib.weatherTarget(trip);
     if (!target) return "";
@@ -1100,7 +1098,6 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
     }
   }
 
-  // 6) Ricerca nel viaggio.
   function searchHtml(trip) {
     const q = state.searchQuery;
     const results = q.trim().length >= 2 ? lib.searchTrip(trip, q) : [];
@@ -1116,10 +1113,9 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
     </div>`;
   }
 
-  // 7b) Frasi utili salvate, anche senza connessione.
   function phrasesHtml(trip) {
     const phrases = lib.usefulPhrasesView(trip);
-    return `<h3 class="pv-nv-h2">Frasi utili</h3>
+    return `<h3 class="pv-nv-h2">Frasi utili ${vis("gruppo")}</h3>
       <p class="pv-nv-note">Frasi salvate da te nel viaggio: restano qui anche senza connessione.</p>
       ${phrases.length ? phrases.map((f) => `<div class="pv-nv-docrow${highlightClass("frase", f.id)}"${anchor("frase", f.id)}>
           <div class="pv-nv-card" role="article"><strong>${esc(f.text)}</strong>
@@ -1405,7 +1401,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
     return `<h3 class="pv-nv-h2">Modelli viaggio</h3>
       <p class="pv-nv-note">Usare un modello unisce tappe, lista e voci preventivo a questo viaggio senza cancellare niente: i doppioni vengono saltati e dopo puoi annullare.</p>
       ${lib.BUILTIN_TEMPLATES.map((t) => row(t, false)).join("")}
-      <h3 class="pv-nv-h2">I tuoi modelli</h3>
+      <h3 class="pv-nv-h2">I tuoi modelli ${vis("telefono")}</h3>
       ${saved.length ? saved.map((t) => row(t, true)).join("")
         : `<div class="pv-nv-empty">Nessun modello tuo ancora. Salva questo viaggio come modello: restano tappe, lista e preventivo, senza spese né compagni.</div>`}
       ${canEdit() ? `<div class="pv-nv-actions"><button type="button" class="pv-nv-primary" data-nv="save-template">Salva questo viaggio come modello</button></div>` : ""}`;
@@ -1420,7 +1416,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
         <p>Idee per ${esc(trip.destination || "la destinazione")} dai tuoi dati: ${counts.stops} tappe già in programma. Chiedi a Pronty cosa aggiungere, oppure tocca «Aggiungi al viaggio» su un luogo salvato qui sotto: diventa una tappa e il luogo salvato resta.</p>
         <div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="pronty">${icon("pronty")} Chiedi a Pronty</button>
         <button type="button" data-nv="view-mappa">Vedi sulla mappa</button></div></section>
-      <h3 class="pv-nv-h2">Luoghi salvati</h3>
+      <h3 class="pv-nv-h2">Luoghi salvati ${vis("gruppo")}</h3>
       ${v.places.length ? v.places.map((pl) => `<div class="pv-nv-card${highlightClass("luogo", pl.id)}" role="article"${anchor("luogo", pl.id)}><strong>${esc(pl.title)}</strong>
         ${pl.detail ? `<span class="pv-nv-meta">${esc(pl.detail)}</span>` : ""}
         ${pl.url ? `<span class="pv-nv-meta"><a href="${esc(pl.url)}" target="_blank" rel="noopener">Apri luogo</a></span>` : ""}
@@ -1431,18 +1427,21 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
         </span>` : ""}</div>`).join("")
         : `<div class="pv-nv-empty">Nessun luogo salvato. Salva un posto da non perdere.</div>`}
       ${canEdit() ? `<div class="pv-nv-actions"><button type="button" class="pv-nv-primary" data-nv="add-place">+ Salva un luogo</button></div>` : ""}
-      <h3 class="pv-nv-h2">📝 Note del viaggio</h3>
+      <h3 class="pv-nv-h2">📝 Note del viaggio ${vis("gruppo")}</h3>
       ${v.notesList.length ? v.notesList.map((n) => `<section class="pv-nv-sheet${highlightClass("nota", n.id)}"${anchor("nota", n.id)}><p>${esc(n.text)}</p>
         ${crudButtons("note", n.id)}</section>`).join("")
         : `<div class="pv-nv-empty">Nessuna nota ancora.</div>`}
       ${canEdit() ? `<div class="pv-nv-actions"><button type="button" data-nv="add-note">+ Aggiungi nota</button></div>` : ""}
+      ${personalNotes().length ? `<h3 class="pv-nv-h2">Note personali ${vis("telefono")}</h3>` +
+        personalNotes().map((n) => `<section class="pv-nv-sheet"><p>${esc(n.text)}</p>
+          ${canEdit() ? `<span class="pv-nv-crud"><button type="button" data-nv-del-personal-note="${esc(n.id)}">Cancella</button></span>` : ""}</section>`).join("") : ""}
       ${accountHtml(trip)}
       <section class="pv-nv-sheet"><h3>Attività del viaggio</h3>
         <p>${counts.stops} tappe · ${counts.bookings} prenotazioni · ${counts.expenses} spese · ${counts.checklist} voci lista · ${counts.members} compagni. Tutto qui, in un posto solo.</p></section>
       ${templatesHtml(trip)}
       <section class="pv-nv-sheet"><h3>Dati e copie</h3>
-        <p>Versione <strong>20261220b</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
-        <p><strong>Solo su questo telefono:</strong> documenti personali, pin personali, i tuoi modelli e la prova senza account. <strong>Condivisi col gruppo:</strong> tappe, prenotazioni, spese, lista, compagni, documenti condivisi, note e ricordi.</p>
+        <p>Versione <strong>20261220c</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
+        <p>${vis("telefono")} lista e valigia, budget, documenti e pin personali, prenotazioni e note personali, i tuoi modelli. ${vis("soloTu")} risparmio, assicurazione e promemoria tuoi: non vengono mandati agli invitati. ${vis("gruppo")} tappe, prenotazioni del viaggio, spese, preventivo, compagni, documenti condivisi, note del viaggio e ricordi.</p>
         <p class="pv-nv-note">I tuoi dati non si cancellano mai senza conferma e anteprima. Se vedi una versione vecchia, chiudi e riapri l'app: non rimuoverla e riaggiungerla.</p>
       </section>
       <section class="pv-nv-sheet"><h3>Importa da file</h3>
@@ -1457,13 +1456,16 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
       <h3>${editing ? "Modifica nota" : "Nuova nota"}</h3>
       <label for="pv-nv-note-text">La tua nota</label>
       <textarea id="pv-nv-note-text" name="text" rows="6" maxlength="20000" required>${esc(editing?.text || "")}</textarea>
+      ${editing ? `<p>${vis("gruppo")} Nota del viaggio: la vedono gli invitati.</p>`
+        : lib.scopeChoiceHtml({ personalNote: "Solo questo telefono: il gruppo non la vede.",
+          sharedNote: "Nota del viaggio: la vedono gli invitati." })}
       <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">${editing ? "Salva modifiche" : "Salva nota"}</button>
       <button type="button" data-nv="cancel-form">Annulla</button></div></form>`;
   }
   function diaryFormHtml(trip) {
     const view = lib.memoriesView(trip);
     return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="diary" aria-label="Modifica diario">
-      <h3>Diario del viaggio</h3>
+      <h3>Diario del viaggio ${vis("gruppo")}</h3>
       <label for="pv-nv-diary-text">Com'è andata?</label>
       <textarea id="pv-nv-diary-text" name="text" rows="7" maxlength="20000">${esc(view.diary)}</textarea>
       <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">Salva diario</button>
@@ -1483,9 +1485,12 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
       <input id="pv-nv-doc-category" name="category" maxlength="40" value="${esc(editing?.category || "Link")}">
       <label for="pv-nv-doc-due">Scadenza (facoltativo)</label>
       <input id="pv-nv-doc-due" name="due" type="date" value="${esc(editing?.due || "")}">
+      ${editing ? `<p>${vis("gruppo")} Link condiviso: gli invitati possono aprirlo.</p>`
+        : lib.scopeChoiceHtml({ personalNote: "Solo questo telefono: il gruppo non vede nome e link.",
+          sharedNote: "Nel viaggio del gruppo: gli invitati possono aprire il link." })}
       <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">${editing ? "Salva modifiche" : "Salva documento"}</button>
       <button type="button" data-nv="cancel-form">Annulla</button></div>
-      <p class="pv-nv-note">Qui salvi il link al documento. Per un PDF o una foto dal telefono usa «Carica file» in Documenti: personale solo qui, oppure condiviso col gruppo.</p></form>`;
+      <p class="pv-nv-note">Per un PDF o una foto dal telefono usa «Carica file» in Documenti.</p></form>`;
   }
   function tripFormHtml(trip) {
     return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="trip" aria-label="Modifica viaggio">
@@ -1615,6 +1620,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
   }
 
   function readPersonalBookings() {
+    if (state.preview) return [];
     try {
       const session = JSON.parse(localStorage.getItem("viavia-account-v1") || "null");
       const owner = String(session?.user?.username || "anon").trim().toLowerCase() || "anon";
@@ -1626,14 +1632,27 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
     }
   }
 
+  function personalNotes() {
+    if (state.preview) return [];
+    const rows = readJsonKey(`pv-nv-personal-notes:${state.auth?.id || ""}`);
+    return Array.isArray(rows) ? rows : [];
+  }
+  function writePersonal(kind, rows) {
+    if (kind === "notes") { localStorage.setItem(`pv-nv-personal-notes:${state.auth.id}`, JSON.stringify(rows)); return; }
+    const session = readJsonKey("viavia-account-v1");
+    const owner = String(session?.user?.username || "anon").trim().toLowerCase() || "anon";
+    const db = readJsonKey("viavia-private-bookings-v1") || {};
+    db[`${owner}::${state.auth.id}`] = rows;
+    localStorage.setItem("viavia-private-bookings-v1", JSON.stringify(db));
+  }
   function timelineHtml(timeline, trip = {}) {
     const visible = timeline.filter((d) => d.items.length || d.key);
     if (!visible.some((d) => d.items.length)) {
       return `<div class="pv-nv-empty"><strong>Nessuna tappa ancora.</strong><br>Tocca «+ Aggiungi tappa» per iniziare, oppure esplora idee con Pronty.</div>`;
     }
     const personal = readPersonalBookings();
-    const personalHtml = personal.length ? `<section class="pv-nv-day"><div class="pv-nv-day-head"><h3>Prenotazioni personali</h3><span>solo sul tuo telefono</span></div>
-      ${personal.map((b) => `<div class="pv-nv-card" role="article"><span class="pv-nv-kind">Personale · ${esc(b.type || "Altro")}</span><strong>${esc(b.title || "Prenotazione")}</strong><span class="pv-nv-meta">${esc([b.date, b.reference && `rif. ${b.reference}`].filter(Boolean).join(" · "))} · solo sul tuo telefono, in sola lettura qui</span></div>`).join("")}</section>` : "";
+    const personalHtml = personal.length ? `<section class="pv-nv-day"><div class="pv-nv-day-head"><h3>Prenotazioni personali</h3>${vis("telefono")}</div>
+      ${personal.map((b) => `<div class="pv-nv-card" role="article"><span class="pv-nv-kind">${esc(b.type || "Altro")}</span> ${vis("telefono")}<strong>${esc(b.title || "Prenotazione")}</strong><span class="pv-nv-meta">${esc([b.date, b.reference && `rif. ${b.reference}`].filter(Boolean).join(" · "))} · il gruppo non la vede</span>${canEdit() ? `<span class="pv-nv-crud"><button type="button" data-nv-del-personal-booking="${esc(b.id || "")}">Cancella</button></span>` : ""}</div>`).join("")}</section>` : "";
     const today = todayIso();
     const jumpDays = visible.filter((d) => d.key);
     const jumpHtml = jumpDays.length > 1 ? `<div class="pv-nv-dayjump" aria-label="Salta a un giorno">
@@ -1673,7 +1692,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
       const meta = [time, item.type, item.address || item.location, item.reference || item.confirmation]
         .filter(Boolean).join(" · ");
       return `<div class="pv-nv-tl"><span class="pv-nv-tl-time">${esc(time || "—")}</span><button type="button" class="pv-nv-card${highlightClass("prenotazione", item.id)}" data-kind="booking" style="border-left-color:${color}" data-nv-booking="${esc(item.id)}"${anchor("prenotazione", item.id)} aria-label="Apri prenotazione ${esc(title)}">
-        <span class="pv-nv-kind">Prenotazione · ${esc(item.type || "Altro")}</span>
+        <span class="pv-nv-kind">Prenotazione · ${esc(item.type || "Altro")}</span> ${vis("gruppo")}
         <strong>${esc(title)}</strong>
         ${meta ? `<span class="pv-nv-meta">${esc(meta)}</span>` : ""}
       </button></div>`;
@@ -1682,7 +1701,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
     const meta = [time, item.category, item.address, lib.stopHours(item)].filter(Boolean).join(" · ");
     return `<div class="pv-nv-tl"><span class="pv-nv-tl-time">${esc(time || "—")}</span><button type="button" class="pv-nv-card${highlightClass("tappa", item.id)}" style="border-left-color:${color}" data-nv-stop="${esc(item.id)}"${anchor("tappa", item.id)} aria-label="Apri tappa ${esc(item.title || "Tappa")}">
       ${photo ? `<img class="pv-nv-thumb" src="${esc(photo)}" alt="" loading="lazy">` : ""}
-      <span class="pv-nv-kind">Tappa</span>
+      <span class="pv-nv-kind">Tappa</span> ${vis("gruppo")}
       <strong>${esc(item.title || "Tappa")}</strong>
       ${meta ? `<span class="pv-nv-meta">${esc(meta)}</span>` : ""}
     </button></div>`;
@@ -1768,7 +1787,11 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
         <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : "Salva prenotazione"}</button>
         <button type="button" data-nv="cancel-form">Annulla</button>
       </div>
-      <p class="pv-nv-note">Si salva nel viaggio di sempre e compare nella linea del tempo.</p>
+      ${editing ? `<p>${vis("gruppo")} Prenotazione del viaggio: la vedono gli invitati.</p>`
+        : lib.scopeChoiceHtml({ checked: "condiviso",
+          personalNote: "Solo questo telefono: il gruppo non la vede, codice e note restano tuoi.",
+          sharedNote: "Nel viaggio del gruppo: gli invitati vedono nome, data, luogo e codice." })}
+      <p class="pv-nv-note">Compare nella linea del tempo.</p>
     </form>`;
   }
 
@@ -1803,7 +1826,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
       : defaults.participants;
     const currency = editing ? tag.currency : defaults.currency;
     return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="expense" aria-label="${editing ? "Modifica spesa" : "Spesa rapida"}">
-      <h3>${editing ? "Modifica spesa" : "Spesa in 3 tocchi"}</h3>
+      <h3>${editing ? "Modifica spesa" : "Spesa in 3 tocchi"} ${vis("gruppo")}</h3>
       <p class="pv-nv-note">${editing
         ? "Cambia quello che serve e salva: dopo puoi annullare con il pulsante Annulla."
         : `1) Importo grande qui sotto. 2) Salva. Il titolo è facoltativo.
@@ -1890,6 +1913,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
       <input id="pv-nv-c-title" name="title" required maxlength="120" placeholder="Es. Passaporto, caricabatterie…" value="${esc(editing?.title || "")}">
       <label for="pv-nv-c-section">Categoria</label>
       <select id="pv-nv-c-section" name="section">${sections.map((c) => `<option value="${esc(c)}" ${editing?.section === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+      <p>${vis("telefono")} Voce della tua lista: il gruppo non la vede.</p>
       <label for="pv-nv-c-due">Entro quando? (facoltativo)</label>
       <input id="pv-nv-c-due" name="due" type="date" value="${esc(editing?.due || "")}">
       <div class="pv-nv-row">
@@ -1909,7 +1933,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
         <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : "Salva budget"}</button>
         <button type="button" data-nv="cancel-form">Annulla</button>
       </div>
-      <p class="pv-nv-note">Budget personale sul tuo telefono.</p>
+      <p>${vis("telefono")} Budget solo su questo telefono: il gruppo non lo vede.</p>
     </form>`;
   }
 
@@ -1927,7 +1951,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
         <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : "Salva risparmio"}</button>
         <button type="button" data-nv="cancel-form">Annulla</button>
       </div>
-      <p class="pv-nv-note">Importo scritto da te a mano, nessun collegamento alla banca.</p>
+      <p>${vis("soloTu")} Importo scritto da te, nessun collegamento alla banca. Agli invitati non viene mandato.</p>
     </form>`;
   }
 
@@ -1971,7 +1995,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
         <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : "Salva tappa"}</button>
         <button type="button" data-nv="cancel-form">Annulla</button>
       </div>
-      <p class="pv-nv-note">Si salva nel viaggio di sempre.</p>
+      <p>${vis("gruppo")} Tappa del viaggio: la vedono gli invitati.</p>
     </form>`;
   }
 
@@ -2017,7 +2041,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
         <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : "Salva promemoria"}</button>
         <button type="button" data-nv="cancel-form">Annulla</button>
       </div>
-      <p class="pv-nv-note">Resta nella Preparazione prima della partenza, con le scadenze di lista, documenti e risparmio.</p>
+      <p>${vis("soloTu")} Promemoria tuo: agli invitati non viene mandato.</p>
     </form>`;
   }
 
@@ -2034,7 +2058,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
         <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : "Salva frase"}</button>
         <button type="button" data-nv="cancel-form">Annulla</button>
       </div>
-      <p class="pv-nv-note">Si salva nel viaggio e resta disponibile anche senza connessione.</p>
+      <p>${vis("gruppo")} Frase del viaggio, disponibile anche senza connessione.</p>
     </form>`;
   }
 
@@ -2043,8 +2067,6 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
     return m?.name || m?.username || "Compagno";
   }
   function myMemberId(trip) {
-    // Invito personale collegato a un compagno: quella e' l'identita'
-    // per voto e spese. Poi nome invitato, poi account.
     const linked = String(state.data?.personalMemberId || "");
     if (linked && (trip.members || []).some((m) => String(m.id) === linked)) return linked;
     const personalName = String(state.data?.personalName || "").trim().toLowerCase();
@@ -2089,7 +2111,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
     const suggestions = lib.settlementSuggestions(trip);
     const expenses = (trip.expenses || []).slice().reverse();
     const total = expenses.reduce((sum, e) => sum + Math.trunc(Number.isFinite(e.amountCents) ? e.amountCents : Number(e.amount) || 0), 0);
-    return `<h3 class="pv-nv-h2">Spese del gruppo</h3>
+    return `<h3 class="pv-nv-h2">Spese del gruppo ${vis("gruppo")}</h3>
       <div class="pv-nv-money">
         <div class="pv-nv-stat"><small>Spese registrate</small><strong>${esc(lib.formatEuroCents(total))}</strong><span class="pv-nv-note">${expenses.length} spese</span></div>
         <div class="pv-nv-stat"><small>Rimborsi da fare</small><strong>${suggestions.length}</strong><span class="pv-nv-note">${suggestions.length ? "vedi sotto chi deve a chi" : "tutti in pari"}</span></div>
@@ -2112,7 +2134,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
       <h3 class="pv-nv-h2">Ultime spese</h3>
       ${expenses.length ? (state.showAll.expenses ? expenses : expenses.slice(0, 30)).map((e) => {
         const cents = Math.trunc(Number.isFinite(e.amountCents) ? e.amountCents : Number(e.amount) || 0);
-        return `<div class="pv-nv-card${highlightClass("spesa", e.id)}" role="article"${anchor("spesa", e.id)}><span class="pv-nv-kind">${esc(e.category || "Spesa")}</span>
+        return `<div class="pv-nv-card${highlightClass("spesa", e.id)}" role="article"${anchor("spesa", e.id)}><span class="pv-nv-kind">${esc(e.category || "Spesa")}</span> ${vis("gruppo")}
           <strong>${esc(e.title || "Spesa")} · ${esc(lib.formatEuroCents(cents))}</strong>
           <span class="pv-nv-meta">${esc([e.date, `pagato da ${memberName(trip, e.payer || e.paidBy)}`,
             (e.shares || []).length ? `diviso tra ${e.shares.length}` : "", e.notes || ""].filter(Boolean).join(" · "))}</span>
@@ -2129,8 +2151,6 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
   }
 
   function myVoterAliases(trip) {
-    // Stessa identità della vecchia schermata (username account),
-    // più id e nome compagno come alias da ripulire: niente doppi voti.
     let username = "";
     try {
       const session = JSON.parse(localStorage.getItem("viavia-account-v1") || "null");
@@ -2164,82 +2184,17 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
     }
   }
   function invitesHtml(trip) {
-    if (state.data?.personalRole) {
-      const exp = state.data.personalExpiresAt
-        ? ` Scade il ${new Date(state.data.personalExpiresAt).toLocaleDateString("it-IT")}.` : "";
-      return `<section class="pv-nv-sheet" aria-label="Il tuo permesso">
-        <h3>${isPersonalViewer() ? "Puoi leggere e votare" : "Puoi modificare il viaggio"}</h3>
-        <p>${isPersonalViewer()
-          ? "Il tuo invito è in sola lettura: guardi tutto e voti nelle votazioni, ma non modifichi altro."
-          : "Il tuo invito personale ti permette di modificare programma e spese. Solo chi ha creato il viaggio gestisce inviti e compagni."}${exp}</p>
-      </section>`;
-    }
-    if (!isOwner()) return "";
-    const rows = state.invites;
-    return `<h3 class="pv-nv-h2">Invita compagni</h3>
-      <section class="pv-nv-sheet" aria-label="Inviti personali">
-        <p>Ogni compagno riceve un <strong>link personale</strong>: scegli tu se può solo leggere (e votare) o anche modificare. Il link scade e puoi revocarlo quando vuoi. Mai la chiave totale del viaggio.</p>
-        <form data-nv-invite-form aria-label="Crea invito personale">
-          <label for="pv-nv-inv-name" style="display:block;font-weight:700;margin:12px 0 6px">Nome del compagno</label>
-          <input id="pv-nv-inv-name" class="pv-nv-invite-link" name="name" maxlength="80" required placeholder="Es. Luca">
-          <label for="pv-nv-inv-member" style="display:block;font-weight:700;margin:12px 0 6px">Collega a un compagno già in elenco (per voto e spese)</label>
-          <select id="pv-nv-inv-member" class="pv-nv-invite-link" name="memberId">
-            <option value="">Automatico dal nome</option>
-            ${(trip.members || []).map((m) => `<option value="${esc(m.id)}">${esc(m.name || m.username || "Compagno")}</option>`).join("")}
-          </select>
-          <label for="pv-nv-inv-role" style="display:block;font-weight:700;margin:12px 0 6px">Permesso</label>
-          <select id="pv-nv-inv-role" class="pv-nv-invite-link" name="role">
-            <option value="viewer" selected>Sola lettura: legge e vota</option>
-            <option value="editor">Modifica: programma e spese</option>
-          </select>
-          <label for="pv-nv-inv-days" style="display:block;font-weight:700;margin:12px 0 6px">Scadenza del link</label>
-          <select id="pv-nv-inv-days" class="pv-nv-invite-link" name="days">
-            <option value="7">7 giorni</option>
-            <option value="30" selected>30 giorni</option>
-            <option value="90">90 giorni</option>
-          </select>
-          <div class="pv-nv-row"><button type="submit" class="pv-nv-primary" ${state.inviteBusy ? "disabled" : ""}>Crea link personale</button></div>
-        </form>
-        ${state.inviteLink ? `<label for="pv-nv-inv-link" style="display:block;font-weight:700;margin:14px 0 6px">Link personale creato: mandalo solo a questa persona</label>
-          <input id="pv-nv-inv-link" class="pv-nv-invite-link" readonly value="${esc(state.inviteLink)}">
-          <div class="pv-nv-row">
-            <button type="button" class="pv-nv-primary" data-nv="invite-share">Condividi link</button>
-            <button type="button" data-nv="invite-copy">Copia link</button>
-          </div>` : ""}
-        ${state.invitesError ? `<p class="pv-nv-note" role="alert">${esc(state.invitesError)}</p>
-          <div class="pv-nv-row"><button type="button" data-nv="invites-retry">Riprova inviti</button></div>` : ""}
-        <h3 style="margin-top:18px">Inviti attivi</h3>
-        ${rows === null ? `<p class="pv-nv-note">Leggo gli inviti…</p>`
-          : rows.length ? rows.map((inv) => `<div class="pv-nv-docrow">
-              <div class="pv-nv-card" role="article"><strong>${esc(inv.name)}</strong>
-              <span class="pv-nv-meta">${inv.role === "editor" ? "Può modificare" : "Sola lettura e voto"}${inv.expiresAt ? ` · scade il ${esc(new Date(inv.expiresAt).toLocaleDateString("it-IT"))}` : " · senza scadenza (vecchio invito)"}${inv.expired ? " · SCADUTO" : ""}${inv.memberId ? ` · collegato a ${esc(memberName(trip, inv.memberId))}` : ""}</span></div>
-              <button type="button" class="pv-nv-pin" data-nv-revoke="${esc(inv.id)}">Revoca</button>
-            </div>`).join("")
-          : `<p class="pv-nv-note">Nessun invito personale attivo.</p>`}
-        <h3 style="margin-top:18px">Vecchi link con la chiave totale</h3>
-        ${state.rotation?.active ? `<p class="pv-nv-note">Chiave già cambiata${state.rotation.rotatedAt ? ` il ${esc(new Date(state.rotation.rotatedAt).toLocaleDateString("it-IT"))}` : ""}: i link vecchi non funzionano più. Gli inviti personali qui sopra restano validi.</p>` : `<p class="pv-nv-note">Se in passato hai mandato un link con la chiave totale, chi lo ha può ancora modificare tutto. Cambiando chiave, quei link smettono di funzionare subito.</p>`}
-        ${state.rotationConfirm ? `<section class="pv-nv-sheet" aria-label="Conferma cambio chiave">
-          <p><strong>Prima di confermare, ecco cosa succede:</strong></p>
-          <ul>
-            <li>I vecchi link con la chiave totale e quelli di sola lettura <strong>smettono di funzionare subito</strong>.</li>
-            <li>Tu resti dentro: questo telefono viene aggiornato da solo, dati e viaggio intatti.</li>
-            <li>Gli inviti personali attivi (${(state.invites || []).length}) <strong>restano validi</strong>, con gli stessi permessi e scadenze.</li>
-            <li>Su un altro tuo telefono apri il viaggio dall'account dopo la sincronizzazione: i vecchi link salvati lì non funzioneranno.</li>
-            <li>Non si torna alla vecchia chiave: se serve, potrai cambiare chiave di nuovo.</li>
-          </ul>
-          <div class="pv-nv-row">
-            <button type="button" class="pv-nv-primary" data-nv="rotate-confirm" ${state.rotationBusy ? "disabled" : ""}>${state.rotationBusy ? "Cambio chiave…" : "Sì, cambia chiave e revoca i vecchi link"}</button>
-            <button type="button" data-nv="rotate-cancel" ${state.rotationBusy ? "disabled" : ""}>Annulla</button>
-          </div>
-        </section>` : `<div class="pv-nv-row"><button type="button" data-nv="rotate-keys">${state.rotation?.active ? "Cambia di nuovo la chiave" : "Cambia chiave e revoca i vecchi link"}</button></div>`}
-      </section>`;
+    return lib.invitesSectionHtml({ trip, invites: state.invites, invitesError: state.invitesError,
+      inviteLink: state.inviteLink, inviteBusy: state.inviteBusy, draft: state.inviteDraft,
+      rotation: state.rotation, rotationConfirm: state.rotationConfirm, rotationBusy: state.rotationBusy,
+      personalRole: state.preview || state.data?.personalRole,
+      personalExpiresAt: state.preview ? "" : state.data?.personalExpiresAt, isOwner: isOwner() });
   }
-
   function groupHtml(trip) {
     const polls = Array.isArray(trip.meta?.polls) ? trip.meta.polls : [];
     const me = myMemberId(trip);
     const balances = lib.shareBalances(trip);
-    return `<h3 class="pv-nv-h2">Compagni</h3>
+    return `${invitesHtml(trip)}<h3 class="pv-nv-h2">Compagni</h3>
       ${(trip.members || []).map((m) => {
         const v = balances[String(m.id)] || 0;
         const linkedInvite = (state.invites || []).find((inv) =>
@@ -2255,10 +2210,9 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
         ${canEdit() && isOwner() ? `<button type="button" data-nv="add-member">+ Aggiungi compagno</button>` : ""}
         ${canEdit() ? `<button type="button" class="pv-nv-primary" data-nv="add-poll">+ Nuova votazione</button>` : ""}
       </div>
-      ${invitesHtml(trip)}
       <h3 class="pv-nv-h2">Votazioni</h3>
       ${polls.length ? polls.map((poll) => `<section class="pv-nv-sheet${highlightClass("votazione", poll.id)}" aria-label="Votazione ${esc(poll.title || "")}"${anchor("votazione", poll.id)}>
-          <h3>${esc(poll.title || "Votazione")}</h3>
+          <h3>${esc(poll.title || "Votazione")} ${vis("gruppo")}</h3>
           ${poll.description ? `<p>${esc(poll.description)}</p>` : ""}
           <p class="pv-nv-note">${poll.status === "closed" ? "Votazione chiusa" : "Votazione aperta"}${me ? (isPersonalViewer() ? " · con la sola lettura puoi votare" : "") : " · per votare devi essere tra i compagni"}</p>
           <p><strong>${esc(lib.pollResultView(poll).label)}</strong></p>
@@ -2285,7 +2239,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
 
   function checklistHtml(trip) {
     const view = lib.checklistView(trip);
-    return `<h3 class="pv-nv-h2">Lista e valigia</h3>
+    return `<h3 class="pv-nv-h2">Lista e valigia ${vis("telefono")}</h3><p class="pv-nv-note">La tua lista resta su questo telefono: il gruppo non la vede e non la spunta.</p>
       <div class="pv-nv-stat" style="margin-bottom:14px"><small>Preparazione</small>
         <strong>${view.done} di ${view.total} fatte</strong>
         <div class="pv-nv-bar"><i style="width:${view.total ? Math.round((view.done / view.total) * 100) : 0}%"></i></div>
@@ -2302,7 +2256,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   function preventivoLinesHtml(trip) {
     const v = lib.preventivoLinesView(trip);
     return `<section class="pv-nv-sheet" aria-label="Preventivo dettagliato">
-      <h3>Preventivo dettagliato</h3>
+      <h3>Preventivo dettagliato ${vis("gruppo")}</h3>
       <p>Totale <strong>${esc(lib.formatEuroCents(v.groupCents))}</strong> · ${esc(lib.formatEuroCents(v.perPersonCents))} a persona (${v.travelers} ${v.travelers === 1 ? "persona" : "persone"}) · ${esc(lib.formatEuroCents(v.perDayPpCents))} al giorno a persona${v.scenario ? ` · scenario ${esc(v.scenario)}` : ""}.</p>
       ${v.lines.length ? v.lines.map((l) => `<div class="pv-nv-card" role="article">
         <strong>${esc(l.title)}</strong>
@@ -2334,7 +2288,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
         `<option value="${x}" ${editing?.status === x ? "selected" : ""}>${x || "Non indicato"}</option>`).join("")}</select>
       <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">${editing ? "Salva modifiche" : "Salva voce"}</button>
       <button type="button" data-nv="cancel-form">Annulla</button></div>
-      <p class="pv-nv-note">Totale voce = quantità × prezzo. Dopo puoi annullare.</p>
+      <p>${vis("gruppo")} Voce del preventivo del gruppo. Totale = quantità × prezzo.</p>
     </form>`;
   }
 
@@ -2346,7 +2300,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
     const currencies = lib.currenciesView(trip);
     const eur = (v) => esc(lib.formatEuroCents(Math.round(v * 100)));
     const savedPct = s?.goalEur ? Math.min(100, Math.round((s.savedEur / s.goalEur) * 100)) : 0;
-    return `<h3 class="pv-nv-h2">Soldi del viaggio</h3>
+    return `<h3 class="pv-nv-h2">Soldi del viaggio</h3><p class="pv-nv-note">Spese e preventivo sono ${vis("gruppo")} · budget ${vis("telefono")} · risparmio ${vis("soloTu")}: agli invitati non vengono mandati budget e risparmio.</p>
       <div class="pv-nv-money">
         <div class="pv-nv-stat"><small>Spese reali registrate</small><strong>${esc(lib.formatEuroCents(m.expensesCents))}</strong></div>
         <div class="pv-nv-stat"><small>${esc(m.capLabel || "Preventivo o budget")}</small><strong>${m.capCents ? esc(lib.formatEuroCents(m.capCents)) : "Non impostato"}</strong></div>
@@ -2373,7 +2327,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
         ${canEdit() ? `<button type="button" data-nv="edit-budget">Imposta budget</button>` : ""}
         ${canEdit() ? `<button type="button" class="pv-nv-primary" data-nv="add-preventivo-line">+ Voce preventivo</button>` : ""}
       </div>
-      <h3 class="pv-nv-h2">Risparmio</h3>
+      <h3 class="pv-nv-h2">Risparmio ${vis("soloTu")}</h3>
       ${s ? `<section class="pv-nv-sheet"><h3>${eur(s.savedEur)} su ${eur(s.goalEur)}</h3>
         <div class="pv-nv-bar"><i style="width:${savedPct}%"></i></div>
         <p>${savedPct}% dell'obiettivo${s.deadline ? ` · entro ${esc(dayLabel(s.deadline))}` : ""}. Importo scritto da te, nessun collegamento alla banca.</p>
@@ -2468,11 +2422,11 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
         ${stats.categories.map((c) => `<p>${esc(c.label)} · <strong>${esc(lib.formatEuroCents(c.cents))}</strong></p>
           <div class="pv-nv-bar"><i style="width:${Math.round((c.cents / maxCat) * 100)}%"></i></div>`).join("")}
       </section>` : ""}
-      <h3 class="pv-nv-h2">Diario e ricordi</h3>
+      <h3 class="pv-nv-h2">Diario e ricordi ${vis("gruppo")}</h3>
       ${view.diary ? `<section class="pv-nv-sheet${highlightClass("diario", "diary")}"${anchor("diario", "diary")}><h3>Diario del viaggio</h3><p>${esc(view.diary)}</p>
         ${crudButtons("diary", "diary", { delLabel: "Cancella diario" })}</section>` : ""}
       ${view.memories.length ? (state.showAll.memories ? view.memories : view.memories.slice(0, 40)).map((m) =>
-        `<div class="pv-nv-card${highlightClass("ricordo", m.id)}" role="article"${anchor("ricordo", m.id)}><span class="pv-nv-kind">Ricordo${m.day ? ` · ${esc(dayLabel(m.day))}` : ""}</span>
+        `<div class="pv-nv-card${highlightClass("ricordo", m.id)}" role="article"${anchor("ricordo", m.id)}><span class="pv-nv-kind">Ricordo${m.day ? ` · ${esc(dayLabel(m.day))}` : ""}</span> ${vis("gruppo")}
           ${m.photo ? `<img class="pv-nv-memory-photo" src="${esc(m.photo)}" alt="Foto ricordo" loading="lazy" onerror="this.remove()">` : ""}
           <strong>${esc(m.text || "Foto del viaggio")}</strong>
           ${m.photo ? `<span class="pv-nv-meta"><a href="${esc(m.photo)}" target="_blank" rel="noopener">Apri foto</a></span>` : ""}
@@ -2487,7 +2441,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       <p class="pv-nv-note">${view.archived
         ? "Questo viaggio è archiviato: dati e ricordi restano, puoi toglierlo dall'archivio quando vuoi."
         : "Archiviare non cancella niente: segna il viaggio come concluso e lo ritrovi qui sotto."}</p>
-      <h3 class="pv-nv-h2">Archivio su questo telefono</h3>
+      <h3 class="pv-nv-h2">Archivio ${vis("telefono")}</h3>
       ${archivedTrips.length ? archivedTrips.slice(0, 20).map((a) =>
         `<div class="pv-nv-card" role="article"><strong>${esc(a.title || "Viaggio")}</strong>
           <span class="pv-nv-meta">${esc([a.destination, a.start && a.end ? `${a.start} – ${a.end}` : "",
@@ -2518,7 +2472,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
         <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : editing ? "Salva modifiche" : "Salva ricordo"}</button>
         <button type="button" data-nv="cancel-form">Annulla</button>
       </div>
-      <p class="pv-nv-note">Si salva nel viaggio di sempre.</p>
+      <p>${vis("gruppo")} Ricordo del viaggio: lo vedono gli invitati. Foto ridotta sul telefono, massimo circa 390 KB.</p>
     </form>`;
   }
 
@@ -2534,12 +2488,9 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       <input id="pv-nv-df-cat" name="category" maxlength="40" value="${esc(cat)}">
       <label for="pv-nv-df-due">Scadenza (facoltativo)</label>
       <input id="pv-nv-df-due" name="due" type="date">
-      <fieldset><legend>Chi lo vede?</legend>
-        <label><input type="radio" name="scope" value="personale" checked>
-          <strong>Personale, solo su questo telefono</strong> (massimo 2 MB). Il gruppo non lo vede.</label>
-        <label><input type="radio" name="scope" value="condiviso">
-          <strong>Condiviso col gruppo</strong> (massimo 500 KB): chi ha il link del viaggio lo può aprire.</label>
-      </fieldset>
+      ${lib.scopeChoiceHtml({
+        personalNote: "Solo questo telefono, massimo 2 MB. Il gruppo non lo vede.",
+        sharedNote: "Nel viaggio del gruppo, massimo 500 KB. Gli invitati possono aprirlo." })}
       <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">Salva documento</button>
       <button type="button" data-nv="cancel-form">Annulla</button></div>
       <p class="pv-nv-note">Su iPhone scegli il file da File o dalle foto. Niente viene caricato finché non tocchi «Salva documento».</p>
@@ -2548,7 +2499,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   function templateFormHtml(trip) {
     return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="template" aria-label="Salva modello viaggio">
       <h3>Salva questo viaggio come modello</h3>
-      <p class="pv-nv-note">Nel modello restano tappe (con il giorno relativo), lista e voci preventivo. Spese, compagni, prenotazioni e documenti non entrano nel modello. Il modello resta su questo telefono.</p>
+      <p class="pv-nv-note">Nel modello restano tappe (con il giorno relativo), lista e voci preventivo. Spese, compagni, prenotazioni e documenti non entrano nel modello. Il modello resta su questo telefono. ${vis("telefono")}</p>
       <label for="pv-nv-tpl-name">Nome del modello</label>
       <input id="pv-nv-tpl-name" name="name" required maxlength="80" value="${esc(trip.title || "")}" placeholder="Es. Weekend al mare">
       <div class="pv-nv-row"><button type="submit" class="pv-nv-primary">Salva modello</button>
@@ -2561,12 +2512,12 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
     const view = lib.documentsView(trip, personalFiles(), personalPins());
     const docRow = (d) => {
       const exp = lib.documentExpiryState(d.due, todayIso());
-      const meta = [d.personal ? "Personale · solo su questo telefono" : "Condiviso col gruppo",
+      const meta = [
         d.category || d.source, d.fileName || "",
         d.fileSize ? `${Math.max(1, Math.round(d.fileSize / 1024))} KB` : "",
         d.due ? `entro ${dayLabel(d.due)}${exp.label ? ` (${exp.label})` : ""}` : ""].filter(Boolean).join(" · ");
       return `<div class="pv-nv-docrow${highlightClass("documento", d.key)}"${anchor("documento", d.key)}>
-        <div class="pv-nv-card" role="article"><strong>${esc(d.title)}</strong>
+        <div class="pv-nv-card" role="article"><strong>${esc(d.title)}</strong> ${vis(d.personal ? "telefono" : "gruppo")}
           <span class="pv-nv-meta">${esc(meta)}</span>
           <span class="pv-nv-crud">
           ${d.hasFile ? `<button type="button" data-nv-doc-open="${esc(d.key)}">Apri file</button>` : ""}
@@ -2581,14 +2532,14 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
     return `<h3 class="pv-nv-h2">Documenti rapidi fissati</h3>
       ${view.pinned.length ? view.pinned.map(docRow).join("")
         : `<p class="pv-nv-note">Nessun documento fissato. Tocca «Fissa in cima» su un documento qui sotto: resterà in cima e sarà dichiarato nella preparazione senza connessione.</p>`}
-      <h3 class="pv-nv-h2">Assicurazione</h3>
+      ${state.preview ? "" : `<h3 class="pv-nv-h2">Assicurazione ${vis("soloTu")}</h3><p class="pv-nv-note">Polizza e certificato personale non vengono mandati agli invitati. Se condividi un file col gruppo, lo vedrà: scegli tu nel caricamento.</p>
       ${ins ? `<section class="pv-nv-sheet"><h3>${esc(ins.product || "Assicurazione viaggio")}</h3>
         <p>${esc([ins.provider, ins.policyNumber && `polizza n. ${ins.policyNumber}`,
           [ins.startDate, ins.endDate].filter(Boolean).join(" → ")].filter(Boolean).join(" · "))}</p>
         ${ins.emergencyPhone ? `<p>Assistenza 24h: <a href="tel:${esc(String(ins.emergencyPhone).replace(/[^+\d]/g, ""))}">${esc(ins.emergencyPhone)}</a></p>` : ""}
         ${(ins.limits || []).length ? `<p class="pv-nv-note">Massimali: ${esc(ins.limits.map((l) => `${l.label} ${l.value}`).join(" · "))}</p>` : ""}
       </section>` : `<div class="pv-nv-empty"><strong>Nessuna polizza salvata.</strong><br>Carica il certificato PDF dal telefono: personale solo qui, oppure condiviso col gruppo.</div>`}
-      ${canEdit() ? `<div class="pv-nv-actions"><button type="button" data-nv="add-insurance-file">Carica certificato PDF</button></div>` : ""}
+      ${canEdit() ? `<div class="pv-nv-actions"><button type="button" data-nv="add-insurance-file">Carica certificato PDF</button></div>` : ""}`}
       <h3 class="pv-nv-h2">Cassaforte documenti</h3>
       <p class="pv-nv-note">Personale = solo su questo telefono, il gruppo non lo vede (massimo 2 MB). Condiviso = nel viaggio, chi ha il link lo apre (massimo 500 KB). Fissa in cima quelli importanti: i personali fissati restano fissati solo per te.</p>
       ${canEdit() ? `<div class="pv-nv-actions"><button type="button" class="pv-nv-primary" data-nv="add-document-file">+ Carica PDF o foto</button>
@@ -2775,7 +2726,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
     const points = [...basePoints,
       ...(Array.isArray(state._geoPoints) ? state._geoPoints.filter((p) => !have.has(String(p.id))) : [])];
     const stops = (trip.stops || []).length;
-    // Mappa subito anche senza coordinate salvate.
     return `<div class="pv-nv-map-wrap">
         <iframe class="pv-nv-map" title="Mappa delle tappe" src="${esc(mapPageUrl())}"></iframe>
         <div class="pv-nv-map-loading" data-nv-map-loading role="status"><span data-nv-map-loading-text>Sto caricando la mappa…</span><button type="button" data-nv="map-retry" hidden>Riprova mappa</button></div>
@@ -2813,7 +2763,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
     catch { return "./map.html"; }
   }
   async function geocodeStops(trip, timeline) {
-    // Geocoding tappe senza coordinate (cache, max 8).
     const have = new Set(mapPoints(timeline).map((p) => String(p.id)));
     const missing = [];
     for (const day of timeline) for (const { kind, item, time } of day.items) {
@@ -2847,7 +2796,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
     if (!frame) return;
     mapNode = frame;
     let points = mapPoints(timeline);
-    // Segnaposti geocodificati conservati tra render.
     if (Array.isArray(state._geoPoints)) {
       const have0 = new Set(points.map((p) => String(p.id)));
       points = [...points, ...state._geoPoints.filter((p) => !have0.has(String(p.id)))];
@@ -2863,7 +2811,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       const have = new Set(points.map((p) => String(p.id)));
       points = [...points, ...extra.filter((p) => !have.has(String(p.id)))];
       state._geoPoints = points.filter((p) => extra.some((e) => String(e.id) === String(p.id)));
-      // Invia anche dopo un render/ricarica iframe.
       if (root.contains(frame)) postRetries();
       else if (mapNode?.contentWindow) {
         state._mapPayload = { type: "viavia-map", points,
@@ -2891,7 +2838,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       });
     }
     if (frame.dataset.pvMounted === "1") {
-      // Iframe riusato: ripeti invio finche Leaflet e pronto.
       postRetries();
       addGeocoded();
       return;
@@ -2967,7 +2913,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
     alert("Calendario scaricato: su iPhone lo trovi in File → Download, aprilo per aggiungerlo al Calendario.");
   }
 
-  // Solo schermata nuova: le vecchie sezioni vivono qui dentro.
   function openOldSection(section) {
     const map = { explore: "strumenti", places: "strumenti", notes: "strumenti",
       preventivo: "soldi", insurance: "documenti", documents: "documenti" };
@@ -2979,9 +2924,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
     render(); root.scrollTo({ top: 0 });
   }
 
-  // Geocodifica con conferma pin: cerca, mostra i punti trovati,
-  // salva le coordinate solo dopo il tocco di conferma. Lavora nel
-  // modulo aperto senza ri-disegnarlo: quello che hai scritto resta.
   async function geoSearch(el) {
     const form = el.closest("form");
     if (!form) return;
@@ -3034,7 +2976,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
     const status = form.querySelector("[data-nv-geo-status]");
     if (status) status.textContent = "Pin confermato da te: le coordinate si salvano con la tappa quando tocchi «Salva tappa».";
   }
-  // Esplora: luogo salvato -> tappa (il luogo salvato resta).
   async function placeAddToTrip(placeId) {
     if (!canEdit() || state.busy) return;
     const trip = state.data.trip;
@@ -3059,7 +3000,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   function isDayInTrip(trip, day) {
     return Boolean(day && trip?.start && trip?.end && day >= trip.start && day <= trip.end);
   }
-  // Pronty: un luogo solo, con un tocco, senza selezionare tutto.
   async function prontyAddOne(ideaId) {
     if (!canEdit() || state.busy) return;
     const { trip: next, added, skipped } = lib.addProntyIdeas(
@@ -3132,7 +3072,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       state.notice = `Chiave cambiata: i vecchi link non funzionano più. Tu sei ancora dentro e gli inviti personali (${data.invitesPreserved || 0}) restano validi.`;
       render();
       await loadInvites();
-      // Prova vera con la nuova chiave, senza uscire dal viaggio.
       await fetchTrip();
       render();
     } catch (err) {
@@ -3158,6 +3097,15 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
         mapNode = null; state.mapAck = false;
         state.scrollToMap = true; render(); return; }
       if (action === "show-all") { state.showAllTimeline = !state.showAllTimeline; return render(); }
+      if (action === "preview-viewer" || action === "preview-editor") {
+        state.preview = action === "preview-editor" ? "editor" : "viewer";
+        state.form = null; state.undo = null; state.section = "gruppo"; state.scrollToContent = true;
+        state.notice = ""; return render();
+      }
+      if (action === "preview-exit") {
+        state.preview = null; state.form = null; state.section = "gruppo"; state.scrollToContent = true;
+        state.notice = "Anteprima chiusa: sei di nuovo tu, con tutti i tuoi dati."; return render();
+      }
       if (action === "rotate-keys") { state.rotationConfirm = true; return render(); }
       if (action === "rotate-cancel") { state.rotationConfirm = false; state.notice = "Cambio chiave annullato: tutto come prima."; return render(); }
       if (action === "rotate-confirm") return await rotateKeys();
@@ -3216,8 +3164,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
         state.coverAuto = nextCover;
         state.form = null;
         render();
-        // Scelta ricordata subito sul telefono (cache sotto), senza
-        // toccare il viaggio: niente PUT extra e niente conflitti.
         if (canEdit()) {
           state.notice = "Nuova foto copertina ricordata su questo telefono.";
         } else {
@@ -3410,8 +3356,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   function bind() {
     if (bound || !root) return;
     bound = true;
-    // Feedback immediato al tocco, prima del click e di qualsiasi rete:
-    // il pulsante si illumina subito, cosi' nessun tocco sembra perso.
     root.addEventListener("pointerdown", (event) => {
       const el = event.target.closest("button, a");
       if (!el || el.disabled) return;
@@ -3419,7 +3363,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       setTimeout(() => el.classList.remove("pv-nv-tapped"), 350);
     }, { passive: true });
     root.addEventListener("click", (event) => {
-      const el = event.target.closest("[data-nv],[data-nv-section],[data-nv-mode],[data-nv-theme],[data-nv-text],[data-nv-next],[data-nv-booking],[data-nv-stop],[data-nv-check],[data-nv-vote],[data-nv-version],[data-nv-pin],[data-nv-reminder],[data-nv-edit-reminder],[data-nv-edit-phrase],[data-nv-result],[data-nv-delete-check],[data-nv-revoke],[data-nv-pronty-tab],[data-nv-pronty-q],[data-nv-pronty-sit],[data-nv-pronty-speak],[data-nv-pronty-copy],[data-crud],[data-nv-showall],[data-nv-dayjump],[data-nv-geo],[data-nv-geo-pin],[data-nv-settle],[data-nv-place-add],[data-nv-idea-add],[data-nv-template],[data-nv-template-del],[data-nv-doc-open],[data-nv-doc-del-personal]");
+      const el = event.target.closest("[data-nv],[data-nv-section],[data-nv-mode],[data-nv-theme],[data-nv-text],[data-nv-next],[data-nv-booking],[data-nv-stop],[data-nv-check],[data-nv-vote],[data-nv-version],[data-nv-pin],[data-nv-reminder],[data-nv-edit-reminder],[data-nv-edit-phrase],[data-nv-result],[data-nv-delete-check],[data-nv-revoke],[data-nv-pronty-tab],[data-nv-pronty-q],[data-nv-pronty-sit],[data-nv-pronty-speak],[data-nv-pronty-copy],[data-crud],[data-nv-showall],[data-nv-dayjump],[data-nv-geo],[data-nv-geo-pin],[data-nv-settle],[data-nv-place-add],[data-nv-idea-add],[data-nv-template],[data-nv-template-del],[data-nv-doc-open],[data-nv-doc-del-personal],[data-nv-del-personal-booking],[data-nv-del-personal-note]");
       if (!el || el.disabled) return;
       const d = el.dataset;
       if (d.nvProntyTab) { openPronty(d.nvProntyTab); return; }
@@ -3464,6 +3408,15 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
         try {
           writePersonalFiles(personalFiles().filter((f) => String(f.id) !== d.nvDocDelPersonal));
           state.notice = "Documento personale cancellato da questo telefono.";
+        } catch { state.error = "Cancellazione non riuscita. Tocca Riprova."; }
+        render(); return;
+      }
+      if (d.nvDelPersonalBooking || d.nvDelPersonalNote) {
+        if (!window.confirm("Cancellare solo questa voce da questo telefono?")) return;
+        try {
+          if (d.nvDelPersonalBooking) writePersonal("bookings", readPersonalBookings().filter((b) => String(b.id) !== d.nvDelPersonalBooking));
+          else writePersonal("notes", personalNotes().filter((n) => String(n.id) !== d.nvDelPersonalNote));
+          state.notice = "Voce personale cancellata da questo telefono.";
         } catch { state.error = "Cancellazione non riuscita. Tocca Riprova."; }
         render(); return;
       }
@@ -3554,7 +3507,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
         if (kind === "tappa") { state.selectedId = id || ""; state.selectedBookingId = ""; }
         if (kind === "prenotazione") { state.selectedBookingId = id || ""; state.selectedId = ""; }
         if (kind === "promemoria") state.modeOverride = "prepara";
-        // Se la voce è oltre il limite, mostra tutte per farla trovare.
         if (kind === "spesa") state.showAll.expenses = true;
         if (kind === "rimborso") state.showAll.transfers = true;
         if (kind === "documento") state.showAll.documents = true;
@@ -3582,6 +3534,15 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       if (d.nvVersion != null) return void restoreVersion(d.nvVersion);
     });
     root.addEventListener("input", (event) => {
+      const inv = event.target.closest("[data-nv-invite-form]");
+      if (inv) {
+        const fd = new FormData(inv);
+        state.inviteDraft = { name: String(fd.get("name") || ""), role: fd.get("role") === "editor" ? "editor" : "viewer",
+          days: Number(fd.get("days")) || 30, memberId: String(fd.get("memberId") || "") };
+        const box = inv.querySelector("[data-nv-invite-preview]");
+        if (box) box.outerHTML = lib.invitePreviewHtml(state.inviteDraft.name, state.inviteDraft.role, state.inviteDraft.days);
+        return;
+      }
       const input = event.target.closest("[data-nv-search]");
       if (!input) return;
       state.searchQuery = input.value;
@@ -3591,6 +3552,9 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       if (again) { again.focus({ preventScroll: true }); try { again.setSelectionRange(pos, pos); } catch { /* ok */ } }
     });
     root.addEventListener("change", (event) => {
+      if (event.target.closest("[data-nv-invite-form]")) {
+        event.target.dispatchEvent(new Event("input", { bubbles: true })); return;
+      }
       const receiptInput = event.target.closest("[data-nv-receipt]");
       if (receiptInput) { void shrinkReceipt(receiptInput); return; }
       const memoryInput = event.target.closest("[data-nv-memory-photo]");
@@ -3969,6 +3933,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   }
 
   async function castVote(raw) {
+    if (state.preview) { state.notice = "Anteprima come un amico: il voto vero non viene registrato."; return render(); }
     if (state.busy) return;
     const [pollId, optionId] = String(raw).split("|");
     state.busy = true;
@@ -4007,6 +3972,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
 
   async function submitInvite(event, form) {
     event.preventDefault();
+    if (state.preview) { state.notice = "Anteprima come un amico: nessun invito viene creato."; return render(); }
     if (state.inviteBusy) return;
     const fd = new FormData(form);
     const name = String(fd.get("name") || "").trim();
@@ -4067,7 +4033,11 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
         const input = { title: get("title"), type: get("type"), date: get("date"), time: get("time"),
           checkOut: get("checkOut"), address: get("address"), reference: get("reference"),
           url: get("url"), notes: get("notes") };
-        if (!editing) {
+        if (!editing && get("scope") === "personale") {
+          if (!String(input.title || "").trim() || !input.date) throw new Error("Scrivi nome e data della prenotazione.");
+          writePersonal("bookings", [...readPersonalBookings(), { ...input, id: newId("book") }]);
+          state.notice = "Prenotazione personale salvata solo su questo telefono: il gruppo non la vede.";
+        } else if (!editing) {
           const { trip: next, booking } = lib.addBooking(trip, input, newId("book"));
           await saveWithUndo(next, { bookingsDelta: 1 }, "prenotazione salvata");
           state.selectedBookingId = String(booking.id);
@@ -4090,7 +4060,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
           const { trip: next } = lib.addExpense(trip, input, newId("exp"));
           await saveWithUndo(next, { expensesDelta: 1 }, "spesa salvata");
         }
-        // Ricorda pagante/categoria/divisione/valuta per la prossima.
         try {
           localStorage.setItem(`pv-nv-expense-defaults:${state.auth?.id || ""}`, JSON.stringify({
             payer: String(input.payer || ""), category: String(input.category || ""),
@@ -4172,6 +4141,11 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
         if (editing) {
           const { trip: next } = lib.editTripNote(trip, state.form.id, get("text") ?? get("notes"));
           await saveWithUndo(next, {}, "nota aggiornata");
+        } else if (get("scope") === "personale") {
+          const text = String(get("text") || "").trim();
+          if (!text) throw new Error("Scrivi la nota.");
+          writePersonal("notes", [{ id: newId("note"), text }, ...personalNotes()]);
+          state.notice = "Nota personale salvata solo su questo telefono: il gruppo non la vede.";
         } else {
           const { trip: next } = lib.addTripNote(trip, get("text"), newId("note"));
           await saveWithUndo(next, { notesDelta: 1 }, "nota salvata");
@@ -4189,6 +4163,12 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
             { key: state.form.id, sourceKey: state.form.source, docId: state.form.docId,
               source: state.form.sourceLabel }, input);
           await saveWithUndo(next, {}, "documento aggiornato");
+        } else if (get("scope") === "personale") {
+          if (!String(input.title || "").trim()) throw new Error("Scrivi il nome del documento.");
+          if (input.url && !/^https?:\/\//i.test(String(input.url))) throw new Error("Il link deve iniziare con https://.");
+          writePersonalFiles([...personalFiles(), { id: newId("file"), title: input.title, name: input.title,
+            url: input.url || "", category: input.category || "Personale", due: input.due || "", size: 0, type: "", dataUrl: "" }]);
+          state.notice = "Link personale salvato solo su questo telefono: il gruppo non lo vede.";
         } else {
           const { trip: next, duplicate } = lib.addDocumentLink(trip, input, newId("doc"));
           if (duplicate) state.notice = "Documento già presente con stesso nome e link: non ho creato un doppione.";
@@ -4331,7 +4311,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       root.scrollTo({ top: 0 });
     } catch (err) {
       state.busy = false;
-      // Errore dentro il modulo, senza perdere quello che hai scritto.
       form.querySelector(".pv-nv-error")?.remove();
       const box = document.createElement("div");
       box.className = "pv-nv-error";
@@ -4365,14 +4344,12 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       window.__pvNvSyncBound = true;
       const sync = async () => {
         if (!state.open || state._syncing) return;
-        // Guardia anti-loop: fetchTrip emette pv-save-status.
         state._syncing = true;
         try {
         refreshSaveLabel();
         if (navigator.onLine !== false && typeof window.__pvFlushOutbox === "function") {
           await window.__pvFlushOutbox().catch(() => {});
           if (state.open && !state.form && !state.busy) await fetchTrip().catch(() => {});
-          // Destinazione cambiata: nuova ricerca foto citta'+paese.
           try {
             const place = lib.coverPlace(state.data?.trip || {});
             if (place.key && state.coverPlaceKey && place.key !== state.coverPlaceKey) {
@@ -4389,8 +4366,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       window.addEventListener("online", () => void sync());
       window.addEventListener("offline", () => { if (state.open) { const before = state.saveLabel; refreshSaveLabel(); if (state.saveLabel !== before) render(); } });
       window.addEventListener("pv-outbox-changed", () => {
-        // Mai ri-disegnare sotto un modulo aperto o un salvataggio in corso:
-        // si perderebbe quello che Andrea sta scrivendo.
         if (state.open && !state.form && !state.busy) { const before = state.saveLabel; refreshSaveLabel(); if (state.saveLabel !== before) render(); }
       });
       window.addEventListener("pv-save-status", () => void sync());
@@ -4427,7 +4402,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   }
 
   function close() {
-    // Solo schermata nuova per il viaggio: «← Viaggi» torna alla lista.
     const authNow = tripAuth();
     if (authNow) { state.autoOpenedFor = authNow.id; exitedFor = authNow.id; }
     state.open = false;
@@ -4452,8 +4426,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
     if (!auth) state.autoOpenedFor = "";
   }
 
-  // Dalla lista Viaggi, un tocco vero su un viaggio riapre la schermata
-  // anche se prima eri uscito con «← Viaggi».
   document.addEventListener("click", (event) => {
     if (!exitedFor || state.open) return;
     if (event.target.closest("#pv-nuova-schermata")) return;
@@ -4468,8 +4440,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
     } };
   window.addEventListener("hashchange", syncLaunch);
   window.addEventListener("popstate", syncLaunch);
-  // La SPA monta dopo le suite: osservatore leggero sul solo primo
-  // livello del body, spento dopo 30 secondi. Niente polling.
   const observer = new MutationObserver(() => syncLaunch());
   observer.observe(document.body, { childList: true });
   setTimeout(() => observer.disconnect(), 30000);

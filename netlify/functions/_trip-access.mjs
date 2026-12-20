@@ -11,6 +11,23 @@ const digest = (token) => createHash("sha256").update(token).digest("hex");
 const parse = (response) => JSON.parse(response.body || "{}");
 const failure = (json, status, error) => json(status, { error });
 const durable = { source: "blobs", local: false, durable: true };
+// Pacchetto A: dati personali mai agli invitati. Restano salvati nel
+// viaggio del proprietario; questa copia filtrata e' solo la risposta.
+export const PERSONAL_META_FIELDS = ["savings", "insurance", "prepReminders", "roles", "blockedMembers", "offlinePrep"];
+export function stripPersonalTrip(trip) {
+  if (!trip || typeof trip !== "object" || Array.isArray(trip)) return trip;
+  const meta = { ...(trip.meta || {}) };
+  for (const f of PERSONAL_META_FIELDS) delete meta[f];
+  if (Array.isArray(meta.pinnedDocs)) meta.pinnedDocs = meta.pinnedDocs.filter((k) => !String(k).startsWith("personal:"));
+  return { ...trip, budget: 0, checklist: [], meta };
+}
+export function sanitizeGuestBody(bodyText) {
+  try {
+    const data = JSON.parse(bodyText || "{}");
+    if (!data?.trip || (data.canEdit !== false && !data.personalRole)) return bodyText;
+    return JSON.stringify({ ...data, trip: stripPersonalTrip(data.trip) });
+  } catch { return bodyText; }
+}
 
 // Rotazione chiave totale (2026-12-19): livello server sopra qualsiasi
 // archivio viaggio (nativo, store, Supabase). La chiave originale resta
@@ -92,7 +109,7 @@ export async function handleNativeTrip({ event, id, sub, token, json }) {
   if (!record || record.deleted) return failure(json, 404, "Viaggio non trovato.");
   const canEdit = Boolean(token && token === record.key);
   if (!canEdit && token !== record.viewToken) return failure(json, 401, "Link non valido o scaduto.");
-  if (method === "GET") return json(200, { ...record, key: canEdit ? record.key : undefined, canEdit, ...durable });
+  if (method === "GET") return json(200, { ...record, trip: canEdit ? record.trip : stripPersonalTrip(record.trip), key: canEdit ? record.key : undefined, canEdit, ...durable });
   if (!canEdit) return failure(json, 403, "Operazione non consentita.");
   if (method === "DELETE") {
     if (!await writeAccess(slot, { deleted: true }, stored)) return failure(json, 409, "Il viaggio è cambiato. Riprova.");
@@ -113,8 +130,11 @@ export async function handleNativeTrip({ event, id, sub, token, json }) {
 function viewerVotePolls(currentTrip, nextTrip, aliases) {
   if (!nextTrip || typeof nextTrip !== "object" || Array.isArray(nextTrip)) return null;
   const strip = (t) => {
-    const { meta, budget, ...rest } = t || {};
-    const { polls, ...metaRest } = meta || {};
+    const { meta, budget, checklist, ...rest } = t || {};
+    const metaRest = { ...(meta || {}) };
+    delete metaRest.polls;
+    for (const f of PERSONAL_META_FIELDS) delete metaRest[f];
+    if (Array.isArray(metaRest.pinnedDocs)) metaRest.pinnedDocs = metaRest.pinnedDocs.filter((k) => !String(k).startsWith("personal:"));
     return { ...rest, meta: metaRest };
   };
   if (!isDeepStrictEqual(strip(currentTrip), strip(nextTrip))) return null;
@@ -268,7 +288,7 @@ export async function handlePersonalAccess({ event, id, sub, token, json, reques
     return failure(json, response.statusCode >= 500 ? 503 : 403, "Viaggio non disponibile tramite invito.");
   }
   const view = (data) => ({
-    id, trip: data.trip, revision: data.revision, updated: data.updated,
+    id, trip: stripPersonalTrip(data.trip), revision: data.revision, updated: data.updated,
     canEdit: invite.role === "editor", personalRole: invite.role, personalName: invite.name,
     personalMemberId: invite.memberId || "", personalExpiresAt: invite.expiresAt || null,
     source: data.source, local: data.local, durable: data.durable,
@@ -309,8 +329,11 @@ export async function handlePersonalAccess({ event, id, sub, token, json, reques
   }
   const currentMeta = current.trip.meta || {};
   const allowedMeta = { ...currentMeta };
-  for (const field of ["polls", "preparation", "optimizeReport", "eventExplore", "eventDocumentLinks", "packingAssignments", "pinnedNote", "bookingDocuments", "insurance"]) {
-    if (meta?.[field] !== undefined) allowedMeta[field] = meta[field];
+  for (const field of ["polls", "preparation", "optimizeReport", "eventExplore", "eventDocumentLinks", "packingAssignments", "pinnedNote", "bookingDocuments", "usefulPhrases", "places", "savedPlaces", "notes", "archive", "coverChoice", "coverAuto", "pinnedDocs", "preventivo"]) {
+    if (meta?.[field] !== undefined) allowedMeta[field] = field === "pinnedDocs" && Array.isArray(meta[field])
+      ? [...(currentMeta.pinnedDocs || []).filter((k) => String(k).startsWith("personal:")),
+         ...meta[field].filter((k) => !String(k).startsWith("personal:"))]
+      : meta[field];
   }
   const trip = { ...current.trip };
   for (const field of ["title", "destination", "start", "end", "stops", "bookings", "expenses", "transfers", "checklist", "notes"]) {
