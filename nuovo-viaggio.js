@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261220d";
+  const STAMP = "20261220e";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -1146,7 +1146,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
   <span><strong>${esc(idea.title)}</strong>
   <span class="pv-nv-meta">${esc(idea.kindLabel)} · ${idea.day ? esc(dayLabel(idea.day)) : "giorno da decidere"}${idea.already ? " · già in itinerario" : ""}</span></span>
   </label>
-  ${canEdit() && !idea.already ? `<div class="pv-nv-row" style="margin:-4px 0 12px"><button type="button" data-nv-idea-add="${esc(idea.id)}">Aggiungi al viaggio</button></div>` : ""}`).join("")}
+  ${canEdit() && !idea.already ? `<div class="pv-nv-row" style="margin:-4px 0 12px"><button type="button" data-nv-idea-add="${esc(idea.id)}">+ Aggiungi all'itinerario (Gruppo)</button></div>` : ""}`).join("")}
   ${canEdit() ? `<div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="pronty-add" ${state.busy ? "disabled" : ""}>Aggiungi selezionati</button>
   <button type="button" data-nv="pronty-retry">Cerca di nuovo</button></div>` : `<p class="pv-nv-note">Stai guardando in sola lettura: puoi leggere le idee, ma non aggiungerle.</p>`}`;
   } else if (tab === "chiedi") {
@@ -1411,9 +1411,15 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
   const v = lib.toolsView(trip);
   const counts = lib.tripCounts(trip);
   return `<h3 class="pv-nv-h2">Strumenti del viaggio</h3>
+  <div class="pv-nv-tre" aria-label="Gruppi di strumenti">
+  <div class="pv-nv-card"><strong>Aspetto</strong><span class="pv-nv-meta">Chiaro, scuro, automatico e testo.</span></div>
+  <div class="pv-nv-card"><strong>Offline e copie</strong><span class="pv-nv-meta">Prepara senza rete e salva copie.</span></div>
+  <div class="pv-nv-card"><strong>Modelli</strong><span class="pv-nv-meta">Riusa un viaggio senza spese e compagni.</span></div>
+  </div>
+  <p class="pv-nv-note"><strong>Dati e condivisione:</strong> qui sotto vedi cosa è Solo tu, Gruppo o Solo questo telefono.</p>
   ${searchHtml(trip)}
   <section class="pv-nv-sheet"><h3>🧭 Esplora</h3>
-  <p>Idee per ${esc(trip.destination || "la destinazione")} dai tuoi dati: ${counts.stops} tappe già in programma. Chiedi a Pronty cosa aggiungere, oppure tocca «Aggiungi al viaggio» su un luogo salvato qui sotto: diventa una tappa e il luogo salvato resta.</p>
+  <p>Idee per ${esc(trip.destination || "la destinazione")} dai tuoi dati: ${counts.stops} tappe già in programma. Chiedi a Pronty cosa aggiungere, oppure tocca «Aggiungi all'itinerario (Gruppo)» su un luogo salvato qui sotto: diventa una tappa del gruppo e il luogo salvato resta.</p>
   <div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="pronty">${icon("pronty")} Chiedi a Pronty</button>
   <button type="button" data-nv="view-mappa">Vedi sulla mappa</button></div></section>
   <h3 class="pv-nv-h2">Luoghi salvati ${vis("gruppo")}</h3>
@@ -1421,7 +1427,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
   ${pl.detail ? `<span class="pv-nv-meta">${esc(pl.detail)}</span>` : ""}
   ${pl.url ? `<span class="pv-nv-meta"><a href="${esc(pl.url)}" target="_blank" rel="noopener">Apri luogo</a></span>` : ""}
   ${canEdit() ? `<span class="pv-nv-crud">
-  <button type="button" data-nv-place-add="${esc(pl.id)}">Aggiungi al viaggio</button>
+  <button type="button" data-nv-place-add="${esc(pl.id)}">+ Aggiungi all'itinerario (Gruppo)</button>
   <button type="button" data-crud="place:edit" data-crud-id="${esc(pl.id)}" data-crud-source="${esc(pl.sourceKey)}">Modifica</button>
   <button type="button" data-crud="place:delete" data-crud-id="${esc(pl.id)}" data-crud-source="${esc(pl.sourceKey)}">Cancella</button>
   </span>` : ""}</div>`).join("")
@@ -1439,8 +1445,8 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
   <section class="pv-nv-sheet"><h3>Attività del viaggio</h3>
   <p>${counts.stops} tappe · ${counts.bookings} prenotazioni · ${counts.expenses} spese · ${counts.checklist} voci lista · ${counts.members} compagni. Tutto qui, in un posto solo.</p></section>
   ${templatesHtml(trip)}
-  <section class="pv-nv-sheet"><h3>Dati e copie</h3>
-  <p>Versione <strong>20261220d</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
+  <section class="pv-nv-sheet"><h3>Dati e condivisione</h3>
+  <p>Versione <strong>20261220e</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
   <p>${vis("telefono")} lista e valigia, budget, documenti e pin personali, prenotazioni e note personali, i tuoi modelli. ${vis("soloTu")} risparmio, assicurazione e promemoria tuoi: non vengono mandati agli invitati. ${vis("gruppo")} tappe, prenotazioni del viaggio, spese, preventivo, compagni, documenti condivisi, note del viaggio e ricordi.</p>
   <p class="pv-nv-note">I tuoi dati non si cancellano mai senza conferma e anteprima. Se vedi una versione vecchia, chiudi e riapri l'app: non rimuoverla e riaggiungerla.</p>
   </section>
@@ -2249,6 +2255,11 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   <strong>${view.done} di ${view.total} fatte</strong>
   <div class="pv-nv-bar"><i style="width:${view.total ? Math.round((view.done / view.total) * 100) : 0}%"></i></div>
   <span class="pv-nv-note">Lista personale sul tuo telefono.${view.duplicates ? ` ${view.duplicates} doppioni salvati nascosti in lettura, non cancellati.` : ""}</span></div>
+  <div class="pv-nv-tre" aria-label="Gruppi lista">
+  <div class="pv-nv-card"><strong>Da preparare</strong><span class="pv-nv-meta">${view.groups.filter(g=>g.section==="Da preparare").reduce((n,g)=>n+g.items.filter(i=>!i.done).length,0)} da fare</span></div>
+  <div class="pv-nv-card"><strong>Valigia</strong><span class="pv-nv-meta">${view.groups.filter(g=>g.section!=="Da preparare").reduce((n,g)=>n+g.items.filter(i=>!i.done).length,0)} da mettere</span></div>
+  <div class="pv-nv-card"><strong>Fatto</strong><span class="pv-nv-meta">${view.done} spuntate</span></div>
+  </div>
   <div class="pv-nv-actions">${canEdit() ? `<button type="button" class="pv-nv-primary" data-nv="add-checklist">+ Aggiungi alla lista</button>` : ""}</div>
   ${view.groups.length ? view.groups.map((g) => `
   <h3 class="pv-nv-h2">${esc(g.section)}</h3>
@@ -2438,6 +2449,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   ${crudButtons("memory", m.id)}</div>`).join("") +
   showAllButton("memories", view.memories.length, 40, "ricordi")
   : `<div class="pv-nv-empty"><strong>Nessun ricordo ancora.</strong><br>Aggiungi una nota, una foto dal telefono o il link di una foto: restano nel viaggio di sempre.</div>`}
+  <p class="pv-nv-note">Anteprima riepilogo: contiene titolo, date, tappe, spese totali e ricordi del gruppo. Non contiene lista, budget, risparmio, assicurazione né documenti personali.</p>
   <div class="pv-nv-actions">
   <button type="button" data-nv="share-summary">Condividi riepilogo</button>
   ${canEdit() ? `<button type="button" class="pv-nv-primary" data-nv="add-memory">+ Aggiungi ricordo</button>
