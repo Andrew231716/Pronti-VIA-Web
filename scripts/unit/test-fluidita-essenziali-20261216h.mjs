@@ -54,7 +54,7 @@ ok(css.includes("backdrop-filter: none"), "niente blur pesanti in scroll mobile"
 ok(account.includes("pvCapLongLists") && account.includes("Mostra tutti"), "liste a blocchi nel DOM");
 ok(account.includes("pvDuplicateEntrance") && account.includes("condividi viaggio|aggiungi da file"), "doppie entrate note nascoste");
 ok(account.includes('img.loading = "lazy"'), "immagini pigre");
-ok(read("index.html").includes("20261222a"), "stamp corrente");
+ok(read("index.html").includes("20261222b"), "stamp corrente");
 ok(read("assets/ux-suite-20261216b.js") === read("ux-suite.js"), "copia live ux identica");
 ok(read("assets/assicurazione-20261120w.js") === read("assicurazione.js"), "copia live assicurazione identica");
 ok(read("assets/destination-theme-20261119u.js") === read("destination-theme.js"), "copia live tema identica");

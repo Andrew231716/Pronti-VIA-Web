@@ -767,7 +767,7 @@ function ensureUi() {
     return;
   }
 
-  const brandMark = `<img class="pv-account-mark" src="./brand/pronti-via-icona.svg?v=20261222a" alt="" aria-hidden="true">`;
+  const brandMark = `<img class="pv-account-mark" src="./brand/pronti-via-icona.svg?v=20261222b" alt="" aria-hidden="true">`;
 
   const gate = document.createElement("div");
   gate.id = "pv-account-gate";
@@ -1657,29 +1657,29 @@ const APP_MODULE = "/assets/index-loadfix-20261120w.js";
    non vengono rieseguiti). */
 const LAZY_STYLES = [
   "/assets/index-JJ3bX5VS.css",
-  "/travel-diary.css?v=20261222a",
+  "/travel-diary.css?v=20261222b",
 ];
 /* Fase 1 fluidita': nucleo leggero prima della SPA (navigazione, strumenti,
    gruppo, tema). Le suite pesanti (Pronty, spese, preventivo, assicurazione,
    app-suite) partono in idle dopo il primo disegno o al primo tocco che le
    richiede: l'avvio non aspetta piu' ~820 KB di codice non ancora usato. */
 const CORE_SCRIPTS = [
-  "/assets/ux-suite-20261216b.js?v=20261222a",
-  "/assets/pv-platform-20261118c.js?v=20261222a",
-  "/assets/destination-theme-20261119u.js?v=20261222a",
+  "/assets/ux-suite-20261216b.js?v=20261222b",
+  "/assets/pv-platform-20261118c.js?v=20261222b",
+  "/assets/destination-theme-20261119u.js?v=20261222b",
   // Fase 0+1: nuova schermata viaggio a fianco della vecchia
   // (interruttore spento di default, ripiego immediato).
-  "/assets/nuovo-viaggio-20261222a.js?v=20261222a",
+  "/assets/nuovo-viaggio-20261222b.js?v=20261222b",
 ];
 const EXTRA_SCRIPTS = [
-  "/assets/magic-extras-20261120s.js?v=20261222a",
-  "/assets/expense-suite-20261111m.js?v=20261222a",
-  "/assets/expense-splitwise-20261111o.js?v=20261222a",
-  "/assets/app-suite-20261118h.js?v=20261222a",
-  "/assets/preventivo-islanda-20261117e.js?v=20261222a",
-  "/assets/assicurazione-20261120w.js?v=20261222a",
+  "/assets/magic-extras-20261120s.js?v=20261222b",
+  "/assets/expense-suite-20261111m.js?v=20261222b",
+  "/assets/expense-splitwise-20261111o.js?v=20261222b",
+  "/assets/app-suite-20261118h.js?v=20261222b",
+  "/assets/preventivo-islanda-20261117e.js?v=20261222b",
+  "/assets/assicurazione-20261120w.js?v=20261222b",
   "/places-suggest.js?v=20261120v",
-  "/trip-notifications.js?v=20261222a",
+  "/trip-notifications.js?v=20261222b",
 ];
 const LAZY_SCRIPTS = [...CORE_SCRIPTS, ...EXTRA_SCRIPTS];
 const lazyLoaded = new Set();
@@ -1705,7 +1705,23 @@ function loadLazyScript(src) {
     script.src = src;
     script.dataset.pvLazy = "1";
     script.onload = () => { lazyLoaded.add(src); resolve(); };
-    script.onerror = () => { script.remove(); reject(new Error(src)); };
+    script.onerror = () => {
+      script.remove();
+      // Ripiego copia servita: se l'asset con stamp manca online (404),
+      // carica la sorgente root identica con lo stesso stamp, cosi' la
+      // schermata nuova resta raggiungibile invece di bloccarsi.
+      const m = src.match(/^\/assets\/nuovo-viaggio-\d{8}[a-z]\.js(\?.*)?$/);
+      if (m && !lazyLoaded.has(src)) {
+        const alt = document.createElement("script");
+        alt.src = "/nuovo-viaggio.js" + (m[1] || "");
+        alt.dataset.pvLazy = "1";
+        alt.onload = () => { lazyLoaded.add(src); resolve(); };
+        alt.onerror = () => { alt.remove(); reject(new Error(src)); };
+        document.head.appendChild(alt);
+        return;
+      }
+      reject(new Error(src));
+    };
     document.head.appendChild(script);
   });
 }
@@ -1717,9 +1733,9 @@ function ensureAppSuites() {
       // se non caricano, la home resta quella di prima, niente blocco.
       try {
         const [nextAction, saveState, shared] = await Promise.all([
-          import("./lib/next-action.mjs?v=20261222a"),
-          import("./lib/sync-state.mjs?v=20261222a"),
-          import("./lib/shared-helpers.mjs?v=20261222a"),
+          import("./lib/next-action.mjs?v=20261222b"),
+          import("./lib/sync-state.mjs?v=20261222b"),
+          import("./lib/shared-helpers.mjs?v=20261222b"),
         ]);
         window.__pvShared = shared;
         window.__pvPickNextAction = nextAction.pickNextAction;
@@ -2281,7 +2297,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261222a";
+const SHELL_VER = "20261222b";
 
 async function ensureFreshShell() {
   try {
