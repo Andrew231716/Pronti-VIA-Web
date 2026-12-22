@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// QA contrasto riquadri + layout alto + Preventivo (2026-12-20, stamp 20261222a):
+// QA contrasto riquadri + layout alto + Preventivo (2026-12-20, stamp 20261222b):
 // Chrome 390/360, Chiaro/Scuro/testo Extra, ogni sezione, tocchi reali
 // «+» viaggi, «+ Spesa» fuori dalle tab, in Panoramica e Spese, Preventivo da Altro/pannello/Inizio.
 // Screenshot /tmp/pv-spesa-fuori-menu.

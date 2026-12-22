@@ -1,4 +1,4 @@
-// Cibo in Ghana 20261222a: catalogo ricercabile con foto libere,
+// Cibo in Ghana 20261222b: catalogo ricercabile con foto libere,
 // consigli generali Gruppo, consigli reflusso Solo tu mai agli invitati.
 import { readFileSync, existsSync } from "node:fs";
 import { CIBO_GHANA, ciboView, isGhanaTrip } from "../../lib/cibo-ghana.mjs";
@@ -8,8 +8,8 @@ let failed = 0, n = 0;
 const ok = (name, cond) => { n++; if (!cond) { failed++; console.log("FAIL", name); } };
 const read = (f) => readFileSync(f, "utf8");
 
-ok("catalogo ampio", CIBO_GHANA.length >= 24);
-ok("piatti lista Andrea presenti", ["jollof","waakye","tilapia","red-red","kelewele","ampesi","kontomire","banku","fufu","kenkey","zuppa-arachidi","chinchinga","bofrot","sobolo","shito","mango","papaya","cocco-mais"]
+ok("catalogo ampio", CIBO_GHANA.length >= 32);
+ok("piatti lista Andrea presenti", ["jollof","waakye","tilapia","red-red","kelewele","ampesi","kontomire","banku","fufu","kenkey","zuppa-arachidi","chinchinga","bofrot","sobolo","shito","mango","papaya","cocco-mais","banku-tilapia","kenkey-pesce-fritto","fufu-light-soup","tatale","oto","ghana-salad","ananas"]
   .every((id) => CIBO_GHANA.some((f) => f.id === id)));
 ok("ogni cibo foto libera autore licenza pagina alt", CIBO_GHANA.every((f) =>
   /^https:\/\/(thumb|upload)\.wikimedia\.org\//.test(f.img.src) && f.img.author && /CC|Public/.test(f.img.license)
@@ -35,6 +35,7 @@ ok("livelli reflusso lista Andrea", mine.foods.find((f) => f.id === "shito").ref
   && mine.foods.find((f) => f.id === "kenkey").reflux.level === "cautela"
   && mine.foods.find((f) => f.id === "jollof").reflux.level === "cautela");
 ok("ricerca nome", ciboView(trip, { query: "jollof" }).foods.map((f) => f.id).join() === "jollof");
+ok("ricerca nuovi piatti", ["tatale","oto","ghana salad","banku con tilapia"].every((q)=>ciboView(trip,{query:q}).foods.length>=1));
 ok("ricerca ingrediente", ciboView(trip, { query: "arachidi" }).foods.some((f) => f.id === "zuppa-arachidi"));
 ok("ricerca senza accenti e filtro tipo", ciboView(trip, { kind: "Frutta" }).foods.length >= 2
   && ciboView(trip, { query: "platano" }).foods.length >= 3);
@@ -69,9 +70,11 @@ ok("reflusso solo proprietario in schermata", nv.includes("const personal = isOw
   && nv.includes("Per il tuo reflusso") && nv.includes('vis("soloTu")'));
 ok("foto lazy alt credito fallback", nv.includes('loading="lazy"') && nv.includes("Wikimedia Commons")
   && nv.includes('closest?.(".pv-nv-cibo-img")'));
-ok("stamp e copia servita", read("lib/architettura.mjs").includes('STAMP = "20261222a"')
-  && existsSync("assets/nuovo-viaggio-20261222a.js")
-  && read("assets/nuovo-viaggio-20261222a.js") === nv
+ok("stamp e copia servita", read("lib/architettura.mjs").includes('STAMP = "20261222b"')
+  && existsSync("assets/nuovo-viaggio-20261222b.js")
+  && read("assets/nuovo-viaggio-20261222b.js") === nv
   && existsSync("assets/nuovo-viaggio-20261220g.js"));
-console.log(`\ncibo Ghana 20261222a: ${n} controlli${failed ? ` FAIL ${failed}` : " ok"}`);
+ok("loader ripiego root se asset manca", read("account.js").includes('"/nuovo-viaggio.js"') && read("account.js").includes("Ripiego copia servita"));
+ok("guard copia servita in npm test", JSON.parse(read("package.json")).scripts.test.includes("build-servita.mjs --check"));
+console.log(`\ncibo Ghana 20261222b: ${n} controlli${failed ? ` FAIL ${failed}` : " ok"}`);
 if (failed) process.exit(1);

@@ -1,11 +1,11 @@
-// Audit layout sezioni 20261222a: azioni compatte, tab/menu opachi,
+// Audit layout sezioni 20261222b: azioni compatte, tab/menu opachi,
 // indietro/salvato leggibili, stamp e copia servita coerenti.
 import { readFileSync, existsSync } from "node:fs";
 let failed=0; const ok=(n,c)=>{console.log(`${c?"PASS":"FAIL"}  ${n}`); if(!c)failed++;};
 const read=(f)=>readFileSync(f,"utf8");
 const nv=read("nuovo-viaggio.js"), acc=read("account.css"), td=read("travel-diary.css");
-ok("stamp 20261222a", read("lib/architettura.mjs").includes('STAMP = "20261222a"'));
-ok("asset servito identico", existsSync("assets/nuovo-viaggio-20261222a.js") && read("assets/nuovo-viaggio-20261222a.js")===nv);
+ok("stamp 20261222b", read("lib/architettura.mjs").includes('STAMP = "20261222b"'));
+ok("asset servito identico", existsSync("assets/nuovo-viaggio-20261222b.js") && read("assets/nuovo-viaggio-20261222b.js")===nv);
 ok("precedente 20261220b ripiego, storico a rimosso", existsSync("assets/nuovo-viaggio-20261220g.js") && !existsSync("assets/nuovo-viaggio-20261220a.js"));
 ok("scheda lista tutta larghezza azioni sotto", nv.includes(".pv-nv-docrow>:is(.pv-nv-check") && nv.includes("flex:1 1 100%!important"));
 ok("Modifica Cancella compatti 44px", nv.includes(".pv-nv-docrow>.pv-nv-pin{") && nv.includes("height:44px;min-height:44px"));
@@ -16,5 +16,5 @@ ok("menu basso opaco attivo bianco", nv.includes("#pv-primary-nav .pv-primary-na
 ok("pulsanti globali 50px", acc.includes("Audit layout 20261220b") && acc.includes("min-height:50px;padding:11px 16px"));
 ok("cartolina viaggi 260px", td.includes("min-height:260px!important"));
 ok("QA audit presente", existsSync("scripts/qa-audit-layout-sezioni.mjs") && read("scripts/qa-audit-layout-sezioni.mjs").includes("Voce QA modificata"));
-console.log(`\naudit layout sezioni 20261222a: 12 controlli${failed?` FAIL ${failed}`:""}`);
+console.log(`\naudit layout sezioni 20261222b: 12 controlli${failed?` FAIL ${failed}`:""}`);
 if(failed)process.exit(1);

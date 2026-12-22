@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// QA Cibo in Ghana (2026-12-22, stamp 20261222a): Chrome 390/360,
+// QA Cibo in Ghana (2026-12-22, stamp 20261222b): Chrome 390/360,
 // Chiaro/Scuro/testo Extra, card Panoramica, ricerca, filtro, dettaglio,
 // frasi, foto Wikimedia reali dipinte, Vedi come un amico senza reflusso.
 // Screenshot /tmp/pv-cibo-ghana. Non prova: iPhone reale, sintesi vocale iOS.
@@ -313,7 +313,7 @@ const auditSection = async (label) => {
       const text = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join(" ");
       if (!text) continue;
       const s = getComputedStyle(e), size = parseFloat(s.fontSize), weight = Number(s.fontWeight) || 400;
-      const need = (size >= 24 || (size >= 18.66 && weight >= 700)) ? 3 : 4.5;
+      const need = (size >= 32 || (size >= 18.66 && weight >= 700)) ? 3 : 4.5;
       const cr = ratio(parse(s.color), effBg(e));
       if (cr < need - .02) badText.push({ text: text.slice(0, 36), cr: +cr.toFixed(2), need });
     }
@@ -377,7 +377,7 @@ try {
       frasi: ["Not spicy, please", "A little spicy is okay", "No pepper, please"].every((f) => text.includes(f)),
       regole: text.includes("acqua in bottiglia sigillata") };
   });
-  ok("catalogo completo con foto dipinte", state1.cards >= 24 && state1.imgs === state1.cards && state1.painted >= 3, JSON.stringify(state1));
+  ok("catalogo completo con foto dipinte", state1.cards >= 32 && state1.imgs === state1.cards && state1.painted >= 3, JSON.stringify(state1));
   ok("proprietario vede reflusso Solo tu", state1.reflux && state1.nota && state1.soloTu);
   ok("frasi e regole Gruppo", state1.frasi && state1.regole && state1.gruppo);
   await auditSection("cibo scuro 390");
@@ -390,13 +390,24 @@ try {
     text: document.querySelector(".pv-nv-cibo-grid")?.textContent || "",
     focus: document.activeElement?.dataset?.nvCiboSearch !== undefined }));
   ok("ricerca arachidi trova zuppa", search.cards >= 1 && search.text.includes("Zuppa di arachidi"), JSON.stringify({ cards: search.cards }));
+  await page.fill("[data-nv-cibo-search]", "tatale");
+  await wait(900);
+  ok("ricerca tatale nuovo piatto con foto", await page.evaluate(() => {
+    const cards=[...document.querySelectorAll(".pv-nv-cibo-card")];
+    const img=document.querySelector(".pv-nv-cibo-img");
+    return cards.length===1 && cards[0].textContent.includes("Tatale") && img?.complete && img.naturalWidth>10;
+  }));
+  await page.fill("[data-nv-cibo-search]", "ghana salad");
+  await wait(900);
+  ok("ricerca ghana salad", await page.evaluate(() =>
+    document.querySelector(".pv-nv-cibo-grid")?.textContent.includes("Ghana salad")));
   await page.fill("[data-nv-cibo-search]", "pizza");
   await wait(700);
   ok("ricerca zero con recupero", await page.evaluate(() =>
     document.querySelector("#pv-nuova-schermata")?.textContent.includes("Nessun cibo trovato")));
   await tapReal('[data-nv="cibo-reset"]');
   await wait(600);
-  ok("mostra tutti ripristina", await page.evaluate(() => document.querySelectorAll(".pv-nv-cibo-card").length >= 24));
+  ok("mostra tutti ripristina", await page.evaluate(() => document.querySelectorAll(".pv-nv-cibo-card").length >= 32));
   // Filtro tipo + dettaglio
   await tapReal('[data-nv-cibo-kind="Frutta"]');
   await wait(700);
@@ -427,7 +438,7 @@ try {
       soloTu: t.includes("Solo tu"), jollof: t.includes("Jollof rice"), frasi: t.includes("No pepper, please") };
   });
   ok("Vedi come amico: catalogo Gruppo senza reflusso",
-    friend.cards >= 24 && friend.jollof && friend.frasi && !friend.reflux && !friend.nota && !friend.soloTu,
+    friend.cards >= 32 && friend.jollof && friend.frasi && !friend.reflux && !friend.nota && !friend.soloTu,
     JSON.stringify(friend));
   await shot("03-cibo-amico-scuro-390");
   await page.evaluate(() => document.querySelector('[data-nv="preview-exit"]')?.click());
@@ -456,7 +467,7 @@ try {
   ok("overflow 360 Extra", (await overflow()) <= 1);
   await shot("05-cibo-scuro-extra-360");
   const counts = await page.evaluate(() => ({ stops: document.querySelectorAll(".pv-nv-cibo-card").length }));
-  ok("dati fixture intatti (catalogo invariato)", counts.stops >= 24 && trip.stops.length === 3 && trip.expenses.length === 2);
+  ok("dati fixture intatti (catalogo invariato)", counts.stops >= 32 && trip.stops.length === 3 && trip.expenses.length === 2);
 } catch (err) {
   console.log("QA-ERROR", err?.stack || err);
   ok("QA completata senza eccezioni", false);
