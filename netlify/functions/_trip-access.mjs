@@ -13,7 +13,7 @@ const failure = (json, status, error) => json(status, { error });
 const durable = { source: "blobs", local: false, durable: true };
 // Pacchetto A: dati personali mai agli invitati. Restano salvati nel
 // viaggio del proprietario; questa copia filtrata e' solo la risposta.
-export const PERSONAL_META_FIELDS = ["savings", "insurance", "prepReminders", "roles", "blockedMembers", "offlinePrep"];
+export const PERSONAL_META_FIELDS = ["savings", "insurance", "prepReminders", "roles", "blockedMembers", "offlinePrep", "ghanaReflux"];
 export function stripPersonalTrip(trip) {
   if (!trip || typeof trip !== "object" || Array.isArray(trip)) return trip;
   const meta = { ...(trip.meta || {}) };

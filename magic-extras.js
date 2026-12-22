@@ -8377,7 +8377,7 @@ Regole:
         .pv-tp-pay-strip{grid-template-columns:1fr 1fr}
         .pv-tp-pay-strip label{grid-column:1/-1}
       }
-      /* Contrasto riquadri 20261220g */
+      /* Contrasto riquadri 20261222a */
       #pv-trip-preventivo-panel .pv-tp-sheet{background:#efdfc0;border-top:2px solid rgba(23,48,44,.45);color:#17302c}
       .pv-tp-root .pv-tp-card,.pv-preventivo-workspace .pv-tp-card,#pv-tp-lines .pv-tp-line,.pv-tp-root .pv-esim-card,.pv-funding-plan,.pv-food-summary,.pv-tp-pay-strip{border:1.5px solid rgba(23,48,44,.45);box-shadow:0 8px 22px rgba(7,51,47,.12)}
       html[data-pv-theme="dark"] #pv-trip-preventivo-panel .pv-tp-sheet{background:#07110e;border-top-color:rgba(238,243,236,.45);color:#eef3ec}

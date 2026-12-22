@@ -1,8 +1,8 @@
 import { readFileSync, existsSync } from "node:fs";
 let fail=0; const ok=(n,c)=>{console.log(`${c?"PASS":"FAIL"}  ${n}`); if(!c)fail++;};
 const read=f=>readFileSync(f,"utf8");
-ok("stamp c", read("lib/architettura.mjs").includes('STAMP = "20261220g"'));
-ok("asset servito c identico", existsSync("assets/nuovo-viaggio-20261220g.js") && read("assets/nuovo-viaggio-20261220g.js")===read("nuovo-viaggio.js"));
+ok("stamp c", read("lib/architettura.mjs").includes('STAMP = "20261222a"'));
+ok("asset servito c identico", existsSync("assets/nuovo-viaggio-20261222a.js") && read("assets/nuovo-viaggio-20261222a.js")===read("nuovo-viaggio.js"));
 ok("ux servita identica", read("assets/ux-suite-20261216b.js")===read("ux-suite.js"));
 ok("token bozza", read("account.css").includes("--bozza-teal:#0b4f4a") && read("account.css").includes("--bozza-gold:#e9a13b") && read("account.css").includes("--bozza-paper:#fbf7ee"));
 ok("inizio una intestazione foglio vetro", read("travel-diary.css").includes(".pv-home-sheet") && read("travel-diary.css").includes("body:not(.pv-trip-open) #root .topbar{display:none!important}"));
@@ -18,4 +18,4 @@ ok("rotazione intatta", read("lib/nuovo-viaggio.mjs").includes("Cambia chiave e 
 ok("inviti intatti", read("lib/nuovo-viaggio.mjs").includes("link personale"));
 ok("dati chiavi non toccate design", !read("account.css").includes("localStorage.removeItem"));
 if(fail) process.exit(1);
-console.log("design uguale bozza 20261220g: 16 controlli");
+console.log("design uguale bozza 20261222a: 16 controlli");
