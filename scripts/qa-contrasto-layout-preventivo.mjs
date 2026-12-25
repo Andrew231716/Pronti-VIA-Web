@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// QA contrasto riquadri + layout alto + Preventivo (2026-12-20, stamp 20261222b):
+// QA contrasto riquadri + layout alto + Preventivo (2026-12-20, stamp 20261225a):
 // Chrome 390/360, Chiaro/Scuro/testo Extra, ogni sezione, tocchi reali
 // «+» viaggi, «+ Spesa» nelle tab, Preventivo da Altro/pannello/Inizio.
 // Screenshot /tmp/pv-contrasto-layout-preventivo.

@@ -1828,7 +1828,7 @@
         #${ROOT_ID} .pv-budget-line-edit{grid-template-columns:1fr 1fr; }
         #${ROOT_ID} .pv-budget-line-edit .del{grid-column:1 / -1}
       }
-      /* Contrasto riquadri 20261222b: bordo netto in Chiaro, carta scura
+      /* Contrasto riquadri 20261225a: bordo netto in Chiaro, carta scura
          distinta dal foglio in Scuro (niente schede bianche accecanti). */
       #${ROOT_ID} :is(.pv-prev-card,.pv-stat,.pv-budget-line,.pv-esim-card){border:1.5px solid rgba(23,48,44,.4);box-shadow:0 8px 22px rgba(7,51,47,.12)}
       #${ROOT_ID} .pv-prev-body{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}

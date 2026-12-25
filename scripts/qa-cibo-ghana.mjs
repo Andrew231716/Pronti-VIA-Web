@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// QA Cibo in Ghana (2026-12-22, stamp 20261222b): Chrome 390/360,
+// QA Cibo in Ghana (2026-12-22, stamp 20261225a): Chrome 390/360,
 // Chiaro/Scuro/testo Extra, card Panoramica, ricerca, filtro, dettaglio,
 // frasi, foto Wikimedia reali dipinte, Vedi come un amico senza reflusso.
 // Screenshot /tmp/pv-cibo-ghana. Non prova: iPhone reale, sintesi vocale iOS.
