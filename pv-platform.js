@@ -1046,25 +1046,10 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
     return el;
   }
   function ensureFab() {
-    // Preferred: Gruppo in the primary bottom nav (integrated navigation).
-    const nav = document.getElementById("pv-hub-nav");
-    if (nav) {
-      document.body.classList.add("pv-hub-nav-ready");
-      document.getElementById("pv-plat-fab")?.remove();
-      bindHubTrigger(nav);
-      return nav;
-    }
+    // Navigazione senza doppioni: Gruppo vive solo dentro il viaggio.
+    document.getElementById("pv-plat-fab")?.remove();
     document.body.classList.remove("pv-hub-nav-ready");
-    let fab = document.getElementById("pv-plat-fab");
-    if (fab) return bindHubTrigger(fab);
-    fab = document.createElement("button");
-    fab.id = "pv-plat-fab";
-    fab.type = "button";
-    fab.title = "Gruppo";
-    fab.setAttribute("aria-label", "Apri Gruppo");
-    fab.textContent = "Gruppo";
-    document.body.appendChild(fab);
-    return bindHubTrigger(fab);
+    return null;
   }
   let panelRenderSeq = 0;
   function playPanelEnter(panel) {

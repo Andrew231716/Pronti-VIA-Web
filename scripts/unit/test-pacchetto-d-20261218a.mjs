@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pacchetto D vita in viaggio (stamp 20261228k), fixture generiche:
+// Pacchetto D vita in viaggio (stamp 20261228l), fixture generiche:
 // Oggi vero, Ricordi dopo fine, promemoria con ora, duplica tappa,
 // stime dichiarate, geocodifica da confermare, risparmio movimenti/
 // ritmo, categorie preventivo, valute, esito voti, luogo->tappa.
@@ -151,19 +151,19 @@ ok("UI invito collegato e esito voti", suite.includes("invito personale collegat
   suite.includes("pollResultView"));
 ok("UI risparmio movimenti/ritmo/categorie/valute",
   suite.includes("Movimento settimanale") && suite.includes("ritmo vero") &&
-  suite.includes("Preventivo salvato per categoria") && suite.includes("Valute"));
+  suite.includes("Budget") && suite.includes("Valute"));
 ok("UI Aggiungi al viaggio luogo e Pronty",
   suite.includes("data-nv-place-add") && suite.includes("data-nv-idea-add") &&
   suite.includes("Aggiungi all'itinerario (Gruppo)"));
 ok("viewer senza azioni D", suite.includes("Sola lettura: vedi chi deve a chi") &&
   (suite.match(/if \(!canEdit\(\)/g) || []).length >= 5);
-ok("copia servita identica stamp 20261228k",
-  existsSync("assets/nuovo-viaggio-20261228k.js") &&
-  read("assets/nuovo-viaggio-20261228k.js") === suite &&
-  suite.includes('STAMP = "20261228k"') &&
-  read("account.js").includes("nuovo-viaggio-20261228k.js?v=20261228k") &&
-  read("index.html").includes("20261228k") && read("sw.js").includes("20261228k"));
+ok("copia servita identica stamp 20261228l",
+  existsSync("assets/nuovo-viaggio-20261228l.js") &&
+  read("assets/nuovo-viaggio-20261228l.js") === suite &&
+  suite.includes('STAMP = "20261228l"') &&
+  read("account.js").includes("nuovo-viaggio-20261228l.js?v=20261228l") &&
+  read("index.html").includes("20261228l") && read("sw.js").includes("20261228l"));
 ok("ux servita identica", read("assets/ux-suite-20261216b.js") === read("ux-suite.js"));
 
-console.log(`\npacchetto D 20261228k ${failed ? "FAIL " + failed : "ok"}`);
+console.log(`\npacchetto D 20261228l ${failed ? "FAIL " + failed : "ok"}`);
 process.exit(failed ? 1 : 0);

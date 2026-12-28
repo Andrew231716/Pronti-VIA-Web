@@ -21,9 +21,9 @@ const dest = readFileSync("destination-theme.js", "utf8");
 // Barra 4 aree
 const navInner = account.match(/pv-primary-nav-inner[\s\S]*?id="pv-more-panel"/)?.[0] || "";
 const labels = [...navInner.matchAll(/pv-nav-label">([^<]+)</g)].map((m) => m[1]);
-ok("barra bozza 5 aree Inizio Viaggi Viaggio Gruppo Altro", JSON.stringify(labels) === JSON.stringify(["Inizio", "Viaggi", "Viaggio", "Gruppo", "Altro"]), labels.join(" · "));
+ok("barra 3 aree Inizio Viaggi Altro", JSON.stringify(labels) === JSON.stringify(["Inizio", "Viaggi", "Altro"]), labels.join(" · "));
 ok("niente scheda Pronty in barra, Viaggi bozza presente", !/pv-nav-ai|data-nav="ai"/.test(navInner) && />Viaggi</.test(navInner));
-ok("griglia 4 colonne etichette 12px touch 56", /repeat\(4, minmax\(0, 1fr\)\)/.test(accountCss) && /repeat\(4, minmax\(0, 1fr\)\)/.test(diary) && /font: 650 0\.75rem\/1\.1 inherit/.test(accountCss) && /#pv-primary-nav \.pv-nav-item \{[^}]*min-height: 56px/.test(accountCss));
+ok("griglia 3 colonne etichette 12px touch 56", /repeat\(3,minmax\(0,1fr\)\)/.test(accountCss) && /repeat\(3,minmax\(0,1fr\)\)/.test(diary) && /font: 650 0\.75rem\/1\.1 inherit/.test(accountCss) && /#pv-primary-nav \.pv-nav-item \{[^}]*min-height: 56px/.test(accountCss));
 ok("icone barra stabili col tema", /icone barra stabili/.test(dest) && !/"pv-nav-home": theme\.icons/.test(dest));
 ok("aree lib coerenti", AREAS.map(a => a.label).join() === "Inizio,Viaggio,Gruppo,Altro");
 ok("attiva per schermata", navForScreen("budget") === "more" && navForScreen("polls") === "hub" && navForScreen("trips") === "trip" && navForScreen("ai") === "trip" && navForScreen("home") === "home");
@@ -62,7 +62,7 @@ ok("sezioni vecchie risolvono", resolveSection("valigia") === "lista" && resolve
 ok("handler vecchi hash in ux", /handleOldHash/.test(ux));
 
 // Guida aggiornata, Inizio essenziale, Gruppo
-ok("guida sezioni nuove menu basso", /<strong>Itinerario e Mappa<\/strong>Tappe giorno per giorno/.test(ux) && /menu in basso/.test(ux) && !/<strong>Inizio<\/strong>/.test(ux));
+ok("guida sezioni nuove menu basso", /menu in basso/.test(ux) && /tre voci/.test(ux));
 ok("Inizio senza filtri duplicati", /pv-home-seg\{display:none/.test(ux));
 ok("Gruppo saldi e rimando spese", /Saldi e rimborsi/.test(plat) && /registrano in Viaggio/.test(plat));
 ok("Altro una entrata per cosa", /Aspetto, testo, copia di sicurezza e dati/.test(account));

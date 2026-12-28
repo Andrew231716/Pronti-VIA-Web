@@ -7,7 +7,7 @@
   window.__pvUxSuiteBound = true;
 
   const STYLE_ID = "pv-ux-suite-css";
-  const STYLE_VER = "20261228k";
+  const STYLE_VER = "20261228l";
   const ACTIVITY_KEY = "viavia-activity-v1";
   const REVISIONS_KEY = "viavia-trip-revisions-v1";
   const ONBOARD_KEY = "viavia-onboard-v1";
@@ -363,7 +363,7 @@
         display:none!important;
       }
       #pv-ux-toast{
-        position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));
+        position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));
         transform:translateX(-50%) translateY(8px);z-index:130000;max-width:min(440px,92vw);
         background:rgba(18,52,60,.94);color:#fff;padding:12px 16px;border-radius:16px;
         font:600 13px/1.35 inherit;box-shadow:0 14px 36px rgba(12,40,48,.28);
@@ -1221,11 +1221,11 @@
       .pv-tools-group:first-child h3{margin-top:0}
       /* Inizio essenziale: niente filtri/scorciatoie duplicate */
       body:not(.pv-trip-open) #root .pv-home-seg{display:none!important}
-      /* --- Contrasti e lista viaggi (20261228k) ---Causa testi invisibili: in scuro --pv-ink diventa chiaro maschede/fogli restavano bianchi. Qui fondo e testo cambianoinsieme, in scuro e in chiaro, anche con testo grande. */.pv-onboard-brand{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.pv-onboard-brand img{width:52px;height:52px;border-radius:14px;object-fit:cover;flex:none}.pv-onboard-brand p{margin:0;line-height:1.45}.pv-trip-manage-row{flex-wrap:wrap;background:#fff;color:#102f36}.pv-trip-manage-row .pv-trip-thumb-img{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none}.pv-trip-manage-row .grow{flex:1 1 150px}.pv-trip-manage-row strong{color:#102f36;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3}.pv-trip-manage-row span{color:#3a545b;overflow-wrap:anywhere;line-height:1.4}.pv-trip-manage-row .pv-ux-ghost{flex:none;min-width:68px;min-height:48px;padding:12px 16px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;font-weight:800}.pv-trip-manage-row button.danger{width:48px;height:48px;border-radius:14px}.pv-trips-sheet-actions .button{min-height:52px}.pv-empty-state{background:#f7fbfb;color:#102f36}.pv-ux-sheet{color:#102f36}html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-sheet{background:linear-gradient(180deg,#17333a 0%,#10262c 100%);color:#edf5f5;border-top-color:rgba(237,245,245,.2)}html[data-pv-theme="dark"] .pv-ux-sheet h2,html[data-pv-theme="dark"] .pv-ux-sheet h3,html[data-pv-theme="dark"] .pv-ux-sheet strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-ux-sheet p{color:#d7e6e8}html[data-pv-theme="dark"] .pv-onboard-steps > div{background:#1a2d32;border-color:rgba(237,245,245,.18);color:#edf5f5}html[data-pv-theme="dark"] .pv-onboard-steps strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-onboard-steps .pv-onboard-emo{background:#123a3e;border-color:rgba(237,245,245,.2)}html[data-pv-theme="dark"] #pv-ux-modal .pv-trip-manage-row{background:#1a2d32!important;border-color:rgba(237,245,245,.18);color:#edf5f5}html[data-pv-theme="dark"] .pv-trip-manage-row strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-trip-manage-row span{color:#c5d6da}html[data-pv-theme="dark"] .pv-empty-state{background:#1a2d32;color:#edf5f5;border-color:rgba(237,245,245,.3)}html[data-pv-theme="dark"] .pv-empty-state h3{color:#edf5f5}html[data-pv-theme="dark"] .pv-empty-state p{color:#c5d6da}html[data-pv-theme="dark"] .pv-ux-list li,html[data-pv-theme="dark"] .pv-ux-card{background:#1a2d32;border-color:rgba(237,245,245,.16);color:#edf5f5}html[data-pv-theme="dark"] .pv-import-trip-list label,html[data-pv-theme="dark"] .pv-import-file,html[data-pv-theme="dark"] .pv-import-hint{background:#1a2d32;color:#edf5f5}html[data-pv-theme="dark"] .pv-import-trip-list span{color:#c5d6da}html[data-pv-theme="dark"] .pv-home-resume{background:#16282c;color:#edf5f5}html[data-pv-theme="dark"] .pv-home-resume h3{color:#edf5f5}html[data-pv-theme="dark"] .pv-next-action p{color:#c5d6da}html[data-pv-theme="dark"] .recent-trips .pv-trip-card{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.16)}html[data-pv-theme="dark"] .recent-trips .pv-trip-card strong{color:#edf5f5}html[data-pv-theme="dark"] .recent-trips .pv-trip-card .pv-trip-meta{color:#c5d6da}html[data-pv-theme="dark"] .recent-trips .pv-home-seg{background:rgba(237,245,245,.12)}html[data-pv-theme="dark"] .recent-trips .pv-home-seg button{color:#d7e6e8}html[data-pv-theme="dark"] .recent-trips .pv-home-seg button.on{background:#edf5f5;color:#0b2c2e}html[data-pv-theme="dark"] .pv-menu-grid button{background:#1a2d32;color:#edf5f5;border-color:rgba(237,245,245,.18)}html[data-pv-theme="dark"] .pv-menu-grid button strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-menu-grid button span{color:#c5d6da}
+      /* --- Contrasti e lista viaggi (20261228l) ---Causa testi invisibili: in scuro --pv-ink diventa chiaro maschede/fogli restavano bianchi. Qui fondo e testo cambianoinsieme, in scuro e in chiaro, anche con testo grande. */.pv-onboard-brand{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.pv-onboard-brand img{width:52px;height:52px;border-radius:14px;object-fit:cover;flex:none}.pv-onboard-brand p{margin:0;line-height:1.45}.pv-trip-manage-row{flex-wrap:wrap;background:#fff;color:#102f36}.pv-trip-manage-row .pv-trip-thumb-img{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none}.pv-trip-manage-row .grow{flex:1 1 150px}.pv-trip-manage-row strong{color:#102f36;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3}.pv-trip-manage-row span{color:#3a545b;overflow-wrap:anywhere;line-height:1.4}.pv-trip-manage-row .pv-ux-ghost{flex:none;min-width:68px;min-height:48px;padding:12px 16px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;font-weight:800}.pv-trip-manage-row button.danger{width:48px;height:48px;border-radius:14px}.pv-trips-sheet-actions .button{min-height:52px}.pv-empty-state{background:#f7fbfb;color:#102f36}.pv-ux-sheet{color:#102f36}html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-sheet{background:linear-gradient(180deg,#17333a 0%,#10262c 100%);color:#edf5f5;border-top-color:rgba(237,245,245,.2)}html[data-pv-theme="dark"] .pv-ux-sheet h2,html[data-pv-theme="dark"] .pv-ux-sheet h3,html[data-pv-theme="dark"] .pv-ux-sheet strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-ux-sheet p{color:#d7e6e8}html[data-pv-theme="dark"] .pv-onboard-steps > div{background:#1a2d32;border-color:rgba(237,245,245,.18);color:#edf5f5}html[data-pv-theme="dark"] .pv-onboard-steps strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-onboard-steps .pv-onboard-emo{background:#123a3e;border-color:rgba(237,245,245,.2)}html[data-pv-theme="dark"] #pv-ux-modal .pv-trip-manage-row{background:#1a2d32!important;border-color:rgba(237,245,245,.18);color:#edf5f5}html[data-pv-theme="dark"] .pv-trip-manage-row strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-trip-manage-row span{color:#c5d6da}html[data-pv-theme="dark"] .pv-empty-state{background:#1a2d32;color:#edf5f5;border-color:rgba(237,245,245,.3)}html[data-pv-theme="dark"] .pv-empty-state h3{color:#edf5f5}html[data-pv-theme="dark"] .pv-empty-state p{color:#c5d6da}html[data-pv-theme="dark"] .pv-ux-list li,html[data-pv-theme="dark"] .pv-ux-card{background:#1a2d32;border-color:rgba(237,245,245,.16);color:#edf5f5}html[data-pv-theme="dark"] .pv-import-trip-list label,html[data-pv-theme="dark"] .pv-import-file,html[data-pv-theme="dark"] .pv-import-hint{background:#1a2d32;color:#edf5f5}html[data-pv-theme="dark"] .pv-import-trip-list span{color:#c5d6da}html[data-pv-theme="dark"] .pv-home-resume{background:#16282c;color:#edf5f5}html[data-pv-theme="dark"] .pv-home-resume h3{color:#edf5f5}html[data-pv-theme="dark"] .pv-next-action p{color:#c5d6da}html[data-pv-theme="dark"] .recent-trips .pv-trip-card{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.16)}html[data-pv-theme="dark"] .recent-trips .pv-trip-card strong{color:#edf5f5}html[data-pv-theme="dark"] .recent-trips .pv-trip-card .pv-trip-meta{color:#c5d6da}html[data-pv-theme="dark"] .recent-trips .pv-home-seg{background:rgba(237,245,245,.12)}html[data-pv-theme="dark"] .recent-trips .pv-home-seg button{color:#d7e6e8}html[data-pv-theme="dark"] .recent-trips .pv-home-seg button.on{background:#edf5f5;color:#0b2c2e}html[data-pv-theme="dark"] .pv-menu-grid button{background:#1a2d32;color:#edf5f5;border-color:rgba(237,245,245,.18)}html[data-pv-theme="dark"] .pv-menu-grid button strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-menu-grid button span{color:#c5d6da}
       /* Pacchetto C sistema visivo */
       .pv-trip-manage-row .pv-trip-cover-img{width:84px;height:84px;border-radius:16px;object-fit:cover}
-      .recent-trips .pv-trip-card .pv-trip-thumb{background-image:url("./brand/pronti-via-icona.svg?v=20261228k");background-size:cover;background-position:center}
-      /* Design immersivo 20261228k: viaggi cartolina, fogli vetro, pulsanti pillola */
+      .recent-trips .pv-trip-card .pv-trip-thumb{background-image:url("./brand/pronti-via-icona.svg?v=20261228l");background-size:cover;background-position:center}
+      /* Design immersivo 20261228l: viaggi cartolina, fogli vetro, pulsanti pillola */
       .pv-ux-modal .pv-ux-sheet{border-radius:30px 30px 0 0!important;background:#fbf7ee!important;color:#17302c!important;box-shadow:0 -18px 50px rgba(7,51,47,.28)}
       html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-sheet{background:#0c1715!important;color:#eef3ec!important}
       .pv-trip-manage-list{gap:16px}
@@ -1247,7 +1247,7 @@
       .pv-trip-meta{color:#33545c!important}
       html[data-pv-theme="dark"] .pv-trip-meta{color:#c9dde1!important}
 
-      /* Contrasto riquadri 20261228k: fogli e schede distinti dallo
+      /* Contrasto riquadri 20261228l: fogli e schede distinti dallo
          sfondo in Chiaro e Scuro, bordo netto ovunque. */
       .pv-ux-modal .pv-ux-sheet{background:#efdfc0!important;border-top:2px solid rgba(23,48,44,.45)}
       html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-sheet{background:#07110e!important;border-top-color:rgba(238,243,236,.45)}
@@ -1265,6 +1265,42 @@
       html[data-pv-theme="dark"] .pv-ux-close{background:#21382e;color:#eef3ec;border-color:rgba(238,243,236,.45)}
       .pv-import-trip-list label,.pv-import-file,.pv-import-hint{background:#ffffff;color:#17302c;border:1.5px solid rgba(23,48,44,.45)}
       html[data-pv-theme="dark"] :is(.pv-import-trip-list label,.pv-import-file,.pv-import-hint){background:#21382e;color:#eef3ec;border-color:rgba(238,243,236,.45)}
+
+      /* ===== Navigazione senza doppioni (20261228l) =====
+         Hero Inizio bassa, titolo unico, azioni allineate, avvisi
+         sopra il menu in basso senza coprire i pulsanti. */
+      #root main.app-shell[data-pv-app]{display:grid;gap:14px;max-width:980px;margin-inline:auto;padding:6px 16px 28px;box-sizing:border-box}
+      #root main.app-shell[data-pv-app]>.pv-home-resume{min-height:0!important;max-height:none!important;padding:18px!important;gap:8px!important;margin:0!important}
+      #root .pv-home-resume::after{background:linear-gradient(180deg,rgba(6,35,40,.20),rgba(6,35,40,.66) 55%,rgba(6,35,40,.95))!important}
+      .pv-home-dest{display:grid;gap:2px}
+      .pv-home-place{font-size:.78rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+      .pv-home-trip-title{margin:0;font-size:clamp(1.45rem,6vw,2rem)!important;line-height:1.1;color:#fff!important;text-shadow:0 2px 16px rgba(0,0,0,.5);overflow-wrap:anywhere}
+      .pv-home-dates{margin:0;color:#fff;font-weight:650;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+      .pv-home-place:empty,.pv-home-trip-title:empty,.pv-home-dates:empty{display:none}
+      .pv-home-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+      .pv-home-chips span{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.5);color:#fff;font-size:.8rem;font-weight:800}
+      .pv-home-sheet{display:grid;gap:8px}
+      #root .pv-home-resume .pv-home-sheet h3{font-size:1.18rem!important;line-height:1.25!important;color:#fff!important}
+      #root .pv-home-resume .pv-home-sheet p{font-size:.95rem!important;line-height:1.45!important;color:#fff!important}
+      .pv-home-sheet>a.button{width:100%;box-sizing:border-box;justify-content:center;text-align:center}
+      .pv-home-actions-row{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;width:100%}
+      .pv-home-actions-row :is(button,a){flex:1 1 150px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+      .pv-home-trips-title{margin:6px 2px 0;font-size:1.25rem;line-height:1.2}
+      .pv-home-trips-title[hidden]{display:none!important}
+      #pv-ux-toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;max-width:min(520px,calc(100vw - 24px))!important}
+      .pv-new-trip-form{display:grid;gap:12px}
+      .pv-new-trip-form label{display:grid;gap:6px;font-weight:750}
+      .pv-new-trip-form input{width:100%;box-sizing:border-box}
+      .pv-new-trip-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      @media (max-width:380px){.pv-new-trip-dates{grid-template-columns:1fr}}
+      .pv-new-trip-hint{margin:0;line-height:1.45}
+      .pv-new-trip-error{margin:0;color:#b3261e;font-weight:750}
+      html[data-pv-theme="dark"] .pv-new-trip-error{color:#f2b8b5}
+      .pv-theme-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+      .pv-theme-opts button{appearance:none;min-height:48px;padding:8px 6px;border-radius:12px;border:1.5px solid rgba(23,48,44,.45);background:#ffffff;color:#17302c;font:750 .85rem/1.15 inherit;cursor:pointer}
+      .pv-theme-opts button[aria-pressed="true"],.pv-theme-opts button.on{background:#0b4f4a;border-color:#0b4f4a;color:#fff}
+      html[data-pv-theme="dark"] .pv-theme-opts button{background:#21382e;border-color:rgba(238,243,236,.45);color:#eef3ec}
+      html[data-pv-theme="dark"] .pv-theme-opts button[aria-pressed="true"],html[data-pv-theme="dark"] .pv-theme-opts button.on{background:#a7f3ea;border-color:#a7f3ea;color:#0b2c2e}
 
     `;
     style.dataset.pvReady = STYLE_VER;
@@ -2025,20 +2061,210 @@
     }
   }
 
-  function triggerSpaNewTrip() {
+  /* Nuovo viaggio senza vecchia SPA: form qui, creazione via
+     /api/trips (api-shim fa il ripiego locale senza connessione),
+     poi recenti + copia locale + meta e apertura via hash. */
+  function accountDisplayName() {
+    try {
+      const session = JSON.parse(localStorage.getItem("viavia-account-v1") || "null");
+      const raw = String(session?.user?.displayName || session?.user?.username || "").trim();
+      if (!raw) return "Io";
+      return raw.charAt(0).toLocaleUpperCase("it-IT") + raw.slice(1);
+    } catch {
+      return "Io";
+    }
+  }
+
+  function rememberCreatedTrip(data, tripInput) {
+    const id = String(data?.id || "");
+    const key = String(data?.key || "");
+    if (!id || !key) throw new Error("Creazione non riuscita. Riprova tra poco.");
+    const trip = data.trip || tripInput || {};
+    const title = String(trip.title || tripInput?.title || "Viaggio").slice(0, 120);
+    const destination = String(trip.destination || tripInput?.destination || "");
+    const start = String(trip.start || tripInput?.start || "");
+    const end = String(trip.end || tripInput?.end || "");
+    writeRecentLinks([
+      { id, key, title, destination, start, end },
+      ...readRecentLinks().filter((entry) => entry.id !== id),
+    ]);
+    const prevMeta = readJson(`viavia-trip-card-meta:${id}`, null) || {};
+    writeJson(`viavia-trip-card-meta:${id}`, {
+      ...prevMeta, title, destination, start, end,
+      example: Boolean(trip.meta?.example || tripInput?.meta?.example || prevMeta.example),
+    });
+    const db = readJson("viavia-local-trips-v1", {}) || {};
+    const existing = db[id];
+    if (!existing || existing.key === key) {
+      db[id] = {
+        ...existing,
+        id, key,
+        viewToken: data.viewToken || existing?.viewToken || "",
+        trip,
+        revision: data.revision || existing?.revision || 1,
+        canEdit: true,
+        updated: new Date().toISOString(),
+        local: Boolean(data.local || existing?.local),
+      };
+      writeJson("viavia-local-trips-v1", db);
+    }
+    return { id, key, title };
+  }
+
+  async function createTripViaApi(tripInput) {
+    const res = await fetch("/api/trips", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(tripInput),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data?.id || !data?.key) {
+      throw new Error(data?.error || "Creazione non riuscita. Controlla la connessione e riprova.");
+    }
+    rememberCreatedTrip(data, tripInput);
+    return data;
+  }
+
+  function openCreatedTrip(data) {
     closeModal();
-    const btn =
-      [...document.querySelectorAll("#root .topbar button, #root button")].find((el) =>
-        /^\+?\s*nuovo viaggio$/i.test((el.textContent || "").replace(/\s+/g, " ").trim())
-      ) || null;
-    if (btn) {
-      btn.hidden = false;
-      btn.removeAttribute("hidden");
-      btn.click();
+    location.hash = new URLSearchParams({ trip: data.id, key: data.key }).toString();
+  }
+
+  function openNewTripForm(prefill = {}) {
+    const today = new Date().toLocaleDateString("sv-SE");
+    const modal = openModal(
+      "Nuovo viaggio",
+      `<form class="pv-new-trip-form" id="pv-new-trip-form" novalidate>
+         <p class="pv-new-trip-hint">Titolo e destinazione bastano per partire: date, tappe e compagni li aggiungi dentro il viaggio.</p>
+         <label>Titolo
+           <input name="title" type="text" required maxlength="120" autocomplete="off"
+             placeholder="Es. Weekend a Roma" value="${escapeHtml(prefill.title || "")}">
+         </label>
+         <label>Destinazione
+           <input name="destination" type="text" maxlength="120" autocomplete="off"
+             placeholder="Es. Roma, Italia" value="${escapeHtml(prefill.destination || "")}">
+         </label>
+         <div class="pv-new-trip-dates">
+           <label>Partenza
+             <input name="start" type="date" value="${escapeHtml(prefill.start || "")}">
+           </label>
+           <label>Ritorno
+             <input name="end" type="date" value="${escapeHtml(prefill.end || "")}">
+           </label>
+         </div>
+         <p class="pv-new-trip-error" role="alert" hidden></p>
+         <div class="pv-ux-actions">
+           <button type="submit" class="pv-ux-primary">Crea viaggio</button>
+           <button type="button" class="pv-ux-ghost" data-ux-close>Annulla</button>
+         </div>
+       </form>`,
+      {
+        onMount: (body) => {
+          const form = body.querySelector("#pv-new-trip-form");
+          const error = body.querySelector(".pv-new-trip-error");
+          const startInput = form?.elements?.start;
+          if (startInput && !startInput.value) startInput.min = today;
+          form?.elements?.title?.focus?.();
+          form?.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const title = String(form.elements.title.value || "").trim();
+            const destination = String(form.elements.destination.value || "").trim();
+            const start = String(form.elements.start.value || "");
+            const end = String(form.elements.end.value || "");
+            const fail = (msg) => {
+              if (error) { error.textContent = msg; error.hidden = false; }
+              toast(msg, "warn");
+            };
+            if (!title) { fail("Dai un titolo al viaggio."); form.elements.title.focus(); return; }
+            if (start && end && end < start) {
+              fail("La data di ritorno è prima della partenza.");
+              form.elements.end.focus();
+              return;
+            }
+            const submit = form.querySelector("[type=submit]");
+            if (submit) { submit.disabled = true; submit.textContent = "Creo il viaggio…"; }
+            try {
+              const data = await createTripViaApi({
+                title,
+                destination,
+                start,
+                end: end || start,
+                budget: 0,
+                members: [{ id: crypto.randomUUID(), name: accountDisplayName() }],
+                stops: [],
+                bookings: [],
+                expenses: [],
+                transfers: [],
+                checklist: [],
+                notes: "",
+                meta: { createdVia: "nuovo-viaggio" },
+              });
+              toast(data.local ? "Viaggio creato su questo telefono" : "Viaggio creato", "ok");
+              openCreatedTrip(data);
+            } catch (err) {
+              if (submit) { submit.disabled = false; submit.textContent = "Crea viaggio"; }
+              fail(err?.message || "Creazione non riuscita. Riprova.");
+            }
+          });
+        },
+      }
+    );
+    if (modal) modal.dataset.pvMenu = "new-trip";
+    return modal;
+  }
+  window.__pvOpenNewTrip = openNewTripForm;
+
+  /* Esempio onesto senza vecchia demo: un viaggio vero, salvato qui,
+     con scritto che è un esempio. Si riapre lo stesso, si elimina
+     come gli altri viaggi. */
+  async function openExampleTrip() {
+    const records = readJson("viavia-local-trips-v1", {}) || {};
+    const existing = readRecentLinks().find((entry) => {
+      const meta = readJson(`viavia-trip-card-meta:${entry.id}`, null) || {};
+      return meta.example || records[entry.id]?.trip?.meta?.example;
+    });
+    if (existing) {
+      location.hash = new URLSearchParams({ trip: existing.id, key: existing.key }).toString();
       return;
     }
-    toast("Apri «Nuovo viaggio» da Inizio", "warn");
+    const day = (offset) => {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      return d.toLocaleDateString("sv-SE");
+    };
+    try {
+      toast("Preparo il viaggio di esempio…", "ok");
+      const data = await createTripViaApi({
+        title: "Viaggio di esempio",
+        destination: "Roma, Italia",
+        start: day(30),
+        end: day(33),
+        budget: 0,
+        members: [
+          { id: crypto.randomUUID(), name: accountDisplayName() },
+          { id: crypto.randomUUID(), name: "Compagno di esempio" },
+        ],
+        stops: [
+          { id: crypto.randomUUID(), title: "Arrivo e sistemazione", day: day(30), time: "15:00", category: "Alloggio", address: "", notes: "Esempio: modifica o elimina questa tappa.", lat: null, lng: null },
+          { id: crypto.randomUUID(), title: "Passeggiata in centro", day: day(31), time: "10:00", category: "Visita", address: "", notes: "", lat: null, lng: null },
+          { id: crypto.randomUUID(), title: "Mercato e cena insieme", day: day(32), time: "18:00", category: "Cibo", address: "", notes: "", lat: null, lng: null },
+        ],
+        bookings: [],
+        expenses: [],
+        transfers: [],
+        checklist: [
+          { id: crypto.randomUUID(), title: "Documento d’identità", done: false },
+          { id: crypto.randomUUID(), title: "Caricabatterie", done: false },
+        ],
+        notes: "Questo è un viaggio di esempio salvato su questo telefono: esplora le sezioni, poi eliminalo quando vuoi da Viaggi.",
+        meta: { example: true, createdVia: "esempio-locale" },
+      });
+      openCreatedTrip(data);
+    } catch (err) {
+      toast(err?.message || "Esempio non riuscito. Riprova.", "err");
+    }
   }
+  window.__pvOpenExampleTrip = openExampleTrip;
 
   // Bozza approvata: foto destinazione reale anche senza cache salvata.
   function pvCoverFor(destination, title, localTrip, cardMeta) {
@@ -2109,7 +2335,7 @@
       onMount: (root) => {
         root.querySelector("[data-ux-new-trip]")?.addEventListener("click", (ev) => {
           ev.preventDefault();
-          triggerSpaNewTrip();
+          openNewTripForm();
         });
         root.querySelectorAll("[data-ux-trip-filter]").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -2158,6 +2384,45 @@
     });
     if (tripsModal) tripsModal.dataset.pvMenu = "trips";
     lockPrimaryNav("trips", 6000);
+  }
+
+  /* Elenco viaggi in Inizio, disegnato qui nella shell nuova dai
+     recenti + copie locali (prima lo disegnava la vecchia SPA).
+     Ricostruisce solo se l'elenco cambia davvero. */
+  function renderHomeTrips() {
+    const host = document.querySelector("#root main.app-shell[data-pv-app] .recent-trips");
+    const title = document.querySelector("#root main.app-shell[data-pv-app] .pv-home-trips-title");
+    if (!host || tripAuth()) return;
+    const records = readJson("viavia-local-trips-v1", {}) || {};
+    const links = readRecentLinks();
+    for (const [id, record] of Object.entries(records)) {
+      if (record?.trip && record?.key && !links.some((entry) => entry.id === id)) {
+        links.push({ id, key: record.key, title: record.trip.title || "Viaggio" });
+      }
+    }
+    const rows = links.map((entry) => {
+      const record = records[entry.id];
+      const localTrip = record?.key === entry.key ? record.trip : null;
+      const meta = readJson(`viavia-trip-card-meta:${entry.id}`, null) || {};
+      const fmtDay = (d) => /^\d{4}-\d{2}-\d{2}/.test(String(d || ""))
+        ? String(d).slice(0, 10).split("-").reverse().join("/") : "";
+      const start = entry.start || meta.start || localTrip?.start || "";
+      const end = entry.end || meta.end || localTrip?.end || "";
+      const when = [fmtDay(start), fmtDay(end)].filter(Boolean).join(" – ");
+      return {
+        id: entry.id, key: entry.key,
+        title: entry.title || localTrip?.title || "Viaggio",
+        meta: [entry.destination || meta.destination || localTrip?.destination || "", when]
+          .filter(Boolean).join(" · "),
+      };
+    });
+    if (title) title.hidden = rows.length === 0;
+    const sig = JSON.stringify(rows.map((row) => [row.id, row.title, row.meta]));
+    if (host.dataset.pvHomeSig === sig && host.querySelector("a.booking-card, .pv-empty-recent")) return;
+    host.dataset.pvHomeSig = sig;
+    host.innerHTML = rows.length
+      ? rows.map((row) => `<a class="booking-card" href="#${new URLSearchParams({ trip: row.id, key: row.key })}"><strong>${escapeHtml(row.title)}</strong><span>${escapeHtml(row.meta || "Apri per continuare")}</span></a>`).join("")
+      : `<p class="small-note pv-empty-recent">Non hai ancora un viaggio salvato: creane uno qui sopra oppure guarda l’esempio.</p>`;
   }
 
   function enhanceHomeTripCards() {
@@ -2272,8 +2537,8 @@
 
   function syncHomeDemoVisibility(host, _hasResume) {
     if (!host) return;
-    // Inizio pulita sempre (anche senza viaggi): l'esempio si apre solo
-    // dal pulsante demo dichiarato, mai da solo sotto la prossima cosa.
+    // Inizio pulita sempre: niente demo della vecchia interfaccia.
+    host.classList.remove("pv-demo-open");
     host.classList.add("pv-home-real-only");
   }
   function ensureHomeActions(resume, host, { showNew = true, showDemo = false } = {}) {
@@ -2282,23 +2547,19 @@
       row = document.createElement("div");
       row.className = "pv-home-actions-row";
       row.innerHTML = '<button type="button" class="pv-home-new-btn">+ Nuovo viaggio</button>' +
-        '<button type="button" class="pv-home-demo-btn" aria-expanded="false">Guarda un viaggio di esempio</button>';
+        '<button type="button" class="pv-home-demo-btn">Guarda un viaggio di esempio</button>';
       resume.appendChild(row);
-      row.querySelector(".pv-home-new-btn").addEventListener("click", () => triggerSpaNewTrip());
-      row.querySelector(".pv-home-demo-btn").addEventListener("click", (ev) => {
-        const open = host.classList.toggle("pv-demo-open");
-        ev.currentTarget.setAttribute("aria-expanded", String(open));
-        ev.currentTarget.textContent = open ? "Chiudi l'esempio" : "Guarda un viaggio di esempio";
-        if (open) host.querySelector(".demo-notice, .trip-cover")?.scrollIntoView({ block: "start" });
-      });
+      row.querySelector(".pv-home-new-btn").addEventListener("click", () => openNewTripForm());
+      row.querySelector(".pv-home-demo-btn").addEventListener("click", () => { void openExampleTrip(); });
     }
     const newBtn = row.querySelector(".pv-home-new-btn");
     if (newBtn) newBtn.hidden = !showNew;
     const demoBtn = row.querySelector(".pv-home-demo-btn");
-    if (demoBtn) demoBtn.hidden = !showDemo;
-    const open = host.classList.contains("pv-demo-open");
-    if (demoBtn && demoBtn.textContent !== (open ? "Chiudi l'esempio" : "Guarda un viaggio di esempio"))
-      demoBtn.textContent = open ? "Chiudi l'esempio" : "Guarda un viaggio di esempio";
+    if (demoBtn) {
+      demoBtn.hidden = !showDemo;
+      if (demoBtn.textContent !== "Guarda un viaggio di esempio")
+        demoBtn.textContent = "Guarda un viaggio di esempio";
+    }
   }
 
   function ensureHomeBozza(resume) {
@@ -2429,8 +2690,8 @@
       setHomeDest(resume, { place: trip.destination || entry.destination || "Il tuo viaggio",
         title: trip.title || entry.title || "Il tuo viaggio", dates,
         chips: homeChips(trip), cover: pvCoverFor(trip.destination || entry.destination, trip.title || entry.title, trip, null) });
-      setText("h3", trip.title || entry.title || "Il tuo viaggio");
-      setText("p", [trip.destination || entry.destination, dates, "Tocca Apri per continuare da dove eri."].filter(Boolean).join(" · "));
+      setText("h3", "Continua da dove eri");
+      setText("p", "Tocca Apri il viaggio per riprendere itinerario, prenotazioni e spese.");
       if (link.textContent !== "Apri il viaggio") link.textContent = "Apri il viaggio";
       const href = "#" + new URLSearchParams({ trip: entry.id, key: entry.key });
       if (link.getAttribute("href") !== href) link.setAttribute("href", href);
@@ -2444,12 +2705,13 @@
       resume.classList.remove("pv-resume-accra");
       setText(".pv-next-kicker", "Prossima cosa da fare");
       setText(".pv-save-chip", "");
-      setText("h3", "Crea il primo viaggio");
-      setText("p", "Itinerario, prenotazioni e spese di gruppo, tutto in un posto.");
+      setHomeDest(resume, { place: "Benvenuto in Pronti? VIA!", title: "Dove andiamo?", dates: "", chips: [] });
+      setText("h3", "Il primo viaggio inizia qui");
+      setText("p", "Itinerario, prenotazioni, dividi spese e budget: tutto in un posto, anche con i compagni.");
       ensureProntyButton(resume, "home");
       if (link.textContent !== "Crea il primo viaggio") link.textContent = "Crea il primo viaggio";
       link.removeAttribute("href");
-      link.onclick = event => { event.preventDefault(); triggerSpaNewTrip(); };
+      link.onclick = event => { event.preventDefault(); openNewTripForm(); };
       return;
     }
 
@@ -2576,60 +2838,25 @@
   }
 
   function injectHomeImportEntry() {
-    // Home no longer shows «Crea viaggio da evento» — import lives in Sistema / viaggio.
+    // Home no longer shows «Crea viaggio da evento» — import lives in the trip.
     document.getElementById("pv-home-import-btn")?.remove();
     document.querySelectorAll(".pv-home-import-card").forEach((el) => el.remove());
   }
 
   function polishHomeActionsRow() {
-    const row = document.querySelector("#root .topbar .top-actions");
-    if (!row) return;
-    row.classList.add("pv-home-actions");
-    const nuovo =
-      [...row.querySelectorAll("button")].find((b) =>
-        /^\+?\s*nuovo viaggio$/i.test((b.textContent || "").replace(/\s+/g, " ").trim())
-      ) || null;
-    if (nuovo) {
-      nuovo.classList.add("pv-home-nuovo");
-      // Keep in DOM for triggerSpaNewTrip(), but hide from topbar.
-      nuovo.setAttribute("aria-hidden", "true");
-      nuovo.tabIndex = -1;
-    }
-    // Trash lives inside «I tuoi viaggi» — never beside the topbar CTA.
+    // Niente topbar vecchia: «Nuovo viaggio» sta solo nella hero,
+    // il cestino sulle cartoline e nell'elenco Viaggi.
     document.getElementById("pv-home-trash-btn")?.closest?.(".pv-home-trash-wrap")?.remove();
     document.getElementById("pv-home-trash-btn")?.remove();
     document.getElementById("pv-home-delete-bar")?.remove();
   }
 
   function polishSpaTripsSheet() {
-    const host = document.querySelector(".recent-trips");
-    if (!host || tripAuth() || isShareLinkSession()) {
-      document.getElementById("pv-trips-sheet-bar")?.remove();
-      return;
-    }
-    let bar = document.getElementById("pv-trips-sheet-bar");
-    if (!bar) {
-      bar = document.createElement("div");
-      bar.id = "pv-trips-sheet-bar";
-      bar.className = "pv-trips-sheet-actions";
-      bar.innerHTML = `<button type="button" class="button pv-trips-new" data-ux-new-trip aria-label="Nuovo viaggio" title="Nuovo viaggio">+ Nuovo viaggio</button>`;
-      host.prepend(bar);
-      bar.querySelector("[data-ux-new-trip]")?.addEventListener("click", (ev) => {
-        ev.preventDefault();
-        triggerSpaNewTrip();
-      });
-    }
-    // Hide the SPA duplicate Nuovo viaggio at the bottom of the sheet (actions live in the bar).
-    [...host.querySelectorAll(":scope > button.button")].forEach((btn) => {
-      if (/^\+?\s*nuovo viaggio$/i.test((btn.textContent || "").replace(/\s+/g, " ").trim())) {
-        btn.hidden = true;
-        btn.setAttribute("aria-hidden", "true");
-      }
-    });
+    // Niente barra «+ Nuovo viaggio» sopra l'elenco: duplicherebbe la hero.
+    document.getElementById("pv-trips-sheet-bar")?.remove();
   }
 
   function injectHomeDeleteEntry() {
-    // Topbar trash removed — actions live in the I tuoi viaggi sheet / manage modal.
     polishHomeActionsRow();
     polishSpaTripsSheet();
   }
@@ -2702,6 +2929,10 @@
         /* ignore */
       }
       delete modal._pvDocCleanup;
+    }
+    if (modal.dataset.pvOnboard === "1") {
+      writeJson(ONBOARD_KEY, { done: true, at: new Date().toISOString(), ver: "20261217l" });
+      delete modal.dataset.pvOnboard;
     }
     modal.classList.remove("pv-open");
     document.documentElement.style.overflow = "";
@@ -2945,8 +3176,44 @@
     });
   }
 
+  function themeControlsHtml() {
+    const current = typeof window.__pvGetThemeMode === "function"
+      ? window.__pvGetThemeMode()
+      : (readJson("viavia-theme-v1", { mode: "system" }).mode || "system");
+    const options = [["system", "Automatico"], ["light", "Chiaro"], ["dark", "Scuro"]];
+    const buttons = options.map(([key, label]) =>
+      `<button type="button" data-pv-theme-mode="${key}" aria-pressed="${key === current}"${key === current ? ' class="on"' : ""}>${label}</button>`
+    ).join("");
+    return `<div class="pv-menu-section pv-theme-size" id="pv-theme-section">
+              <h3>Tema</h3>
+              <p class="pv-text-size-hint">Automatico segue il telefono. La scelta si salva su questo dispositivo.</p>
+              <div class="pv-theme-opts" role="group" aria-label="Tema">${buttons}</div>
+            </div>`;
+  }
+
+  function wireThemeControls(body) {
+    body.querySelectorAll("[data-pv-theme-mode]").forEach((btn) => {
+      if (btn.dataset.pvThemeBound === "1") return;
+      btn.dataset.pvThemeBound = "1";
+      btn.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const mode = btn.getAttribute("data-pv-theme-mode");
+        if (typeof window.__pvApplyThemeMode === "function") window.__pvApplyThemeMode(mode);
+        else if (typeof window.ProntiPlatform?.setTheme === "function") window.ProntiPlatform.setTheme(mode);
+        else writeJson("viavia-theme-v1", { mode });
+        body.querySelectorAll("[data-pv-theme-mode]").forEach((el) => {
+          const on = el.getAttribute("data-pv-theme-mode") === mode;
+          el.setAttribute("aria-pressed", on ? "true" : "false");
+          el.classList.toggle("on", on);
+        });
+        toast(`Tema: ${btn.textContent.trim()}`, "ok");
+      });
+    });
+  }
+
   function settingsOrganizzaHtml(inTrip) {
-    const textBlock = textSizeControlsHtml();
+    const textBlock = themeControlsHtml() + textSizeControlsHtml();
     if (inTrip) {
       const section = activeSectionMeta();
       const syncStatus =
@@ -2978,8 +3245,7 @@
               </div>
               <h3>⚙️ Strumenti</h3>
               <div class="pv-menu-grid">
-                <button type="button" data-ux="manage-trips"><strong><span class="pv-menu-emo" aria-hidden="true">🗂️</span>Elenco viaggi</strong><span>Apri o gestisci i viaggi salvati</span></button>
-                <button type="button" data-ux="sync-settings"><strong>Sincronizzazione e copia di sicurezza</strong><span>Tema, sincronizzazione e copia di sicurezza</span></button>
+                <button type="button" data-ux="sync-settings"><strong>Sincronizzazione e copia di sicurezza</strong><span>Copia di sicurezza e dati su questo telefono</span></button>
               </div>
             </div>`;
   }
@@ -3165,9 +3431,10 @@
         else if (act === "notifications") window.__pvOpenTripNotifications?.();
         else if (act === "sync-settings") window.ProntiPlatform?.openSettings?.();
         else if (act === "hub") {
-          if (typeof window.ProntiPlatform?.open === "function") window.ProntiPlatform.open();
-          else if (document.getElementById("pv-hub-nav")) document.getElementById("pv-hub-nav").click();
-          else document.getElementById("pv-plat-fab")?.click();
+          // Gruppo sta dentro il viaggio, non nel menu principale.
+          if (tripAuth() && typeof window.__pvNuovaSchermata?.openSection === "function") {
+            void window.__pvNuovaSchermata.openSection("gruppo");
+          } else toast("Apri un viaggio per vedere il gruppo", "warn");
         } else if (act === "section-tools") {
           let opened = false;
           if (typeof window.__pvAppSuite?.reopenDock === "function") {
@@ -3239,6 +3506,7 @@
     if (typeof window.__pvSetPrimaryNav === "function") window.__pvSetPrimaryNav("settings");
     const modal = openModal("Impostazioni", settingsOrganizzaHtml(inTrip), {
       onMount: (body) => {
+        wireThemeControls(body);
         wireTextSizeControls(body);
         wireUxMenuActions(body, menuBtn);
       },
@@ -3414,7 +3682,7 @@
   function navGoHome() {
     // Share recipients: Home would leave the trip (or kick guests to login). Stay put.
     if (isShareLinkSession()) {
-      lockPrimaryNav("trip", 2500);
+      lockPrimaryNav("trips", 2500);
       toast(
         isGuestAccount()
           ? "Sei nel viaggio condiviso. Inizio richiede un account — resta qui o accedi."
@@ -3426,48 +3694,48 @@
     lockPrimaryNav("home", 6000);
     document.querySelector("#pv-plat-panel [data-plat=close]")?.click();
     document.querySelectorAll(".pv-ux-modal .pv-ux-close, .pv-ux-modal [data-ux-close]").forEach((el) => el.click());
-    // Home = landing fuori viaggio: esci in modo soft (niente reload confuso).
-    if (tripAuth() || /(?:^|[&#])trip=/.test(String(location.hash || ""))) {
-      leaveOpenTripSoft();
-      // If SPA still keeps the trip workspace, fall back to a clean reload once.
-      setTimeout(() => {
-        if (tripAuth() || document.body.classList.contains("pv-trip-open")) {
-          lockPrimaryNav("home", 8000);
-          try {
-            history.replaceState(null, "", location.pathname + location.search);
-          } catch {
-            /* ignore */
-          }
-          location.reload();
-          return;
-        }
-        lockPrimaryNav("home", 4000);
-        focusHomeLanding();
-        toast("Inizio — qui crei un viaggio o ne apri uno. Per le sezioni usa Viaggio.", "ok");
-      }, 280);
+    document.body.dataset.pvView = "home";
+    // Dentro un viaggio: chiudi la schermata viaggio verso Inizio.
+    // closeTo("home") richiama navGoHome a schermata gia' chiusa:
+    // li' sotto si esce in modo soft dall'hash, senza reload.
+    if (document.body.classList.contains("pv-nv-open") &&
+        typeof window.__pvNuovaSchermata?.closeTo === "function") {
+      window.__pvNuovaSchermata.closeTo("home");
       return;
     }
+    if (tripAuth() || /(?:^|[&#])trip=/.test(String(location.hash || ""))) {
+      leaveOpenTripSoft();
+      setTimeout(() => {
+        lockPrimaryNav("home", 4000);
+        renderHomeTrips();
+        renderHomeResume();
+        focusHomeLanding();
+        toast("Inizio — qui crei un viaggio o ne apri uno da Viaggi.", "ok");
+      }, 120);
+      return;
+    }
+    renderHomeTrips();
+    renderHomeResume();
     focusHomeLanding();
     toast("Sei già in Inizio — panoramica e nuovo viaggio", "ok");
   }
 
   function navGoTrips() {
-    clearPrimaryNavLock();
+    // Viaggi = elenco viaggi. Dentro un viaggio prima si esce verso
+    // l'elenco (closeTo lo apre gia'), fuori si apre subito.
+    lockPrimaryNav("trips", 6000);
     try {
       sessionStorage.removeItem("pv-prefer-home-v1");
     } catch {
       /* ignore */
     }
-    if (typeof window.__pvSetPrimaryNav === "function") window.__pvSetPrimaryNav("trip");
+    document.body.dataset.pvView = "trips";
     document.querySelector("#pv-plat-panel [data-plat=close]")?.click();
-    if (tripAuth()) {
-      // Viaggio: Panoramica del viaggio aperto.
-      const tabs = document.querySelector("#root .main-tabs");
-      if (tabs) { ensureStructureTabs(tabs, resolveTripPhase(tripAuth())); showOverview(tabs); }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    if (document.body.classList.contains("pv-nv-open") &&
+        typeof window.__pvNuovaSchermata?.closeTo === "function") {
+      window.__pvNuovaSchermata.closeTo("trips");
       return;
     }
-    // Fuori viaggio: elenco / apri
     openManageTrips();
   }
 
@@ -4111,25 +4379,23 @@
 
   const OFFLINE_SUITE_FILES = [
     "index.html",
-    "assets/index-JJ3bX5VS.css",
-    "travel-diary.css?v=20261228k",
-    "assets/index-loadfix-20261120w.js",
-    "assets/magic-extras-20261120s.js?v=20261228k",
-    "assets/expense-suite-20261111m.js?v=20261228k",
-    "assets/expense-splitwise-20261111o.js?v=20261228k",
-    "assets/app-suite-20261118h.js?v=20261228k",
-    "assets/preventivo-islanda-20261117e.js?v=20261228k",
-    "assets/ux-suite-20261216b.js?v=20261228k",
-    "assets/assicurazione-20261120w.js?v=20261228k",
-    "assets/pv-platform-20261118c.js?v=20261228k",
-    "assets/destination-theme-20261119u.js?v=20261228k",
+    "travel-diary.css?v=20261228l",
+    "assets/magic-extras-20261120s.js?v=20261228l",
+    "assets/expense-suite-20261111m.js?v=20261228l",
+    "assets/expense-splitwise-20261111o.js?v=20261228l",
+    "assets/app-suite-20261118h.js?v=20261228l",
+    "assets/preventivo-islanda-20261117e.js?v=20261228l",
+    "assets/ux-suite-20261216b.js?v=20261228l",
+    "assets/assicurazione-20261120w.js?v=20261228l",
+    "assets/pv-platform-20261118c.js?v=20261228l",
+    "assets/destination-theme-20261119u.js?v=20261228l",
     "places-suggest.js?v=20261120v",
-    "trip-notifications.js?v=20261228k",
-    "lib/next-action.mjs?v=20261228k",
-    "lib/sync-state.mjs?v=20261228k",
-    "lib/offline-ghana.mjs?v=20261228k",
-    "lib/shared-helpers.mjs?v=20261228k",
-    "lib/structure-4aree.mjs?v=20261228k",
+    "trip-notifications.js?v=20261228l",
+    "lib/next-action.mjs?v=20261228l",
+    "lib/sync-state.mjs?v=20261228l",
+    "lib/offline-ghana.mjs?v=20261228l",
+    "lib/shared-helpers.mjs?v=20261228l",
+    "lib/structure-4aree.mjs?v=20261228l",
     "lib/bugfix-helpers.mjs",
     "vendor/leaflet/leaflet.css",
     "vendor/leaflet/leaflet.js",
@@ -4397,17 +4663,18 @@
     if (document.getElementById("pv-account-gate") && !document.getElementById("pv-account-gate").hidden) {
       return;
     }
-    openModal(
+    if (document.querySelector(".pv-ux-modal.pv-open")) return;
+    const modal = openModal(
       "Come muoverti in Pronti? VIA!",
       `<div class="pv-onboard-brand">
-        <img src="./brand/pronti-via-icona.svg?v=20261228k" alt="" aria-hidden="true">
-        <p>La finestra sul viaggio è la nuova icona, anche dentro l'app. Dentro un viaggio parti da <strong>Panoramica</strong>; le altre sezioni sono nel <strong>menu in basso</strong>.</p>
+        <img src="./brand/pronti-via-icona.svg?v=20261228l" alt="" aria-hidden="true">
+        <p>Fuori da un viaggio il <strong>menu in basso</strong> ha tre voci: <strong>Inizio</strong>, <strong>Viaggi</strong> e <strong>Altro</strong>. Dentro un viaggio parti da <strong>Panoramica</strong>; le altre sezioni sono nel menu in basso del viaggio.</p>
       </div>
       <div class="pv-onboard-steps">
-        <div><span class="pv-onboard-emo" aria-hidden="true">🧳</span><div><strong>I tuoi viaggi</strong>Da qui apri un viaggio o ne crei uno nuovo. La prossima cosa da fare è in cima.</div></div>
+        <div><span class="pv-onboard-emo" aria-hidden="true">🧳</span><div><strong>I tuoi viaggi</strong>Da Inizio crei un viaggio nuovo o riapri quello in corso. Da Viaggi li vedi tutti.</div></div>
         <div><span class="pv-onboard-emo" aria-hidden="true">🗺</span><div><strong>Itinerario e Mappa</strong>Tappe giorno per giorno. Tocca Mappa per vedere i segnaposti subito.</div></div>
-        <div><span class="pv-onboard-emo" aria-hidden="true">👥</span><div><strong>Spese, Gruppo e Lista</strong>Spese e saldi, compagni e inviti, lista di preparazione: tutto nel menu in basso.</div></div>
-        <div><span class="pv-onboard-emo" aria-hidden="true">🧰</span><div><strong>Soldi, Documenti, Ricordi, Strumenti</strong>Preventivo e risparmio, documenti, ricordi e strumenti, sempre nello stesso ordine.</div></div>
+        <div><span class="pv-onboard-emo" aria-hidden="true">💶</span><div><strong>Dividi spese e Budget</strong>Chi ha pagato, chi deve a chi e quanto vuoi spendere: nel menu in basso del viaggio e in Altro → Budget.</div></div>
+        <div><span class="pv-onboard-emo" aria-hidden="true">👥</span><div><strong>Gruppo, Lista e Altro</strong>Compagni e inviti, lista di preparazione e documenti nel viaggio; Preventivo, Impostazioni e Profilo in Altro.</div></div>
       </div>
       <div class="pv-ux-actions">
         <button type="button" class="pv-ux-primary" id="pv-ux-onboard-done">Inizia</button>
@@ -4427,6 +4694,8 @@
         },
       }
     );
+    // Anche la X (e tocco fuori / Esc) chiude per sempre: closeModal salva done.
+    if (modal) modal.dataset.pvOnboard = "1";
   }
 
   function hookSaveToastsAndRevisions() {
@@ -6604,7 +6873,7 @@
     panel.querySelectorAll("[data-ov]").forEach((b) => b.addEventListener("click", () => {
       const target = b.dataset.ov;
       if (target === "tools") openMoreTools();
-      else if (target === "hub") document.getElementById("pv-hub-nav")?.click();
+      else if (target === "hub") void window.__pvNuovaSchermata?.openSection?.("gruppo");
       else openTripSection(target);
     }));
     ensureProntyButton(panel, "overview");
@@ -6981,7 +7250,7 @@
 
   function syncPrimaryNavLabels() {
     const home = document.getElementById("pv-nav-home");
-    const trips = document.getElementById("pv-nav-trip");
+    const trips = document.getElementById("pv-nav-trips");
     const inTrip = Boolean(tripAuth()) || document.body.classList.contains("pv-nv-open");
     const shareLock = isShareLinkSession();
     syncShareLockChrome();
@@ -7000,8 +7269,8 @@
     }
     if (trips) {
       trips.title = inTrip
-        ? "Viaggio — panoramica e sezioni di questo viaggio"
-        : "Viaggio — scegli o apri un viaggio";
+        ? "Viaggi — esci e scegli un altro viaggio"
+        : "Viaggi — le cartoline dei tuoi viaggi";
     }
   }
 
@@ -7016,7 +7285,7 @@
           !document.body.classList.contains("pv-magic-open") &&
           !document.getElementById("pv-preventivo-root")?.classList.contains("open") &&
           !document.querySelector(".pv-ux-modal.pv-open")) {
-        window.__pvSetPrimaryNav("trip");
+        window.__pvSetPrimaryNav("trips");
         return;
       }
     }
@@ -7034,7 +7303,7 @@
       return;
     }
     if (document.body.classList.contains("pv-plat-open")) {
-      window.__pvSetPrimaryNav("hub");
+      window.__pvSetPrimaryNav("more");
       return;
     }
     if (document.body.classList.contains("pv-magic-open")) {
@@ -7051,7 +7320,7 @@
       return;
     }
     // Modali generiche (guida iniziale, strumenti): l'area resta quella vera.
-    window.__pvSetPrimaryNav(tripAuth() || document.body.classList.contains("pv-nv-open") ? "trip" : "home");
+    window.__pvSetPrimaryNav(tripAuth() || document.body.classList.contains("pv-nv-open") ? "trips" : "home");
   }
 
   /**
@@ -7426,7 +7695,12 @@
       return;
     }
     if (plain === "trips" || plain === "viaggi") { oldHashHandled = raw; navGoTrips(); return; }
-    if (plain === "hub" || plain === "gruppo") { oldHashHandled = raw; document.getElementById("pv-hub-nav")?.click(); return; }
+    if (plain === "hub" || plain === "gruppo") {
+      oldHashHandled = raw;
+      if (tripAuth()) void window.__pvNuovaSchermata?.openSection?.("gruppo");
+      else { toast("Apri un viaggio per vedere il gruppo", "warn"); navGoTrips(); }
+      return;
+    }
     if (plain === "more" || plain === "altro") { oldHashHandled = raw; document.getElementById("pv-nav-more")?.click(); }
   }
 
@@ -7466,6 +7740,7 @@
       run(polishLocalOnlyBanner);
       run(enhanceDocumentFilePreview);
     } else {
+      run(renderHomeTrips);
       run(enhanceHomeTripCards);
       run(enhanceRecentTripsDelete);
       run(injectHomeImportEntry);

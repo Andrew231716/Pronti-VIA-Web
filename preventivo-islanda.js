@@ -1828,7 +1828,7 @@
         #${ROOT_ID} .pv-budget-line-edit{grid-template-columns:1fr 1fr; }
         #${ROOT_ID} .pv-budget-line-edit .del{grid-column:1 / -1}
       }
-      /* Contrasto riquadri 20261228k: bordo netto in Chiaro, carta scura
+      /* Contrasto riquadri 20261228l: bordo netto in Chiaro, carta scura
          distinta dal foglio in Scuro (niente schede bianche accecanti). */
       #${ROOT_ID} :is(.pv-prev-card,.pv-stat,.pv-budget-line,.pv-esim-card){border:1.5px solid rgba(23,48,44,.4);box-shadow:0 8px 22px rgba(7,51,47,.12)}
       #${ROOT_ID} .pv-prev-body{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
@@ -1862,25 +1862,9 @@
   }
 
   function launchBtn() {
-    if (!document.body) return;
+    // Budget si apre da Altro/Budget: niente pulsante flottante duplicato.
     syncTripOpenClass();
-    let btn = document.querySelector(".pv-prev-launch");
-    if (!btn) {
-      btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pv-prev-launch";
-      btn.setAttribute("aria-label", "Preventivo intelligente");
-      btn.title = "Preventivo intelligente";
-      btn.innerHTML = `${preventivoIcon()}<span class="pv-prev-fab-label">Preventivo intelligente</span>`;
-      document.body.appendChild(btn);
-      const open = () => openPreventivo();
-      if (typeof window.__pvMakeDraggable === "function") {
-        window.__pvMakeDraggable(btn, { storageKey: FAB_POS_KEY, onTap: open });
-      } else {
-        btn.addEventListener("click", open);
-      }
-      addEventListener("hashchange", syncTripOpenClass);
-    }
+    document.querySelector(".pv-prev-launch")?.remove();
   }
 
   function rootEl() {

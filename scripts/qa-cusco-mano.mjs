@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// QA mano di Cusco attaccata (20261228k): frame reali del saluto a tempi
+// QA mano di Cusco attaccata (20261228l): frame reali del saluto a tempi
 // cercati (estremi inclusi), 390/360 Chiaro/Scuro, dati generici.
 // Screenshot /tmp/pv-cusco-mano. Non prova: iPhone reale, tastiera iOS.
 // Non prova: iPhone reale, tastiera iOS, foglio condivisione iOS.

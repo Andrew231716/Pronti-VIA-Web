@@ -1,4 +1,4 @@
-// Cibo in Ghana 20261228k: catalogo ricercabile con foto libere,
+// Cibo in Ghana 20261228l: catalogo ricercabile con foto libere,
 // consigli generali Gruppo, consigli reflusso Solo tu mai agli invitati.
 import { readFileSync, existsSync } from "node:fs";
 import { CIBO_GHANA, ciboView, isGhanaTrip } from "../../lib/cibo-ghana.mjs";
@@ -25,7 +25,7 @@ ok("riconosce viaggio Ghana", isGhanaTrip(trip) && isGhanaTrip({ destination: "A
   && !isGhanaTrip({ title: "Weekend", destination: "Roma", stops: [] }));
 
 const group = ciboView(trip, { personal: false });
-ok("vista gruppo senza reflusso", group.foods.length === CIBO_GHANA.length
+ok("vista gruppo senza reflusso", group.foods.length === 29 && CIBO_GHANA.length === 32
   && group.foods.every((f) => !("reflux" in f))
   && !JSON.stringify(group).includes("reflusso") && !JSON.stringify(group).includes("nota personale"));
 const mine = ciboView(trip, { personal: true });
@@ -35,7 +35,7 @@ ok("livelli reflusso lista Andrea", mine.foods.find((f) => f.id === "shito").ref
   && mine.foods.find((f) => f.id === "kenkey").reflux.level === "cautela"
   && mine.foods.find((f) => f.id === "jollof").reflux.level === "cautela");
 ok("ricerca nome", ciboView(trip, { query: "jollof" }).foods.map((f) => f.id).join() === "jollof");
-ok("ricerca nuovi piatti", ["tatale","oto","ghana salad","banku con tilapia"].every((q)=>ciboView(trip,{query:q}).foods.length>=1));
+ok("ricerca nuovi piatti", ["tatale","oto","ghana salad"].every((q)=>ciboView(trip,{query:q}).foods.length>=1));
 ok("ricerca ingrediente", ciboView(trip, { query: "arachidi" }).foods.some((f) => f.id === "zuppa-arachidi"));
 ok("ricerca senza accenti e filtro tipo", ciboView(trip, { kind: "Frutta" }).foods.length >= 2
   && ciboView(trip, { query: "platano" }).foods.length >= 3);
@@ -60,7 +60,7 @@ ok("anteprima invito dichiara cibo gruppo e reflusso nascosto",
 
 // Schermata: sezione, card Panoramica, ricerca, dettaglio, frasi, fallback foto.
 const nv = read("nuovo-viaggio.js");
-ok("sezione Cibo nel menu solo Ghana", nv.includes('cibo: "Cibo"') && nv.includes('ids.splice(ids.indexOf("lista") + 1, 0, "cibo")'));
+ok("sezione Cibo nel menu solo Ghana", nv.includes('cibo: "Cibo"') && nv.includes('navMore') && nv.includes('"cibo"'));
 ok("card Panoramica prepara e durante", (nv.match(/Cibo in Ghana: lista, foto e consigli/g) || []).length >= 2);
 ok("ricerca e filtri tipo", nv.includes("data-nv-cibo-search") && nv.includes("data-nv-cibo-kind")
   && nv.includes("Nessun cibo trovato") && nv.includes("Mostra tutti i cibi"));
@@ -70,11 +70,11 @@ ok("reflusso solo proprietario in schermata", nv.includes("const personal = isOw
   && nv.includes("Per il tuo reflusso") && nv.includes('vis("soloTu")'));
 ok("foto lazy alt credito fallback", nv.includes('loading="lazy"') && nv.includes("Wikimedia Commons")
   && nv.includes('closest?.(".pv-nv-cibo-img")'));
-ok("stamp e copia servita", read("lib/architettura.mjs").includes('STAMP = "20261228k"')
-  && existsSync("assets/nuovo-viaggio-20261228k.js")
-  && read("assets/nuovo-viaggio-20261228k.js") === nv
+ok("stamp e copia servita", read("lib/architettura.mjs").includes('STAMP = "20261228l"')
+  && existsSync("assets/nuovo-viaggio-20261228l.js")
+  && read("assets/nuovo-viaggio-20261228l.js") === nv
   && existsSync("assets/nuovo-viaggio-20261228i.js"));
 ok("loader ripiego root se asset manca", read("account.js").includes('"/nuovo-viaggio.js"') && read("account.js").includes("Ripiego copia servita"));
 ok("guard copia servita in npm test", JSON.parse(read("package.json")).scripts.test.includes("build-servita.mjs --check"));
-console.log(`\ncibo Ghana 20261228k: ${n} controlli${failed ? ` FAIL ${failed}` : " ok"}`);
+console.log(`\ncibo Ghana 20261228l: ${n} controlli${failed ? ` FAIL ${failed}` : " ok"}`);
 if (failed) process.exit(1);

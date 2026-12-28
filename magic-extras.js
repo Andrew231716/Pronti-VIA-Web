@@ -1617,7 +1617,7 @@
 
   /** Avatar animato di Cusco per il pulsante flottante */
   function prontyFace() {
-    const img = "./brand/cusco-ghana.svg?v=20261228k";
+    const img = "./brand/cusco-ghana.svg?v=20261228l";
     const ARM="94,124 100,110 111,114 118,107 128,113 137,116 146,122 149,132 147,144 155,156 163,171 171,188 175,204 156,215 140,207 132,190 122,174 111,160 99,152 90,142 90,131";const SLEEVE="152,164 170,160 184,170 186,196 180,212 162,218 146,208 138,194 144,178";
     const HEAD="118,92 140,48 190,34 245,40 288,72 300,122 278,172 232,198 178,200 138,178 120,135";
     const EARL="110,80 124,30 162,20 192,48 188,92 140,104";
@@ -8396,7 +8396,7 @@ Regole:
         .pv-tp-pay-strip{grid-template-columns:1fr 1fr}
         .pv-tp-pay-strip label{grid-column:1/-1}
       }
-      /* Contrasto riquadri 20261228k */
+      /* Contrasto riquadri 20261228l */
       #pv-trip-preventivo-panel .pv-tp-sheet{background:#efdfc0;border-top:2px solid rgba(23,48,44,.45);color:#17302c}
       .pv-tp-root .pv-tp-card,.pv-preventivo-workspace .pv-tp-card,#pv-tp-lines .pv-tp-line,.pv-tp-root .pv-esim-card,.pv-funding-plan,.pv-food-summary,.pv-tp-pay-strip{border:1.5px solid rgba(23,48,44,.45);box-shadow:0 8px 22px rgba(7,51,47,.12)}
       html[data-pv-theme="dark"] #pv-trip-preventivo-panel .pv-tp-sheet{background:#07110e;border-top-color:rgba(238,243,236,.45);color:#eef3ec}

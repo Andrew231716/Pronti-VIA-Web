@@ -31,7 +31,7 @@ ok(
   "Nuovo viaggio + cestino nella sezione I tuoi viaggi",
   /pv-trips-sheet-actions/.test(ux) &&
     /data-ux-new-trip/.test(ux) &&
-    /triggerSpaNewTrip/.test(ux) &&
+    /openNewTrip/.test(ux) &&
     /function polishSpaTripsSheet/.test(ux) &&
     /pv-trips-sheet-bar/.test(ux) &&
     /button\.pv-home-nuovo[\s\S]*display:none!important/.test(ux) &&

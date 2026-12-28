@@ -119,7 +119,7 @@ ok("scheda Prossima cosa da fare in home",
   sources["ux-suite.js"].includes("jumpToTripSection"));
 ok("benvenuto senza viaggi con Crea il primo viaggio",
   sources["ux-suite.js"].includes("Crea il primo viaggio") &&
-  sources["ux-suite.js"].includes("triggerSpaNewTrip"));
+  sources["ux-suite.js"].includes("openNewTrip"));
 ok("logica pura caricata da account.js",
   sources["account.js"].includes("lib/next-action.mjs") &&
   sources["account.js"].includes("__pvPickNextAction"));

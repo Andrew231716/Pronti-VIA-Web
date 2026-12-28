@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// QA interfaccia unica + sticker Cusco (20261228k): Chrome vero
+// QA interfaccia unica + sticker Cusco (20261228l): Chrome vero
 // 390/360, scuro/chiaro/testo grande, dati generici. Screenshot /tmp/pv-cusco-pallino.
 // Non prova: iPhone reale, tastiera iOS, foglio condivisione iOS.
 import { readFileSync, existsSync, statSync, mkdirSync } from "node:fs";

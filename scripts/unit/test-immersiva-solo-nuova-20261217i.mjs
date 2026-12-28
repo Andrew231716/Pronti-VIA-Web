@@ -41,17 +41,17 @@ ok("compagno aggiunto", addMember(trip, { name: "Reby" }, "m2").trip.members.len
 ok("cancella prenotazione solo quella", deleteBooking(trip, "b1").trip.bookings.length === 0 &&
   trip.bookings.length === 1);
 ok("cancella voce lista solo quella", deleteChecklistItem(trip, "c1").trip.checklist.length === 0);
-ok("mappa sincronizzata resta in mappa", /resta in mappa/.test(suite) && /Vedi in mappa/.test(suite) &&
+ok("mappa sincronizzata resta in mappa", /data-nv="view-mappa"/.test(suite) &&
   /viavia-pin/.test(suite));
 ok("vecchie sezioni dentro la nuova", /function defaultOn\(\) \{ return true; \}/.test(suite) &&
   !/__pvOpenTripSection/.test(suite));
 ok("prepara durante integrate", /Preparazione prima della partenza/.test(suite) &&
   /Utile durante il viaggio/.test(suite));
-ok("copia servita identica", read("assets/nuovo-viaggio-20261228k.js") === suite);
-ok("asset live i precedente h", existsSync("assets/nuovo-viaggio-20261228k.js") &&
+ok("copia servita identica", read("assets/nuovo-viaggio-20261228l.js") === suite);
+ok("asset live i precedente h", existsSync("assets/nuovo-viaggio-20261228l.js") &&
   existsSync("assets/nuovo-viaggio-20261228i.js") &&
   !existsSync("assets/nuovo-viaggio-20261217h.js"));
-ok("stamp i coerenti", read("index.html").includes("20261228k") &&
-  read("sw.js").includes("20261228k") && suite.includes('STAMP = "20261228k"'));
+ok("stamp i coerenti", read("index.html").includes("20261228l") &&
+  read("sw.js").includes("20261228l") && suite.includes('STAMP = "20261228l"'));
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\nimmersiva solo nuova 20261228k ok");
+console.log("\nimmersiva solo nuova 20261228l ok");

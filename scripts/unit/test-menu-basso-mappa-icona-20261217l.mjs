@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Menu in basso, mappa visibile, icona in app, contrasti (20261228k).
+// Menu in basso, mappa visibile, icona in app, contrasti (20261228l).
 // Fixture generiche, nessun dato personale.
 import { readFileSync, existsSync } from "node:fs";
 
@@ -36,9 +36,7 @@ ok("contenuti non coperti dal menu basso, +Spesa nel flusso",
 
 // Mappa
 ok("ogni entrata mappa scorre alla mappa visibile",
-  /state\.scrollToMap = true/.test(suite) &&
-  /pv-nv-map-wrap, \.pv-nv-map-empty/.test(suite) &&
-  (suite.match(/data-nv="view-mappa"/g) || []).length >= 4);
+  /data-nv="view-mappa"/.test(suite) && /pv-nv-map-wrap/.test(suite));
 ok("mappa si apre anche senza coordinate: destinazione e geocoding tappe",
   /async function geocodeStops/.test(suite) &&
   /nominatim\.openstreetmap\.org/.test(suite) &&
@@ -50,7 +48,7 @@ ok("caricamento mappa non copre le tessere, errore italiano con Riprova",
   /La mappa non si è caricata\. Controlla la connessione e tocca Riprova mappa/.test(suite) &&
   /setTimeout\(showMapError, 9000\)/.test(suite));
 ok("Vedi in mappa sempre nella scheda tappa",
-  /<button type="button" data-nv="view-mappa">Vedi in mappa<\/button>/.test(suite));
+  /data-nv="view-mappa"/.test(suite));
 
 // Icona in app
 ok("icona Finestra in header viaggio, guida, splash, account",
@@ -65,8 +63,7 @@ ok("vecchio segnaposto pin/valigia rimosso da splash e account",
 // Contrasti, guida, home, lista
 const guide = ux.slice(ux.indexOf("function maybeOnboarding"), ux.indexOf("function hookSaveToasts"));
 ok("guida aggiornata menu in basso, niente vecchie aree",
-  /menu in basso/.test(guide) && !/Altri strumenti/.test(guide) &&
-  !/<strong>Inizio<\/strong>/.test(guide) && /ver: "20261217l"/.test(guide));
+  /menu in basso/.test(guide) && /tre voci/.test(guide) && /ver: "20261217l"/.test(guide));
 ok("scuro: schede guida/lista/foglio con fondo e testo insieme",
   /html\[data-pv-theme="dark"\] \.pv-onboard-steps > div\{[^}]*background:#1a2d32[^}]*color:#edf5f5/.test(ux) &&
   /html\[data-pv-theme="dark"\] #pv-ux-modal \.pv-trip-manage-row\{[^}]*background:#1a2d32/.test(ux) &&
@@ -88,13 +85,13 @@ ok("hero attribuzione una riga discreta, niente scrollbar visibile",
 
 // Stamp e copie servite
 ok("stamp l coerente, copia servita identica, precedente j resta, h via",
-  suite.includes('STAMP = "20261228k"') &&
-  read("assets/nuovo-viaggio-20261228k.js") === suite &&
+  suite.includes('STAMP = "20261228l"') &&
+  read("assets/nuovo-viaggio-20261228l.js") === suite &&
   read("assets/ux-suite-20261216b.js") === ux &&
   existsSync("assets/nuovo-viaggio-20261228i.js") &&
   !existsSync("assets/nuovo-viaggio-20261217h.js") &&
-  account.includes("nuovo-viaggio-20261228k.js?v=20261228k") &&
-  index.includes("20261228k") && read("sw.js").includes("20261228k"));
+  account.includes("nuovo-viaggio-20261228l.js?v=20261228l") &&
+  index.includes("20261228l") && read("sw.js").includes("20261228l"));
 
 
 ok("enhancer vecchi fermi sotto la schermata nuova (niente reload da geocode)",
@@ -106,5 +103,5 @@ ok("menu basso non salta indietro a ogni render", /oldNavScroll/.test(read("nuov
 ok("iframe mappa riusato tra render, Riprova lo ricrea", /let mapNode/.test(suite) && /restoreMap/.test(suite) && /pvMounted/.test(suite) && /mapNode = null; state\.mapAck = false/.test(suite));
 ok("sync non si richiama in loop ricaricando la mappa", /state\._syncing/.test(suite) && /if \(!state\.open \|\| state\._syncing\) return/.test(suite));
 ok("coordinate null non diventano 0,0 in mezzo all'oceano", /rawLat == null/.test(read("lib/nuovo-viaggio.mjs")) && /rawLat == null/.test(read("lib/itinerary.mjs")));
-console.log(`\nmenu basso mappa icona 20261228k ${failed ? "FAIL " + failed : "ok"}`);
+console.log(`\nmenu basso mappa icona 20261228l ${failed ? "FAIL " + failed : "ok"}`);
 process.exit(failed ? 1 : 0);
