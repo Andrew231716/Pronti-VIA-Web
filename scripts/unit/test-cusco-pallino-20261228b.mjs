@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Cusco flottante a pallino (20261228c): sempre nel viaggio, sopra menu
+// Cusco flottante a pallino (20261228d): sempre nel viaggio, sopra menu
 // principale/safe-area, trascinabile con posizione salvata, tap apre
 // Idee/Chiedi/Lingua, niente doppione grande nella sezione Cusco.
 import { readFileSync, existsSync } from "node:fs";
@@ -15,8 +15,8 @@ ok("nodo pallino preservato tra render per animazione continua", /restoreBubble/
 ok("niente doppione grande in sezione Cusco", !/cuscoAvatarHtml/.test(nv) && /Tocca il mio pallino flottante/.test(nv));
 ok("form aperto niente pallino sopra pulsanti essenziali", /if\(state\.form\)return ""/.test(nv));
 ok("reduced motion ferma personaggio", /prefers-reduced-motion:reduce\)\{\.pv-cusco-body,\.pv-cusco-head,\.pv-cusco-arm/.test(nv) && /pv-cusco-blink/.test(magic));
-ok("vecchio ingresso flottante allineato a pallino", /pv-cusco-ring/.test(magic) && /pv-cusco-name/.test(magic) && /cusco-ghana\.svg\?v=20261228c/.test(magic));
-ok("stamp e copia servita", /const STAMP = "20261228c"/.test(nv) && read("assets/nuovo-viaggio-20261228c.js")===nv && existsSync("assets/nuovo-viaggio-20261228b.js"));
-ok("offline avatar stamp nuovo", /cusco-ghana\.svg\?v=20261228c/.test(sw) && /cusco-ghana-192\.svg\?v=20261228c/.test(sw));
+ok("vecchio ingresso flottante allineato a pallino", /pv-cusco-ring/.test(magic) && /pv-cusco-name/.test(magic) && /cusco-ghana\.svg\?v=20261228d/.test(magic));
+ok("stamp e copia servita", /const STAMP = "20261228d"/.test(nv) && read("assets/nuovo-viaggio-20261228d.js")===nv && existsSync("assets/nuovo-viaggio-20261228c.js"));
+ok("offline avatar stamp nuovo", /cusco-ghana\.svg\?v=20261228d/.test(sw) && /cusco-ghana-192\.svg\?v=20261228d/.test(sw));
 ok("dati non cancellati", !/localStorage\.clear|indexedDB\.deleteDatabase/.test(nv));
-console.log(`\nCusco pallino 20261228c ${failed?"FAIL "+failed:"ok"}`); process.exit(failed?1:0);
+console.log(`\nCusco pallino 20261228d ${failed?"FAIL "+failed:"ok"}`); process.exit(failed?1:0);

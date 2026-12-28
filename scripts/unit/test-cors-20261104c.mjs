@@ -36,11 +36,23 @@ test("Netlify project authorized", () => {
   assert.equal(isAllowedOrigin("https://pronti-via-k7es.netlify.app"), true);
 });
 
-test("only the production Vercel origin is statically authorized", () => {
+test("production Vercel origins statically authorized", () => {
   assert.deepEqual(ALLOWED_ORIGINS.filter(origin => origin.endsWith(".vercel.app")), [
     "https://pronti-via.vercel.app",
+    "https://pronti-via-andreapozzi408-6917.vercel.app",
   ]);
   assert.equal(isAllowedOrigin("https://pronti-via.vercel.app"), true);
+  // Sito principale di Andrea: senza questa origine il login @via
+  // cross-origin veniva bloccato da CORS (Failed to fetch).
+  assert.equal(isAllowedOrigin("https://pronti-via-andreapozzi408-6917.vercel.app"), true);
+});
+
+test("only this project preview origins authorized", () => {
+  assert.equal(isAllowedOrigin("https://deploy-preview-198--pronti-via-k7es.netlify.app"), true);
+  assert.equal(isAllowedOrigin("https://pronti-via-git-login-andreapozzi408-6917.vercel.app"), true);
+  assert.equal(isAllowedOrigin("https://deploy-preview-198--altro-sito.netlify.app"), false);
+  assert.equal(isAllowedOrigin("https://pronti-via-git-login-altro-team.vercel.app"), false);
+  assert.equal(isAllowedOrigin("https://deploy-preview-198--pronti-via-k7es.netlify.app.evil.com"), false);
 });
 
 test("localhost / 127.0.0.1 authorized for known ports", () => {

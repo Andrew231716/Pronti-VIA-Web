@@ -1,4 +1,4 @@
-// Pacchetto B navigazione semplice 20261228c
+// Pacchetto B navigazione semplice 20261228d
 import { readFileSync, existsSync, statSync } from "node:fs";
 let failed=0; const ok=(n,c)=>{console.log(`${c?"PASS":"FAIL"} ${n}`); if(!c)failed++;};
 const nv=readFileSync("nuovo-viaggio.js","utf8"), ux=readFileSync("ux-suite.js","utf8"), css=readFileSync("travel-diary.css","utf8");
@@ -9,5 +9,5 @@ ok("ricerca conteggio e evidenzia", nv.includes("tocca per andare alla voce, la 
 ok("Oggi tre schede", nv.includes("pv-nv-tre") && nv.includes("Le tre cose utili adesso"));
 ok("Mostra tutte presente", nv.includes("Mostra tutte"));
 ok("menu basso 5 voci account", readFileSync("account.js","utf8").includes("pv-primary-nav"));
-ok("stamp d precedente c storico b via budget", readFileSync("lib/architettura.mjs","utf8").includes('STAMP = "20261228c"') && existsSync("assets/nuovo-viaggio-20261228c.js") && existsSync("assets/nuovo-viaggio-20261228b.js") && !existsSync("assets/nuovo-viaggio-20261220c.js") && readFileSync("assets/nuovo-viaggio-20261228c.js","utf8")===nv && statSync("nuovo-viaggio.js").size<315000);
-console.log(`\nnavigazione semplice 20261228c: ${failed?`FAIL ${failed}`:"tutto ok"}`); process.exit(failed?1:0);
+ok("stamp d precedente c storico b via budget", readFileSync("lib/architettura.mjs","utf8").includes('STAMP = "20261228d"') && existsSync("assets/nuovo-viaggio-20261228d.js") && existsSync("assets/nuovo-viaggio-20261228c.js") && !existsSync("assets/nuovo-viaggio-20261220c.js") && readFileSync("assets/nuovo-viaggio-20261228d.js","utf8")===nv && statSync("nuovo-viaggio.js").size<315000);
+console.log(`\nnavigazione semplice 20261228d: ${failed?`FAIL ${failed}`:"tutto ok"}`); process.exit(failed?1:0);
