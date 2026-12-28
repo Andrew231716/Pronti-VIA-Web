@@ -659,48 +659,66 @@ async function api(action, { method = "POST", body, token, timeoutMs = 6000 } = 
     typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
       ? AbortSignal.timeout(timeoutMs)
       : undefined;
+  // Mai errori tecnici in inglese a schermo (Failed to fetch, timeout, CORS):
+  // in italiano semplice, con la cosa da fare.
+  const messaggioChiaro = (msg, fallback) => {
+    const t = String(msg || "").trim();
+    if (!t || /failed to fetch|networkerror|load failed|fetch|timeout|aborted|unexpected token|json/i.test(t)) return fallback;
+    return t;
+  };
+  const erroreRete = () => new Error("Non riesco a raggiungere il servizio di accesso. Controlla la connessione e riprova.");
+  const chiama = async (url, init) => {
+    try {
+      return await fetch(url, { ...init, cache: "no-store", signal });
+    } catch {
+      throw erroreRete();
+    }
+  };
+  const suVercel = location.hostname.endsWith(".vercel.app");
   if (["email-start", "email-verify", "forgot-request", "forgot-reset", "username-recovery"].includes(action)) {
-    const emailApiUrl = location.hostname.endsWith(".vercel.app")
+    // Su Vercel stessa origine: niente CORS. Altrove origine API nota.
+    const emailApiUrl = suVercel
       ? "/api/email-recovery"
       : "https://pronti-via.vercel.app/api/email-recovery";
-    const response = await fetch(emailApiUrl, {
+    const response = await chiama(emailApiUrl, {
       method: "POST", headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      body: JSON.stringify({ action, ...(body || {}) }), cache: "no-store", signal,
+      body: JSON.stringify({ action, ...(body || {}) }),
     });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) { const err = new Error(data.error || "Operazione email non riuscita."); err.status = response.status; throw err; }
+    if (!response.ok) { const err = new Error(messaggioChiaro(data.error, "Operazione email non riuscita. Riprova.")); err.status = response.status; throw err; }
     return data;
   }
   if (action === "reset" || String(token || "").startsWith("pvacct:") || body?.username?.endsWith("@via")) {
-    const response = await fetch(`https://pronti-via.vercel.app/api/recovery-account${query}`, {
-      method, headers, body: payload, cache: "no-store", signal,
-    });
+    // Account @via: su Vercel (anche sito principale andreapozzi408-6917)
+    // la funzione recovery-account e' sulla stessa origine. Chiamare
+    // pronti-via.vercel.app da un'altra origine Vercel veniva bloccato
+    // da CORS e a schermo usciva "Failed to fetch".
+    const recoveryUrl = suVercel
+      ? `/api/recovery-account${query}`
+      : `https://pronti-via.vercel.app/api/recovery-account${query}`;
+    const response = await chiama(recoveryUrl, { method, headers, body: payload });
     const data = await response.json().catch(() => ({}));
     if (!response.ok || (action === "me" && !data.user)) {
-      const err = new Error(data.error || "Servizio account non disponibile. Riprova.");
+      const err = new Error(messaggioChiaro(data.error, "Servizio account non disponibile. Riprova tra poco."));
       err.status = response.status;
       throw err;
     }
     return data;
   }
-  // Same-origin first (Netlify / shim), then direct Netlify fallback for GitHub Pages.
-  const targets = [
-    `${API}${query}`,
-    `https://pronti-via-k7es.netlify.app/api/account${query}`,
-  ];
+  // Same-origin first (Vercel rewrite / Netlify / shim), then direct
+  // Netlify fallback for GitHub Pages. Su Vercel il rewrite stessa
+  // origine e' la strada giusta: il fallback diretto cross-origin
+  // mascherava l'errore vero con un blocco CORS.
+  const targets = suVercel
+    ? [`${API}${query}`]
+    : [`${API}${query}`, `https://pronti-via-k7es.netlify.app/api/account${query}`];
   let lastErr;
   for (const url of targets) {
     try {
-      const response = await fetch(url, {
-        method,
-        headers,
-        body: payload,
-        cache: "no-store",
-        signal,
-      });
+      const response = await chiama(url, { method, headers, body: payload });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        const error = new Error(data.error || "Operazione non riuscita.");
+        const error = new Error(messaggioChiaro(data.error, "Servizio account non disponibile. Riprova tra poco."));
         error.status = response.status;
         // Soft-fail only transport/host issues to the next target.
         if (response.status === 503 || response.status === 502 || response.status === 404) {
@@ -715,9 +733,8 @@ async function api(action, { method = "POST", body, token, timeoutMs = 6000 } = 
       if (err?.status && err.status !== 503 && err.status !== 502 && err.status !== 404) throw err;
     }
   }
-  throw lastErr || new Error("Sincronizzazione account non disponibile.");
+  throw lastErr || erroreRete();
 }
-
 
 /* Pannello in-app semplice al posto di prompt() nativo (bug video):
    titolo chiaro, campo, Annulla/Salva, validazione con messaggio. */
@@ -787,7 +804,7 @@ function ensureUi() {
     return;
   }
 
-  const brandMark = `<img class="pv-account-mark" src="./brand/pronti-via-icona.svg?v=20261228c" alt="" aria-hidden="true">`;
+  const brandMark = `<img class="pv-account-mark" src="./brand/pronti-via-icona.svg?v=20261228d" alt="" aria-hidden="true">`;
 
   const gate = document.createElement("div");
   gate.id = "pv-account-gate";
@@ -1677,29 +1694,29 @@ const APP_MODULE = "/assets/index-loadfix-20261120w.js";
    non vengono rieseguiti). */
 const LAZY_STYLES = [
   "/assets/index-JJ3bX5VS.css",
-  "/travel-diary.css?v=20261228c",
+  "/travel-diary.css?v=20261228d",
 ];
 /* Fase 1 fluidita': nucleo leggero prima della SPA (navigazione, strumenti,
    gruppo, tema). Le suite pesanti (Cusco, spese, preventivo, assicurazione,
    app-suite) partono in idle dopo il primo disegno o al primo tocco che le
    richiede: l'avvio non aspetta piu' ~820 KB di codice non ancora usato. */
 const CORE_SCRIPTS = [
-  "/assets/ux-suite-20261216b.js?v=20261228c",
-  "/assets/pv-platform-20261118c.js?v=20261228c",
-  "/assets/destination-theme-20261119u.js?v=20261228c",
+  "/assets/ux-suite-20261216b.js?v=20261228d",
+  "/assets/pv-platform-20261118c.js?v=20261228d",
+  "/assets/destination-theme-20261119u.js?v=20261228d",
   // Fase 0+1: nuova schermata viaggio a fianco della vecchia
   // (interruttore spento di default, ripiego immediato).
-  "/assets/nuovo-viaggio-20261228c.js?v=20261228c",
+  "/assets/nuovo-viaggio-20261228d.js?v=20261228d",
 ];
 const EXTRA_SCRIPTS = [
-  "/assets/magic-extras-20261120s.js?v=20261228c",
-  "/assets/expense-suite-20261111m.js?v=20261228c",
-  "/assets/expense-splitwise-20261111o.js?v=20261228c",
-  "/assets/app-suite-20261118h.js?v=20261228c",
-  "/assets/preventivo-islanda-20261117e.js?v=20261228c",
-  "/assets/assicurazione-20261120w.js?v=20261228c",
+  "/assets/magic-extras-20261120s.js?v=20261228d",
+  "/assets/expense-suite-20261111m.js?v=20261228d",
+  "/assets/expense-splitwise-20261111o.js?v=20261228d",
+  "/assets/app-suite-20261118h.js?v=20261228d",
+  "/assets/preventivo-islanda-20261117e.js?v=20261228d",
+  "/assets/assicurazione-20261120w.js?v=20261228d",
   "/places-suggest.js?v=20261120v",
-  "/trip-notifications.js?v=20261228c",
+  "/trip-notifications.js?v=20261228d",
 ];
 const LAZY_SCRIPTS = [...CORE_SCRIPTS, ...EXTRA_SCRIPTS];
 const lazyLoaded = new Set();
@@ -1753,9 +1770,9 @@ function ensureAppSuites() {
       // se non caricano, la home resta quella di prima, niente blocco.
       try {
         const [nextAction, saveState, shared] = await Promise.all([
-          import("./lib/next-action.mjs?v=20261228c"),
-          import("./lib/sync-state.mjs?v=20261228c"),
-          import("./lib/shared-helpers.mjs?v=20261228c"),
+          import("./lib/next-action.mjs?v=20261228d"),
+          import("./lib/sync-state.mjs?v=20261228d"),
+          import("./lib/shared-helpers.mjs?v=20261228d"),
         ]);
         window.__pvShared = shared;
         window.__pvPickNextAction = nextAction.pickNextAction;
@@ -2317,7 +2334,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261228c";
+const SHELL_VER = "20261228d";
 
 async function ensureFreshShell() {
   try {

@@ -7,8 +7,14 @@
   const TRIPS_BASE =
     "https://cvdlzwralgtapsigyuko.supabase.co/functions/v1/pronti-via";
   // Free production path: Netlify Functions + Blobs (no paid tunnel).
-  const VERCEL_API = "https://pronti-via.vercel.app";
-  const NETLIFY_API = location.origin === VERCEL_API ? location.origin : "https://pronti-via-k7es.netlify.app";
+  // Su Vercel le funzioni sono sulla stessa origine (anche sito
+  // principale andreapozzi408-6917): chiamare pronti-via.vercel.app da
+  // un'altra origine veniva bloccato da CORS (Failed to fetch al login).
+  const SU_VERCEL = location.hostname.endsWith(".vercel.app");
+  const VERCEL_API = SU_VERCEL ? location.origin : "https://pronti-via.vercel.app";
+  const NETLIFY_API = SU_VERCEL || location.origin === "https://pronti-via-k7es.netlify.app"
+    ? location.origin
+    : "https://pronti-via-k7es.netlify.app";
   const TRIPS_PROXIES = []; // dead trycloudflare tunnels removed
   const LOCAL_TRIPS_KEY = "viavia-local-trips-v1";
   const LOCAL_FILES_KEY = "viavia-local-trip-files-v1";
@@ -2031,6 +2037,9 @@
     }
 
     if (parsed.origin === location.origin && parsed.pathname.startsWith("/api/account")) {
+      // Su Vercel /api/account e' gia' riscritto verso il servizio:
+      // stessa origine, niente salto cross-origin su Netlify.
+      if (SU_VERCEL) return originalFetch(input, init);
       const suffix = `${parsed.pathname.replace(/^\/api/, "")}${parsed.search}`;
       try {
         return await remoteTrips(suffix, init);
@@ -2395,7 +2404,13 @@
       parsed.origin === location.origin &&
       parsed.pathname.startsWith("/api/") &&
       !parsed.pathname.startsWith("/api/places") &&
-      !parsed.pathname.startsWith("/api/account")
+      !parsed.pathname.startsWith("/api/account") &&
+      // Funzioni Vercel stessa origine: mai rimandarle a Netlify
+      // cross-origin (CORS -> Failed to fetch al login @via).
+      !parsed.pathname.startsWith("/api/recovery-account") &&
+      !parsed.pathname.startsWith("/api/email-recovery") &&
+      !parsed.pathname.startsWith("/api/trip-access") &&
+      !parsed.pathname.startsWith("/api/trip-notifications")
     ) {
       const suffix = `${parsed.pathname.replace(/^\/api/, "")}${parsed.search}`;
       try {
