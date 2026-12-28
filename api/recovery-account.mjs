@@ -9,6 +9,8 @@ const usernamePattern = /^[a-z0-9][a-z0-9._-]{2,23}@via$/;
 const digest = value => createHash("sha256").update(value).digest("hex");
 const random = () => randomBytes(20).toString("hex");
 const attempts = new Map();
+const accountConflict = Symbol("account-conflict");
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 function limited(key, limit) {
   const now = Date.now();
   if (attempts.size > 4096) for (const [id, entry] of attempts) {
@@ -77,10 +79,17 @@ export default async function recoveryAccount(req, res) {
       return error(401, "Accedi di nuovo.");
     }
 
+    // Un altro dispositivo puo' aggiornare l'account mentre verifichiamo
+    // la password (es. sincronizzazione viaggi da iPhone): in quel caso
+    // la scrittura condizionata fallisce. Rileggiamo e riproviamo da soli
+    // sull'ultima versione, riverificando ogni volta, senza sovrascrivere
+    // i dati arrivati nel frattempo e senza chiedere all'utente di riprovare.
+    for (let attempt = 0; attempt < 5; attempt++) {
+     try {
     const previous = await readAccess(slot);
     const user = previous ? structuredClone(previous.data) : null;
     const save = async next => await writeAccess(slot, next, previous);
-    const retry = () => error(409, "L’account è stato aggiornato. Riprova.");
+    const retry = () => { throw accountConflict; };
     if (publicAction && action === "register") {
       if (user && !user.deleted) return error(409, "Questo nome utente è già in uso.");
       const recoveryCode = random();
@@ -153,6 +162,12 @@ export default async function recoveryAccount(req, res) {
       return await save({ deleted: true }) ? send(200, { ok: true }) : retry();
     }
     return error(404, "Operazione non disponibile.");
+     } catch (err) {
+       if (err !== accountConflict) throw err;
+       if (attempt === 4) return error(409, "L’account si sta aggiornando su un altro dispositivo. Aspetta qualche secondo e riprova.");
+       await pause(120 * (attempt + 1));
+     }
+    }
   } catch (err) {
     return err instanceof SyntaxError ? error(400, "Dati non validi.") : error(503, "Servizio account non disponibile. Riprova.");
   }

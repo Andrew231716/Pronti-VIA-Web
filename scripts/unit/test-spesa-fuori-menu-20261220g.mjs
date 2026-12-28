@@ -1,4 +1,4 @@
-// + Spesa fuori dal menu sezioni (20261228d): segnalazione Andrea,
+// + Spesa fuori dal menu sezioni (20261228e): segnalazione Andrea,
 // il pulsante arancione nella barra tab nascondeva la scheda Spese.
 import { readFileSync, existsSync } from "node:fs";
 let failed = 0;
@@ -13,9 +13,9 @@ ok("+ Spesa solo chi puo modificare", (nv.match(/canEdit\(\) \? `<button type="b
   nv.includes('${canEdit() ? `<div class="pv-nv-actions"><button type="button" class="pv-nv-add-expense"'));
 ok("form spesa 3 tocchi intatto", nv.includes("Spesa in 3 tocchi") && nv.includes('action === "add-expense"'));
 ok("tab scorrevoli dito", nv.includes("touch-action:pan-x pan-y") && nv.includes("data-nv-tabscroll"));
-ok("stamp g copia servita", read("lib/architettura.mjs").includes('STAMP = "20261228d"') &&
-  existsSync("assets/nuovo-viaggio-20261228d.js") &&
-  read("assets/nuovo-viaggio-20261228d.js") === nv &&
-  existsSync("assets/nuovo-viaggio-20261228c.js"));
-console.log(`\nspesa fuori menu 20261228d: ${failed ? `FAIL ${failed}` : "tutto ok"}`);
+ok("stamp g copia servita", read("lib/architettura.mjs").includes('STAMP = "20261228e"') &&
+  existsSync("assets/nuovo-viaggio-20261228e.js") &&
+  read("assets/nuovo-viaggio-20261228e.js") === nv &&
+  existsSync("assets/nuovo-viaggio-20261228d.js"));
+console.log(`\nspesa fuori menu 20261228e: ${failed ? `FAIL ${failed}` : "tutto ok"}`);
 process.exit(failed ? 1 : 0);

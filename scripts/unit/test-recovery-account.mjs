@@ -41,6 +41,18 @@ test("recovery rotates the code, revokes sessions and keeps the trip list", asyn
     assert.equal(login.status, 200);
     assert.deepEqual(login.data.trips, trips);
     assert.equal(login.data.recoveryCode, undefined);
+    // Aggiornamento concorrente mentre il login verifica la password
+    // (es. sincronizzazione viaggi da un altro dispositivo): il login
+    // deve riprovare da solo sull'ultima versione, senza 409 e senza
+    // perdere i viaggi arrivati nel frattempo.
+    const updatedTrips = [...trips, { id: "ghana", key: "ghana-key", title: "Ghana" }];
+    const concurrentLogin = call("login", { password: "Changed123" });
+    await new Promise(resolve => setTimeout(resolve, 15));
+    assert.equal((await call("save-trips", { method: "PUT", token: login.data.token, trips: updatedTrips })).status, 200);
+    const retried = await concurrentLogin;
+    assert.equal(retried.status, 200);
+    assert.deepEqual(retried.data.trips, updatedTrips);
+    assert.equal((await call("me", { method: "GET", token: retried.data.token })).status, 200);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
