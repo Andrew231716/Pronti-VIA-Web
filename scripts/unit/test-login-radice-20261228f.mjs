@@ -1,4 +1,4 @@
-// Login radice (20261228h): sessione separata dall'account e sync
+// Login radice (20261228i): sessione separata dall'account e sync
 // viaggi idempotente, cosi' l'aggiornamento continuo non blocca l'accesso.
 import { readFileSync, existsSync } from "node:fs";
 let failed = 0;
@@ -6,9 +6,9 @@ const ok = (name, pass) => { console.log(`${pass ? "ok" : "FAIL"} ${name}`); if 
 const read = (f) => readFileSync(f, "utf8");
 const handler = read("api/recovery-account.mjs");
 const client = read("account.js");
-ok("stamp 20261228h", read("lib/architettura.mjs").includes('STAMP = "20261228h"'));
-ok("asset servito identico", existsSync("assets/nuovo-viaggio-20261228h.js") &&
-  read("assets/nuovo-viaggio-20261228h.js") === read("nuovo-viaggio.js"));
+ok("stamp 20261228i", read("lib/architettura.mjs").includes('STAMP = "20261228i"'));
+ok("asset servito identico", existsSync("assets/nuovo-viaggio-20261228i.js") &&
+  read("assets/nuovo-viaggio-20261228i.js") === read("nuovo-viaggio.js"));
 ok("sessione in record separato", handler.includes("account-sessions-v1:") &&
   handler.includes("async function createSession"));
 ok("login non scrive account", /action === "login"[\s\S]*?createSession\(user\)[\s\S]*?readAccess\(slot\)/.test(handler) &&
@@ -18,5 +18,5 @@ ok("reset revoca sessioni separate", handler.includes("authEpoch: authEpoch(user
 ok("save-trips idempotente", handler.includes("sameTrips(user.trips, incoming)"));
 ok("conflitto viaggi unisce", handler.includes("mergeTripLists(user.trips, incoming)"));
 ok("sync client canonica", client.includes("canonicalTripsForSync") && client.includes("syncInFlight"));
-console.log(`\nlogin radice 20261228h: 9 controlli${failed ? ` FAIL ${failed}` : ""}`);
+console.log(`\nlogin radice 20261228i: 9 controlli${failed ? ` FAIL ${failed}` : ""}`);
 process.exit(failed ? 1 : 0);
