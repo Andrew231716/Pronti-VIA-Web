@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// QA audit B toccate (20261228i): Chrome vero
+// QA audit B toccate (20261228j): Chrome vero
 // 390/360, scuro/chiaro/testo grande, dati generici. Screenshot /tmp/pv-cusco-pallino.
 // Non prova: iPhone reale, tastiera iOS, foglio condivisione iOS.
 import { readFileSync, existsSync, statSync, mkdirSync } from "node:fs";

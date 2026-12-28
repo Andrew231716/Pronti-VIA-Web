@@ -1,4 +1,4 @@
-// Vaccini Ghana 20261228i: info Gruppo in Lista -> Da preparare,
+// Vaccini Ghana 20261228j: info Gruppo in Lista -> Da preparare,
 // spunte solo sul telefono, nessun dato personale nel viaggio.
 import { readFileSync, existsSync, statSync } from "node:fs";
 import { VACCINI_GHANA, vacciniGhanaView, vacciniGhanaHtml } from "../../lib/vaccini-ghana.mjs";
@@ -65,12 +65,12 @@ ok("UI in Lista, caricamento e spunta locale", nv.includes("vacciniGhanaHtml(tri
   && nv.includes('importExtraLib("vaccini-ghana.mjs")')
   && nv.includes("pv-vaccini-ghana-v1:") && nv.includes("state.vacciniPreviewDone")
   && nv.includes("[data-nv-vaccino]") && nv.includes("lib/vaccini-ghana.mjs?v=${STAMP}"));
-ok("stamp e copia servita", read("lib/architettura.mjs").includes('STAMP = "20261228i"')
+ok("stamp e copia servita", read("lib/architettura.mjs").includes('STAMP = "20261228j"')
+  && existsSync("assets/nuovo-viaggio-20261228j.js")
   && existsSync("assets/nuovo-viaggio-20261228i.js")
-  && existsSync("assets/nuovo-viaggio-20261228h.js")
-  && read("assets/nuovo-viaggio-20261228i.js") === nv
+  && read("assets/nuovo-viaggio-20261228j.js") === nv
   && statSync("nuovo-viaggio.js").size < 318000,
   `${statSync("nuovo-viaggio.js").size} byte`);
 
-console.log(`\nvaccini Ghana 20261228i: ${n} controlli${failed ? ` FAIL ${failed}` : " ok"}`);
+console.log(`\nvaccini Ghana 20261228j: ${n} controlli${failed ? ` FAIL ${failed}` : " ok"}`);
 if (failed) process.exit(1);
