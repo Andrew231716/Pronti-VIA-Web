@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pronty nuovo dentro la schermata immersiva (20261228b): niente
+// Pronty nuovo dentro la schermata immersiva (20261228c): niente
 // pannello vecchio, niente barra vecchia, date italiane, duplicati.
 // Fixture generiche, nessun dato personale.
 import { readFileSync, existsSync } from "node:fs";
@@ -63,15 +63,15 @@ ok("date italiane nelle idee, niente ISO a schermo",
   /dayLabel\(idea\.day\)/.test(suite) && !/Giorno \$\{/.test(suite));
 ok("contrasti Pronty scuro/chiaro, icona Finestra in testata",
   /html\[data-pv-theme="dark"\] \.pv-nv-idea\{background:#16282c;color:#edf5f5/.test(suite) &&
-  /cuscoBubbleHtml[\s\S]{0,900}brand\/cusco-ghana\.svg/.test(suite));
+  /cuscoCharacterHtml[\s\S]{0,400}brand\/cusco-ghana\.svg/.test(suite));
 ok("chiudi torna alla sezione precedente",
   /prontyReturn/.test(suite) && /action === "pronty-close"/.test(suite));
 ok("stamp m coerente, copia servita identica, precedente l resta, j via",
-  suite.includes('STAMP = "20261228b"') &&
-  read("assets/nuovo-viaggio-20261228b.js") === suite &&
-  existsSync("assets/nuovo-viaggio-20261228a.js") &&
+  suite.includes('STAMP = "20261228c"') &&
+  read("assets/nuovo-viaggio-20261228c.js") === suite &&
+  existsSync("assets/nuovo-viaggio-20261228b.js") &&
   !existsSync("assets/nuovo-viaggio-20261217j.js") &&
   read("assets/magic-extras-20261120s.js") === magic &&
-  read("account.js").includes("nuovo-viaggio-20261228b.js?v=20261228b"));
-console.log(`\npronty nuovo 20261228b ${failed ? "FAIL " + failed : "ok"}`);
+  read("account.js").includes("nuovo-viaggio-20261228c.js?v=20261228c"));
+console.log(`\npronty nuovo 20261228c ${failed ? "FAIL " + failed : "ok"}`);
 process.exit(failed ? 1 : 0);

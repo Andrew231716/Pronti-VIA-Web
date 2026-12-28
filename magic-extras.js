@@ -116,24 +116,30 @@
         cursor:grab;display:inline-flex;align-items:center;justify-content:center;
         touch-action:none;user-select:none;-webkit-user-select:none;
         transition:transform .15s ease,box-shadow .15s ease;
-        animation:pv-fab-float 3.2s ease-in-out infinite;
       }
-      @keyframes pv-fab-float{
-        0%,100%{transform:translateY(0)}
         50%{transform:translateY(-5px)}
       }
       #${ROOT_ID} .pv-magic-btn:active{cursor:grabbing;animation:none;transform:scale(.96)}
       #${ROOT_ID} .pv-magic-btn.pv-dragging{cursor:grabbing;animation:none;transform:scale(1.04);box-shadow:0 18px 40px rgba(0,70,80,.45)}
       #${ROOT_ID} .pv-magic-btn[disabled]{opacity:.6;cursor:wait;animation:none}
-      #${ROOT_ID} .pv-magic-btn{overflow:visible;border:3px solid #fff}
-      #${ROOT_ID} .pv-magic-btn .pv-cusco-ring{position:absolute;inset:0;display:block;border-radius:50%;overflow:hidden;background:#fff}
-      #${ROOT_ID} .pv-magic-btn .pv-pronty-face{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;background:#fff;transform-origin:50% 88%;animation:pv-cusco-fab 3.6s ease-in-out infinite}
-      #${ROOT_ID} .pv-magic-btn .pv-cusco-lid{position:absolute;top:27%;width:13%;height:11%;border-radius:50%;background:#f4efe8;transform:scaleY(0);transform-origin:top;pointer-events:none;animation:pv-cusco-fab-blink 4.8s ease-in-out infinite}
-      #${ROOT_ID} .pv-magic-btn .pv-cusco-lid.l{left:40%}#${ROOT_ID} .pv-magic-btn .pv-cusco-lid.r{left:55%}
-      #${ROOT_ID} .pv-magic-btn .pv-cusco-name{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);padding:2px 9px;border:1.5px solid #fff;border-radius:999px;background:#07332f;color:#fff;font-size:11px;font-weight:900;line-height:1.35;white-space:nowrap;box-shadow:0 6px 16px rgba(7,51,47,.35);pointer-events:none}
-      @keyframes pv-cusco-fab{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-2deg)}}
-      @keyframes pv-cusco-fab-blink{0%,91%,100%{transform:scaleY(0)}94%,96%{transform:scaleY(1)}}
-      @media (prefers-reduced-motion:reduce){#${ROOT_ID} .pv-magic-btn,#${ROOT_ID} .pv-magic-btn .pv-pronty-face,#${ROOT_ID} .pv-magic-btn .pv-cusco-lid{animation:none!important}}
+      #${ROOT_ID} .pv-magic-btn{overflow:visible;border:0;background:transparent;box-shadow:none;width:70px;height:auto;flex-direction:column}
+      #${ROOT_ID} .pv-magic-btn .pv-cusco-ring{position:relative;inset:auto;width:62px;height:62px;flex:none;display:block;border:3px solid #fff;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 14px 32px rgba(0,70,80,.38)}
+      #${ROOT_ID} .pv-cusco-char{width:100%;height:100%;display:block;background:#fff}
+      #${ROOT_ID} .pv-cusco-body{transform-box:view-box;transform-origin:195px 300px;animation:pv-cusco-breathe 3.6s ease-in-out infinite}
+      #${ROOT_ID} .pv-cusco-head{transform-box:view-box;transform-origin:210px 196px;animation:pv-cusco-head-idle 3.6s ease-in-out infinite}
+      #${ROOT_ID} .pv-cusco-arm{transform-box:view-box;transform-origin:146px 208px;animation:pv-cusco-wave 1.15s ease-in-out infinite}
+      #${ROOT_ID} .pv-cusco-ear{transform-box:view-box}
+      #${ROOT_ID} .pv-cusco-ear.l{transform-origin:150px 96px;animation:pv-cusco-ear 5.2s ease-in-out infinite}
+      #${ROOT_ID} .pv-cusco-ear.r{transform-origin:272px 92px;animation:pv-cusco-ear 5.2s ease-in-out 2.6s infinite}
+      #${ROOT_ID} .pv-cusco-lid{fill:#eadfce;transform-box:fill-box;transform-origin:center;transform:scaleY(0);animation:pv-cusco-blink 4.6s ease-in-out infinite}
+      #${ROOT_ID} .pv-magic-btn .pv-cusco-name{position:relative;z-index:2;margin-top:-10px;padding:2px 10px;border:1.5px solid #fff;border-radius:999px;background:#07332f;color:#fff;font-size:11px;font-weight:900;line-height:1.35;white-space:nowrap;box-shadow:0 6px 16px rgba(7,51,47,.35);pointer-events:none}
+      @keyframes pv-cusco-breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2px) scaleY(1.012)}}
+      @keyframes pv-cusco-head-idle{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.6deg)}}
+      @keyframes pv-cusco-wave{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(8deg)}}
+      @keyframes pv-cusco-ear{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(-5deg)}96%{transform:rotate(3deg)}}
+      @keyframes pv-cusco-blink{0%,92%,100%{transform:scaleY(0)}95%,97%{transform:scaleY(1)}}
+      @media (prefers-reduced-motion:reduce){#${ROOT_ID} .pv-cusco-body,#${ROOT_ID} .pv-cusco-head,#${ROOT_ID} .pv-cusco-arm,#${ROOT_ID} .pv-cusco-ear,#${ROOT_ID} .pv-cusco-lid{animation:none!important}}
+      body.pv-keyboard-open #${ROOT_ID} .pv-magic-btn{display:none!important}
       #${ROOT_ID} .pv-magic-btn .pv-pronty-label{
         position:absolute;right:68px;bottom:14px;white-space:nowrap;
         background:#0f2c31;color:#fff;font:700 11px/1 inherit;letter-spacing:.02em;
@@ -1611,7 +1617,14 @@
 
   /** Avatar animato di Cusco per il pulsante flottante */
   function prontyFace() {
-    return `<span class="pv-cusco-ring"><img class="pv-pronty-face" src="./brand/cusco-ghana-192.svg?v=20261228b" alt="" aria-hidden="true"><span class="pv-cusco-lid l" aria-hidden="true"></span><span class="pv-cusco-lid r" aria-hidden="true"></span></span><span class="pv-cusco-name" aria-hidden="true">Cusco</span>`;
+    const img = "./brand/cusco-ghana.svg?v=20261228c";
+    const ARM="64,108 92,100 114,112 120,140 114,164 130,190 152,208 166,220 138,236 110,204 90,170 68,146 58,126";
+    const HEAD="118,92 140,48 190,34 245,40 288,72 300,122 278,172 232,198 178,200 138,178 120,135";
+    const EARL="110,80 124,30 162,20 192,48 188,92 140,104";
+    const EARR="232,52 262,24 300,36 314,78 292,108 248,96";
+    const clip=(n,pts)=>`<clipPath id="pv-cusco-fab-${n}"><polygon points="${pts}"/></clipPath>`;
+    const layer=(n)=>`<image href="${img}" width="384" height="384" clip-path="url(#pv-cusco-fab-${n})"/>`;
+    return `<span class="pv-cusco-ring"><svg class="pv-cusco-char" viewBox="42 0 306 306" aria-hidden="true" focusable="false"><defs>${clip("arm",ARM)}${clip("head",HEAD)}${clip("earl",EARL)}${clip("earr",EARR)}${clip("pack","96,175 148,190 154,288 98,288")}${clip("shirt","138,180 275,180 278,305 136,305")}</defs><g class="pv-cusco-body"><image href="${img}" width="384" height="384"/><polygon points="${ARM}" fill="#fff"/><polygon points="${HEAD}" fill="#fff"/><polygon points="${EARL}" fill="#fff"/><polygon points="${EARR}" fill="#fff"/>${layer("pack")}${layer("shirt")}<g class="pv-cusco-head"><g class="pv-cusco-ear l">${layer("earl")}</g><g class="pv-cusco-ear r">${layer("earr")}</g>${layer("head")}<ellipse class="pv-cusco-lid" cx="190" cy="133" rx="11" ry="12"/><ellipse class="pv-cusco-lid" cx="239" cy="135" rx="10" ry="11"/></g><g class="pv-cusco-arm">${layer("arm")}</g></g></svg></span><span class="pv-cusco-name" aria-hidden="true">Cusco</span>`;
   }
   function ensureRoot() {
     ensureStyles();
@@ -8373,7 +8386,7 @@ Regole:
         .pv-tp-pay-strip{grid-template-columns:1fr 1fr}
         .pv-tp-pay-strip label{grid-column:1/-1}
       }
-      /* Contrasto riquadri 20261228b */
+      /* Contrasto riquadri 20261228c */
       #pv-trip-preventivo-panel .pv-tp-sheet{background:#efdfc0;border-top:2px solid rgba(23,48,44,.45);color:#17302c}
       .pv-tp-root .pv-tp-card,.pv-preventivo-workspace .pv-tp-card,#pv-tp-lines .pv-tp-line,.pv-tp-root .pv-esim-card,.pv-funding-plan,.pv-food-summary,.pv-tp-pay-strip{border:1.5px solid rgba(23,48,44,.45);box-shadow:0 8px 22px rgba(7,51,47,.12)}
       html[data-pv-theme="dark"] #pv-trip-preventivo-panel .pv-tp-sheet{background:#07110e;border-top-color:rgba(238,243,236,.45);color:#eef3ec}
