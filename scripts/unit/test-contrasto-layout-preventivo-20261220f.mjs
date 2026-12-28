@@ -1,4 +1,4 @@
-// Contrasto riquadri + layout alto + Preventivo 20261228b
+// Contrasto riquadri + layout alto + Preventivo 20261228c
 // Segnalazioni iPhone Scuro (stamp e): barra scura rettangolare in alto,
 // «+» viaggi sopra il testo, Preventivo da Altro che non apriva nulla,
 // «+ Spesa» sopra tab/testi, riquadri quasi uguali allo sfondo ovunque.
@@ -49,11 +49,11 @@ ok("altro e menu contrastati", css.includes("#pv-more-panel .pv-more-item{backgr
 
 // Stamp e copia servita
 ok("stamp g precedente f e storico e via budget",
-  read("lib/architettura.mjs").includes('STAMP = "20261228b"') &&
+  read("lib/architettura.mjs").includes('STAMP = "20261228c"') &&
+  existsSync("assets/nuovo-viaggio-20261228c.js") &&
   existsSync("assets/nuovo-viaggio-20261228b.js") &&
-  existsSync("assets/nuovo-viaggio-20261228a.js") &&
   !existsSync("assets/nuovo-viaggio-20261220e.js") &&
-  read("assets/nuovo-viaggio-20261228b.js") === nv &&
+  read("assets/nuovo-viaggio-20261228c.js") === nv &&
   statSync("nuovo-viaggio.js").size < 315000);
-console.log(`\ncontrasto layout preventivo 20261228b: ${failed ? `FAIL ${failed}` : "tutto ok"}`);
+console.log(`\ncontrasto layout preventivo 20261228c: ${failed ? `FAIL ${failed}` : "tutto ok"}`);
 process.exit(failed ? 1 : 0);

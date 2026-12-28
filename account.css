@@ -1497,7 +1497,7 @@ body.pv-primary-nav-ready{padding-bottom:calc(92px + env(safe-area-inset-bottom,
 dialog.pv-trip-push label{display:block;margin:14px 0}
 dialog.pv-trip-push label input{display:block;width:100%;min-height:50px;margin-top:8px;padding:11px 14px;border-radius:14px;box-sizing:border-box}
 
-/* ===== Contrasto riquadri + layout alto (20261228b) =====
+/* ===== Contrasto riquadri + layout alto (20261228c) =====
    Riquadri troppo simili allo sfondo in ogni sezione (Chiaro e Scuro):
    pagina piu profonda, carta distinta, bordo netto. Il «+» in
    «I tuoi viaggi» copriva il sottotitolo: titolo e nota riservano lo
@@ -1524,3 +1524,12 @@ html[data-pv-theme="dark"] #pv-primary-nav .pv-primary-nav-inner{background:var(
 /* Altro è un foglio modale: velo scuro sul contenuto dietro, tocco fuori chiude. */
 body.pv-more-open #pv-more-panel{box-shadow:0 0 0 100vmax rgba(4,18,15,.55),0 24px 60px rgba(7,51,47,.35)}
 body.pv-more-open :is(#pv-nuova-schermata,#root){pointer-events:none}
+
+/* Tastiera aperta (20261228c): niente menu/pallini in mezzo allo schermo. */
+body.pv-keyboard-open #pv-primary-nav,
+body.pv-keyboard-open .pv-nv-cusco-bubble,
+body.pv-keyboard-open #pv-magic-open,
+body.pv-keyboard-open .pv-prev-launch,
+body.pv-keyboard-open #pv-plat-fab {
+  display: none !important;
+}

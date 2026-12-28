@@ -13,6 +13,26 @@ const TEXT_SIZES = {
   xl: { label: "Extra", zoom: "1.1875" },
 };
 const API = "/api/account";
+
+/* Tastiera iOS aperta: menu principale e pallini flottanti si nascondono,
+   cosi' non restano in mezzo allo schermo sopra la tastiera. */
+(() => {
+  const editable = (el) => el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable);
+  const syncKeyboard = () => {
+    const vv = window.visualViewport;
+    const shrunk = vv ? (window.innerHeight - vv.height - (vv.offsetTop || 0)) > 120 : false;
+    const open = Boolean(shrunk || editable(document.activeElement) && vv && vv.height < window.innerHeight - 80);
+    document.body.classList.toggle("pv-keyboard-open", open);
+    document.querySelectorAll("#pv-primary-nav, .pv-nv-cusco-bubble, #pv-magic-open, .pv-prev-launch, #pv-plat-fab").forEach((el) => {
+      if (open) el.style.setProperty("display", "none", "important");
+      else el.style.removeProperty("display");
+    });
+  };
+  window.visualViewport?.addEventListener("resize", syncKeyboard, { passive: true });
+  window.visualViewport?.addEventListener("scroll", syncKeyboard, { passive: true });
+  document.addEventListener("focusin", () => setTimeout(syncKeyboard, 60), { passive: true });
+  document.addEventListener("focusout", () => setTimeout(syncKeyboard, 120), { passive: true });
+})();
 /** Client-side session ceiling (matches server 30d sliding). Local tokens keep 30d too. */
 const CLIENT_SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 30;
 
@@ -767,7 +787,7 @@ function ensureUi() {
     return;
   }
 
-  const brandMark = `<img class="pv-account-mark" src="./brand/pronti-via-icona.svg?v=20261228b" alt="" aria-hidden="true">`;
+  const brandMark = `<img class="pv-account-mark" src="./brand/pronti-via-icona.svg?v=20261228c" alt="" aria-hidden="true">`;
 
   const gate = document.createElement("div");
   gate.id = "pv-account-gate";
@@ -1657,29 +1677,29 @@ const APP_MODULE = "/assets/index-loadfix-20261120w.js";
    non vengono rieseguiti). */
 const LAZY_STYLES = [
   "/assets/index-JJ3bX5VS.css",
-  "/travel-diary.css?v=20261228b",
+  "/travel-diary.css?v=20261228c",
 ];
 /* Fase 1 fluidita': nucleo leggero prima della SPA (navigazione, strumenti,
    gruppo, tema). Le suite pesanti (Cusco, spese, preventivo, assicurazione,
    app-suite) partono in idle dopo il primo disegno o al primo tocco che le
    richiede: l'avvio non aspetta piu' ~820 KB di codice non ancora usato. */
 const CORE_SCRIPTS = [
-  "/assets/ux-suite-20261216b.js?v=20261228b",
-  "/assets/pv-platform-20261118c.js?v=20261228b",
-  "/assets/destination-theme-20261119u.js?v=20261228b",
+  "/assets/ux-suite-20261216b.js?v=20261228c",
+  "/assets/pv-platform-20261118c.js?v=20261228c",
+  "/assets/destination-theme-20261119u.js?v=20261228c",
   // Fase 0+1: nuova schermata viaggio a fianco della vecchia
   // (interruttore spento di default, ripiego immediato).
-  "/assets/nuovo-viaggio-20261228b.js?v=20261228b",
+  "/assets/nuovo-viaggio-20261228c.js?v=20261228c",
 ];
 const EXTRA_SCRIPTS = [
-  "/assets/magic-extras-20261120s.js?v=20261228b",
-  "/assets/expense-suite-20261111m.js?v=20261228b",
-  "/assets/expense-splitwise-20261111o.js?v=20261228b",
-  "/assets/app-suite-20261118h.js?v=20261228b",
-  "/assets/preventivo-islanda-20261117e.js?v=20261228b",
-  "/assets/assicurazione-20261120w.js?v=20261228b",
+  "/assets/magic-extras-20261120s.js?v=20261228c",
+  "/assets/expense-suite-20261111m.js?v=20261228c",
+  "/assets/expense-splitwise-20261111o.js?v=20261228c",
+  "/assets/app-suite-20261118h.js?v=20261228c",
+  "/assets/preventivo-islanda-20261117e.js?v=20261228c",
+  "/assets/assicurazione-20261120w.js?v=20261228c",
   "/places-suggest.js?v=20261120v",
-  "/trip-notifications.js?v=20261228b",
+  "/trip-notifications.js?v=20261228c",
 ];
 const LAZY_SCRIPTS = [...CORE_SCRIPTS, ...EXTRA_SCRIPTS];
 const lazyLoaded = new Set();
@@ -1733,9 +1753,9 @@ function ensureAppSuites() {
       // se non caricano, la home resta quella di prima, niente blocco.
       try {
         const [nextAction, saveState, shared] = await Promise.all([
-          import("./lib/next-action.mjs?v=20261228b"),
-          import("./lib/sync-state.mjs?v=20261228b"),
-          import("./lib/shared-helpers.mjs?v=20261228b"),
+          import("./lib/next-action.mjs?v=20261228c"),
+          import("./lib/sync-state.mjs?v=20261228c"),
+          import("./lib/shared-helpers.mjs?v=20261228c"),
         ]);
         window.__pvShared = shared;
         window.__pvPickNextAction = nextAction.pickNextAction;
@@ -2297,7 +2317,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261228b";
+const SHELL_VER = "20261228c";
 
 async function ensureFreshShell() {
   try {

@@ -1,4 +1,4 @@
-// Pacchetto A condivisione chiara 20261228b: audit payload veri,
+// Pacchetto A condivisione chiara 20261228c: audit payload veri,
 // classificazione, invito guidato, anteprima amico, etichette, stamp.
 import { readFileSync, existsSync, statSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -127,10 +127,10 @@ ok("etichette nelle sezioni", (nv.match(/vis\("/g) || []).length >= 20 &&
   nv.includes('vis("telefono")') && nv.includes('vis("soloTu")') && nv.includes('vis("gruppo")'));
 ok("snapshot client senza personali", shim.includes('"savings", "insurance", "prepReminders"') &&
   shim.includes("checklist: []"));
-ok("stamp c, precedente b, storico a via, budget", read("lib/architettura.mjs").includes('STAMP = "20261228b"') &&
-  existsSync("assets/nuovo-viaggio-20261228b.js") && existsSync("assets/nuovo-viaggio-20261228a.js") &&
+ok("stamp c, precedente b, storico a via, budget", read("lib/architettura.mjs").includes('STAMP = "20261228c"') &&
+  existsSync("assets/nuovo-viaggio-20261228c.js") && existsSync("assets/nuovo-viaggio-20261228b.js") &&
   !existsSync("assets/nuovo-viaggio-20261220c.js") &&
-  read("assets/nuovo-viaggio-20261228b.js") === nv && statSync("nuovo-viaggio.js").size < 315000,
+  read("assets/nuovo-viaggio-20261228c.js") === nv && statSync("nuovo-viaggio.js").size < 315000,
   `${statSync("nuovo-viaggio.js").size} byte`);
-console.log(`\ncondivisione chiara 20261228b: ${failed ? `FAIL ${failed}` : "tutto ok"}`);
+console.log(`\ncondivisione chiara 20261228c: ${failed ? `FAIL ${failed}` : "tutto ok"}`);
 if (failed) process.exit(1);
