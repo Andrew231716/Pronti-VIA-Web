@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pacchetto A (2026-12-17, stamp 20261228i): sblocco navigazione e
+// Pacchetto A (2026-12-17, stamp 20261228k): sblocco navigazione e
 // sicurezza link. Inviti viewer/editor/revoca/scadenza simulati con
 // i veri handler Netlify su KV temporaneo; fixture generiche.
 import { readFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
@@ -21,7 +21,7 @@ const ux = read("ux-suite.js");
 
 // Navigazione
 ok("menu ordine fisso Prima/Durante", JSON.stringify(PHASE_NAV.prepara) === JSON.stringify(NAV_ORDER) &&
-  JSON.stringify(PHASE_NAV.durante) === JSON.stringify(NAV_ORDER) && NAV_ORDER.length === 9);
+  JSON.stringify(PHASE_NAV.durante) === JSON.stringify(NAV_ORDER) && NAV_ORDER.length === 10);
 ok("hero solo home, testata compatta altrove", /isHome \? heroHtml/.test(suite) && /pv-nv-compact/.test(suite));
 ok("barra una riga con fade scorri", /\.pv-nv-sticky\{display:flex/.test(suite) && /mask-image:linear-gradient\(90deg/.test(suite));
 ok("tocco sezione scrolla al contenuto", /scrollToContent = true/.test(suite) && /#pv-nv-content/.test(suite));
@@ -63,11 +63,11 @@ ok("codice 6 caratteri rimosso dalla UX", !/makeInviteCode/.test(ux) && /non si 
 ok("landing personale dichiara permesso", existsSync("invito-personale.html") &&
   /potrai leggere il viaggio e votare/.test(read("invito-personale.html")) &&
   /potrai modificare il viaggio/.test(read("invito-personale.html")));
-ok("copie servite identiche", read("assets/nuovo-viaggio-20261228i.js") === suite &&
+ok("copie servite identiche", read("assets/nuovo-viaggio-20261228k.js") === suite &&
   read("assets/api-shim-20261119f.js") === shim && read("assets/ux-suite-20261216b.js") === ux &&
   read("assets/pv-platform-20261118c.js") === read("pv-platform.js"));
-ok("stamp j coerente", suite.includes('STAMP = "20261228i"') && read("index.html").includes("20261228i") &&
-  read("sw.js").includes("20261228i") && read("account.js").includes("nuovo-viaggio-20261228i.js?v=20261228i"));
+ok("stamp j coerente", suite.includes('STAMP = "20261228k"') && read("index.html").includes("20261228k") &&
+  read("sw.js").includes("20261228k") && read("account.js").includes("nuovo-viaggio-20261228k.js?v=20261228k"));
 
 // Backend simulato: inviti, voto viewer, revoca, scadenza, share pubblico
 const dir = mkdtempSync(join(tmpdir(), "pv-pacchetto-a-"));
@@ -168,4 +168,4 @@ try {
 }
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\npacchetto A 20261228i ok");
+console.log("\npacchetto A 20261228k ok");

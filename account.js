@@ -221,20 +221,10 @@ function placeThemeToggle() {
   if (!onTrip) onTrip = document.body.classList.contains("pv-trip-open");
 
   if (!onTrip) {
-    const topActions = document.querySelector("#root .topbar .top-actions");
-    const nuovo = [...(topActions?.querySelectorAll("button") || document.querySelectorAll("#root button"))].find((el) =>
-      /^\+?\s*nuovo viaggio$/i.test((el.textContent || "").replace(/\s+/g, " ").trim())
-    );
-    const trips = [...(topActions?.querySelectorAll("button") || [])].find((el) =>
-      /^i tuoi viaggi$/i.test((el.textContent || "").trim())
-    );
-    // Nuovo viaggio is hidden in the sheet; park Sistema beside «I tuoi viaggi».
-    const anchor = trips || nuovo;
-    if (anchor) {
-      if (nuovo) nuovo.classList.add("pv-home-nuovo");
-      if (btn.previousElementSibling !== anchor && btn.nextElementSibling !== anchor) {
-        anchor.insertAdjacentElement("afterend", btn);
-      }
+    const chipMain = document.querySelector("#pv-account-chip .pv-account-chip-main");
+    const hint = document.getElementById("pv-account-chip-hint");
+    if (chipMain && hint) {
+      if (btn.parentElement !== chipMain) hint.insertAdjacentElement("beforebegin", btn);
       setMode("home");
       return;
     }
@@ -804,7 +794,7 @@ function ensureUi() {
     return;
   }
 
-  const brandMark = `<img class="pv-account-mark" src="./brand/pronti-via-icona.svg?v=20261228i" alt="" aria-hidden="true">`;
+  const brandMark = `<img class="pv-account-mark" src="./brand/pronti-via-icona.svg?v=20261228k" alt="" aria-hidden="true">`;
 
   const gate = document.createElement("div");
   gate.id = "pv-account-gate";
@@ -1105,7 +1095,7 @@ function ensureUi() {
     } catch {
       /* ignore */
     }
-    setNavCurrent("home");
+    document.body.dataset.pvView = "home"; setNavCurrent("home");
     if (document.body.classList.contains("pv-nv-open")) {
       window.__pvNuovaSchermata?.closeTo?.("home");
       return;
@@ -1125,7 +1115,7 @@ function ensureUi() {
     setNavCurrent("more"); setMoreOpen(true);
   });
   nav.querySelector("#pv-nav-trips").addEventListener("click", () => {
-    setNavCurrent("trips");
+    document.body.dataset.pvView = "trips"; setNavCurrent("trips");
     if (document.body.classList.contains("pv-nv-open")) window.__pvNuovaSchermata?.closeTo?.("trips");
     if (typeof window.__pvOpenManageTrips === "function") window.__pvOpenManageTrips();
     else whenSuitesReady(() => window.__pvOpenManageTrips?.());
@@ -1699,29 +1689,29 @@ const APP_MODULE = "/assets/index-loadfix-20261120w.js";
    non vengono rieseguiti). */
 const LAZY_STYLES = [
   "/assets/index-JJ3bX5VS.css",
-  "/travel-diary.css?v=20261228i",
+  "/travel-diary.css?v=20261228k",
 ];
 /* Fase 1 fluidita': nucleo leggero prima della SPA (navigazione, strumenti,
    gruppo, tema). Le suite pesanti (Cusco, spese, preventivo, assicurazione,
    app-suite) partono in idle dopo il primo disegno o al primo tocco che le
    richiede: l'avvio non aspetta piu' ~820 KB di codice non ancora usato. */
 const CORE_SCRIPTS = [
-  "/assets/ux-suite-20261216b.js?v=20261228i",
-  "/assets/pv-platform-20261118c.js?v=20261228i",
-  "/assets/destination-theme-20261119u.js?v=20261228i",
+  "/assets/ux-suite-20261216b.js?v=20261228k",
+  "/assets/pv-platform-20261118c.js?v=20261228k",
+  "/assets/destination-theme-20261119u.js?v=20261228k",
   // Fase 0+1: nuova schermata viaggio a fianco della vecchia
   // (interruttore spento di default, ripiego immediato).
-  "/assets/nuovo-viaggio-20261228i.js?v=20261228i",
+  "/assets/nuovo-viaggio-20261228k.js?v=20261228k",
 ];
 const EXTRA_SCRIPTS = [
-  "/assets/magic-extras-20261120s.js?v=20261228i",
-  "/assets/expense-suite-20261111m.js?v=20261228i",
-  "/assets/expense-splitwise-20261111o.js?v=20261228i",
-  "/assets/app-suite-20261118h.js?v=20261228i",
-  "/assets/preventivo-islanda-20261117e.js?v=20261228i",
-  "/assets/assicurazione-20261120w.js?v=20261228i",
+  "/assets/magic-extras-20261120s.js?v=20261228k",
+  "/assets/expense-suite-20261111m.js?v=20261228k",
+  "/assets/expense-splitwise-20261111o.js?v=20261228k",
+  "/assets/app-suite-20261118h.js?v=20261228k",
+  "/assets/preventivo-islanda-20261117e.js?v=20261228k",
+  "/assets/assicurazione-20261120w.js?v=20261228k",
   "/places-suggest.js?v=20261120v",
-  "/trip-notifications.js?v=20261228i",
+  "/trip-notifications.js?v=20261228k",
 ];
 const LAZY_SCRIPTS = [...CORE_SCRIPTS, ...EXTRA_SCRIPTS];
 const lazyLoaded = new Set();
@@ -1775,9 +1765,9 @@ function ensureAppSuites() {
       // se non caricano, la home resta quella di prima, niente blocco.
       try {
         const [nextAction, saveState, shared] = await Promise.all([
-          import("./lib/next-action.mjs?v=20261228i"),
-          import("./lib/sync-state.mjs?v=20261228i"),
-          import("./lib/shared-helpers.mjs?v=20261228i"),
+          import("./lib/next-action.mjs?v=20261228k"),
+          import("./lib/sync-state.mjs?v=20261228k"),
+          import("./lib/shared-helpers.mjs?v=20261228k"),
         ]);
         window.__pvShared = shared;
         window.__pvPickNextAction = nextAction.pickNextAction;
@@ -2357,7 +2347,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261228i";
+const SHELL_VER = "20261228k";
 
 async function ensureFreshShell() {
   try {
