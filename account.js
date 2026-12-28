@@ -804,7 +804,7 @@ function ensureUi() {
     return;
   }
 
-  const brandMark = `<img class="pv-account-mark" src="./brand/pronti-via-icona.svg?v=20261228e" alt="" aria-hidden="true">`;
+  const brandMark = `<img class="pv-account-mark" src="./brand/pronti-via-icona.svg?v=20261228f" alt="" aria-hidden="true">`;
 
   const gate = document.createElement("div");
   gate.id = "pv-account-gate";
@@ -1694,29 +1694,29 @@ const APP_MODULE = "/assets/index-loadfix-20261120w.js";
    non vengono rieseguiti). */
 const LAZY_STYLES = [
   "/assets/index-JJ3bX5VS.css",
-  "/travel-diary.css?v=20261228e",
+  "/travel-diary.css?v=20261228f",
 ];
 /* Fase 1 fluidita': nucleo leggero prima della SPA (navigazione, strumenti,
    gruppo, tema). Le suite pesanti (Cusco, spese, preventivo, assicurazione,
    app-suite) partono in idle dopo il primo disegno o al primo tocco che le
    richiede: l'avvio non aspetta piu' ~820 KB di codice non ancora usato. */
 const CORE_SCRIPTS = [
-  "/assets/ux-suite-20261216b.js?v=20261228e",
-  "/assets/pv-platform-20261118c.js?v=20261228e",
-  "/assets/destination-theme-20261119u.js?v=20261228e",
+  "/assets/ux-suite-20261216b.js?v=20261228f",
+  "/assets/pv-platform-20261118c.js?v=20261228f",
+  "/assets/destination-theme-20261119u.js?v=20261228f",
   // Fase 0+1: nuova schermata viaggio a fianco della vecchia
   // (interruttore spento di default, ripiego immediato).
-  "/assets/nuovo-viaggio-20261228e.js?v=20261228e",
+  "/assets/nuovo-viaggio-20261228f.js?v=20261228f",
 ];
 const EXTRA_SCRIPTS = [
-  "/assets/magic-extras-20261120s.js?v=20261228e",
-  "/assets/expense-suite-20261111m.js?v=20261228e",
-  "/assets/expense-splitwise-20261111o.js?v=20261228e",
-  "/assets/app-suite-20261118h.js?v=20261228e",
-  "/assets/preventivo-islanda-20261117e.js?v=20261228e",
-  "/assets/assicurazione-20261120w.js?v=20261228e",
+  "/assets/magic-extras-20261120s.js?v=20261228f",
+  "/assets/expense-suite-20261111m.js?v=20261228f",
+  "/assets/expense-splitwise-20261111o.js?v=20261228f",
+  "/assets/app-suite-20261118h.js?v=20261228f",
+  "/assets/preventivo-islanda-20261117e.js?v=20261228f",
+  "/assets/assicurazione-20261120w.js?v=20261228f",
   "/places-suggest.js?v=20261120v",
-  "/trip-notifications.js?v=20261228e",
+  "/trip-notifications.js?v=20261228f",
 ];
 const LAZY_SCRIPTS = [...CORE_SCRIPTS, ...EXTRA_SCRIPTS];
 const lazyLoaded = new Set();
@@ -1770,9 +1770,9 @@ function ensureAppSuites() {
       // se non caricano, la home resta quella di prima, niente blocco.
       try {
         const [nextAction, saveState, shared] = await Promise.all([
-          import("./lib/next-action.mjs?v=20261228e"),
-          import("./lib/sync-state.mjs?v=20261228e"),
-          import("./lib/shared-helpers.mjs?v=20261228e"),
+          import("./lib/next-action.mjs?v=20261228f"),
+          import("./lib/sync-state.mjs?v=20261228f"),
+          import("./lib/shared-helpers.mjs?v=20261228f"),
         ]);
         window.__pvShared = shared;
         window.__pvPickNextAction = nextAction.pickNextAction;
@@ -2111,22 +2111,40 @@ function startMemberJoinSync() {
   setTimeout(run, 4000);
 }
 
+let syncInFlight = false;
+function canonicalTripsForSync(input) {
+  const trips = new Map();
+  for (const item of Array.isArray(input) ? input : []) {
+    if (typeof item?.id !== "string" || typeof item?.key !== "string" || !item.id || !item.key) continue;
+    trips.set(item.id, {
+      id: item.id,
+      key: item.key,
+      title: typeof item.title === "string" && item.title ? item.title.slice(0, 120) : "Viaggio",
+    });
+  }
+  return [...trips.values()].slice(0, 40);
+}
 function startTripSync() {
   if (syncTimer) return;
   const push = async () => {
-    if (!state.token || String(state.token).startsWith("local:")) return;
-    const trips = readLocalTrips();
-    const payload = JSON.stringify(trips);
+    if (syncInFlight || !state.token || String(state.token).startsWith("local:")) return;
+    // Solo id/chiave/titolo, in forma stabile: timestamp o campi extra
+    // dei link recenti non devono far riscrivere l'account ogni 8 secondi.
+    const trips = canonicalTripsForSync(readLocalTrips());
+    const payload = JSON.stringify(trips.map(t => [t.id, t.key, t.title]).sort());
     if (payload === lastPayload) return;
-    lastPayload = payload;
+    syncInFlight = true;
     try {
       await api("save-trips", {
         method: "PUT",
         token: state.token,
         body: { trips },
       });
+      lastPayload = payload;
     } catch {
       lastPayload = "";
+    } finally {
+      syncInFlight = false;
     }
   };
   syncTimer = setInterval(() => { if (!document.hidden) push(); }, 8000);
@@ -2334,7 +2352,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261228e";
+const SHELL_VER = "20261228f";
 
 async function ensureFreshShell() {
   try {
