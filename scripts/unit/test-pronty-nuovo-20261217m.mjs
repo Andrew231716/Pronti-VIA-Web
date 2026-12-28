@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pronty nuovo dentro la schermata immersiva (20261225a): niente
+// Pronty nuovo dentro la schermata immersiva (20261228a): niente
 // pannello vecchio, niente barra vecchia, date italiane, duplicati.
 // Fixture generiche, nessun dato personale.
 import { readFileSync, existsSync } from "node:fs";
@@ -36,7 +36,7 @@ const added = lib.addProntyIdeas(trip, ideas, ideas.map((i) => i.id), (idea, n) 
 ok("aggiungi selezionati: niente duplicati, conteggi giusti, campi preservati",
   added.added === 2 && added.skipped === 1 && added.trip.stops.length === 3 &&
   added.trip.meta.campoSconosciuto === "resta" &&
-  added.trip.stops[1].notes.includes("Suggerito da Pronty"));
+  added.trip.stops[1].notes.includes("Suggerito da Cusco"));
 const again = lib.addProntyIdeas(added.trip, ideas, ideas.map((i) => i.id));
 ok("riaggiungere le stesse idee non crea doppioni", again.added === 0 && again.trip.stops.length === 3);
 ok("lingua Ghana inglese, Roma italiano, frasario pronto",
@@ -50,7 +50,7 @@ ok("risposta locale dai dati veri", /1 tappa/.test(lib.prontyLocalReply(trip, "c
 
 ok("Pronty sezione nuova con Idee Chiedi Lingua e menu basso",
   /function prontyHtml/.test(suite) && /data-nv-pronty-tab/.test(suite) &&
-  lib.NAV_ORDER.includes("pronty") && /pronty: "Pronty"/.test(suite) &&
+  lib.NAV_ORDER.includes("pronty") && /pronty: "Cusco"/.test(suite) &&
   /pv-nv-bottomnav/.test(suite));
 ok("niente pannello vecchio dalla nuova schermata",
   !/__pvOpenProntyContextual/.test(suite) && !/prontyReturnBtn/.test(suite) &&
@@ -63,15 +63,15 @@ ok("date italiane nelle idee, niente ISO a schermo",
   /dayLabel\(idea\.day\)/.test(suite) && !/Giorno \$\{/.test(suite));
 ok("contrasti Pronty scuro/chiaro, icona Finestra in testata",
   /html\[data-pv-theme="dark"\] \.pv-nv-idea\{background:#16282c;color:#edf5f5/.test(suite) &&
-  /pv-nv-pronty-head[\s\S]{0,300}brand\/pronti-via-icona\.svg/.test(suite));
+  /cuscoAvatarHtml[\s\S]{0,500}brand\/cusco-ghana\.svg/.test(suite));
 ok("chiudi torna alla sezione precedente",
   /prontyReturn/.test(suite) && /action === "pronty-close"/.test(suite));
 ok("stamp m coerente, copia servita identica, precedente l resta, j via",
-  suite.includes('STAMP = "20261225a"') &&
-  read("assets/nuovo-viaggio-20261225a.js") === suite &&
-  existsSync("assets/nuovo-viaggio-20261222b.js") &&
+  suite.includes('STAMP = "20261228a"') &&
+  read("assets/nuovo-viaggio-20261228a.js") === suite &&
+  existsSync("assets/nuovo-viaggio-20261225a.js") &&
   !existsSync("assets/nuovo-viaggio-20261217j.js") &&
   read("assets/magic-extras-20261120s.js") === magic &&
-  read("account.js").includes("nuovo-viaggio-20261225a.js?v=20261225a"));
-console.log(`\npronty nuovo 20261225a ${failed ? "FAIL " + failed : "ok"}`);
+  read("account.js").includes("nuovo-viaggio-20261228a.js?v=20261228a"));
+console.log(`\npronty nuovo 20261228a ${failed ? "FAIL " + failed : "ok"}`);
 process.exit(failed ? 1 : 0);

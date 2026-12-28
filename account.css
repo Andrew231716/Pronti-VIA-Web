@@ -648,7 +648,7 @@ html[data-pv-theme="dark"] #pv-theme-toggle.pv-theme-toggle--home {
   }
 }
 
-/* Primary bottom nav — Inizio · Viaggi · Gruppo · Pronty · Altro */
+/* Primary bottom nav — Inizio · Viaggi · Gruppo · Cusco · Altro */
 #pv-primary-nav {
   position: fixed;
   z-index: 99995;
@@ -1467,7 +1467,7 @@ body.pv-primary-nav-ready{padding-bottom:calc(104px + env(safe-area-inset-bottom
 @media (max-width:720px){#pv-account-gate .pv-account-card{border-radius:30px 30px 0 0}}
 #pv-account-gate .pv-account-submit{background:linear-gradient(135deg,#0e665e,var(--bozza-teal));color:#fff;border:0}
 #pv-account-gate .pv-trial-start{min-height:54px;border-radius:18px;background:linear-gradient(135deg,var(--bozza-gold),#d9822b);color:#2c1a05;border:0;font-weight:800;width:100%}
-/* Pannelli vecchie suite (Gruppo, Preventivo, Pronty vecchio): stessa lingua */
+/* Pannelli vecchie suite (Gruppo, Preventivo, Cusco vecchio): stessa lingua */
 #pv-plat-panel,#pv-magic-panel,#pv-preventivo-root .pv-prev-shell{background:var(--bozza-paper)!important;color:var(--bozza-ink)!important}
 #pv-plat-panel :is(.pv-plat-card,.pv-plat-stat),#pv-magic-panel :is(.pv-magic-card,.card){background:var(--bozza-card)!important;color:var(--bozza-ink)!important;border:1px solid var(--bozza-line)!important;border-radius:24px!important;box-shadow:0 8px 24px rgba(7,51,47,.07)}
 #pv-plat-panel button,#pv-magic-panel button{min-height:50px;border-radius:16px}
@@ -1497,7 +1497,7 @@ body.pv-primary-nav-ready{padding-bottom:calc(92px + env(safe-area-inset-bottom,
 dialog.pv-trip-push label{display:block;margin:14px 0}
 dialog.pv-trip-push label input{display:block;width:100%;min-height:50px;margin-top:8px;padding:11px 14px;border-radius:14px;box-sizing:border-box}
 
-/* ===== Contrasto riquadri + layout alto (20261225a) =====
+/* ===== Contrasto riquadri + layout alto (20261228a) =====
    Riquadri troppo simili allo sfondo in ogni sezione (Chiaro e Scuro):
    pagina piu profonda, carta distinta, bordo netto. Il «+» in
    «I tuoi viaggi» copriva il sottotitolo: titolo e nota riservano lo

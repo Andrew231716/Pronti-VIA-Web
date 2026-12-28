@@ -49,8 +49,8 @@ test("magic root z-index clears Hub stacking context", () => {
   assert.match(ux, /z-index:120050!important/);
 });
 
-test("bacchetta still rendered by magic-extras", () => {
-  assert.match(magic, /Bacchetta magica/);
+test("Cusco animato still rendered by magic-extras", () => {
+  assert.match(magic, /Cusco animato/);
   assert.match(magic, /id="pv-magic-open"/);
   assert.match(magic, /function renderFab/);
   assert.ok(assetWired("magic-extras"));

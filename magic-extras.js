@@ -1,6 +1,6 @@
 /**
  * Free Wanderlog-parity extras for Pronti? VIA!
- * - Pronty (Bacchetta magica): AI floating companion — Idee + chat + Lingua
+ * - Cusco animato: aiuto viaggio — Idee + chat + Lingua
  *   Funziona prima e durante il viaggio; FAB a tondino spostabile
  * - Packing list templates
  * - Budget privato + expense category breakdown
@@ -9,7 +9,7 @@
 (() => {
   const STYLE_ID = "pv-magic-extras-css";
   const ROOT_ID = "pv-magic-root";
-  const AI_NAME = "Pronty";
+  const AI_NAME = "Cusco";
   const AI_FAB_POS_KEY = "viavia-pronty-fab-pos-v3";
   const AI_PANEL_POS_KEY = "viavia-pronty-panel-pos";
   // Dock: both FABs stack on the right, clear of the home indicator.
@@ -17,7 +17,7 @@
   const FAB_GAP = 24;
   const FAB_SIZE = 62;
   const FAB_DOCK_RIGHT = 18;
-  // Lower slot offset from safe bottom, then Pronty sits one slot above.
+  // Lower slot offset from safe bottom, then Cusco sits one slot above.
   const FAB_SLOT = FAB_SIZE + FAB_GAP;
   const PRONTY_FAB_BOTTOM = `calc(${FAB_SAFE} + ${FAB_SLOT}px)`;
   const DAY_COLORS = ["#007d82", "#4770b1", "#bb7735", "#8965a7", "#c05f67", "#528545", "#2a9d8f", "#e76f51"];
@@ -104,7 +104,7 @@
       #${ROOT_ID} > *{pointer-events:auto}
       #${ROOT_ID} .pv-magic-scrim{display:none;position:fixed;inset:0;background:rgba(12,32,40,.48);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);z-index:0}
       #${ROOT_ID}.pv-open .pv-magic-scrim{display:block}
-      /* While Pronty is open, hide competing FABs so they don't crowd the sheet */
+      /* While Cusco is open, hide competing FABs so they don't crowd the sheet */
       #${ROOT_ID}.pv-open .pv-magic-btn,
       body.pv-magic-open .pv-prev-launch,
       body.pv-magic-open #pv-plat-fab{opacity:0!important;pointer-events:none!important;visibility:hidden!important}
@@ -125,7 +125,7 @@
       #${ROOT_ID} .pv-magic-btn:active{cursor:grabbing;animation:none;transform:scale(.96)}
       #${ROOT_ID} .pv-magic-btn.pv-dragging{cursor:grabbing;animation:none;transform:scale(1.04);box-shadow:0 18px 40px rgba(0,70,80,.45)}
       #${ROOT_ID} .pv-magic-btn[disabled]{opacity:.6;cursor:wait;animation:none}
-      #${ROOT_ID} .pv-magic-btn .pv-pronty-face{width:42px;height:42px;display:block}
+      #${ROOT_ID} .pv-magic-btn .pv-pronty-face{width:48px;height:48px;display:block;border-radius:50%;object-fit:cover;background:#fff;animation:pv-cusco-fab 3.6s ease-in-out infinite}@keyframes pv-cusco-fab{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-2deg)}}@media (prefers-reduced-motion:reduce){#${ROOT_ID} .pv-magic-btn .pv-pronty-face{animation:none!important}}
       #${ROOT_ID} .pv-magic-btn .pv-pronty-label{
         position:absolute;right:68px;bottom:14px;white-space:nowrap;
         background:#0f2c31;color:#fff;font:700 11px/1 inherit;letter-spacing:.02em;
@@ -650,7 +650,7 @@
       el.style.bottom = "auto";
       el.style.zIndex = "120";
     };
-    // Pronty (smile) on top, Preventivo (doc) below — same order as the screenshot.
+    // Cusco (smile) on top, Preventivo (doc) below — same order as the screenshot.
     place(pronty, upperTop);
     place(prev, lowerTop);
   }
@@ -682,7 +682,7 @@
     if (panel) panel.hidden = !open;
     if (fab) fab.setAttribute("aria-expanded", open ? "true" : "false");
     if (!open) window.__pvProntyReturnFocus?.();
-    // Cover the fixed account Menu while Pronty is open (avoids double chrome).
+    // Cover the fixed account Menu while Cusco is open (avoids double chrome).
     if (chip) chip.style.visibility = open ? "hidden" : "";
     if (window.matchMedia && window.matchMedia("(max-width:640px)").matches) {
       document.documentElement.style.overflow = open ? "hidden" : "";
@@ -1601,21 +1601,10 @@
     return `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20 L14.5 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 4 l1.2 2.4 2.6.4-1.9 1.9.5 2.6L13 10.2 10.6 11.3l.5-2.6L9.2 6.8l2.6-.4L13 4z" fill="currentColor"/><path d="M16.5 14.5 l.7 1.4 1.5.2-1.1 1.1.3 1.5-1.4-.7-1.4.7.3-1.5-1.1-1.1 1.5-.2.7-1.4z" fill="currentColor"/></svg>`;
   }
 
-  /** Cute round face for Pronty FAB */
+  /** Avatar animato di Cusco per il pulsante flottante */
   function prontyFace() {
-    return `<svg class="pv-pronty-face" viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="28" fill="#e8fafa"/>
-      <circle cx="32" cy="32" r="28" fill="url(#pvProntyGlow)" opacity=".35"/>
-      <defs><radialGradient id="pvProntyGlow" cx="30%" cy="30%"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#007d82"/></radialGradient></defs>
-      <circle cx="23" cy="28" r="3.2" fill="#0f2c31"/>
-      <circle cx="41" cy="28" r="3.2" fill="#0f2c31"/>
-      <path d="M22 38c3.5 5 16.5 5 20 0" fill="none" stroke="#0f2c31" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="18" cy="34" r="3" fill="#ffb4a8" opacity=".85"/>
-      <circle cx="46" cy="34" r="3" fill="#ffb4a8" opacity=".85"/>
-      <path d="M44 14l1.1 2.2 2.4.3-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.3L44 14z" fill="#ffd56a"/>
-    </svg>`;
+    return `<img class="pv-pronty-face" src="./brand/cusco-ghana-192.svg?v=20261228a" alt="" aria-hidden="true">`;
   }
-
   function ensureRoot() {
     ensureStyles();
     let root = document.getElementById(ROOT_ID);
@@ -1664,7 +1653,7 @@
       return;
     }
     if (!document.body.classList.contains("pv-account-ready")) return;
-    // Hide Pronty on login/home — only while a trip is open (avoids covering the gate).
+    // Hide Cusco on login/home — only while a trip is open (avoids covering the gate).
     try {
       const p = new URLSearchParams(String(location.hash || "").replace(/^#/, ""));
       if (!fromNav && !panelOpen && !(p.get("trip") && p.get("key"))) {
@@ -1677,7 +1666,7 @@
     }
     // SPA uses class "loading" for BOTH the spinner ("Apriamo…") and the hard
     // error ("Non riusciamo ad aprire…"). Only block the FAB during the spinner
-    // — Pronty must remain reachable once a trip hash is present (incl. error).
+    // — Cusco must remain reachable once a trip hash is present (incl. error).
     if (!fromNav && document.querySelector("main.loading .spin")) return;
 
     const root = ensureRoot();
@@ -1689,9 +1678,9 @@
 
     root.innerHTML = `
       <div class="pv-magic-scrim" id="pv-magic-scrim"></div>
-      <button type="button" class="pv-magic-btn" id="pv-magic-open" aria-label="${AI_NAME} — Bacchetta magica" title="${AI_NAME}">
+      <button type="button" class="pv-magic-btn" id="pv-magic-open" aria-label="${AI_NAME}, il tuo aiuto nel viaggio" title="${AI_NAME}">
         ${prontyFace()}
-        <span class="pv-pronty-label">${AI_NAME} · Bacchetta magica</span>
+        <span class="pv-pronty-label">${AI_NAME}</span>
       </button>
       <div class="pv-magic-panel" id="pv-magic-panel" hidden></div>
     `;
@@ -1705,11 +1694,11 @@
   }
 
   window.__pvOpenTravelAssistant = () => window.__pvOpenProntyContextual("chiedi", "");
-  // Fase 2: Pronty contestuale — apre nella scheda giusta, con domanda
+  // Fase 2: Cusco contestuale — apre nella scheda giusta, con domanda
   // pronta se serve, e chiudendo torna il fuoco a dove eri.
   let prontyReturnFocus = null;
   window.__pvOpenProntyContextual = (tab = "chiedi", prompt = "") => {
-    // Solo schermata nuova: con un viaggio aperto Pronty vive dentro
+    // Solo schermata nuova: con un viaggio aperto Cusco vive dentro
     // la schermata immersiva, mai nel pannello vecchio con barra vecchia.
     if (tripAuth() && typeof window.__pvNuovaSchermata?.openPronty === "function") {
       void window.__pvNuovaSchermata.openPronty(tab, prompt);
@@ -1768,7 +1757,7 @@
           magicTripCache = data.trip;
         }
       } catch (err) {
-        // Keep Pronty usable even if trip load fails (pre-trip / offline).
+        // Keep Cusco usable even if trip load fails (pre-trip / offline).
         magicTripCache = magicTripCache || null;
         console.warn("[pronty]", err);
       }
@@ -1797,7 +1786,7 @@
 
   async function runMagicSuggest(panel) {
     panel.innerHTML = `
-      <div class="pv-panel-head pv-drag-handle">${magicTabsHtml("idee")}<h3>${AI_NAME} · Idee</h3><p class="pv-lead">Bacchetta magica — proposte per l’itinerario</p></div>
+      <div class="pv-panel-head pv-drag-handle">${magicTabsHtml("idee")}<h3>${AI_NAME} · Idee</h3><p class="pv-lead">Idee per il tuo itinerario</p></div>
       <div class="pv-panel-body"><p class="pv-status">Cerco luoghi intorno alla destinazione…</p></div>`;
     bindMagicTabs(panel);
     bindPanelChrome(panel);
@@ -3013,7 +3002,7 @@
             kind: "note",
             title,
             detail: String(row.detail || row.notes || "").slice(0, 200),
-            source: "Pronty",
+            source: "Cusco",
             payload: { note: String(row.notes || row.detail || title).slice(0, 1500) },
           };
           if (!rekind) return base;
@@ -3341,8 +3330,8 @@ Non inventare date/PNR assenti.`,
       let usedAi = false;
       const rawBlob = rawChunks.join("\n\n").trim();
       if ((!merged.length || merged.every((it) => importItemGaps(it).length >= 2)) && rawBlob.length >= 40) {
-        thinking.textContent = "Classificazione debole: chiedo una seconda lettura a Pronty…";
-        if (status) status.textContent = "Seconda lettura di Pronty…";
+        thinking.textContent = "Classificazione debole: chiedo una seconda lettura a Cusco…";
+        if (status) status.textContent = "Seconda lettura di Cusco…";
         const aiItems = await askAiToClassifyImport(rawBlob, sources);
         if (aiItems.length) {
           merged =
@@ -3375,7 +3364,7 @@ Non inventare date/PNR assenti.`,
           errors[0] ||
           "Non ho riconosciuto voci utili. Invia un file più chiaro oppure dimmi di cosa si tratta (volo, hotel, tappa…).";
       } else if (uncertain && usedAi) {
-        reply = `Seconda lettura di Pronty: ${merged.length} voci (${summary}). Alcuni dati possono mancare — correggimi o completa i campi evidenziati, poi «Invia alle sezioni».`;
+        reply = `Seconda lettura di Cusco: ${merged.length} voci (${summary}). Alcuni dati possono mancare — correggimi o completa i campi evidenziati, poi «Invia alle sezioni».`;
       } else if (uncertain) {
         reply = `Non ho capito bene il tipo: ho preparato una bozza nota da «${sources[0] || "file"}». Dimmi se è un volo, hotel o tappa, oppure salva come nota.`;
       } else if (incomplete) {
@@ -3559,7 +3548,7 @@ Non inventare date/PNR assenti.`,
       <div class="pv-panel-head pv-drag-handle">
         ${magicTabsHtml("chiedi")}
         <h3>${AI_NAME}</h3>
-        <p class="pv-lead">La tua Bacchetta magica: Pronty, il tuo aiuto per il viaggio ${duringTrip ? "in corso" : "in preparazione"} — domande, file e gestione pratica.</p>
+        <p class="pv-lead">Il tuo aiuto nel viaggio per il viaggio ${duringTrip ? "in corso" : "in preparazione"} — domande, file e gestione pratica.</p>
         <div class="pv-chips" id="pv-chat-chips">
           <button type="button" data-q="Posti da vedere e cose da fare con itinerario giorno per giorno">Itinerario</button>
           <button type="button" data-q="Dove mangiare di tipico e buono?">Dove mangiare</button>
@@ -3597,7 +3586,7 @@ Non inventare date/PNR assenti.`,
       const phase = duringTrip
         ? "Sono con te durante il viaggio"
         : "Ti aiuto a preparare il viaggio (e resto con te anche dopo)";
-      const hello = `Ciao! Sono ${AI_NAME}, la Bacchetta magica di Pronti? VIA!. ${phase} ${greetingWhere}${
+      const hello = `Ciao! Sono ${AI_NAME}, il tuo aiuto in Pronti? VIA!. ${phase} ${greetingWhere}${
         days.length ? ` (${days.length} giorni)` : ""
       }. Chiedimi posti e consigli, oppure allega un file (PDF, testo, foto): lo classifica e ti propone dove inserirlo (tappa, volo, hotel…).`;
       chatHistory = [{ role: "assistant", content: hello }];
@@ -3844,7 +3833,7 @@ Non inventare date/PNR assenti.`,
     const trip = structuredClone(data.trip);
     const prev = String(trip.notes || "").trim();
     const stamp = new Date().toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" });
-    trip.notes = prev ? `${prev}\n\n— ${stamp} (Pronty)\n${note}` : `— ${stamp} (Pronty)\n${note}`;
+    trip.notes = prev ? `${prev}\n\n— ${stamp} (Cusco)\n${note}` : `— ${stamp} (Cusco)\n${note}`;
     await saveTrip(auth, trip, data.revision);
     return { ok: true };
   }
@@ -3973,8 +3962,8 @@ Non inventare date/PNR assenti.`,
               lat: null,
               lng: null,
               address: "",
-              extract: "Aggiunto da Pronty",
-              notes: "Aggiunto da Pronty",
+              extract: "Aggiunto da Cusco",
+              notes: "Aggiunto da Cusco",
               source: "ai-command",
             },
             day
@@ -4024,7 +4013,7 @@ Non inventare date/PNR assenti.`,
       .map((c) => c.title)
       .filter(Boolean)
       .join("; ");
-    return `Sei ${AI_NAME}, la Bacchetta magica di Pronti? VIA! — companion AI per GESTIRE il viaggio (non solo chiacchiere).
+    return `Sei ${AI_NAME}, il tuo aiuto in Pronti? VIA! — companion AI per GESTIRE il viaggio (non solo chiacchiere).
 Rispondi SEMPRE in italiano: tono cordiale, concreto, actionable. 2–6 frasi + elenco breve se serve. Niente markdown pesante.
 ${phase}
 Contesto viaggio:
@@ -4371,7 +4360,7 @@ Regole:
         if (signal.aborted) break;
       }
     }
-    throw new Error("Pronty temporaneamente non disponibile.");
+    throw new Error("Cusco temporaneamente non disponibile.");
   }
 
   async function resolveAiPlaces(aiPlaces, destination, title, lat, lng) {
@@ -4661,7 +4650,7 @@ Regole:
 
       if (!reply) {
         reply =
-          "Il servizio Pronty è temporaneamente non disponibile. Riprova oppure scegli una domanda su itinerario, ristoranti o budget.";
+          "Il servizio Cusco è temporaneamente non disponibile. Riprova oppure scegli una domanda su itinerario, ristoranti o budget.";
         addRetry();
       }
 
@@ -4767,7 +4756,7 @@ Regole:
         : combined.some((c) => !c.webOnly)
           ? `${combined.filter((c) => !c.webOnly).length} luoghi trovati su mappe e guide · verifica orari e disponibilità`
           : aiText
-            ? "Suggerimento di Pronty · verifica orari e disponibilità"
+            ? "Suggerimento di Cusco · verifica orari e disponibilità"
             : usedLocal
               ? "Suggerimento generico · dati dal viaggio o stima locale"
               : "Prova un chip o riformula la domanda";
@@ -5340,7 +5329,7 @@ Regole:
     }
     const ask = document.createElement("button");
     ask.type = "button";
-    ask.textContent = "Chiedi a Pronty";
+    ask.textContent = "Chiedi a Cusco";
     ask.onclick = () => {
       const fab = document.getElementById("pv-magic-open");
       if (fab) fab.click();
@@ -8377,7 +8366,7 @@ Regole:
         .pv-tp-pay-strip{grid-template-columns:1fr 1fr}
         .pv-tp-pay-strip label{grid-column:1/-1}
       }
-      /* Contrasto riquadri 20261225a */
+      /* Contrasto riquadri 20261228a */
       #pv-trip-preventivo-panel .pv-tp-sheet{background:#efdfc0;border-top:2px solid rgba(23,48,44,.45);color:#17302c}
       .pv-tp-root .pv-tp-card,.pv-preventivo-workspace .pv-tp-card,#pv-tp-lines .pv-tp-line,.pv-tp-root .pv-esim-card,.pv-funding-plan,.pv-food-summary,.pv-tp-pay-strip{border:1.5px solid rgba(23,48,44,.45);box-shadow:0 8px 22px rgba(7,51,47,.12)}
       html[data-pv-theme="dark"] #pv-trip-preventivo-panel .pv-tp-sheet{background:#07110e;border-top-color:rgba(238,243,236,.45);color:#eef3ec}
