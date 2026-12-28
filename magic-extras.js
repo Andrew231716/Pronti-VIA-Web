@@ -1617,7 +1617,7 @@
 
   /** Avatar animato di Cusco per il pulsante flottante */
   function prontyFace() {
-    const img = "./brand/cusco-ghana.svg?v=20261228f";
+    const img = "./brand/cusco-ghana.svg?v=20261228g";
     const ARM="64,108 92,100 114,112 120,140 114,164 130,190 152,208 166,220 138,236 110,204 90,170 68,146 58,126";
     const HEAD="118,92 140,48 190,34 245,40 288,72 300,122 278,172 232,198 178,200 138,178 120,135";
     const EARL="110,80 124,30 162,20 192,48 188,92 140,104";
@@ -8246,23 +8246,22 @@ Regole:
     // Free Netlify endpoint only (no dead paid/tunnel fallbacks).
     const ENDPOINTS = ["https://pronti-via-k7es.netlify.app/api/trips"];
     const run = async () => {
-      let ok = false;
-      for (const url of ENDPOINTS) {
-        try {
-          const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 4000);
-          // GET without id returns 404 from a healthy API, 502 when down.
-          const res = await fetch(url, { method: "GET", signal: ctrl.signal, cache: "no-store" });
-          clearTimeout(t);
-          if (res.status < 500) {
-            ok = true;
-            break;
-          }
-        } catch {
-          /* try next */
+      // Un solo stato connessione: se il telefono è online non mostrare
+      // un falso "non disponibile" per un endpoint di un altro host.
+      let ok = navigator.onLine !== false;
+      if (!ok) {
+        for (const url of ENDPOINTS) {
+          try {
+            const ctrl = new AbortController();
+            const t = setTimeout(() => ctrl.abort(), 4000);
+            const res = await fetch(url, { method: "GET", signal: ctrl.signal, cache: "no-store" });
+            clearTimeout(t);
+            if (res.status < 500) { ok = true; break; }
+          } catch { /* resta offline */ }
         }
       }
       let el = document.getElementById("pv-cloud-status-banner");
+      try { if (sessionStorage.getItem("pv-cloud-banner-dismissed") === "1") ok = true; } catch { /* ignore */ }
       if (ok) {
         if (el) el.remove();
         return;
@@ -8275,8 +8274,19 @@ Regole:
           "position:relative;top:auto;z-index:1;margin:0;padding:8px 14px;background:#fde8e8;color:#7a1f1f;border-bottom:1px solid #f0c0c0;font:600 12px/1.35 inherit;text-align:center";
         document.body.prepend(el);
       }
-      el.textContent =
-        "Connessione non disponibile ora: i viaggi restano su questo telefono. Condividi solo quando il link è pronto.";
+      el.innerHTML = "";
+      const msg = document.createElement("span");
+      msg.textContent = "Sei senza connessione: i viaggi restano su questo telefono e si sincronizzano quando torni online.";
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "pv-cloud-close";
+      closeBtn.setAttribute("aria-label", "Chiudi avviso connessione");
+      closeBtn.textContent = "×";
+      closeBtn.addEventListener("click", () => {
+        try { sessionStorage.setItem("pv-cloud-banner-dismissed", "1"); } catch { /* ignore */ }
+        el.remove();
+      });
+      el.append(msg, closeBtn);
     };
     void run();
     setInterval(run, 120000);
@@ -8386,7 +8396,7 @@ Regole:
         .pv-tp-pay-strip{grid-template-columns:1fr 1fr}
         .pv-tp-pay-strip label{grid-column:1/-1}
       }
-      /* Contrasto riquadri 20261228f */
+      /* Contrasto riquadri 20261228g */
       #pv-trip-preventivo-panel .pv-tp-sheet{background:#efdfc0;border-top:2px solid rgba(23,48,44,.45);color:#17302c}
       .pv-tp-root .pv-tp-card,.pv-preventivo-workspace .pv-tp-card,#pv-tp-lines .pv-tp-line,.pv-tp-root .pv-esim-card,.pv-funding-plan,.pv-food-summary,.pv-tp-pay-strip{border:1.5px solid rgba(23,48,44,.45);box-shadow:0 8px 22px rgba(7,51,47,.12)}
       html[data-pv-theme="dark"] #pv-trip-preventivo-panel .pv-tp-sheet{background:#07110e;border-top-color:rgba(238,243,236,.45);color:#eef3ec}

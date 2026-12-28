@@ -804,7 +804,7 @@ function ensureUi() {
     return;
   }
 
-  const brandMark = `<img class="pv-account-mark" src="./brand/pronti-via-icona.svg?v=20261228f" alt="" aria-hidden="true">`;
+  const brandMark = `<img class="pv-account-mark" src="./brand/pronti-via-icona.svg?v=20261228g" alt="" aria-hidden="true">`;
 
   const gate = document.createElement("div");
   gate.id = "pv-account-gate";
@@ -1106,6 +1106,10 @@ function ensureUi() {
       /* ignore */
     }
     setNavCurrent("home");
+    if (document.body.classList.contains("pv-nv-open")) {
+      window.__pvNuovaSchermata?.closeTo?.("home");
+      return;
+    }
     if (typeof window.__pvNavHome === "function") {
       window.__pvNavHome();
       return;
@@ -1122,6 +1126,7 @@ function ensureUi() {
   });
   nav.querySelector("#pv-nav-trips").addEventListener("click", () => {
     setNavCurrent("trips");
+    if (document.body.classList.contains("pv-nv-open")) window.__pvNuovaSchermata?.closeTo?.("trips");
     if (typeof window.__pvOpenManageTrips === "function") window.__pvOpenManageTrips();
     else whenSuitesReady(() => window.__pvOpenManageTrips?.());
   });
@@ -1694,29 +1699,29 @@ const APP_MODULE = "/assets/index-loadfix-20261120w.js";
    non vengono rieseguiti). */
 const LAZY_STYLES = [
   "/assets/index-JJ3bX5VS.css",
-  "/travel-diary.css?v=20261228f",
+  "/travel-diary.css?v=20261228g",
 ];
 /* Fase 1 fluidita': nucleo leggero prima della SPA (navigazione, strumenti,
    gruppo, tema). Le suite pesanti (Cusco, spese, preventivo, assicurazione,
    app-suite) partono in idle dopo il primo disegno o al primo tocco che le
    richiede: l'avvio non aspetta piu' ~820 KB di codice non ancora usato. */
 const CORE_SCRIPTS = [
-  "/assets/ux-suite-20261216b.js?v=20261228f",
-  "/assets/pv-platform-20261118c.js?v=20261228f",
-  "/assets/destination-theme-20261119u.js?v=20261228f",
+  "/assets/ux-suite-20261216b.js?v=20261228g",
+  "/assets/pv-platform-20261118c.js?v=20261228g",
+  "/assets/destination-theme-20261119u.js?v=20261228g",
   // Fase 0+1: nuova schermata viaggio a fianco della vecchia
   // (interruttore spento di default, ripiego immediato).
-  "/assets/nuovo-viaggio-20261228f.js?v=20261228f",
+  "/assets/nuovo-viaggio-20261228g.js?v=20261228g",
 ];
 const EXTRA_SCRIPTS = [
-  "/assets/magic-extras-20261120s.js?v=20261228f",
-  "/assets/expense-suite-20261111m.js?v=20261228f",
-  "/assets/expense-splitwise-20261111o.js?v=20261228f",
-  "/assets/app-suite-20261118h.js?v=20261228f",
-  "/assets/preventivo-islanda-20261117e.js?v=20261228f",
-  "/assets/assicurazione-20261120w.js?v=20261228f",
+  "/assets/magic-extras-20261120s.js?v=20261228g",
+  "/assets/expense-suite-20261111m.js?v=20261228g",
+  "/assets/expense-splitwise-20261111o.js?v=20261228g",
+  "/assets/app-suite-20261118h.js?v=20261228g",
+  "/assets/preventivo-islanda-20261117e.js?v=20261228g",
+  "/assets/assicurazione-20261120w.js?v=20261228g",
   "/places-suggest.js?v=20261120v",
-  "/trip-notifications.js?v=20261228f",
+  "/trip-notifications.js?v=20261228g",
 ];
 const LAZY_SCRIPTS = [...CORE_SCRIPTS, ...EXTRA_SCRIPTS];
 const lazyLoaded = new Set();
@@ -1770,9 +1775,9 @@ function ensureAppSuites() {
       // se non caricano, la home resta quella di prima, niente blocco.
       try {
         const [nextAction, saveState, shared] = await Promise.all([
-          import("./lib/next-action.mjs?v=20261228f"),
-          import("./lib/sync-state.mjs?v=20261228f"),
-          import("./lib/shared-helpers.mjs?v=20261228f"),
+          import("./lib/next-action.mjs?v=20261228g"),
+          import("./lib/sync-state.mjs?v=20261228g"),
+          import("./lib/shared-helpers.mjs?v=20261228g"),
         ]);
         window.__pvShared = shared;
         window.__pvPickNextAction = nextAction.pickNextAction;
@@ -2352,7 +2357,7 @@ async function boot() {
   }
 }
 
-const SHELL_VER = "20261228f";
+const SHELL_VER = "20261228g";
 
 async function ensureFreshShell() {
   try {
