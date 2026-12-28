@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Audit nuova schermata (2026-12-17, stamp 20261228i): segnalazione
+// Audit nuova schermata (2026-12-17, stamp 20261228k): segnalazione
 // Andrea su iPhone — niente immagine iniziale, pulsanti non subito
 // reattivi, mappa che non carica. Copertina, feedback tocco, header
 // mappa same-origin, sezioni Prepara/Durante, dati intatti.
@@ -76,7 +76,7 @@ ok("scelta manuale vince sulle date",
   tripPhase(trip, "2027-06-02", "prepara") === "prepara" &&
   tripPhase(trip, "2027-05-01", "durante") === "durante");
 ok("nav per fase senza doppioni",
-  new Set(PHASE_NAV.prepara).size === 9 && new Set(PHASE_NAV.durante).size === 9 &&
+  new Set(PHASE_NAV.prepara).size === 10 && new Set(PHASE_NAV.durante).size === 10 &&
   JSON.stringify(PHASE_NAV.prepara) === JSON.stringify(PHASE_NAV.durante) &&
   JSON.stringify(PHASE_NAV.ricordi) === JSON.stringify(PHASE_NAV.prepara)); // menu fisso anche in Ricordi
 ok("sezioni con parole di Andrea",
@@ -94,7 +94,7 @@ ok("font valido niente zoom iOS", !/px inherit/.test(suite));
 ok("solo schermata nuova", !/Vecchia schermata|Prova nuova schermata/.test(suite) && /sei dentro il viaggio/.test(suite));
 ok("copia servita identica stamp e", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("stamp coerenti e", shellVerCoerente(read("account.js")) &&
-  read("index.html").includes("20261228i") && read("sw.js").includes("20261228i"));
+  read("index.html").includes("20261228k") && read("sw.js").includes("20261228k"));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\naudit nuova schermata 20261228i ok");
+console.log("\naudit nuova schermata 20261228k ok");

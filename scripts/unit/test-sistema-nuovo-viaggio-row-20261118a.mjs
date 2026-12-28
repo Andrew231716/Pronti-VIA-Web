@@ -16,11 +16,11 @@ const accountCss = readFileSync("account.css", "utf8");
 const index = readFileSync("index.html", "utf8");
 const sw = readFileSync("sw.js", "utf8");
 
-ok("home beside helper", /pv-home-nuovo/.test(accountJs) && /pv-theme-toggle--home/.test(accountJs));
-ok("places beside Nuovo viaggio", /nuovo viaggio/i.test(accountJs) && /setMode\("home"\)/.test(accountJs) && /insertAdjacentElement\("afterend"/.test(accountJs));
+ok("home sole header helper", /pv-account-chip-main/.test(accountJs) && /pv-theme-toggle--home/.test(accountJs));
+ok("places in sole header", /pv-account-chip-hint/.test(accountJs) && /setMode\("home"\)/.test(accountJs) && /insertAdjacentElement\("beforebegin"/.test(accountJs));
 ok("trip still uses topbar", /setMode\("topbar"\)/.test(accountJs) && /#root \.topbar/.test(accountJs));
 ok("gate still floats", /setMode\("float"\)/.test(accountJs));
-ok("home row css", /pv-home-nuovo/.test(accountCss) && /pv-theme-toggle--home/.test(accountCss));
+ok("home header css", /body\.pv-account-ready #root \.topbar\{display:none!important\}/.test(accountCss) && /pv-theme-toggle--home/.test(accountCss));
 ok("home toggle static", /pv-theme-toggle--home[\s\S]*position:\s*static/.test(accountCss));
 ok(
   "stamp coerenti (index/sw/assets)",

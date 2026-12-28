@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261228h";
+  const STAMP = "20261228k";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -52,15 +52,18 @@
   ? window.__pvShared.escapeHtml(v)
   : String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-  const ICON_PATHS={itinerario:'<path d="M4 19c5-1 4-7 8-8s3-5 8-6"/><circle cx="4" cy="19" r="2"/><path d="M20 5l-1 4-3-2z"/>',lista:'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',spese:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/>',gruppo:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-4 4-6 6.5-6s5.5 2 6.5 6M16 5a3.5 3.5 0 0 1 0 7M18 14.5c2 .8 3.2 2.6 3.7 5.5"/>',soldi:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.7-1-1.8-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.2 0 2.3-.5 3-1.5M6 10.5h6M6 13.5h6"/>',documenti:'<path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',ricordi:'<rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2.5h5L16 6"/>',strumenti:'<path d="M14.5 6.5a4.5 4.5 0 0 1 6-4l-3 3 1 3 3-1a4.5 4.5 0 0 1-6 4L7 20a2.1 2.1 0 0 1-3-3l8.5-8.5a4.5 4.5 0 0 1 2-2z"/>',cibo:'<path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M6 3v18"/><path d="M20 3c-2 0-3 3-3 6 0 2 1 3 3 3v9"/>',pronty:'<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',mappa:'<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/>'};
+  const ICON_PATHS={panoramica:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="8" cy="8" r="1.6"/>',itinerario:'<path d="M4 19c5-1 4-7 8-8s3-5 8-6"/><circle cx="4" cy="19" r="2"/><path d="M20 5l-1 4-3-2z"/>',lista:'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',spese:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/>',gruppo:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-4 4-6 6.5-6s5.5 2 6.5 6M16 5a3.5 3.5 0 0 1 0 7M18 14.5c2 .8 3.2 2.6 3.7 5.5"/>',soldi:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.7-1-1.8-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.2 0 2.3-.5 3-1.5M6 10.5h6M6 13.5h6"/>',documenti:'<path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',ricordi:'<rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2.5h5L16 6"/>',strumenti:'<path d="M14.5 6.5a4.5 4.5 0 0 1 6-4l-3 3 1 3 3-1a4.5 4.5 0 0 1-6 4L7 20a2.1 2.1 0 0 1-3-3l8.5-8.5a4.5 4.5 0 0 1 2-2z"/>',cibo:'<path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M6 3v18"/><path d="M20 3c-2 0-3 3-3 6 0 2 1 3 3 3v9"/>',pronty:'<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',mappa:'<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/>'};
   const icon=(n)=>`<svg class="pv-nv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${ICON_PATHS[n]||ICON_PATHS.itinerario}</svg>`;
   const initials=(name)=>String(name||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
   const avatar=(name)=>`<span class="pv-nv-avatar" aria-hidden="true">${esc(initials(name))}</span>`;
   const cuscoMood=()=> (state.prontyBusy||state.prontyChatBusy||state.prontyPhraseBusy) ? "thinking" : (state.cuscoMood||"idle");
   const CUSCO_BUBBLE_POS_KEY="pv-cusco-pallino-pos-v1";
   const cuscoBubblePos=()=>{try{const pos=JSON.parse(localStorage.getItem(CUSCO_BUBBLE_POS_KEY)||"null");return pos&&Number.isFinite(pos.left)&&Number.isFinite(pos.top)?pos:null;}catch{return null;}};
-  const cuscoCharacterHtml=(uid)=>{const img=`./brand/cusco-ghana.svg?v=${STAMP}`;const clip=(name,points)=>`<clipPath id="pv-cusco-${uid}-${name}"><polygon points="${points}"/></clipPath>`;const layer=(name)=>`<image href="${img}" width="384" height="384" clip-path="url(#pv-cusco-${uid}-${name})"/>`;const ARM="64,108 92,100 114,112 120,140 114,164 130,190 152,208 166,220 138,236 110,204 90,170 68,146 58,126";const HEAD="118,92 140,48 190,34 245,40 288,72 300,122 278,172 232,198 178,200 138,178 120,135";const EARL="110,80 124,30 162,20 192,48 188,92 140,104";const EARR="232,52 262,24 300,36 314,78 292,108 248,96";return `<svg class="pv-cusco-char" viewBox="42 0 306 306" aria-hidden="true" focusable="false"><defs>${clip("arm",ARM)}${clip("head",HEAD)}${clip("earl",EARL)}${clip("earr",EARR)}${clip("pack","96,175 148,190 154,288 98,288")}${clip("shirt","138,180 275,180 278,305 136,305")}</defs><g class="pv-cusco-body"><image href="${img}" width="384" height="384"/><polygon points="${ARM}" fill="#fff"/><polygon points="${HEAD}" fill="#fff"/><polygon points="${EARL}" fill="#fff"/><polygon points="${EARR}" fill="#fff"/>${layer("pack")}${layer("shirt")}<g class="pv-cusco-head"><g class="pv-cusco-ear l">${layer("earl")}</g><g class="pv-cusco-ear r">${layer("earr")}</g>${layer("head")}<ellipse class="pv-cusco-lid" cx="190" cy="133" rx="11" ry="12"/><ellipse class="pv-cusco-lid" cx="239" cy="135" rx="10" ry="11"/></g><g class="pv-cusco-arm">${layer("arm")}</g></g></svg>`;};
-  const cuscoBubbleHtml=()=>{if(state.form)return "";const pos=cuscoBubblePos();const inCusco=state.section==="pronty";return `<button type="button" class="pv-nv-cusco pv-nv-cusco-bubble" data-nv="cusco-bubble" data-mood="${cuscoMood()}" aria-label="${inCusco?"Cusco: toccami per salutarmi":"Apri Cusco: Idee, Chiedi e Lingua"}" title="Cusco"${pos?` style="left:${Math.round(pos.left)}px;top:${Math.round(pos.top)}px;right:auto;bottom:auto"`:""}><span class="pv-nv-cusco-ring">${cuscoCharacterHtml("bubble")}<span class="pv-nv-cusco-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pv-nv-cusco-spark" aria-hidden="true">✦</span></span><span class="pv-nv-cusco-name" aria-hidden="true">Cusco</span></button>`;};
+  const cuscoCharacterHtml=(uid)=>{const img=`./brand/cusco-ghana.svg?v=${STAMP}`;const clip=(name,points)=>`<clipPath id="pv-cusco-${uid}-${name}"><polygon points="${points}"/></clipPath>`;const layer=(name)=>`<image href="${img}" width="384" height="384" clip-path="url(#pv-cusco-${uid}-${name})"/>`;const ARM="94,124 100,110 111,114 118,107 128,113 137,116 146,122 149,132 147,144 155,156 163,171 171,188 175,204 156,215 140,207 132,190 122,174 111,160 99,152 90,142 90,131";const SLEEVE="152,164 170,160 184,170 186,196 180,212 162,218 146,208 138,194 144,178";const HEAD="118,92 140,48 190,34 245,40 288,72 300,122 278,172 232,198 178,200 138,178 120,135";const EARL="110,80 124,30 162,20 192,48 188,92 140,104";const EARR="232,52 262,24 300,36 314,78 292,108 248,96";return `<svg class="pv-cusco-char" viewBox="42 0 306 306" aria-hidden="true" focusable="false"><defs>${clip("arm",ARM)}${clip("head",HEAD)}${clip("earl",EARL)}${clip("earr",EARR)}${clip("pack","96,175 148,190 154,288 98,288")}${clip("shirt","134,150 275,150 278,305 136,305")}${clip("sleeve",SLEEVE)}</defs><g class="pv-cusco-body"><image href="${img}" width="384" height="384"/><polygon points="${ARM}" fill="#fff"/><polygon points="${HEAD}" fill="#fff"/><polygon points="${EARL}" fill="#fff"/><polygon points="${EARR}" fill="#fff"/>${layer("pack")}${layer("shirt")}<g class="pv-cusco-head"><g class="pv-cusco-ear l">${layer("earl")}</g><g class="pv-cusco-ear r">${layer("earr")}</g>${layer("head")}<ellipse class="pv-cusco-lid" cx="190" cy="133" rx="11" ry="12"/><ellipse class="pv-cusco-lid" cx="239" cy="135" rx="10" ry="11"/></g><g class="pv-cusco-arm">${layer("arm")}</g>${layer("sleeve")}</g></svg>`;};
+
+  const cuscoStickerHtml=(action="wave")=>{const uid=`st-${action}-${Math.random().toString(36).slice(2,7)}`;const img=`./brand/cusco-ghana.svg?v=${STAMP}`;const ARM="94,124 100,110 111,114 118,107 128,113 137,116 146,122 149,132 147,144 155,156 163,171 171,188 175,204 156,215 140,207 132,190 122,174 111,160 99,152 90,142 90,131";const SLEEVE="152,164 170,160 184,170 186,196 180,212 162,218 146,208 138,194 144,178";const HEAD="118,92 140,48 190,34 245,40 288,72 300,122 278,172 232,198 178,200 138,178 120,135";const EARL="110,80 124,30 162,20 192,48 188,92 140,104";const EARR="232,52 262,24 300,36 314,78 292,108 248,96";const BODY="96,175 275,175 282,306 92,306";const clip=(n,pts)=>`<clipPath id="pv-${uid}-${n}"><polygon points="${pts}"/></clipPath>`;const layer=n=>`<image href="${img}" width="384" height="384" clip-path="url(#pv-${uid}-${n})"/>`;const props={map:`<g class="pv-cusco-prop pv-prop-pin"><path d="M292 218c18 0 30 12 30 28 0 22-30 46-30 46s-30-24-30-46c0-16 12-28 30-28z" fill="#e07a3f"/><circle cx="292" cy="247" r="11" fill="#fff"/></g>`,suitcase:`<g class="pv-cusco-prop pv-prop-case"><rect x="246" y="238" width="76" height="58" rx="12" fill="#007d82"/><path d="M268 238v-12a16 16 0 0 1 32 0v12" fill="none" stroke="#07332f" stroke-width="8"/><path d="M246 262h76" stroke="#f4c95d" stroke-width="8"/></g>`,coin:`<g class="pv-cusco-prop pv-prop-coin"><circle cx="294" cy="252" r="30" fill="#f4c95d" stroke="#b85c14" stroke-width="5"/><text x="294" y="265" text-anchor="middle" font-size="34" font-weight="900" fill="#7a3b08">€</text></g>`,camera:`<g class="pv-cusco-prop pv-prop-camera"><rect x="244" y="240" width="82" height="56" rx="12" fill="#07332f"/><circle cx="285" cy="268" r="17" fill="#bfe8e4"/><circle cx="285" cy="268" r="8" fill="#007d82"/><rect x="266" y="228" width="34" height="16" rx="5" fill="#07332f"/></g>`,check:`<g class="pv-cusco-prop pv-prop-check"><circle cx="294" cy="254" r="31" fill="#2e9e62"/><path d="M278 254l12 12 22-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`,think:`<g class="pv-cusco-prop pv-prop-dots"><circle cx="282" cy="70" r="7" fill="#007d82"/><circle cx="304" cy="58" r="9" fill="#e07a3f"/><circle cx="328" cy="42" r="12" fill="#f4c95d"/></g>`,happy:`<g class="pv-cusco-prop pv-prop-spark"><path d="M312 54l6 18 18 6-18 6-6 18-6-18-18-6 18-6z" fill="#e07a3f"/></g>`,point:`<g class="pv-cusco-prop pv-prop-arrow"><path d="M270 112h48M302 92l20 20-20 20" fill="none" stroke="#e07a3f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>`};return `<span class="pv-cusco-sticker" data-action="${action}" aria-hidden="true"><svg viewBox="42 0 306 306" focusable="false" aria-hidden="true"><defs>${clip("arm",ARM)}${clip("head",HEAD)}${clip("earl",EARL)}${clip("earr",EARR)}${clip("body",BODY)}${clip("sleeve",SLEEVE)}<mask id="pv-${uid}-cut"><rect x="42" width="306" height="306" fill="#fff"/><polygon points="${ARM}" fill="#000"/><polygon points="${HEAD}" fill="#000"/><polygon points="${EARL}" fill="#000"/><polygon points="${EARR}" fill="#000"/></mask><clipPath id="pv-${uid}-sil"><polygon points="${ARM}"/><polygon points="${HEAD}"/><polygon points="${EARL}"/><polygon points="${EARR}"/><polygon points="${BODY}"/></clipPath></defs><g class="pv-cusco-body"><image href="${img}" width="384" height="384" clip-path="url(#pv-${uid}-sil)" mask="url(#pv-${uid}-cut)"/><g class="pv-cusco-head"><g class="pv-cusco-ear l">${layer("earl")}</g><g class="pv-cusco-ear r">${layer("earr")}</g>${layer("head")}<ellipse class="pv-cusco-lid" cx="190" cy="133" rx="11" ry="12"/><ellipse class="pv-cusco-lid" cx="239" cy="135" rx="10" ry="11"/></g><g class="pv-cusco-arm">${layer("arm")}</g>${layer("sleeve")}${props[action]||""}</g></svg></span>`;};
+
+  const cuscoBubbleHtml=()=>{if(state.form||state.section==="pronty")return "";const pos=cuscoBubblePos();const inCusco=state.section==="pronty";return `<button type="button" class="pv-nv-cusco pv-nv-cusco-bubble" data-nv="cusco-bubble" data-mood="${cuscoMood()}" aria-label="${inCusco?"Cusco: toccami per salutarmi":"Apri Cusco: Idee, Chiedi e Lingua"}" title="Cusco"${pos?` style="left:${Math.round(pos.left)}px;top:${Math.round(pos.top)}px;right:auto;bottom:auto"`:""}><span class="pv-nv-cusco-ring">${cuscoCharacterHtml("bubble")}<span class="pv-nv-cusco-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pv-nv-cusco-spark" aria-hidden="true">✦</span></span><span class="pv-nv-cusco-name" aria-hidden="true">Cusco</span></button>`;};
 
   function enabled() {
   try {
@@ -288,11 +291,11 @@ html[data-pv-theme="dark"] .pv-nv-details{border-color:rgba(237,245,245,.25)}
 .pv-nv-showall{margin:10px 0}
 .pv-nv-pronty-head{display:flex;gap:14px;align-items:center}
 .pv-nv-pronty-head h3{margin:0}
-/* Cusco personaggio vero (20261228h): si muovono braccio, testa, orecchie e occhi; il pallino resta fermo. */
+/* Cusco personaggio vero (20261228k): si muovono braccio, testa, orecchie e occhi; il pallino resta fermo. */
 .pv-cusco-char{width:100%;height:100%;display:block;background:#fff}
 .pv-cusco-body{transform-box:view-box;transform-origin:195px 300px;animation:pv-cusco-breathe 3.6s ease-in-out infinite}
 .pv-cusco-head{transform-box:view-box;transform-origin:210px 196px;animation:pv-cusco-head-idle 3.6s ease-in-out infinite}
-.pv-cusco-arm{transform-box:view-box;transform-origin:146px 208px;animation:pv-cusco-arm-idle 3.6s ease-in-out infinite}
+.pv-cusco-arm{transform-box:view-box;transform-origin:160px 190px;animation:pv-cusco-arm-idle 3.6s ease-in-out infinite}
 .pv-cusco-ear{transform-box:view-box}
 .pv-cusco-ear.l{transform-origin:150px 96px;animation:pv-cusco-ear 5.2s ease-in-out infinite}
 .pv-cusco-ear.r{transform-origin:272px 92px;animation:pv-cusco-ear 5.2s ease-in-out 2.6s infinite}
@@ -324,6 +327,28 @@ html[data-pv-theme="dark"] .pv-nv-details{border-color:rgba(237,245,245,.25)}
 @keyframes pv-cusco-blink{0%,92%,100%{transform:scaleY(0)}95%,97%{transform:scaleY(1)}}
 @keyframes pv-cusco-dot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
 @keyframes pv-cusco-spark{0%,100%{transform:scale(.7) rotate(0);opacity:.5}50%{transform:scale(1.25) rotate(18deg);opacity:1}}
+
+/* Mini sticker Cusco decorativi: nessun sfondo, non toccabili, non coprono contenuti. */
+.pv-cusco-sticker{display:inline-block;width:72px;height:72px;flex:none;background:transparent;pointer-events:none;user-select:none;-webkit-user-select:none}
+.pv-cusco-sticker svg{width:100%;height:100%;display:block;overflow:visible;background:transparent}
+.pv-nv-empty .pv-cusco-sticker{display:block;margin:0 auto 6px}
+.pv-nv-phase>.pv-cusco-sticker,.pv-nv-stat>.pv-cusco-sticker{float:right;width:64px;height:64px;margin:0 0 4px 10px}
+.pv-cusco-sticker[data-action="wave"] .pv-cusco-arm,.pv-cusco-sticker[data-action="point"] .pv-cusco-arm{animation:pv-cusco-wave .7s ease-in-out infinite}
+.pv-cusco-sticker[data-action="think"] .pv-cusco-head{animation:pv-cusco-think 1.6s ease-in-out infinite}
+.pv-cusco-sticker[data-action="happy"] .pv-cusco-body,.pv-cusco-sticker[data-action="camera"] .pv-cusco-body{animation:pv-cusco-happy .9s ease-in-out infinite}
+.pv-cusco-sticker[data-action="map"] .pv-prop-pin{animation:pv-cusco-prop-bounce 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+.pv-cusco-sticker[data-action="suitcase"] .pv-prop-case{animation:pv-cusco-prop-bob 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.pv-cusco-sticker[data-action="coin"] .pv-prop-coin{animation:pv-cusco-prop-spin 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.pv-cusco-sticker[data-action="check"] .pv-prop-check{animation:pv-cusco-prop-pop 1.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.pv-cusco-sticker[data-action="think"] .pv-prop-dots{animation:pv-cusco-dot 1.2s ease-in-out infinite}
+.pv-cusco-sticker[data-action="happy"] .pv-prop-spark{animation:pv-cusco-spark .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.pv-cusco-sticker[data-action="point"] .pv-prop-arrow{animation:pv-cusco-prop-arrow 1.1s ease-in-out infinite}
+@keyframes pv-cusco-prop-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pv-cusco-prop-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes pv-cusco-prop-spin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.25)}}
+@keyframes pv-cusco-prop-pop{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes pv-cusco-prop-arrow{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+@media (prefers-reduced-motion:reduce){.pv-cusco-sticker *{animation:none!important}}
 @media (prefers-reduced-motion:reduce){.pv-cusco-body,.pv-cusco-head,.pv-cusco-arm,.pv-cusco-ear,.pv-cusco-lid,.pv-nv-cusco-dots i,.pv-nv-cusco-spark{animation:none!important}}
 /* Pallino stabile, etichetta intera sotto il cerchio dentro il pulsante. */
 .pv-nv-cusco-bubble{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:99994;width:74px;height:auto;padding:0;border:0;border-radius:0;overflow:visible;background:transparent;box-shadow:none;display:flex;flex-direction:column;align-items:center;cursor:grab;touch-action:none;font-family:inherit;-webkit-tap-highlight-color:transparent}
@@ -456,7 +481,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
 .pv-nv-inner{padding-inline:16px;padding-bottom:calc(188px + env(safe-area-inset-bottom,0px))}.pv-nv-back{width:44px;height:44px;min-height:44px;background:#07332f!important;border-color:rgba(255,255,255,.55)!important;color:#fff!important;}.pv-nv-sticky .pv-nv-save{background:#07332f!important;border-color:rgba(255,255,255,.55)!important;color:#fff!important;;font-weight:700}.pv-nv-sticky .pv-nv-save[data-state="waiting"]{background:#7a4b00!important;color:#fff!important}.pv-nv-hero{min-height:300px;margin-inline:-16px}.pv-nv-hero :is(h1,h2){font-size:1.85em}.pv-nv-compact{padding-top:calc(62px + env(safe-area-inset-top,0px))}.pv-nv-compact h2{font-size:1.28em}.pv-nv-bottomnav{margin:10px -2px 2px;padding:6px;border-radius:22px;background:var(--bozza-paper)!important;backdrop-filter:none;-webkit-backdrop-filter:none}html[data-pv-theme="dark"] .pv-nv-bottomnav{background:#10201c!important}.pv-nv-bottomnav .pv-nv-sections button{min-height:44px;padding:8px 13px;font-size:.9em}.pv-nv-tre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.pv-nv-tre button{min-height:64px;border-radius:16px;border:1.5px solid var(--bozza-line);background:var(--bozza-card);color:var(--bozza-ink);font-family:inherit;text-align:left;padding:10px 12px;cursor:pointer}.pv-nv-tre strong{display:block}.pv-nv-tre span{display:block;margin-top:3px;color:var(--bozza-muted);font-size:.85em;line-height:1.3}.pv-nv-content{padding-top:8px;scroll-margin-top:calc(76px + env(safe-area-inset-top,0px));scroll-margin-bottom:calc(188px + env(safe-area-inset-bottom,0px))}.pv-nv h1,.pv-nv-h2{font-size:1.28em;margin:16px 2px 9px}.pv-nv :is(.pv-nv-card,.pv-nv-sheet,.pv-nv-check,.pv-nv-phrase,.pv-nv-idea,.pv-nv-stat){border-radius:20px!important;padding:15px 16px}.pv-nv-sheet h3{font-size:1.12em}.pv-nv :is(.pv-nv-btn,button.pv-nv-primary){min-height:50px;padding:11px 16px;border-radius:16px!important}.pv-nv-row :is(button,a){min-height:46px;padding:10px 14px;border-radius:15px!important}.pv-nv-crud{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pv-nv-crud button{flex:0 1 auto;align-self:flex-start;min-height:44px;height:44px;padding:8px 14px;border-radius:14px;background:var(--bozza-card);color:var(--bozza-ink);font-size:.9em}.pv-nv-docrow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:0 0 14px}.pv-nv-docrow>:is(.pv-nv-check,.pv-nv-card,.pv-nv-phrase,.pv-nv-sheet){flex:1 1 100%!important;width:100%;min-width:0;margin:0!important}.pv-nv-docrow>.pv-nv-pin{flex:0 1 auto;align-self:flex-start;width:auto;height:44px;min-height:44px;padding:8px 14px;border-radius:14px;background:var(--bozza-card);color:var(--bozza-ink);border:1.5px solid var(--bozza-line);font-size:.9em;line-height:1.2}.pv-nv-check{gap:11px;min-height:54px}.pv-nv-check .box{width:27px;height:27px;border-radius:8px}.pv-nv-check .t{flex:1;min-width:0;line-height:1.4;overflow-wrap:anywhere}#pv-primary-nav .pv-primary-nav-inner{border-radius:26px!important;background:#fbf7ee!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html[data-pv-theme="dark"] #pv-primary-nav .pv-primary-nav-inner{background:#10201c!important}#pv-primary-nav .pv-primary-nav-inner .pv-nav-item.is-active{background:#0b4f4a!important;color:#fff!important}.pv-nv-avatar{background:#0b4f4a!important;color:#fff!important}.pv-nv-fab{background:#b84a1f!important;bottom:calc(98px + env(safe-area-inset-bottom,0px));min-height:50px;padding:11px 17px;border-radius:16px!important}.pv-nv :is(input,select,textarea){min-height:50px}.pv-nv button[disabled]{opacity:.72;color:var(--bozza-muted)}.pv-nv :is(input,textarea)::placeholder{color:var(--bozza-muted);opacity:1}@media (max-width:380px){.pv-nv-inner{padding-inline:14px}.pv-nv-hero{margin-inline:-14px;min-height:286px}.pv-nv-hero :is(h1,h2){font-size:1.72em}}
 .pv-nv input[type=file]{max-width:100%}
 .pv-nv-vis{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.78em;line-height:1.35;color:#fff;background:#00656a;vertical-align:middle}.pv-nv-vis[data-vis="soloTu"]{background:#8a3d0e}.pv-nv-vis[data-vis="telefono"]{background:#33545c}.pv-nv-scopes{display:grid;gap:8px;margin:10px 0;border:0;padding:0}.pv-nv-scopes legend{font-weight:800;margin-bottom:8px}.pv-nv-scope{display:flex;gap:12px;align-items:flex-start;min-height:52px;padding:12px 14px;border:1.5px solid rgba(20,52,58,.35);border-radius:16px;cursor:pointer;background:#fff;color:#102f36}html[data-pv-theme="dark"] .pv-nv-scope{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.4)}.pv-nv-scope input{width:26px;height:26px;flex:none;accent-color:#007d82;margin-top:2px}.pv-nv-scope small{display:block;font-weight:600;line-height:1.45;margin-top:2px}.pv-nv-scope:has(input:checked){border-color:#007d82;outline:2px solid #007d82}.pv-nv-invite-preview{border:1.5px solid #007d82;border-radius:16px;padding:12px 16px;margin:10px 0;line-height:1.5}.pv-nv-invite-preview ul{margin:4px 0 10px;padding-left:22px}.pv-nv-preview-banner{order:3;border:3px solid #8a3d0e;border-radius:20px;padding:14px 16px;margin:12px 0;background:#fdf0d8;color:#4a2405;line-height:1.5}html[data-pv-theme="dark"] .pv-nv-preview-banner{background:#3d2f10;color:#ffe9bd}
-/* ===== Contrasto riquadri + layout alto (20261228h) =====
+/* ===== Contrasto riquadri + layout alto (20261228k) =====
    Segnalazione iPhone Scuro: barra scura rettangolare in alto (la regola
    scura .pv-nv-sticky vinceva su quella trasparente), riquadri quasi
    uguali allo sfondo in ogni sezione, «+ Spesa» che ingombrava il menu sezioni.
@@ -525,6 +550,38 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
 .pv-nv-cibo-phrase{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .pv-nv-vaccini{display:grid;gap:10px;margin:12px 0 18px}.pv-nv-vaccino{cursor:default}.pv-nv-vaccino p{margin:6px 0 0;line-height:1.5;overflow-wrap:anywhere}.pv-nv-vaccino .pv-nv-row{margin-top:12px}.pv-nv-vaccino .pv-nv-row :is(button,a){min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:999px;font-weight:800;text-decoration:none;overflow-wrap:anywhere}.pv-nv-vaccino-done{margin-left:6px}
 .pv-nv .pv-nv-hero .pv-nv-row button{min-height:40px;padding:7px 11px;font-size:.82em;background:rgba(7,51,47,.72)!important;border:1.5px solid rgba(255,255,255,.65)!important;color:#fff!important}
+
+/* Interfaccia unica: Panoramica separata, Itinerario immediato,
+   Cusco una volta, menu/float senza coprire contenuti. */
+.pv-nv-sticky{position:sticky;top:0;z-index:80}
+.pv-nv-compact{padding-top:calc(88px + env(safe-area-inset-top,0px))!important}
+.pv-nv-bottomnav{position:fixed;top:auto!important;height:auto;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:90;max-width:980px;margin-inline:auto}
+.pv-nv-inner{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+.pv-nv-cusco-bubble{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;z-index:91}
+.pv-nv-navmore[hidden]{display:none!important}
+.pv-nv-sections{mask-image:linear-gradient(90deg,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.pv-nv-day-empty{padding:6px 10px!important;margin:0 0 6px!important;border:1px dashed var(--bozza-line);border-radius:14px;background:transparent}
+.pv-nv-day-empty .pv-nv-day-head{margin:0;min-height:32px}
+.pv-nv-day-empty .pv-nv-note{margin:0 0 2px 26px}
+.pv-nv-tl{position:relative}
+.pv-nv-tl::before{content:"";position:absolute;left:34px;top:8px;bottom:-8px;width:3px;border-radius:99px;background:var(--bozza-line)}
+.pv-nv-dayjump{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.pv-nv-dayjump::-webkit-scrollbar{display:none}
+.pv-nv-dayjump button{flex:none;min-height:44px}
+.pv-nv-person{display:flex;align-items:center;gap:12px;min-width:0}
+.pv-nv-person .grow{flex:1;min-width:0}
+.pv-nv-crud .pv-nv-danger-quiet{margin-left:auto;background:transparent!important;border-color:rgba(179,38,30,.45)!important;color:#b3261e!important;font-weight:600}
+html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!important}
+.pv-nv-scope-legend{display:grid;gap:8px;margin:10px 0 14px}
+.pv-nv-scope-legend span{display:flex;align-items:center;gap:8px;line-height:1.4}
+.pv-nv-idea{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pv-nv-idea>span{min-width:min(260px,100%)}
+.pv-nv-pronty-head{display:flex;align-items:center;gap:14px}
+.pv-nv-cusco-head{flex:none;width:76px;height:76px}
+.pv-nv-cusco-head .pv-nv-cusco-ring{width:76px;height:76px}
+.pv-nv-note{color:var(--bozza-muted);opacity:1}
+@media (min-width:760px){.pv-nv-inner{max-width:980px}.pv-nv-money{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-nv-scope-legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:380px){.pv-nv-sticky .pv-nv-back{padding-inline:9px}.pv-nv-idea button{width:100%}}
         `;
   }
 
@@ -535,7 +592,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   data: null,
   selectedId: "",
   selectedBookingId: "",
-  section: "itinerario",
+  section: "panoramica",
   form: null,
   error: "",
   saveLabel: "In attesa di connessione",
@@ -809,6 +866,14 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   nav.scrollTo({ left: nav.scrollLeft + (rect.right - (navRect.right - 40)), behavior: "auto" });
   }
   }
+  function syncNavMore() {
+  const nav = root?.querySelector(".pv-nv-sections");
+  const more = root?.querySelector("[data-nv-navmore]");
+  if (!nav || !more) return;
+  const canScroll = nav.scrollWidth > nav.clientWidth + 4;
+  const atEnd = nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4;
+  more.hidden = !canScroll || atEnd;
+  }
   function compactHeaderHtml(trip) {
   return `<div class="pv-nv-compact"><h1>${esc(trip.title || "Il tuo viaggio")}</h1>
   <span>${esc([trip.destination, datesLabel(trip)].filter(Boolean).join(" · "))}</span></div>`;
@@ -871,7 +936,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   const selectedBooking = (trip.bookings || []).find((b) => String(b.id) === String(state.selectedBookingId));
   refreshSaveLabel();
   const saveState = state.saveLabel === "Salvato online" ? "online" : state.saveLabel === "Salvato solo qui" ? "local" : "waiting";
-  const isHome = state.section === "itinerario" && !state.form;
+  const isHome = state.section === "panoramica" && !state.form;
   root.innerHTML = `<div class="pv-nv-inner">
   <div class="pv-nv-sticky"><img class="pv-nv-brand" src="./brand/pronti-via-icona.svg?v=${STAMP}" alt="">  <button class="pv-nv-back" data-nv="close">← Viaggi</button><button class="pv-nv-back" data-nv="close-home">Inizio</button>
   <span class="pv-nv-save" data-state="${saveState}" role="status">${esc(state.saveLabel)}</span>
@@ -917,6 +982,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   ${navOrder(trip).map(([id,label]) =>
           `<button type="button" data-nv-section="${id}" aria-pressed="${state.section === id}">${id==="pronty"?`<img class="pv-nv-cusco-nav" src="./brand/cusco-ghana-192.svg?v=${STAMP}" alt="" aria-hidden="true">`:icon(id)}<span>${label}</span></button>`).join("")}
   </div>
+  <button type="button" class="pv-nv-navmore" data-nv-navmore="1" aria-label="Altre sezioni, scorri il menù">›</button>
   </nav>
   ${cuscoBubbleHtml()}
   </div>`;
@@ -930,7 +996,11 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   root.querySelector(sel)?.focus({ preventScroll: true });
   }
   const freshNav = root.querySelector(".pv-nv-sections");
-  if (freshNav) freshNav.scrollLeft = oldNavScroll;
+  if (freshNav) {
+  freshNav.scrollLeft = oldNavScroll;
+  freshNav.addEventListener("scroll", syncNavMore, { passive: true });
+  requestAnimationFrame(syncNavMore);
+  }
   if (state._lastNavSection !== state.section) {
   state._lastNavSection = state.section;
   scrollActiveNav();
@@ -1023,7 +1093,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   <span class="pv-nv-chip">${esc(lib.countLabel(counts.stops, "tappa", "tappe"))}</span>
   <span class="pv-nv-chip">${esc(lib.countLabel(counts.bookings, "prenotazione", "prenotazioni"))}</span></div>
   ${pr.known && pr.pct > 0 ? `<div class="pv-nv-progress" role="progressbar" aria-valuenow="${pr.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso del viaggio"><i style="width:${pr.pct}%"></i></div>` : ""}
-  ${nx ? `<p style="margin-top:12px"><strong>Prossima cosa:</strong> ${esc(nx.title)} · ${esc(dayLabel(nx.day))}${nx.time ? ` alle ${esc(nx.time)}` : ""}</p>` : ""}`; })()}
+  ${nx ? `<p style="margin-top:12px"><strong>Prossima tappa:</strong> ${esc(nx.title)} · ${esc(dayLabel(nx.day))}${nx.time ? ` alle ${esc(nx.time)}` : ""}</p>` : ""}`; })()}
   ${coverCreditHtml(trip)}
   <div class="pv-nv-row">
   ${canEdit() && cover.kind !== "scelta" && cover.kind !== "viaggio" ? `<button type="button" data-nv="cover-another" ${state.coverBusy ? "disabled" : ""}>${state.coverBusy ? "Cerco la foto…" : "Cerca un'altra foto"}</button>` : ""}
@@ -1091,7 +1161,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   if (state.open && !state.form) render();
   }
   }
-  const NAV_LABELS = { itinerario: "Itinerario", spese: "Spese", gruppo: "Gruppo", lista: "Lista", cibo: "Cibo", soldi: "Soldi", documenti: "Documenti", ricordi: "Ricordi", strumenti: "Strumenti", pronty: "Cusco" };
+  const NAV_LABELS = { panoramica: "Panoramica", itinerario: "Itinerario", spese: "Spese", gruppo: "Gruppo", lista: "Lista", cibo: "Cibo", soldi: "Soldi", documenti: "Documenti", ricordi: "Ricordi", strumenti: "Strumenti", pronty: "Cusco" };
   const ghanaTrip = (trip) => /\bghana\b|\baccra\b/i.test([trip?.title, trip?.destination, ...(trip?.stops || []).map((s) => s.title || "")].join(" "));
   async function loadCibo() { if (state.ciboLib) return state.ciboLib; try { state.ciboLib = await importExtraLib("cibo-ghana.mjs"); state.ciboError = ""; } catch { state.ciboError = "Lista cibo non caricata ora. Controlla la connessione e tocca Riprova: i tuoi dati sono al sicuro."; } if (state.open && state.section === "cibo") render(); return state.ciboLib; }
   async function loadVaccini(){if(state.vacciniLib)return state.vacciniLib;try{state.vacciniLib=await importExtraLib("vaccini-ghana.mjs");state.vacciniError="";}catch{state.vacciniError="Vaccini Ghana non caricati ora. Controlla la connessione e tocca Riprova: i tuoi dati sono al sicuro.";}if(state.open&&state.section==="lista")render();return state.vacciniLib;}
@@ -1250,7 +1320,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
 
   function phrasesHtml(trip) {
   const phrases = lib.usefulPhrasesView(trip);
-  return `<h3 class="pv-nv-h2">Frasi utili ${vis("gruppo")}</h3>
+  return `<h3 class="pv-nv-h2" id="pv-nv-doc-frasi">Frasi utili ${vis("gruppo")}</h3>
   <p class="pv-nv-note">Frasi salvate da te nel viaggio: restano qui anche senza connessione.</p>
   ${phrases.length ? phrases.map((f) => `<div class="pv-nv-docrow${highlightClass("frase", f.id)}"${anchor("frase", f.id)}>
   <div class="pv-nv-card" role="article"><strong>${esc(f.text)}</strong>
@@ -1275,15 +1345,14 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   else if (!state.prontyIdeas) body = `<p class="pv-nv-note">Tocca «Cerca idee» e ti propongo luoghi veri intorno a ${esc(trip.destination || "la destinazione")}.</p>
   <div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="pronty-retry">Cerca idee</button></div>`;
   else if (!state.prontyIdeas.length) body = `<div class="pv-nv-empty">Nessun luogo trovato qui intorno. Riprova più tardi o aggiungi una tappa a mano in Itinerario.</div>`;
-  else body = `<p class="pv-nv-note">Proposte intorno a <strong>${esc(trip.destination || "")}</strong>, filtrate. Nessuna preselezionata: spunta solo quelle che vuoi.</p>
-  ${state.prontyIdeas.map((idea) => `<label class="pv-nv-idea" data-already="${idea.already}">
-  <input type="checkbox" data-nv-idea="${esc(idea.id)}" ${state.prontySelected[idea.id] && !idea.already ? "checked" : ""} ${idea.already || !canEdit() ? "disabled" : ""}>
+  else body = `<p class="pv-nv-note">Luoghi veri intorno a <strong>${esc(trip.destination || "")}</strong>, senza città, regioni, voli o aeroporti. Aggiungi solo quelli che vuoi: il giorno lo decidi dopo in Itinerario.</p>
+  ${state.prontyIdeas.map((idea) => `<div class="pv-nv-idea" data-already="${idea.already}">
   <span><strong>${esc(idea.title)}</strong>
-  <span class="pv-nv-meta">${esc(idea.kindLabel)} · ${idea.day ? esc(dayLabel(idea.day)) : "giorno da decidere"}${idea.already ? " · già in itinerario" : ""}</span></span>
-  </label>
-  ${canEdit() && !idea.already ? `<div class="pv-nv-row" style="margin:-4px 0 12px"><button type="button" data-nv-idea-add="${esc(idea.id)}">+ Aggiungi all'itinerario (Gruppo)</button></div>` : ""}`).join("")}
-  ${canEdit() ? `<div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="pronty-add" ${state.busy || !Object.values(state.prontySelected).some(Boolean) ? "disabled" : ""}>Aggiungi selezionati (${Object.values(state.prontySelected).filter(Boolean).length})</button>
-  <button type="button" data-nv="pronty-retry">Cerca di nuovo</button></div>` : `<p class="pv-nv-note">Stai guardando in sola lettura: puoi leggere le idee, ma non aggiungerle.</p>`}`;
+  <span class="pv-nv-meta">${esc(idea.kindLabel)} · giorno da decidere${idea.already ? " · già in itinerario" : ""}</span></span>
+  ${canEdit() && !idea.already ? `<button type="button" class="pv-nv-primary" data-nv-idea-add="${esc(idea.id)}">+ Aggiungi all'itinerario (Gruppo)</button>` : ""}
+  </div>`).join("")}
+  <div class="pv-nv-row"><button type="button" data-nv="pronty-retry">Cerca di nuovo</button></div>
+  ${canEdit() ? "" : `<p class="pv-nv-note">Stai guardando in sola lettura: puoi leggere le idee, ma non aggiungerle.</p>`}`;
   } else if (tab === "chiedi") {
   const chips = ["Posti da vedere giorno per giorno", "Dove mangiare di tipico?", "Cosa mettere in valigia?", "Consigli pratici per oggi"]
   .map((q) => `<button type="button" class="pv-nv-chip-btn" data-nv-pronty-q="${esc(q)}">${esc(q)}</button>`).join("");
@@ -1327,7 +1396,8 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   return `<section aria-label="Cusco">
   <div class="pv-nv-sheet">
   <div class="pv-nv-pronty-head">
-  <div><h3>Cusco</h3><p class="pv-nv-note" style="margin:2px 0 0">${state.cuscoHello ? esc(state.cuscoHello) : `Ciao Andrea! Sono Cusco, dentro il tuo viaggio a ${esc(trip.destination || "destinazione")}. Tocca il mio pallino flottante per salutarmi, trascinalo dove vuoi.`}</p></div>
+  <span class="pv-nv-cusco pv-nv-cusco-head" data-mood="${cuscoMood()}" aria-hidden="true"><span class="pv-nv-cusco-ring">${cuscoCharacterHtml("head")}</span></span>
+  <div><h3>Cusco</h3><p class="pv-nv-note" style="margin:2px 0 0">${state.cuscoHello ? esc(state.cuscoHello) : `Ciao Andrea! Sono Cusco, dentro il tuo viaggio a ${esc(trip.destination || "destinazione")}. Scegli Idee, Chiedi o Lingua.`}</p></div>
   </div>
   <div class="pv-nv-tabs" role="group" aria-label="Schede di Cusco">${tabs}</div>
   ${body}
@@ -1556,8 +1626,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   ${searchHtml(trip)}
   <section class="pv-nv-sheet"><h3>🧭 Esplora</h3>
   <p>Idee per ${esc(trip.destination || "la destinazione")} dai tuoi dati: ${counts.stops} tappe già in programma. Chiedi a Cusco cosa aggiungere, oppure tocca «Aggiungi all'itinerario (Gruppo)» su un luogo salvato qui sotto: diventa una tappa del gruppo e il luogo salvato resta.</p>
-  <div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="pronty">${icon("pronty")} Chiedi a Cusco</button>
-  <button type="button" data-nv="view-mappa">Vedi sulla mappa</button></div></section>
+  <div class="pv-nv-row"><button type="button" data-nv="view-mappa">Vedi sulla mappa</button></div></section>
   <h3 class="pv-nv-h2">Luoghi salvati ${vis("gruppo")}</h3>
   ${v.places.length ? v.places.map((pl) => `<div class="pv-nv-card${highlightClass("luogo", pl.id)}" role="article"${anchor("luogo", pl.id)}><strong>${esc(pl.title)}</strong>
   ${pl.detail ? `<span class="pv-nv-meta">${esc(pl.detail)}</span>` : ""}
@@ -1567,12 +1636,12 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   <button type="button" data-crud="place:edit" data-crud-id="${esc(pl.id)}" data-crud-source="${esc(pl.sourceKey)}">Modifica</button>
   <button type="button" data-crud="place:delete" data-crud-id="${esc(pl.id)}" data-crud-source="${esc(pl.sourceKey)}">Cancella</button>
   </span>` : ""}</div>`).join("")
-  : `<div class="pv-nv-empty">Nessun luogo salvato. Salva un posto da non perdere.</div>`}
+  : `<div class="pv-nv-empty">${cuscoStickerHtml("map")}Nessun luogo salvato. Salva un posto da non perdere.</div>`}
   ${canEdit() ? `<div class="pv-nv-actions"><button type="button" class="pv-nv-primary" data-nv="add-place">+ Salva un luogo</button></div>` : ""}
   <h3 class="pv-nv-h2">📝 Note del viaggio ${vis("gruppo")}</h3>
   ${v.notesList.length ? v.notesList.map((n) => `<section class="pv-nv-sheet${highlightClass("nota", n.id)}"${anchor("nota", n.id)}><p>${esc(n.text)}</p>
   ${crudButtons("note", n.id)}</section>`).join("")
-  : `<div class="pv-nv-empty">Nessuna nota ancora.</div>`}
+  : `<div class="pv-nv-empty">${cuscoStickerHtml("think")}Nessuna nota ancora.</div>`}
   ${canEdit() ? `<div class="pv-nv-actions"><button type="button" data-nv="add-note">+ Aggiungi nota</button></div>` : ""}
   ${personalNotes().length ? `<h3 class="pv-nv-h2">Note personali ${vis("telefono")}</h3>` +
   personalNotes().map((n) => `<section class="pv-nv-sheet"><p>${esc(n.text)}</p>
@@ -1582,7 +1651,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   <p>${counts.stops} tappe · ${counts.bookings} prenotazioni · ${counts.expenses} spese · ${counts.checklist} voci lista · ${counts.members} compagni. Tutto qui, in un posto solo.</p></section>
   ${templatesHtml(trip)}
   <section class="pv-nv-sheet"><h3>Dati e condivisione</h3>
-  <p>Versione <strong>20261228h</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
+  <p>Versione <strong>20261228k</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
   <p>${vis("telefono")} lista e valigia, budget, documenti e pin personali, prenotazioni e note personali, i tuoi modelli. ${vis("soloTu")} risparmio, assicurazione, promemoria tuoi e consigli reflusso sul cibo: non vengono mandati agli invitati. ${vis("gruppo")} tappe, prenotazioni del viaggio, spese, preventivo, compagni, documenti condivisi, note del viaggio, ricordi, lista cibo in Ghana con consigli generali e vaccini Ghana in Lista.</p>
   <p class="pv-nv-note">I tuoi dati non si cancellano mai senza conferma e anteprima. Se vedi una versione vecchia, chiudi e riapri l'app: non rimuoverla e riaggiungerla.</p>
   </section>
@@ -1697,7 +1766,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   <h3>${esc(f.name)}</h3><p>${esc(f.desc)}</p>
   <p><strong>Ingredienti:</strong> ${esc((f.ingredients || []).join(", "))}</p>
   <p><strong>Consiglio:</strong> ${esc(f.advice)}</p>
-  ${personal && f.reflux ? `<div class="pv-nv-cibo-reflux"><strong>Per il tuo reflusso ${vis("soloTu")} · ${esc(state.ciboLib.REFLUX_LABELS[f.reflux.level] || "")}:</strong><br>${esc(f.reflux.note)}</div>` : ""}
+  ${personal && f.reflux ? `<div class="pv-nv-cibo-reflux"><strong>Per il tuo reflusso: ${esc(state.ciboLib.REFLUX_LABELS[f.reflux.level] || "")} ${vis("soloTu")}</strong><br>${esc(f.reflux.note)}</div>` : ""}
   <div class="pv-nv-row" style="margin-top:10px"><button type="button" data-nv-cibo="${esc(f.id)}" aria-expanded="${state.ciboSelected === f.id}">${state.ciboSelected === f.id ? "Chiudi dettaglio" : "Dettaglio e frase da dire"}</button></div>
   ${state.ciboSelected === f.id ? `<div class="pv-nv-cibo-phrase" style="margin-top:10px"><p style="margin:0"><strong>Da dire:</strong> “Not spicy, please”<br><span class="pv-nv-meta">Non piccante, per favore</span></p>
   <span class="pv-nv-row" style="margin:0"><button type="button" data-nv-pronty-speak="Not spicy, please">Ascolta</button>
@@ -1712,7 +1781,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   ${view.kinds.map((k) => `<button type="button" data-nv-cibo-kind="${esc(k)}" aria-pressed="${state.ciboKind === k}">${esc(k)}</button>`).join("")}</div>
   <p class="pv-nv-note" role="status">${view.foods.length} ${view.foods.length === 1 ? "cibo" : "cibi"}${state.ciboQuery || state.ciboKind ? " trovati" : " nel catalogo"}: tocca «Dettaglio e frase da dire» su una scheda.</p>
   ${view.foods.length ? `<div class="pv-nv-cibo-grid">${view.foods.map(card).join("")}</div>`
-    : `<div class="pv-nv-empty"><strong>Nessun cibo trovato.</strong><br>Prova con un ingrediente, es. riso o pesce, oppure tocca «Tutti».<div class="pv-nv-row" style="justify-content:center;margin-top:10px"><button type="button" data-nv="cibo-reset">Mostra tutti i cibi</button></div></div>`}
+    : `<div class="pv-nv-empty">${cuscoStickerHtml("happy")}<strong>Nessun cibo trovato.</strong><br>Prova con un ingrediente, es. riso o pesce, oppure tocca «Tutti».<div class="pv-nv-row" style="justify-content:center;margin-top:10px"><button type="button" data-nv="cibo-reset">Mostra tutti i cibi</button></div></div>`}
   <section class="pv-nv-sheet" aria-label="Regole semplici e frasi utili">
   <h3>Regole semplici là ${vis("gruppo")}</h3>
   <ul>${view.rules.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
@@ -1770,7 +1839,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   </div>
   ${canEdit() ? `<div class="pv-nv-actions"><button type="button" class="pv-nv-add-expense" data-nv="add-expense">+ Spesa</button></div>` : ""}
   <section class="pv-nv-phase" aria-label="${mode === "prepara" ? "Preparazione prima della partenza" : mode === "ricordi" ? "Ricordi dopo il viaggio" : "Utile durante il viaggio"}">
-  ${body}
+  ${cuscoStickerHtml(mode === "ricordi" ? "camera" : mode === "durante" ? "map" : "wave")}${body}
   ${mode === "ricordi" ? "" : weatherHtml(trip)}
   <p class="pv-nv-note">${state.modeOverride
   ? "Scelta tua, ricordata per questo viaggio. Tocca un altro pulsante per cambiare."
@@ -1834,7 +1903,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   function timelineHtml(timeline, trip = {}) {
   const visible = timeline.filter((d) => d.items.length || d.key);
   if (!visible.some((d) => d.items.length)) {
-  return `<div class="pv-nv-empty"><strong>Nessuna tappa ancora.</strong><br>Tocca «+ Aggiungi tappa» per iniziare, oppure esplora idee con Cusco.</div>`;
+  return `<div class="pv-nv-empty">${cuscoStickerHtml("map")}<strong>Nessuna tappa ancora.</strong><br>Tocca «+ Aggiungi tappa» per iniziare, oppure esplora idee con Cusco.</div>`;
   }
   const personal = readPersonalBookings();
   const personalHtml = personal.length ? `<section class="pv-nv-day"><div class="pv-nv-day-head"><h3>Prenotazioni personali</h3>${vis("telefono")}</div>
@@ -1851,7 +1920,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   const daysHtml = visible.map((day) => {
   const items = day.items.filter(() => { shown += 1; return shown <= limit; });
   return `
-  <section class="pv-nv-day" data-nv-day="${esc(day.key)}" aria-label="${esc(dayLabel(day.key))}">
+  <section class="pv-nv-day${day.items.length ? "" : " pv-nv-day-empty"}" data-nv-day="${esc(day.key)}" aria-label="${esc(dayLabel(day.key))}">
   <div class="pv-nv-day-head">
   <span class="pv-nv-dot" style="background:${day.color}"></span>
   <h3>${esc(dayLabel(day.key))}</h3>
@@ -2297,7 +2366,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   const suggestions = lib.settlementSuggestions(trip);
   const expenses = (trip.expenses || []).slice().reverse();
   const total = expenses.reduce((sum, e) => sum + Math.trunc(Number.isFinite(e.amountCents) ? e.amountCents : Number(e.amount) || 0), 0);
-  return `<h3 class="pv-nv-h2">Spese del gruppo ${vis("gruppo")}</h3>
+  return `<h3 class="pv-nv-h2">Spese già fatte ${vis("gruppo")}</h3><p class="pv-nv-note">Qui registri soldi già spesi, saldi e rimborsi. Il preventivo prima di partire sta in <strong>Soldi</strong>.</p>
   <div class="pv-nv-money">
   <div class="pv-nv-stat"><small>Spese registrate</small><strong>${esc(lib.formatEuroCents(total))}</strong><span class="pv-nv-note">${expenses.length} spese</span></div>
   <div class="pv-nv-stat"><small>Rimborsi da fare</small><strong>${suggestions.length}</strong><span class="pv-nv-note">${suggestions.length ? "vedi sotto chi deve a chi" : "tutti in pari"}</span></div>
@@ -2327,7 +2396,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   ${e.receipt ? `<img class="pv-nv-receipt-preview" src="${esc(e.receipt)}" alt="Foto scontrino">` : ""}
   ${crudButtons("expense", e.id)}</div>`;
   }).join("") + showAllButton("expenses", expenses.length, 30, "spese")
-  : `<div class="pv-nv-empty"><strong>Nessuna spesa ancora.</strong><br>Tocca «+ Spesa» qui sopra in Spese: importo, chi ha pagato, divisione.</div>`}
+  : `<div class="pv-nv-empty">${cuscoStickerHtml("coin")}<strong>Nessuna spesa ancora.</strong><br>Tocca «+ Spesa» qui sopra in Spese: importo, chi ha pagato, divisione.</div>`}
   ${(trip.transfers || []).length ? `<h3 class="pv-nv-h2">Rimborsi registrati</h3>` +
   (state.showAll.transfers ? (trip.transfers || []).slice().reverse()
   : (trip.transfers || []).slice().reverse().slice(0, 15)).map((t) =>
@@ -2380,7 +2449,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   const polls = Array.isArray(trip.meta?.polls) ? trip.meta.polls : [];
   const me = myMemberId(trip);
   const balances = lib.shareBalances(trip);
-  return `${invitesHtml(trip)}<h3 class="pv-nv-h2">Compagni</h3>
+  return `<h3 class="pv-nv-h2">Compagni</h3>
   ${(trip.members || []).map((m) => {
   const v = balances[String(m.id)] || 0;
   const linkedInvite = (state.invites || []).find((inv) =>
@@ -2389,7 +2458,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   <span class="pv-nv-meta">${esc(v > 0 ? `deve ricevere ${lib.formatEuroCents(v)}` : v < 0 ? `deve dare ${lib.formatEuroCents(-v)}` : "in pari")}${linkedInvite ? ` · invito personale collegato (${linkedInvite.role === "editor" ? "può modificare" : "sola lettura e voto"}${linkedInvite.expiresAt ? `, scade il ${safeDate(linkedInvite.expiresAt)}` : ""})` : ""}</span>
   ${canEdit() && isOwner() ? `<span class="pv-nv-crud">
   <button type="button" data-crud="member:edit" data-crud-id="${esc(m.id)}">Rinomina</button>
-  <button type="button" data-crud="member:delete" data-crud-id="${esc(m.id)}">Rimuovi</button>
+  <button type="button" class="pv-nv-danger-quiet" data-crud="member:delete" data-crud-id="${esc(m.id)}">Rimuovi</button>
   </span>` : ""}</div></div></div>`;
   }).join("") || `<div class="pv-nv-empty">Nessun compagno ancora.</div>`}
   <div class="pv-nv-actions">
@@ -2420,14 +2489,14 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   <button type="button" data-crud="poll:delete" data-crud-id="${esc(poll.id)}">Cancella votazione</button>
   </div>` : ""}
   </section>`).join("")
-  : `<div class="pv-nv-empty"><strong>Nessuna votazione.</strong><br>Tocca «+ Nuova votazione» qui sopra: la crei e la voti senza uscire dal viaggio.</div>`}`;
+  : `<div class="pv-nv-empty">${cuscoStickerHtml("happy")}<strong>Nessuna votazione.</strong><br>Tocca «+ Nuova votazione» qui sopra: la crei e la voti senza uscire dal viaggio.</div>`}${invitesHtml(trip)}`;
   }
 
   function vacciniGhanaHtml(trip){if(!ghanaTrip(trip))return"";if(!state.vacciniLib){void loadVaccini();return `<section class="pv-nv-sheet" aria-label="Da preparare, vaccini Ghana"><h3>Da preparare · Vaccini Ghana ${vis("gruppo")}</h3>${state.vacciniError?`<p role="alert">${esc(state.vacciniError)}</p><div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="vaccini-retry">Riprova</button></div>`:`<p class="pv-nv-note" role="status">Un attimo, carico le cose da fare per i vaccini…</p>`}</section>`;}return state.vacciniLib.vacciniGhanaHtml(vacciniDone(),{esc,vis});}
   function checklistHtml(trip) {
   const view = lib.checklistView(trip);
   return `${vacciniGhanaHtml(trip)}<h3 class="pv-nv-h2">Lista e valigia ${vis("telefono")}</h3><p class="pv-nv-note">La tua lista resta su questo telefono: il gruppo non la vede e non la spunta.</p>
-  <div class="pv-nv-stat" style="margin-bottom:14px"><small>Preparazione</small>
+  <div class="pv-nv-stat" style="margin-bottom:14px">${cuscoStickerHtml("check")}<small>Preparazione</small>
   <strong>${view.done} di ${view.total} fatte</strong>
   <div class="pv-nv-bar"><i style="width:${view.total ? Math.round((view.done / view.total) * 100) : 0}%"></i></div>
   <span class="pv-nv-note">Lista personale sul tuo telefono.${view.duplicates ? ` ${view.duplicates} doppioni salvati nascosti in lettura, non cancellati.` : ""}</span></div>
@@ -2441,7 +2510,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   <h3 class="pv-nv-h2">${esc(g.section)}</h3>
   ${g.items.map((item) => `<div class="pv-nv-docrow${highlightClass("lista", item.id)}"${anchor("lista", item.id)}><button type="button" class="pv-nv-check" style="flex:1;margin:0" data-nv-check="${esc(item.id)}" data-done="${item.done}" ${canEdit() ? "" : "disabled"} aria-pressed="${item.done}">
   <span class="box">${item.done ? "✓" : ""}</span><span class="t">${esc(item.title)}${item.due ? ` · entro ${esc(item.due)}` : ""}</span></button>${canEdit() ? `<button type="button" class="pv-nv-pin" data-crud="checklist:edit" data-crud-id="${esc(item.id)}">Modifica</button><button type="button" class="pv-nv-pin" data-nv-delete-check="${esc(item.id)}">Cancella</button>` : ""}</div>`).join("")}`).join("")
-  : `<div class="pv-nv-empty"><strong>Lista vuota.</strong><br>Aggiungi la prima cosa da preparare.</div>`}
+  : `<div class="pv-nv-empty">${cuscoStickerHtml("suitcase")}<strong>Lista vuota.</strong><br>Aggiungi la prima cosa da preparare.</div>`}
   <p class="pv-nv-note">Tocca una voce per spuntarla. Per cancellarla, tocca «Cancella» accanto: chiede conferma.</p>`;
   }
 
@@ -2492,7 +2561,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   const currencies = lib.currenciesView(trip);
   const eur = (v) => esc(lib.formatEuroCents(Math.round(v * 100)));
   const savedPct = s?.goalEur ? Math.min(100, Math.round((s.savedEur / s.goalEur) * 100)) : 0;
-  return `<h3 class="pv-nv-h2">Soldi del viaggio</h3><p class="pv-nv-note">Spese e preventivo sono ${vis("gruppo")} · budget ${vis("telefono")} · risparmio ${vis("soloTu")}: agli invitati non vengono mandati budget e risparmio.</p>
+  return `<h3 class="pv-nv-h2">Soldi: preventivo e risparmio</h3><p class="pv-nv-note">Qui prevedi quanto spenderai e segui il risparmio. Le spese già fatte e i rimborsi stanno in <strong>Spese</strong>.</p><div class="pv-nv-scope-legend" aria-label="Chi vede cosa"><span>${vis("gruppo")} preventivo e confronto</span><span>${vis("telefono")} budget su questo telefono</span><span>${vis("soloTu")} risparmio, non mandato agli invitati</span></div>
   <div class="pv-nv-money">
   <div class="pv-nv-stat"><small>Spese reali registrate</small><strong>${esc(lib.formatEuroCents(m.expensesCents))}</strong></div>
   <div class="pv-nv-stat"><small>${esc(m.capLabel || "Preventivo o budget")}</small><strong>${m.capCents ? esc(lib.formatEuroCents(m.capCents)) : "Non impostato"}</strong></div>
@@ -2556,7 +2625,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
 
   function nextActionHtml(trip) {
   const a = state.nextAction;
-  if (!a || state.section !== "itinerario" || state.form) return "";
+  if (!a || state.section !== "panoramica" || state.form) return "";
   const target = { itinerary: "itinerario", packing: "lista", documents: "documenti",
   bookings: "itinerario", expenses: "spese" }[a.section] || "itinerario";
   return `<section class="pv-nv-sheet" aria-label="Prossima cosa da fare">
@@ -2624,7 +2693,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   ${m.photo ? `<span class="pv-nv-meta"><a href="${esc(m.photo)}" target="_blank" rel="noopener">Apri foto</a></span>` : ""}
   ${crudButtons("memory", m.id)}</div>`).join("") +
   showAllButton("memories", view.memories.length, 40, "ricordi")
-  : `<div class="pv-nv-empty"><strong>Nessun ricordo ancora.</strong><br>Aggiungi una nota, una foto dal telefono o il link di una foto: restano nel viaggio di sempre.</div>`}
+  : `<div class="pv-nv-empty">${cuscoStickerHtml("camera")}<strong>Nessun ricordo ancora.</strong><br>Aggiungi una nota, una foto dal telefono o il link di una foto: restano nel viaggio di sempre.</div>`}
   <p class="pv-nv-note">Anteprima riepilogo: contiene titolo, date, tappe, spese totali e ricordi del gruppo. Non contiene lista, budget, risparmio, assicurazione né documenti personali.</p>
   <div class="pv-nv-actions">
   <button type="button" data-nv="share-summary">Condividi riepilogo</button>
@@ -2722,10 +2791,11 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   </span></div>
   </div>`;
   };
-  return `<h3 class="pv-nv-h2">Documenti rapidi fissati</h3>
+  return `<nav class="pv-nv-docnav" aria-label="Parti dei Documenti">${[["fissati","Fissati"],["assicurazione","Assicurazione"],["cassaforte","Cassaforte"],["offline","Offline e copie"],["frasi","Frasi utili"]].map(([id,label])=>`<button type="button" class="pv-nv-chip-btn" data-nv-docjump="${id}">${label}</button>`).join("")}</nav>
+  <h3 class="pv-nv-h2" id="pv-nv-doc-fissati">Documenti rapidi fissati</h3>
   ${view.pinned.length ? view.pinned.map(docRow).join("")
   : `<p class="pv-nv-note">Nessun documento fissato. Tocca «Fissa in cima» su un documento qui sotto: resterà in cima e sarà dichiarato nella preparazione senza connessione.</p>`}
-  ${state.preview ? "" : `<h3 class="pv-nv-h2">Assicurazione ${vis("soloTu")}</h3><p class="pv-nv-note">Polizza e certificato personale non vengono mandati agli invitati. Se condividi un file col gruppo, lo vedrà: scegli tu nel caricamento.</p>
+  ${state.preview ? "" : `<h3 class="pv-nv-h2" id="pv-nv-doc-assicurazione">Assicurazione ${vis("soloTu")}</h3><p class="pv-nv-note">Polizza e certificato personale non vengono mandati agli invitati. Se condividi un file col gruppo, lo vedrà: scegli tu nel caricamento.</p>
   ${ins ? `<section class="pv-nv-sheet"><h3>${esc(ins.product || "Assicurazione viaggio")}</h3>
   <p>${esc([ins.provider, ins.policyNumber && `polizza n. ${ins.policyNumber}`,
   [ins.startDate, ins.endDate].filter(Boolean).join(" → ")].filter(Boolean).join(" · "))}</p>
@@ -2733,14 +2803,14 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   ${(ins.limits || []).length ? `<p class="pv-nv-note">Massimali: ${esc(ins.limits.map((l) => `${l.label} ${l.value}`).join(" · "))}</p>` : ""}
   </section>` : `<div class="pv-nv-empty"><strong>Nessuna polizza salvata.</strong><br>Carica il certificato PDF dal telefono: personale solo qui, oppure condiviso col gruppo.</div>`}
   ${canEdit() ? `<div class="pv-nv-actions"><button type="button" data-nv="add-insurance-file">Carica certificato PDF</button></div>` : ""}`}
-  <h3 class="pv-nv-h2">Cassaforte documenti</h3>
+  <h3 class="pv-nv-h2" id="pv-nv-doc-cassaforte">Cassaforte documenti</h3>
   <p class="pv-nv-note">Personale = solo su questo telefono, il gruppo non lo vede (massimo 2 MB). Condiviso = nel viaggio, chi ha il link lo apre (massimo 500 KB). Fissa in cima quelli importanti: i personali fissati restano fissati solo per te.</p>
   ${canEdit() ? `<div class="pv-nv-actions"><button type="button" class="pv-nv-primary" data-nv="add-document-file">+ Carica PDF o foto</button>
   <button type="button" data-nv="add-document">+ Aggiungi link</button></div>` : ""}
   ${view.others.length ? (state.showAll.documents ? view.others : view.others.slice(0, 40)).map(docRow).join("") +
   showAllButton("documents", view.others.length, 40, "documenti")
   : view.pinned.length ? `<p class="pv-nv-note">Tutti i documenti collegati sono fissati in cima.</p>`
-  : `<div class="pv-nv-empty">Nessun documento ancora. Carica un PDF o una foto dal telefono, oppure aggiungi un link.</div>`}
+  : `<div class="pv-nv-empty">${cuscoStickerHtml("point")}Nessun documento ancora. Carica un PDF o una foto dal telefono, oppure aggiungi un link.</div>`}
   <div class="pv-nv-actions">
   <button type="button" class="pv-nv-primary" data-nv="ics">Scarica per il calendario</button>
   </div>
@@ -2780,7 +2850,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
       `<p>${c.ok ? "✓" : "!"} ${esc(c.label)}${c.detail ? `<br><span class="pv-nv-note">${esc(c.detail)}</span>` : ""}</p>`).join("");
   const versions = lib.versionsView(readJsonKey("viavia-trip-revisions-v1")?.[state.auth?.id] || []);
   const trial = lib.trialIsActive(readJsonKey("viavia-account-v1"), readJsonKey("pv-trial-v1"));
-  return `<h3 class="pv-nv-h2">Senza connessione e copie</h3>
+  return `<h3 class="pv-nv-h2" id="pv-nv-doc-offline">Senza connessione e copie</h3>
   <section class="pv-nv-sheet" aria-label="Prepara per offline">
   <h3>${prep?.ready ? "Pronto: puoi partire senza connessione" : prep ? "Non è ancora tutto pronto" : "Prepara per offline"}</h3>
   <p>Un tocco scarica su questo telefono dati del viaggio, sezioni, documenti collegati (prima quelli fissati in cima) e la mappa della zona attorno alle tappe.</p>
@@ -3635,10 +3705,12 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   try { localStorage.setItem(CUSCO_BUBBLE_POS_KEY, JSON.stringify(pos)); } catch { /* posizione solo per questa apertura */ }
   }, { passive: true });
   root.addEventListener("click", (event) => {
-  const el = event.target.closest("[data-nv],[data-nv-section],[data-nv-mode],[data-nv-theme],[data-nv-text],[data-nv-next],[data-nv-booking],[data-nv-stop],[data-nv-check],[data-nv-vote],[data-nv-version],[data-nv-pin],[data-nv-reminder],[data-nv-edit-reminder],[data-nv-edit-phrase],[data-nv-result],[data-nv-delete-check],[data-nv-revoke],[data-nv-pronty-tab],[data-nv-pronty-q],[data-nv-pronty-sit],[data-nv-pronty-speak],[data-nv-pronty-copy],[data-crud],[data-nv-showall],[data-nv-dayjump],[data-nv-geo],[data-nv-geo-pin],[data-nv-settle],[data-nv-place-add],[data-nv-idea-add],[data-nv-template],[data-nv-template-del],[data-nv-doc-open],[data-nv-doc-del-personal],[data-nv-del-personal-booking],[data-nv-del-personal-note],[data-nv-cibo],[data-nv-cibo-kind],[data-nv-vaccino]");
+  const el = event.target.closest("[data-nv],[data-nv-section],[data-nv-mode],[data-nv-theme],[data-nv-text],[data-nv-next],[data-nv-booking],[data-nv-stop],[data-nv-check],[data-nv-vote],[data-nv-version],[data-nv-pin],[data-nv-reminder],[data-nv-edit-reminder],[data-nv-edit-phrase],[data-nv-result],[data-nv-delete-check],[data-nv-revoke],[data-nv-pronty-tab],[data-nv-pronty-q],[data-nv-pronty-sit],[data-nv-pronty-speak],[data-nv-pronty-copy],[data-crud],[data-nv-showall],[data-nv-dayjump],[data-nv-geo],[data-nv-geo-pin],[data-nv-settle],[data-nv-place-add],[data-nv-idea-add],[data-nv-template],[data-nv-template-del],[data-nv-doc-open],[data-nv-doc-del-personal],[data-nv-del-personal-booking],[data-nv-del-personal-note],[data-nv-cibo],[data-nv-cibo-kind],[data-nv-vaccino],[data-nv-docjump],[data-nv-navmore]");
   if (!el || el.disabled) return;
   const d = el.dataset;
   if (!state.form && !["cancel-form","close-sheet"].includes(d.nv)) state.returnScroll = root.scrollTop;
+  if (d.nvDocjump) { root.querySelector(`#pv-nv-doc-${d.nvDocjump}`)?.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+  if (d.nvNavmore) { root.querySelector(".pv-nv-sections")?.scrollBy({ left: 190, behavior: "smooth" }); return; }
   if (d.nvVaccino) { toggleVaccino(d.nvVaccino); return; }
   if (d.nvCibo) { state.ciboSelected = state.ciboSelected === d.nvCibo ? "" : d.nvCibo; render(); return; }
   if (d.nvCiboKind != null) { state.ciboKind = d.nvCiboKind; render(); return; }
@@ -4653,7 +4725,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   });
   window.addEventListener("pv-save-status", () => void sync());
   }
-  document.body.classList.add("pv-nv-open");
+  document.body.classList.add("pv-nv-open"); document.body.dataset.pvView = "trip";
   if (launchBtn) launchBtn.hidden = true;
   state.error = "";
   try {
@@ -4675,7 +4747,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   try {
   const na = await importExtraLib("next-action.mjs");
   const today = new Date().toISOString().slice(0, 10);
-  state.nextAction = na.nextActionForTrip(state.data.trip, today);
+  state.nextAction = na.nextActionForTrip({ ...state.data.trip, __personalBookings: readPersonalBookings() }, today);
   } catch { state.nextAction = null; }
   } catch (err) {
   state.error = err?.message?.includes("Riprova")
@@ -4690,10 +4762,25 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   if (authNow) { state.autoOpenedFor = authNow.id; exitedFor = authNow.id; }
   state.open = false; state.form = null; state.undo = null; state.highlight = null;
   if (root) root.hidden = true;
-  document.body.classList.remove("pv-nv-open");
+  document.body.classList.remove("pv-nv-open", "pv-trip-open");
+  document.body.dataset.pvView = destination === "home" ? "home" : "trips";
+  if (destination === "home") {
+  window.__pvSetPrimaryNav?.("home");
+  // Non rimuovere prima l'hash: la navigazione deve sapere che
+  // stiamo uscendo dal viaggio, altrimenti dice «sei già in Inizio»
+  // e lascia la vecchia schermata sotto.
+  if (typeof window.__pvNavHome === "function") window.__pvNavHome();
+  else {
   if (location.hash.includes("trip=")) { try { history.replaceState(null, "", location.pathname + location.search); } catch { location.hash = ""; } }
-  if (destination === "home") { window.__pvSetPrimaryNav?.("home"); window.__pvNavHome?.() || window.scrollTo(0, 0); }
-  else { window.__pvClearPrimaryNavLock?.(); window.__pvSetPrimaryNav?.("trips"); window.__pvOpenManageTrips?.() || window.scrollTo(0, 0); }
+  window.dispatchEvent(new Event("hashchange"));
+  window.scrollTo(0, 0);
+  }
+  } else {
+  if (location.hash.includes("trip=")) { try { history.replaceState(null, "", location.pathname + location.search); } catch { location.hash = ""; } }
+  window.dispatchEvent(new Event("hashchange"));
+  window.__pvClearPrimaryNavLock?.(); window.__pvSetPrimaryNav?.("trips");
+  window.__pvOpenManageTrips?.() || window.scrollTo(0, 0);
+  }
   }
   function close() { return closeTo("trips"); }
 

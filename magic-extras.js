@@ -127,7 +127,7 @@
       #${ROOT_ID} .pv-cusco-char{width:100%;height:100%;display:block;background:#fff}
       #${ROOT_ID} .pv-cusco-body{transform-box:view-box;transform-origin:195px 300px;animation:pv-cusco-breathe 3.6s ease-in-out infinite}
       #${ROOT_ID} .pv-cusco-head{transform-box:view-box;transform-origin:210px 196px;animation:pv-cusco-head-idle 3.6s ease-in-out infinite}
-      #${ROOT_ID} .pv-cusco-arm{transform-box:view-box;transform-origin:146px 208px;animation:pv-cusco-wave 1.15s ease-in-out infinite}
+      #${ROOT_ID} .pv-cusco-arm{transform-box:view-box;transform-origin:160px 190px;animation:pv-cusco-wave 1.15s ease-in-out infinite}
       #${ROOT_ID} .pv-cusco-ear{transform-box:view-box}
       #${ROOT_ID} .pv-cusco-ear.l{transform-origin:150px 96px;animation:pv-cusco-ear 5.2s ease-in-out infinite}
       #${ROOT_ID} .pv-cusco-ear.r{transform-origin:272px 92px;animation:pv-cusco-ear 5.2s ease-in-out 2.6s infinite}
@@ -1617,14 +1617,14 @@
 
   /** Avatar animato di Cusco per il pulsante flottante */
   function prontyFace() {
-    const img = "./brand/cusco-ghana.svg?v=20261228i";
-    const ARM="64,108 92,100 114,112 120,140 114,164 130,190 152,208 166,220 138,236 110,204 90,170 68,146 58,126";
+    const img = "./brand/cusco-ghana.svg?v=20261228k";
+    const ARM="94,124 100,110 111,114 118,107 128,113 137,116 146,122 149,132 147,144 155,156 163,171 171,188 175,204 156,215 140,207 132,190 122,174 111,160 99,152 90,142 90,131";const SLEEVE="152,164 170,160 184,170 186,196 180,212 162,218 146,208 138,194 144,178";
     const HEAD="118,92 140,48 190,34 245,40 288,72 300,122 278,172 232,198 178,200 138,178 120,135";
     const EARL="110,80 124,30 162,20 192,48 188,92 140,104";
     const EARR="232,52 262,24 300,36 314,78 292,108 248,96";
     const clip=(n,pts)=>`<clipPath id="pv-cusco-fab-${n}"><polygon points="${pts}"/></clipPath>`;
     const layer=(n)=>`<image href="${img}" width="384" height="384" clip-path="url(#pv-cusco-fab-${n})"/>`;
-    return `<span class="pv-cusco-ring"><svg class="pv-cusco-char" viewBox="42 0 306 306" aria-hidden="true" focusable="false"><defs>${clip("arm",ARM)}${clip("head",HEAD)}${clip("earl",EARL)}${clip("earr",EARR)}${clip("pack","96,175 148,190 154,288 98,288")}${clip("shirt","138,180 275,180 278,305 136,305")}</defs><g class="pv-cusco-body"><image href="${img}" width="384" height="384"/><polygon points="${ARM}" fill="#fff"/><polygon points="${HEAD}" fill="#fff"/><polygon points="${EARL}" fill="#fff"/><polygon points="${EARR}" fill="#fff"/>${layer("pack")}${layer("shirt")}<g class="pv-cusco-head"><g class="pv-cusco-ear l">${layer("earl")}</g><g class="pv-cusco-ear r">${layer("earr")}</g>${layer("head")}<ellipse class="pv-cusco-lid" cx="190" cy="133" rx="11" ry="12"/><ellipse class="pv-cusco-lid" cx="239" cy="135" rx="10" ry="11"/></g><g class="pv-cusco-arm">${layer("arm")}</g></g></svg></span><span class="pv-cusco-name" aria-hidden="true">Cusco</span>`;
+    return `<span class="pv-cusco-ring"><svg class="pv-cusco-char" viewBox="42 0 306 306" aria-hidden="true" focusable="false"><defs>${clip("arm",ARM)}${clip("head",HEAD)}${clip("earl",EARL)}${clip("earr",EARR)}${clip("pack","96,175 148,190 154,288 98,288")}${clip("shirt","134,150 275,150 278,305 136,305")}${clip("sleeve",SLEEVE)}</defs><g class="pv-cusco-body"><image href="${img}" width="384" height="384"/><polygon points="${ARM}" fill="#fff"/><polygon points="${HEAD}" fill="#fff"/><polygon points="${EARL}" fill="#fff"/><polygon points="${EARR}" fill="#fff"/>${layer("pack")}${layer("shirt")}<g class="pv-cusco-head"><g class="pv-cusco-ear l">${layer("earl")}</g><g class="pv-cusco-ear r">${layer("earr")}</g>${layer("head")}<ellipse class="pv-cusco-lid" cx="190" cy="133" rx="11" ry="12"/><ellipse class="pv-cusco-lid" cx="239" cy="135" rx="10" ry="11"/></g><g class="pv-cusco-arm">${layer("arm")}</g>${layer("sleeve")}</g></svg></span><span class="pv-cusco-name" aria-hidden="true">Cusco</span>`;
   }
   function ensureRoot() {
     ensureStyles();
@@ -8396,7 +8396,7 @@ Regole:
         .pv-tp-pay-strip{grid-template-columns:1fr 1fr}
         .pv-tp-pay-strip label{grid-column:1/-1}
       }
-      /* Contrasto riquadri 20261228i */
+      /* Contrasto riquadri 20261228k */
       #pv-trip-preventivo-panel .pv-tp-sheet{background:#efdfc0;border-top:2px solid rgba(23,48,44,.45);color:#17302c}
       .pv-tp-root .pv-tp-card,.pv-preventivo-workspace .pv-tp-card,#pv-tp-lines .pv-tp-line,.pv-tp-root .pv-esim-card,.pv-funding-plan,.pv-food-summary,.pv-tp-pay-strip{border:1.5px solid rgba(23,48,44,.45);box-shadow:0 8px 22px rgba(7,51,47,.12)}
       html[data-pv-theme="dark"] #pv-trip-preventivo-panel .pv-tp-sheet{background:#07110e;border-top-color:rgba(238,243,236,.45);color:#eef3ec}

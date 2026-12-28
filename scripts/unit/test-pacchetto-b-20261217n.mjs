@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pacchetto B (2026-12-17, stamp 20261228i): CRUD completo nella sola
+// Pacchetto B (2026-12-17, stamp 20261228k): CRUD completo nella sola
 // schermata nuova con conferma + Annulla, spesa 3 tocchi, account e
 // aspetto in Strumenti, mostra tutte, ricerca che atterra sulla voce.
 // Fixture generiche, nessun dato personale.
@@ -217,12 +217,12 @@ ok("CRUD presente per ogni voce richiesta",
    'data-crud="checklist:edit"'].every((x) => suite.includes(x)) &&
   /edit-trip/.test(suite));
 ok("stamp n coerente, copia servita identica, precedente m resta, l via",
-  suite.includes('STAMP = "20261228i"') &&
-  read("assets/nuovo-viaggio-20261228i.js") === suite &&
-  existsSync("assets/nuovo-viaggio-20261228h.js") &&
+  suite.includes('STAMP = "20261228k"') &&
+  read("assets/nuovo-viaggio-20261228k.js") === suite &&
+  existsSync("assets/nuovo-viaggio-20261228i.js") &&
   !existsSync("assets/nuovo-viaggio-20261217l.js") &&
-  read("account.js").includes("nuovo-viaggio-20261228i.js?v=20261228i") &&
-  read("index.html").includes("20261228i") && read("sw.js").includes("20261228i"));
+  read("account.js").includes("nuovo-viaggio-20261228k.js?v=20261228k") &&
+  read("index.html").includes("20261228k") && read("sw.js").includes("20261228k"));
 
-console.log(`\npacchetto B 20261228i ${failed ? "FAIL " + failed : "ok"}`);
+console.log(`\npacchetto B 20261228k ${failed ? "FAIL " + failed : "ok"}`);
 process.exit(failed ? 1 : 0);
