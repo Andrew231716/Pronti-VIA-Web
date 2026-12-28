@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261228e";
+  const STAMP = "20261228g";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -69,7 +69,7 @@
   return false;
   }
   }
-  function defaultOn() { return true; } // solo schermata nuova, scelta di Andrea
+  function defaultOn() { return true; }
   function setDefaultOn(on) {
   try {
   if (on) localStorage.setItem(DEFAULT_KEY, "1");
@@ -288,7 +288,7 @@ html[data-pv-theme="dark"] .pv-nv-details{border-color:rgba(237,245,245,.25)}
 .pv-nv-showall{margin:10px 0}
 .pv-nv-pronty-head{display:flex;gap:14px;align-items:center}
 .pv-nv-pronty-head h3{margin:0}
-/* Cusco personaggio vero (20261228e): si muovono braccio, testa, orecchie e occhi; il pallino resta fermo. */
+/* Cusco personaggio vero (20261228g): si muovono braccio, testa, orecchie e occhi; il pallino resta fermo. */
 .pv-cusco-char{width:100%;height:100%;display:block;background:#fff}
 .pv-cusco-body{transform-box:view-box;transform-origin:195px 300px;animation:pv-cusco-breathe 3.6s ease-in-out infinite}
 .pv-cusco-head{transform-box:view-box;transform-origin:210px 196px;animation:pv-cusco-head-idle 3.6s ease-in-out infinite}
@@ -456,7 +456,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
 .pv-nv-inner{padding-inline:16px;padding-bottom:calc(188px + env(safe-area-inset-bottom,0px))}.pv-nv-back{width:44px;height:44px;min-height:44px;background:#07332f!important;border-color:rgba(255,255,255,.55)!important;color:#fff!important;}.pv-nv-sticky .pv-nv-save{background:#07332f!important;border-color:rgba(255,255,255,.55)!important;color:#fff!important;;font-weight:700}.pv-nv-sticky .pv-nv-save[data-state="waiting"]{background:#7a4b00!important;color:#fff!important}.pv-nv-hero{min-height:300px;margin-inline:-16px}.pv-nv-hero :is(h1,h2){font-size:1.85em}.pv-nv-compact{padding-top:calc(62px + env(safe-area-inset-top,0px))}.pv-nv-compact h2{font-size:1.28em}.pv-nv-bottomnav{margin:10px -2px 2px;padding:6px;border-radius:22px;background:var(--bozza-paper)!important;backdrop-filter:none;-webkit-backdrop-filter:none}html[data-pv-theme="dark"] .pv-nv-bottomnav{background:#10201c!important}.pv-nv-bottomnav .pv-nv-sections button{min-height:44px;padding:8px 13px;font-size:.9em}.pv-nv-tre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.pv-nv-tre button{min-height:64px;border-radius:16px;border:1.5px solid var(--bozza-line);background:var(--bozza-card);color:var(--bozza-ink);font-family:inherit;text-align:left;padding:10px 12px;cursor:pointer}.pv-nv-tre strong{display:block}.pv-nv-tre span{display:block;margin-top:3px;color:var(--bozza-muted);font-size:.85em;line-height:1.3}.pv-nv-content{padding-top:8px;scroll-margin-top:calc(76px + env(safe-area-inset-top,0px));scroll-margin-bottom:calc(188px + env(safe-area-inset-bottom,0px))}.pv-nv h1,.pv-nv-h2{font-size:1.28em;margin:16px 2px 9px}.pv-nv :is(.pv-nv-card,.pv-nv-sheet,.pv-nv-check,.pv-nv-phrase,.pv-nv-idea,.pv-nv-stat){border-radius:20px!important;padding:15px 16px}.pv-nv-sheet h3{font-size:1.12em}.pv-nv :is(.pv-nv-btn,button.pv-nv-primary){min-height:50px;padding:11px 16px;border-radius:16px!important}.pv-nv-row :is(button,a){min-height:46px;padding:10px 14px;border-radius:15px!important}.pv-nv-crud{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pv-nv-crud button{flex:0 1 auto;align-self:flex-start;min-height:44px;height:44px;padding:8px 14px;border-radius:14px;background:var(--bozza-card);color:var(--bozza-ink);font-size:.9em}.pv-nv-docrow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:0 0 14px}.pv-nv-docrow>:is(.pv-nv-check,.pv-nv-card,.pv-nv-phrase,.pv-nv-sheet){flex:1 1 100%!important;width:100%;min-width:0;margin:0!important}.pv-nv-docrow>.pv-nv-pin{flex:0 1 auto;align-self:flex-start;width:auto;height:44px;min-height:44px;padding:8px 14px;border-radius:14px;background:var(--bozza-card);color:var(--bozza-ink);border:1.5px solid var(--bozza-line);font-size:.9em;line-height:1.2}.pv-nv-check{gap:11px;min-height:54px}.pv-nv-check .box{width:27px;height:27px;border-radius:8px}.pv-nv-check .t{flex:1;min-width:0;line-height:1.4;overflow-wrap:anywhere}#pv-primary-nav .pv-primary-nav-inner{border-radius:26px!important;background:#fbf7ee!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html[data-pv-theme="dark"] #pv-primary-nav .pv-primary-nav-inner{background:#10201c!important}#pv-primary-nav .pv-primary-nav-inner .pv-nav-item.is-active{background:#0b4f4a!important;color:#fff!important}.pv-nv-avatar{background:#0b4f4a!important;color:#fff!important}.pv-nv-fab{background:#b84a1f!important;bottom:calc(98px + env(safe-area-inset-bottom,0px));min-height:50px;padding:11px 17px;border-radius:16px!important}.pv-nv :is(input,select,textarea){min-height:50px}.pv-nv button[disabled]{opacity:.72;color:var(--bozza-muted)}.pv-nv :is(input,textarea)::placeholder{color:var(--bozza-muted);opacity:1}@media (max-width:380px){.pv-nv-inner{padding-inline:14px}.pv-nv-hero{margin-inline:-14px;min-height:286px}.pv-nv-hero :is(h1,h2){font-size:1.72em}}
 .pv-nv input[type=file]{max-width:100%}
 .pv-nv-vis{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.78em;line-height:1.35;color:#fff;background:#00656a;vertical-align:middle}.pv-nv-vis[data-vis="soloTu"]{background:#8a3d0e}.pv-nv-vis[data-vis="telefono"]{background:#33545c}.pv-nv-scopes{display:grid;gap:8px;margin:10px 0;border:0;padding:0}.pv-nv-scopes legend{font-weight:800;margin-bottom:8px}.pv-nv-scope{display:flex;gap:12px;align-items:flex-start;min-height:52px;padding:12px 14px;border:1.5px solid rgba(20,52,58,.35);border-radius:16px;cursor:pointer;background:#fff;color:#102f36}html[data-pv-theme="dark"] .pv-nv-scope{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.4)}.pv-nv-scope input{width:26px;height:26px;flex:none;accent-color:#007d82;margin-top:2px}.pv-nv-scope small{display:block;font-weight:600;line-height:1.45;margin-top:2px}.pv-nv-scope:has(input:checked){border-color:#007d82;outline:2px solid #007d82}.pv-nv-invite-preview{border:1.5px solid #007d82;border-radius:16px;padding:12px 16px;margin:10px 0;line-height:1.5}.pv-nv-invite-preview ul{margin:4px 0 10px;padding-left:22px}.pv-nv-preview-banner{order:3;border:3px solid #8a3d0e;border-radius:20px;padding:14px 16px;margin:12px 0;background:#fdf0d8;color:#4a2405;line-height:1.5}html[data-pv-theme="dark"] .pv-nv-preview-banner{background:#3d2f10;color:#ffe9bd}
-/* ===== Contrasto riquadri + layout alto (20261228e) =====
+/* ===== Contrasto riquadri + layout alto (20261228g) =====
    Segnalazione iPhone Scuro: barra scura rettangolare in alto (la regola
    scura .pv-nv-sticky vinceva su quella trasparente), riquadri quasi
    uguali allo sfondo in ogni sezione, «+ Spesa» che ingombrava il menu sezioni.
@@ -536,7 +536,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   selectedId: "",
   selectedBookingId: "",
   section: "itinerario",
-  form: null, // { kind: "stop"|"booking"|"expense"|"transfer"|"checklist"|"budget"|"savings", mode, id }
+  form: null,
   error: "",
   saveLabel: "In attesa di connessione",
   busy: false,
@@ -578,7 +578,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   weekday: "short", day: "numeric", month: "short", timeZone: "UTC",
   }).format(new Date(`${key}T12:00:00Z`));
   } catch {
-  return key;
+  return "Senza giorno";
   }
   }
   function datesLabel(trip) {
@@ -587,13 +587,15 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   return new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
   .format(new Date(`${d}T12:00:00Z`));
   } catch {
-  return d;
+  return "";
   }
   };
   if (trip?.start && trip?.end) return `${fmt(trip.start)} – ${fmt(trip.end)}`;
   return trip?.destination || "";
   }
 
+  const safeDateTime=(v)=>{const d=new Date(v);return Number.isFinite(d.getTime())?d.toLocaleString("it-IT"):"";};
+  const safeDate=(v)=>{const d=new Date(v);return Number.isFinite(d.getTime())?d.toLocaleDateString("it-IT"):"";};
   async function fetchTrip() {
   const auth = tripAuth();
   if (!auth) throw new Error("Apri un viaggio per continuare.");
@@ -871,11 +873,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   const saveState = state.saveLabel === "Salvato online" ? "online" : state.saveLabel === "Salvato solo qui" ? "local" : "waiting";
   const isHome = state.section === "itinerario" && !state.form;
   root.innerHTML = `<div class="pv-nv-inner">
-  <div class="pv-nv-sticky">
-  <img class="pv-nv-brand" src="./brand/pronti-via-icona.svg?v=${STAMP}" alt="" aria-hidden="true">
-  <div class="pv-nv-top">
-  <button type="button" class="pv-nv-back" data-nv="close">← Viaggi</button>
-  </div>
+  <div class="pv-nv-sticky"><img class="pv-nv-brand" src="./brand/pronti-via-icona.svg?v=${STAMP}" alt="">  <button class="pv-nv-back" data-nv="close">← Viaggi</button><button class="pv-nv-back" data-nv="close-home">Inizio</button>
   <span class="pv-nv-save" data-state="${saveState}" role="status">${esc(state.saveLabel)}</span>
   </div>
   ${isHome ? heroHtml(trip, counts) : compactHeaderHtml(trip)}
@@ -913,7 +911,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   ${state.section === "pronty" ? prontyHtml(trip) : ""}
   ${state.section === "cibo" ? ciboHtml(trip) : ""}`}
   </div>
-  <p class="pv-nv-note">Sei dentro il viaggio: stessi dati di sempre, nessuna cancellazione. «← Viaggi» torna alla lista dei tuoi viaggi. Le sezioni sono nelle pillole qui sotto, il menu principale è in basso.</p>
+  <p class="pv-nv-note">Stessi dati di sempre, nessuna cancellazione. Qui sotto solo le sezioni del viaggio.</p>
   <nav class="pv-nv-bottomnav" aria-label="Menù sezioni del viaggio">
   <div class="pv-nv-sections" aria-label="Sezioni, scorri col dito per altre sezioni" data-nv-tabscroll>
   ${navOrder(trip).map(([id,label]) =>
@@ -1179,7 +1177,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   const w = state.weather;
   const link = `https://www.google.com/search?q=${encodeURIComponent(`meteo ${target.place}`)}`;
   if (w) {
-  const when = w.fetchedAt ? new Date(w.fetchedAt).toLocaleString("it-IT") : "";
+  const when = w.fetchedAt ? safeDateTime(w.fetchedAt) : "";
   return `<section class="pv-nv-sheet" aria-label="Meteo">
   <h3>Meteo a ${esc(w.place || target.place)}: ${esc(w.label)}, ${w.temp}°</h3>
   <p class="pv-nv-note">Fonte Open-Meteo (gratis, senza chiave)${w.time ? ` · misura ${esc(w.time.replace("T", " alle "))}` : ""}${when ? ` · scaricato ${esc(when)}` : ""}${navigator.onLine === false ? " · senza connessione: è l'ultimo meteo salvato, controlla la data" : ""}.</p>
@@ -1582,7 +1580,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   <p>${counts.stops} tappe · ${counts.bookings} prenotazioni · ${counts.expenses} spese · ${counts.checklist} voci lista · ${counts.members} compagni. Tutto qui, in un posto solo.</p></section>
   ${templatesHtml(trip)}
   <section class="pv-nv-sheet"><h3>Dati e condivisione</h3>
-  <p>Versione <strong>20261228e</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
+  <p>Versione <strong>20261228g</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
   <p>${vis("telefono")} lista e valigia, budget, documenti e pin personali, prenotazioni e note personali, i tuoi modelli. ${vis("soloTu")} risparmio, assicurazione, promemoria tuoi e consigli reflusso sul cibo: non vengono mandati agli invitati. ${vis("gruppo")} tappe, prenotazioni del viaggio, spese, preventivo, compagni, documenti condivisi, note del viaggio, ricordi, lista cibo in Ghana con consigli generali e vaccini Ghana in Lista.</p>
   <p class="pv-nv-note">I tuoi dati non si cancellano mai senza conferma e anteprima. Se vedi una versione vecchia, chiudi e riapri l'app: non rimuoverla e riaggiungerla.</p>
   </section>
@@ -2386,7 +2384,7 @@ html[data-pv-theme="dark"] .pv-nv-cibo-chips button[aria-pressed="true"]{backgro
   const linkedInvite = (state.invites || []).find((inv) =>
   String(inv.memberId || "") === String(m.id) && !inv.expired);
   return `<div class="pv-nv-card${highlightClass("compagno", m.id)}" role="article"${anchor("compagno", m.id)}><div class="pv-nv-person">${avatar(m.name || m.username)}<div class="grow"><strong>${esc(m.name || m.username || "Compagno")}${String(m.id) === me ? " (tu)" : ""}</strong>
-  <span class="pv-nv-meta">${esc(v > 0 ? `deve ricevere ${lib.formatEuroCents(v)}` : v < 0 ? `deve dare ${lib.formatEuroCents(-v)}` : "in pari")}${linkedInvite ? ` · invito personale collegato (${linkedInvite.role === "editor" ? "può modificare" : "sola lettura e voto"}${linkedInvite.expiresAt ? `, scade il ${new Date(linkedInvite.expiresAt).toLocaleDateString("it-IT")}` : ""})` : ""}</span>
+  <span class="pv-nv-meta">${esc(v > 0 ? `deve ricevere ${lib.formatEuroCents(v)}` : v < 0 ? `deve dare ${lib.formatEuroCents(-v)}` : "in pari")}${linkedInvite ? ` · invito personale collegato (${linkedInvite.role === "editor" ? "può modificare" : "sola lettura e voto"}${linkedInvite.expiresAt ? `, scade il ${safeDate(linkedInvite.expiresAt)}` : ""})` : ""}</span>
   ${canEdit() && isOwner() ? `<span class="pv-nv-crud">
   <button type="button" data-crud="member:edit" data-crud-id="${esc(m.id)}">Rinomina</button>
   <button type="button" data-crud="member:delete" data-crud-id="${esc(m.id)}">Rimuovi</button>
@@ -2760,7 +2758,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   .map(([k, n]) => `${n} ${k}`).join(", ");
   return `<section class="pv-nv-sheet" role="status" aria-label="Anteprima import">
   <h3>Anteprima: ${esc(data.fileName || "file")}</h3>
-  <p>${data.kind === "copia" ? "Copia di sicurezza Pronti? VIA!" : data.kind.startsWith("csv") ? "Foglio .csv" : "Viaggio da file"}${data.exportedAt ? ` del ${esc(new Date(data.exportedAt).toLocaleString("it-IT"))}` : ""} · viaggio nel file: <strong>${esc(data.trip.title || "Senza titolo")}</strong></p>
+  <p>${data.kind === "copia" ? "Copia di sicurezza Pronti? VIA!" : data.kind.startsWith("csv") ? "Foglio .csv" : "Viaggio da file"}${data.exportedAt ? ` del ${esc(safeDateTime(data.exportedAt))}` : ""} · viaggio nel file: <strong>${esc(data.trip.title || "Senza titolo")}</strong></p>
   <p>${preview.rows.filter((r) => r.incoming || r.current).map((r) =>
         `${labels[r.key] || r.key}: qui ${r.current} · nel file ${r.incoming}`).join("<br>")}</p>
   ${preview.conflicts.length ? `<p><strong>Da sapere:</strong><br>${preview.conflicts.map(esc).join("<br>")}</p>` : ""}
@@ -2784,11 +2782,11 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   <section class="pv-nv-sheet" aria-label="Prepara per offline">
   <h3>${prep?.ready ? "Pronto: puoi partire senza connessione" : prep ? "Non è ancora tutto pronto" : "Prepara per offline"}</h3>
   <p>Un tocco scarica su questo telefono dati del viaggio, sezioni, documenti collegati (prima quelli fissati in cima) e la mappa della zona attorno alle tappe.</p>
-  ${(() => { const mv = lib.offlineMapView(trip, prep); return `<p><strong>Area mappa:</strong> ${esc(mv.area)}${mv.preparedAt ? ` · preparata il ${esc(new Date(mv.preparedAt).toLocaleString("it-IT"))}` : " · non ancora preparata"}.</p>
+  ${(() => { const mv = lib.offlineMapView(trip, prep); return `<p><strong>Area mappa:</strong> ${esc(mv.area)}${mv.preparedAt ? ` · preparata il ${esc(safeDateTime(mv.preparedAt))}` : " · non ancora preparata"}.</p>
   <div class="pv-nv-bar" role="progressbar" aria-valuenow="${mv.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Preparazione senza connessione"><i style="width:${mv.pct}%"></i></div>
   <p class="pv-nv-note">Preparazione al ${mv.pct}%. ${esc(mv.limits)}${mv.hasPoints ? "" : " Nessuna tappa ha una posizione: la mappa non si può preparare, l'elenco sì."}</p>`; })()}
   ${trial ? `<p class="pv-nv-note">Prova senza account: i viaggi sono salvati solo qui, su questo telefono.</p>` : ""}
-  ${prep?.at ? `<p class="pv-nv-note">Ultima preparazione: ${esc(new Date(prep.at).toLocaleString("it-IT"))}</p>` : ""}
+  ${prep?.at ? `<p class="pv-nv-note">Ultima preparazione: ${esc(safeDateTime(prep.at))}</p>` : ""}
   ${rows}
   ${prep && !prep.ready && prep.missing?.length ? `<p>Manca: ${esc(prep.missing.join(", "))}. Controlla la connessione e tocca Riprova.</p>` : ""}
   <div class="pv-nv-row">
@@ -2809,7 +2807,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   <input id="pv-nv-import-file" type="file" accept=".json,.csv,application/json,text/csv" data-nv-import>
   ${importPreviewHtml(trip)}` : `<p class="pv-nv-note">Sola lettura: da qui non si importa niente.</p>`}
   <h3 style="margin-top:18px">Versioni locali</h3>
-  ${versions.length ? versions.map((v) => `<p>${esc(v.at ? new Date(v.at).toLocaleString("it-IT") : "Copia locale")} · ${v.counts.stops} tappe, ${v.counts.bookings} prenotazioni, ${v.counts.expenses} spese
+  ${versions.length ? versions.map((v) => `<p>${esc(v.at ? safeDateTime(v.at) : "Copia locale")} · ${v.counts.stops} tappe, ${v.counts.bookings} prenotazioni, ${v.counts.expenses} spese
   ${canEdit() ? `<br><button type="button" data-nv-version="${v.index}" style="min-height:48px;margin-top:6px;padding:10px 16px;border-radius:999px;border:1px solid rgba(20,52,58,.3);background:transparent;color:inherit;font-weight:700;font-size:0.875em;font-family:inherit;cursor:pointer">Ripristina questa versione</button>` : ""}</p>`).join("")
   : `<p class="pv-nv-note">Nessuna versione locale ancora: si crea quando salvi il viaggio.</p>`}
   <p class="pv-nv-note">Ripristinare chiede conferma e sovrascrive la versione online con la copia scelta: fallo solo se è quello che vuoi.</p>
@@ -3281,7 +3279,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   async function act(action, el) {
   state.error = "";
   try {
-  if (action === "close") return close();
+  if (action === "close" || action === "close-home") return closeTo(action === "close" ? "trips" : "home");
   if (action === "cibo-retry") { state.ciboError = ""; void loadCibo(); return render(); }
   if (action === "vaccini-retry") { state.vacciniError = ""; void loadVaccini(); return render(); }
   if (action === "cibo-reset") { state.ciboQuery = ""; state.ciboKind = ""; return render(); }
@@ -4684,18 +4682,17 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   render();
   }
 
-  function close() {
+  function closeTo(destination = "trips") {
   const authNow = tripAuth();
   if (authNow) { state.autoOpenedFor = authNow.id; exitedFor = authNow.id; }
-  state.open = false;
-  state.form = null;
-  state.undo = null;
-  state.highlight = null;
+  state.open = false; state.form = null; state.undo = null; state.highlight = null;
   if (root) root.hidden = true;
   document.body.classList.remove("pv-nv-open");
-  document.querySelector("#pv-nav-home")?.click();
-  if (location.hash.includes("trip=")) location.hash = "";
+  if (location.hash.includes("trip=")) { try { history.replaceState(null, "", location.pathname + location.search); } catch { location.hash = ""; } }
+  if (destination === "home") { window.__pvSetPrimaryNav?.("home"); window.__pvNavHome?.() || window.scrollTo(0, 0); }
+  else { window.__pvClearPrimaryNavLock?.(); window.__pvSetPrimaryNav?.("trips"); window.__pvOpenManageTrips?.() || window.scrollTo(0, 0); }
   }
+  function close() { return closeTo("trips"); }
 
   function syncLaunch() {
   ensureStyles();
@@ -4715,7 +4712,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   if (!event.target.closest("a,button")) return;
   setTimeout(() => { exitedFor = ""; state.autoOpenedFor = ""; syncLaunch(); }, 80);
   }, true);
-  window.__pvNuovaSchermata = { open, close, enabled, setEnabled, defaultOn, setDefaultOn, openPronty: async (tab, prompt) => { await open(); openPronty(tab || "chiedi", prompt || ""); },
+  window.__pvNuovaSchermata = { open, close, closeTo, enabled, setEnabled, defaultOn, setDefaultOn, openPronty: async (tab, prompt) => { await open(); openPronty(tab || "chiedi", prompt || ""); },
   openSection: async (section) => {
   state.section = section || "gruppo"; state.form = null; state.scrollToContent = true;
   await open();
