@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Menu in basso, mappa visibile, icona in app, contrasti (20261228g).
+// Menu in basso, mappa visibile, icona in app, contrasti (20261228h).
 // Fixture generiche, nessun dato personale.
 import { readFileSync, existsSync } from "node:fs";
 
@@ -88,13 +88,13 @@ ok("hero attribuzione una riga discreta, niente scrollbar visibile",
 
 // Stamp e copie servite
 ok("stamp l coerente, copia servita identica, precedente j resta, h via",
-  suite.includes('STAMP = "20261228g"') &&
-  read("assets/nuovo-viaggio-20261228g.js") === suite &&
+  suite.includes('STAMP = "20261228h"') &&
+  read("assets/nuovo-viaggio-20261228h.js") === suite &&
   read("assets/ux-suite-20261216b.js") === ux &&
-  existsSync("assets/nuovo-viaggio-20261228f.js") &&
+  existsSync("assets/nuovo-viaggio-20261228g.js") &&
   !existsSync("assets/nuovo-viaggio-20261217h.js") &&
-  account.includes("nuovo-viaggio-20261228g.js?v=20261228g") &&
-  index.includes("20261228g") && read("sw.js").includes("20261228g"));
+  account.includes("nuovo-viaggio-20261228h.js?v=20261228h") &&
+  index.includes("20261228h") && read("sw.js").includes("20261228h"));
 
 
 ok("enhancer vecchi fermi sotto la schermata nuova (niente reload da geocode)",
@@ -106,5 +106,5 @@ ok("menu basso non salta indietro a ogni render", /oldNavScroll/.test(read("nuov
 ok("iframe mappa riusato tra render, Riprova lo ricrea", /let mapNode/.test(suite) && /restoreMap/.test(suite) && /pvMounted/.test(suite) && /mapNode = null; state\.mapAck = false/.test(suite));
 ok("sync non si richiama in loop ricaricando la mappa", /state\._syncing/.test(suite) && /if \(!state\.open \|\| state\._syncing\) return/.test(suite));
 ok("coordinate null non diventano 0,0 in mezzo all'oceano", /rawLat == null/.test(read("lib/nuovo-viaggio.mjs")) && /rawLat == null/.test(read("lib/itinerary.mjs")));
-console.log(`\nmenu basso mappa icona 20261228g ${failed ? "FAIL " + failed : "ok"}`);
+console.log(`\nmenu basso mappa icona 20261228h ${failed ? "FAIL " + failed : "ok"}`);
 process.exit(failed ? 1 : 0);

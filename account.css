@@ -1501,7 +1501,7 @@ body.pv-primary-nav-ready{padding-bottom:calc(92px + env(safe-area-inset-bottom,
 dialog.pv-trip-push label{display:block;margin:14px 0}
 dialog.pv-trip-push label input{display:block;width:100%;min-height:50px;margin-top:8px;padding:11px 14px;border-radius:14px;box-sizing:border-box}
 
-/* ===== Contrasto riquadri + layout alto (20261228g) =====
+/* ===== Contrasto riquadri + layout alto (20261228h) =====
    Riquadri troppo simili allo sfondo in ogni sezione (Chiaro e Scuro):
    pagina piu profonda, carta distinta, bordo netto. Il «+» in
    «I tuoi viaggi» copriva il sottotitolo: titolo e nota riservano lo
@@ -1529,7 +1529,7 @@ html[data-pv-theme="dark"] #pv-primary-nav .pv-primary-nav-inner{background:var(
 body.pv-more-open #pv-more-panel{box-shadow:0 0 0 100vmax rgba(4,18,15,.55),0 24px 60px rgba(7,51,47,.35)}
 body.pv-more-open :is(#pv-nuova-schermata,#root){pointer-events:none}
 
-/* Tastiera aperta (20261228g): niente menu/pallini in mezzo allo schermo. */
+/* Tastiera aperta (20261228h): niente menu/pallini in mezzo allo schermo. */
 body.pv-keyboard-open #pv-primary-nav,
 body.pv-keyboard-open .pv-nv-cusco-bubble,
 body.pv-keyboard-open #pv-magic-open,
@@ -1538,7 +1538,7 @@ body.pv-keyboard-open #pv-plat-fab {
   display: none !important;
 }
 
-/* ===== Audit A navigazione (20261228g) =====
+/* ===== Audit A navigazione (20261228h) =====
    Una navigazione per contesto: fuori viaggio barra principale,
    dentro viaggio solo sezioni viaggio + Viaggi/Inizio in alto. */
 body.pv-nv-open #pv-primary-nav{display:none!important}
@@ -1563,3 +1563,14 @@ body.pv-nv-open #pv-offline-chip{display:none!important}
 .pv-nv-sticky .pv-nv-save{margin-left:auto}
 .pv-nv-sticky .pv-nv-back{font-size:.92rem!important;padding:8px 12px!important;height:44px}
 .pv-nv-sticky .pv-nv-back::before{content:none!important}
+
+/* ===== Audit B toccate (20261228h) ===== */
+.pv-nv button,.pv-nv a{min-height:44px}
+.pv-nv .pv-nv-row :is(button,a),.pv-nv .pv-nv-crud :is(button,a){min-width:44px}
+.pv-nv-chip-btn{min-height:44px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--bozza-line);background:var(--bozza-card);color:var(--bozza-ink);font-weight:700;cursor:pointer}
+.pv-nv-chip-btn:active{background:var(--bozza-teal);color:#fff}
+.pv-nv-sheet[data-nv-detail]{scroll-margin-top:calc(76px + env(safe-area-inset-top,0px));scroll-margin-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+button.pv-nv-card{cursor:pointer;text-align:left}
+div.pv-nv-card,section.pv-nv-card{cursor:default}
+.pv-nv-idea input[type="checkbox"]{width:26px;height:26px;flex:none}
+.pv-nv-hero .pv-nv-row :is(button,a){min-height:44px!important}
