@@ -33,11 +33,18 @@ async function verify(password, user) {
   const actual = await derive(password, user.salt, 64);
   return timingSafeEqual(actual, Buffer.from(user.hash, "hex"));
 }
-function session(user, replace = false) {
+const authEpoch = user => Number.isInteger(user?.authEpoch) ? user.authEpoch : 0;
+const sessionSlot = (username, secret) => `account-sessions-v1:${digest(`${username}:${digest(secret)}`)}`;
+// La sessione vive in un record separato dall'account: il login non
+// riscrive credenziali/viaggi e quindi non puo' essere bloccato dalla
+// sincronizzazione viaggi di un altro dispositivo (record/ETag diverso).
+async function createSession(user) {
   const secret = random();
   const expiresAt = Date.now() + ttl;
-  const active = replace ? [] : user.sessions.filter(s => s.expiresAt > Date.now()).slice(-11);
-  user.sessions = [...active, { hash: digest(secret), expiresAt }];
+  const written = await writeAccess(sessionSlot(user.username, secret), {
+    username: user.username, expiresAt, authEpoch: authEpoch(user),
+  }, null);
+  if (!written) throw accountConflict;
   return { token: `pvacct:${user.username}:${secret}`, expiresAt };
 }
 function payload(user, extra = {}) {
@@ -51,6 +58,13 @@ function cleanTrips(input) {
     trips.set(item.id, { id: item.id, key: item.key, title: typeof item.title === "string" ? item.title.slice(0, 120) : "Viaggio" });
   }
   return [...trips.values()];
+}
+const canonicalTrips = trips => JSON.stringify(cleanTrips(trips).map(t => [t.id, t.key, t.title]).sort());
+const sameTrips = (a, b) => canonicalTrips(a) === canonicalTrips(b);
+function mergeTripLists(latest, incoming) {
+  const merged = new Map(cleanTrips(latest).map(t => [t.id, t]));
+  for (const trip of cleanTrips(incoming)) merged.set(trip.id, trip);
+  return [...merged.values()].slice(0, 40);
 }
 
 export default async function recoveryAccount(req, res) {
@@ -93,9 +107,10 @@ export default async function recoveryAccount(req, res) {
     if (publicAction && action === "register") {
       if (user && !user.deleted) return error(409, "Questo nome utente è già in uso.");
       const recoveryCode = random();
-      const next = { username, ...await credentials(password), recovery: digest(recoveryCode), sessions: [], trips: [] };
-      const login = session(next);
-      return await save(next) ? send(201, payload(next, { ...login, recoveryCode })) : retry();
+      const next = { username, ...await credentials(password), recovery: digest(recoveryCode), sessions: [], authEpoch: 0, trips: [] };
+      if (!await save(next)) return retry();
+      const login = await createSession(next);
+      return send(201, payload(next, { ...login, recoveryCode }));
     }
     if (!user || user.deleted) return error(401, "Dati di accesso o recupero non validi.");
     if (publicAction && action === "support-reset") {
@@ -111,33 +126,62 @@ export default async function recoveryAccount(req, res) {
       Object.assign(user, await credentials(password), {
         recovery: digest(recoveryCode),
         supportRecoveryUsedAt: Date.now(),
+        sessions: [],
+        authEpoch: authEpoch(user) + 1,
       });
-      const login = session(user, true);
-      return await save(user) ? send(200, payload(user, { ...login, recoveryCode })) : retry();
+      if (!await save(user)) return retry();
+      const login = await createSession(user);
+      return send(200, payload(user, { ...login, recoveryCode }));
     }
     if (publicAction && action === "login") {
       if (!await verify(password, user)) return error(401, "Nome utente o password non corretti.");
-      const login = session(user);
-      return await save(user) ? send(200, payload(user, login)) : retry();
+      const login = await createSession(user);
+      // Rilettura solo per restituire i viaggi piu' recenti: nessuna
+      // scrittura sull'account, quindi nessun conflitto con la sync.
+      const fresh = (await readAccess(slot))?.data;
+      if (!fresh || fresh.deleted || authEpoch(fresh) !== authEpoch(user)) {
+        return error(401, "Dati di accesso o recupero non validi.");
+      }
+      return send(200, payload(fresh, login));
     }
     if (publicAction && action === "reset") {
       const code = typeof body.code === "string" ? body.code.toLowerCase().replace(/[\s-]/g, "") : "";
       if (!/^[a-f0-9]{40}$/.test(code) || !timingSafeEqual(Buffer.from(digest(code), "hex"), Buffer.from(user.recovery, "hex")))
         return error(401, "Nome utente o codice di recupero non corretti.");
       const recoveryCode = random();
-      Object.assign(user, await credentials(password), { recovery: digest(recoveryCode) });
-      const login = session(user, true);
-      return await save(user) ? send(200, payload(user, { ...login, recoveryCode })) : retry();
+      Object.assign(user, await credentials(password), {
+        recovery: digest(recoveryCode), sessions: [], authEpoch: authEpoch(user) + 1,
+      });
+      if (!await save(user)) return retry();
+      const login = await createSession(user);
+      return send(200, payload(user, { ...login, recoveryCode }));
     }
-    const active = user.sessions.find(s => s.hash === digest(auth[2]) && s.expiresAt > Date.now());
+    const separate = await readAccess(sessionSlot(username, auth[2]));
+    const separateActive = separate?.data && !separate.data.deleted &&
+      separate.data.username === username && separate.data.expiresAt > Date.now() &&
+      (Number.isInteger(separate.data.authEpoch) ? separate.data.authEpoch : 0) === authEpoch(user)
+      ? separate.data : null;
+    const legacyActive = (user.sessions || []).find(s => s.hash === digest(auth[2]) && s.expiresAt > Date.now());
+    const active = separateActive || legacyActive;
     if (!active) return error(401, "Sessione scaduta. Accedi di nuovo.");
     if (req.method === "GET" && action === "me") return send(200, payload(user, { expiresAt: active.expiresAt }));
     if (req.method === "PUT" && action === "save-trips") {
-      user.trips = cleanTrips(body.trips);
+      const incoming = cleanTrips(body.trips);
+      // Sync idempotente: se i viaggi puliti sono gli stessi non
+      // riscriviamo il record (niente churn ETag ogni 8 secondi).
+      if (sameTrips(user.trips, incoming)) return send(200, { trips: cleanTrips(user.trips) });
+      // Su conflitto gia' avvenuto unisci invece di sostituire, cosi'
+      // un altro dispositivo non perde viaggi aggiunti nel frattempo.
+      user.trips = attempt > 0 ? mergeTripLists(user.trips, incoming) : incoming;
+      if (sameTrips(previous.data.trips, user.trips)) return send(200, { trips: user.trips });
       return await save(user) ? send(200, { trips: user.trips }) : retry();
     }
     if (req.method === "POST" && action === "logout") {
-      user.sessions = user.sessions.filter(s => s !== active);
+      if (separateActive) {
+        const written = await writeAccess(sessionSlot(username, auth[2]), { deleted: true }, separate);
+        return written ? send(200, { ok: true }) : retry();
+      }
+      user.sessions = (user.sessions || []).filter(s => s !== legacyActive);
       return await save(user) ? send(200, { ok: true }) : retry();
     }
     if (req.method === "POST" && action === "change-password") {

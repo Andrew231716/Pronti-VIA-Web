@@ -53,6 +53,29 @@ test("recovery rotates the code, revokes sessions and keeps the trip list", asyn
     assert.equal(retried.status, 200);
     assert.deepEqual(retried.data.trips, updatedTrips);
     assert.equal((await call("me", { method: "GET", token: retried.data.token })).status, 200);
+    // Churn intenso: salvataggi viaggi continui (anche identici, come la
+    // sync ogni 8 secondi) mentre entrano nuovi login. La sessione e'
+    // in un record separato: nessun login deve ricevere 409 e nessun
+    // viaggio deve sparire.
+    const churnTrips = [...updatedTrips, { id: "extra", key: "extra-key", title: "Extra" }];
+    const logins = Array.from({ length: 8 }, () => call("login", { password: "Changed123" }));
+    const saves = Array.from({ length: 12 }, (_, i) => call("save-trips", {
+      method: "PUT", token: retried.data.token,
+      trips: i % 2 ? churnTrips : [...churnTrips].reverse(),
+    }));
+    const [loginResults, saveResults] = await Promise.all([Promise.all(logins), Promise.all(saves)]);
+    assert.ok(loginResults.every(r => r.status === 200), JSON.stringify(loginResults.map(r => r.status)));
+    assert.ok(saveResults.every(r => r.status === 200), JSON.stringify(saveResults.map(r => r.status)));
+    const afterChurn = await call("me", { method: "GET", token: loginResults[0].data.token });
+    assert.equal(afterChurn.status, 200);
+    assert.deepEqual(afterChurn.data.trips.map(t => t.id).sort(), ["extra", "ghana", "roma"]);
+    // Logout della sessione separata e revoca via reset (authEpoch).
+    assert.equal((await call("logout", { token: loginResults[1].data.token })).status, 200);
+    assert.equal((await call("me", { method: "GET", token: loginResults[1].data.token })).status, 401);
+    const recoveredAgain = await call("reset", { password: "Changed789", code: recovered.data.recoveryCode });
+    assert.equal(recoveredAgain.status, 200);
+    assert.equal((await call("me", { method: "GET", token: loginResults[0].data.token })).status, 401);
+    assert.equal((await call("me", { method: "GET", token: recoveredAgain.data.token })).status, 200);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
