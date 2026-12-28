@@ -125,7 +125,15 @@
       #${ROOT_ID} .pv-magic-btn:active{cursor:grabbing;animation:none;transform:scale(.96)}
       #${ROOT_ID} .pv-magic-btn.pv-dragging{cursor:grabbing;animation:none;transform:scale(1.04);box-shadow:0 18px 40px rgba(0,70,80,.45)}
       #${ROOT_ID} .pv-magic-btn[disabled]{opacity:.6;cursor:wait;animation:none}
-      #${ROOT_ID} .pv-magic-btn .pv-pronty-face{width:48px;height:48px;display:block;border-radius:50%;object-fit:cover;background:#fff;animation:pv-cusco-fab 3.6s ease-in-out infinite}@keyframes pv-cusco-fab{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-2deg)}}@media (prefers-reduced-motion:reduce){#${ROOT_ID} .pv-magic-btn .pv-pronty-face{animation:none!important}}
+      #${ROOT_ID} .pv-magic-btn{overflow:visible;border:3px solid #fff}
+      #${ROOT_ID} .pv-magic-btn .pv-cusco-ring{position:absolute;inset:0;display:block;border-radius:50%;overflow:hidden;background:#fff}
+      #${ROOT_ID} .pv-magic-btn .pv-pronty-face{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;background:#fff;transform-origin:50% 88%;animation:pv-cusco-fab 3.6s ease-in-out infinite}
+      #${ROOT_ID} .pv-magic-btn .pv-cusco-lid{position:absolute;top:27%;width:13%;height:11%;border-radius:50%;background:#f4efe8;transform:scaleY(0);transform-origin:top;pointer-events:none;animation:pv-cusco-fab-blink 4.8s ease-in-out infinite}
+      #${ROOT_ID} .pv-magic-btn .pv-cusco-lid.l{left:40%}#${ROOT_ID} .pv-magic-btn .pv-cusco-lid.r{left:55%}
+      #${ROOT_ID} .pv-magic-btn .pv-cusco-name{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);padding:2px 9px;border:1.5px solid #fff;border-radius:999px;background:#07332f;color:#fff;font-size:11px;font-weight:900;line-height:1.35;white-space:nowrap;box-shadow:0 6px 16px rgba(7,51,47,.35);pointer-events:none}
+      @keyframes pv-cusco-fab{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-2deg)}}
+      @keyframes pv-cusco-fab-blink{0%,91%,100%{transform:scaleY(0)}94%,96%{transform:scaleY(1)}}
+      @media (prefers-reduced-motion:reduce){#${ROOT_ID} .pv-magic-btn,#${ROOT_ID} .pv-magic-btn .pv-pronty-face,#${ROOT_ID} .pv-magic-btn .pv-cusco-lid{animation:none!important}}
       #${ROOT_ID} .pv-magic-btn .pv-pronty-label{
         position:absolute;right:68px;bottom:14px;white-space:nowrap;
         background:#0f2c31;color:#fff;font:700 11px/1 inherit;letter-spacing:.02em;
@@ -1603,7 +1611,7 @@
 
   /** Avatar animato di Cusco per il pulsante flottante */
   function prontyFace() {
-    return `<img class="pv-pronty-face" src="./brand/cusco-ghana-192.svg?v=20261228a" alt="" aria-hidden="true">`;
+    return `<span class="pv-cusco-ring"><img class="pv-pronty-face" src="./brand/cusco-ghana-192.svg?v=20261228b" alt="" aria-hidden="true"><span class="pv-cusco-lid l" aria-hidden="true"></span><span class="pv-cusco-lid r" aria-hidden="true"></span></span><span class="pv-cusco-name" aria-hidden="true">Cusco</span>`;
   }
   function ensureRoot() {
     ensureStyles();
@@ -1680,7 +1688,6 @@
       <div class="pv-magic-scrim" id="pv-magic-scrim"></div>
       <button type="button" class="pv-magic-btn" id="pv-magic-open" aria-label="${AI_NAME}, il tuo aiuto nel viaggio" title="${AI_NAME}">
         ${prontyFace()}
-        <span class="pv-pronty-label">${AI_NAME}</span>
       </button>
       <div class="pv-magic-panel" id="pv-magic-panel" hidden></div>
     `;
@@ -8366,7 +8373,7 @@ Regole:
         .pv-tp-pay-strip{grid-template-columns:1fr 1fr}
         .pv-tp-pay-strip label{grid-column:1/-1}
       }
-      /* Contrasto riquadri 20261228a */
+      /* Contrasto riquadri 20261228b */
       #pv-trip-preventivo-panel .pv-tp-sheet{background:#efdfc0;border-top:2px solid rgba(23,48,44,.45);color:#17302c}
       .pv-tp-root .pv-tp-card,.pv-preventivo-workspace .pv-tp-card,#pv-tp-lines .pv-tp-line,.pv-tp-root .pv-esim-card,.pv-funding-plan,.pv-food-summary,.pv-tp-pay-strip{border:1.5px solid rgba(23,48,44,.45);box-shadow:0 8px 22px rgba(7,51,47,.12)}
       html[data-pv-theme="dark"] #pv-trip-preventivo-panel .pv-tp-sheet{background:#07110e;border-top-color:rgba(238,243,236,.45);color:#eef3ec}
