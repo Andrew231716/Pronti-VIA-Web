@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const read=(f)=>readFileSync(new URL(`../../${f}`,import.meta.url),"utf8");
+const nv=read("nuovo-viaggio.js"),lib=await import("../../lib/nuovo-viaggio.mjs");
+const trip={checklist:[{id:"c1",title:"Passaporto",section:"Documenti"}],meta:{preparation:{departureChecklist:[{id:"d1",title:"Passaporto valido"}]},insurance:{product:"Polizza"}}};
+assert.ok(lib.searchTrip(trip,"passaporto",30,{personalFiles:[{id:"f1",title:"Passaporto scansione"}]}).length>=3);
+assert.equal(lib.prontyIdeasView({stops:[]},[{title:"List of places"},{title:"Mercato"}]).length,1);
+assert.match(nv,/state\.prontySelected = \{\}; \/\/ nessuna preselezione/);
+assert.match(nv,/data-nv-detail/);assert.match(nv,/returnScroll/);
+assert.match(nv,/pv-nv-chip-btn/);assert.match(nv,/attempt < 2/);
+console.log("test audit B toccate PASS");

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// QA Vaccini Ghana (2026-12-25, stamp 20261228g): Chrome 390/360,
+// QA Vaccini Ghana (2026-12-25, stamp 20261228h): Chrome 390/360,
 // Chiaro/Scuro/testo Extra, Lista -> Da preparare, link, spunta locale,
 // Vedi come un amico Gruppo senza reflusso/personali.
 // Screenshot /tmp/pv-vaccini-ghana. Non prova: iPhone reale.

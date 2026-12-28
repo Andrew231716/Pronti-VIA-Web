@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// QA login Failed to fetch (20261228g): origine Vercel principale simulata,
+// QA login Failed to fetch (20261228h): origine Vercel principale simulata,
 // account fixture, rete interrotta / 401 / successo. 390/360/desktop,
 // Chiaro/Scuro. Screenshot /tmp/pv-login-fetch.
 import { existsSync, statSync, mkdirSync } from "node:fs";

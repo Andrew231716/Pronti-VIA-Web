@@ -1,4 +1,4 @@
-// Cibo in Ghana 20261228g: catalogo ricercabile con foto libere,
+// Cibo in Ghana 20261228h: catalogo ricercabile con foto libere,
 // consigli generali Gruppo, consigli reflusso Solo tu mai agli invitati.
 import { readFileSync, existsSync } from "node:fs";
 import { CIBO_GHANA, ciboView, isGhanaTrip } from "../../lib/cibo-ghana.mjs";
@@ -70,11 +70,11 @@ ok("reflusso solo proprietario in schermata", nv.includes("const personal = isOw
   && nv.includes("Per il tuo reflusso") && nv.includes('vis("soloTu")'));
 ok("foto lazy alt credito fallback", nv.includes('loading="lazy"') && nv.includes("Wikimedia Commons")
   && nv.includes('closest?.(".pv-nv-cibo-img")'));
-ok("stamp e copia servita", read("lib/architettura.mjs").includes('STAMP = "20261228g"')
-  && existsSync("assets/nuovo-viaggio-20261228g.js")
-  && read("assets/nuovo-viaggio-20261228g.js") === nv
-  && existsSync("assets/nuovo-viaggio-20261228f.js"));
+ok("stamp e copia servita", read("lib/architettura.mjs").includes('STAMP = "20261228h"')
+  && existsSync("assets/nuovo-viaggio-20261228h.js")
+  && read("assets/nuovo-viaggio-20261228h.js") === nv
+  && existsSync("assets/nuovo-viaggio-20261228g.js"));
 ok("loader ripiego root se asset manca", read("account.js").includes('"/nuovo-viaggio.js"') && read("account.js").includes("Ripiego copia servita"));
 ok("guard copia servita in npm test", JSON.parse(read("package.json")).scripts.test.includes("build-servita.mjs --check"));
-console.log(`\ncibo Ghana 20261228g: ${n} controlli${failed ? ` FAIL ${failed}` : " ok"}`);
+console.log(`\ncibo Ghana 20261228h: ${n} controlli${failed ? ` FAIL ${failed}` : " ok"}`);
 if (failed) process.exit(1);
