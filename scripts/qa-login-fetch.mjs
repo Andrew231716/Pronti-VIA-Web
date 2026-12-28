@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// QA login Failed to fetch (20261228d): origine Vercel principale simulata,
+// QA login Failed to fetch (20261228e): origine Vercel principale simulata,
 // account fixture, rete interrotta / 401 / successo. 390/360/desktop,
 // Chiaro/Scuro. Screenshot /tmp/pv-login-fetch.
 import { existsSync, statSync, mkdirSync } from "node:fs";
@@ -12,7 +12,7 @@ mkdirSync(SHOTS, { recursive: true });
 const results = [];
 const ok = (name, pass, detail = "") => { results.push(pass); console.log(`${pass ? "PASS" : "FAIL"}  ${name}${detail ? " — " + detail : ""}`); };
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".webmanifest": "application/manifest+json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp" };
-let mode = "abort"; // abort | wrong | ok
+let mode = "abort"; // abort | wrong | ok | updated
 const seen = [];
 let browser;
 const auditRuntime = "/opt/muse/assets/artifacts/scripts/browser_audit_runtime.mjs";
@@ -38,6 +38,7 @@ async function newPage(viewport, theme) {
       seen.push(url.origin + url.pathname);
       if (mode === "abort") return route.abort("failed");
       if (mode === "wrong") return route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "Nome utente o password non corretti." }) });
+      if (mode === "updated") return route.fulfill({ status: 409, contentType: "application/json", body: JSON.stringify({ error: "L’account si sta aggiornando su un altro dispositivo. Aspetta qualche secondo e riprova." }) });
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ token: "pvacct:prova@via:" + "a".repeat(40), user: { username: "prova@via", displayName: "prova" }, trips: [] }) });
     }
     if (url.origin !== BASE) {
@@ -87,6 +88,16 @@ async function tryLogin(page) {
   ok("360 scuro login fixture riuscito gate chiuso", gateHidden);
   ok("360 scuro chiamata stessa origine", seen.every((u) => u === BASE + "/api/recovery-account"), seen.join(","));
   await page.screenshot({ path: `${SHOTS}/360-scuro-dentro.png` });
+  await context.close();
+}
+// 390 Scuro: conflitto persistente dopo i riprova automatici -> messaggio chiaro
+{
+  const { context, page } = await newPage({ width: 390, height: 844 }, "dark");
+  mode = "updated";
+  const err = await tryLogin(page);
+  ok("390 scuro account in aggiornamento messaggio chiaro", err.includes("si sta aggiornando su un altro dispositivo"), err);
+  ok("390 scuro niente vecchio messaggio", !err.includes("è stato aggiornato. Riprova"));
+  await page.screenshot({ path: `${SHOTS}/390-scuro-aggiornamento.png` });
   await context.close();
 }
 // Desktop Chiaro + Scuro: login visibile, contrasto errore, niente overflow
