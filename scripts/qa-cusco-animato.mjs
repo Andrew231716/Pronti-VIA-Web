@@ -250,7 +250,7 @@ try {
   info = await page.evaluate(() => { const a=document.querySelector(".pv-nv-cusco"); const img=a?.querySelector("img"); const nav=document.querySelector('[data-nv-section="pronty"]'); const head=document.querySelector(".pv-nv-pronty-head"); const bottom=document.querySelector(".pv-nv-bottomnav");
     return {mood:a?.dataset.mood, natural:img?.naturalWidth, anim:img?getComputedStyle(img).animationName:"", navText:nav?.textContent.trim(), navImg:Boolean(nav?.querySelector(".pv-nv-cusco-nav")), visiblePronty:/\bPronty\b/.test(document.querySelector("#pv-nuova-schermata").textContent), overlap:head?head.getBoundingClientRect().bottom>innerHeight:false}; });
   ok("Cusco avatar Ghana dipinto, animato, menu e niente Pronty visibile", info.natural>0 && /pv-cusco/.test(info.anim) && /Cusco/.test(info.navText) && info.navImg && !info.visiblePronty && !info.overlap, JSON.stringify(info));
-  await page.evaluate(() => document.querySelector('[data-nv="cusco-tap"]')?.click()); await wait(350);
+  await page.evaluate(() => document.querySelector('[data-nv="cusco-bubble"]')?.click()); await wait(350);
   info = await page.evaluate(() => ({mood:document.querySelector(".pv-nv-cusco")?.dataset.mood, text:document.querySelector(".pv-nv-pronty-head")?.textContent.replace(/\s+/g," ")}));
   ok("tap avatar: Cusco felice e saluta", info.mood==="happy" && /Ciao Andrea! Pronto a partire/.test(info.text), JSON.stringify(info));
   await shot("01-cusco-idee-scuro-390");
