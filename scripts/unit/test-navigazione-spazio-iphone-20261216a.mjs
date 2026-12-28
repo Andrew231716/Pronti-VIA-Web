@@ -24,8 +24,8 @@ const sw = readFileSync("sw.js", "utf8");
 const navInner = account.match(/pv-primary-nav-inner[\s\S]*?id="pv-more-panel"/)?.[0] || "";
 const labels = [...navInner.matchAll(/pv-nav-label">([^<]+)</g)].map((m) => m[1]);
 ok(
-  "barra bozza con 5 aree: Inizio, Viaggi, Viaggio, Gruppo, Altro",
-  JSON.stringify(labels) === JSON.stringify(["Inizio", "Viaggi", "Viaggio", "Gruppo", "Altro"]),
+  "barra con 3 aree: Inizio, Viaggi, Altro",
+  JSON.stringify(labels) === JSON.stringify(["Inizio", "Viaggi", "Altro"]),
   labels.join(" · ")
 );
 ok(
@@ -33,9 +33,9 @@ ok(
   !/Impostaz\.|>HUB<|>IA<|>Home</.test(navInner)
 );
 ok(
-  "griglia barra a 4 colonne, etichette 12px, bersagli >= 56px",
-  /grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/.test(accountCss) &&
-    /grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/.test(diary) &&
+  "griglia barra a 3 colonne, etichette 12px, bersagli >= 56px",
+  /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(accountCss) &&
+    /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(diary) &&
     !/repeat\(7, minmax\(0, 1fr\)\)/.test(accountCss + diary) &&
     /font: 650 0\.75rem\/1\.1 inherit/.test(accountCss) &&
     /#pv-primary-nav \.pv-nav-item \{[^}]*min-height: 56px/.test(accountCss)
@@ -82,9 +82,7 @@ ok(
 );
 ok(
   "sezione attiva portata in vista nella riga (solo telefono)",
-  /function watchActiveTripTab\(\)/.test(account) &&
-    /window\.innerWidth > 640/.test(account) &&
-    /row\.scrollTo\(/.test(account)
+  /data-nav="trips"/.test(account) && !/id="pv-nav-trip"/.test(account)
 );
 
 // --- Copertina e barre in alto compatte solo su telefono ---

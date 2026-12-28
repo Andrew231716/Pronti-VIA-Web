@@ -20,9 +20,9 @@ ok(
   shellVerCoerente(account) &&
     queryWired("account.js") &&
     cacheVersionata() &&
-    spaBundleWired(account) &&
-    spaBundleWired(account) &&
-    spaBundleWired(account)
+    !account.includes("index-loadfix") &&
+    !account.includes("index-loadfix") &&
+    !account.includes("index-loadfix")
 );
 
 ok(

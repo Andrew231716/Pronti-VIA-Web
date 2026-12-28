@@ -1,12 +1,12 @@
 import { readFileSync, existsSync } from "node:fs";
 let fail=0; const ok=(n,c)=>{console.log(`${c?"PASS":"FAIL"}  ${n}`); if(!c)fail++;};
 const read=f=>readFileSync(f,"utf8");
-ok("stamp c", read("lib/architettura.mjs").includes('STAMP = "20261228k"'));
-ok("asset servito c identico", existsSync("assets/nuovo-viaggio-20261228k.js") && read("assets/nuovo-viaggio-20261228k.js")===read("nuovo-viaggio.js"));
+ok("stamp c", read("lib/architettura.mjs").includes('STAMP = "20261228l"'));
+ok("asset servito c identico", existsSync("assets/nuovo-viaggio-20261228l.js") && read("assets/nuovo-viaggio-20261228l.js")===read("nuovo-viaggio.js"));
 ok("ux servita identica", read("assets/ux-suite-20261216b.js")===read("ux-suite.js"));
 ok("token bozza", read("account.css").includes("--bozza-teal:#0b4f4a") && read("account.css").includes("--bozza-gold:#e9a13b") && read("account.css").includes("--bozza-paper:#fbf7ee"));
 ok("inizio una intestazione foglio vetro", read("travel-diary.css").includes(".pv-home-sheet") && read("travel-diary.css").includes("body:not(.pv-trip-open) #root .topbar{display:none!important}"));
-ok("menu basso 5 voci", read("account.js").includes('data-nav="trips"') && read("account.css").includes("grid-template-columns:repeat(5,minmax(0,1fr))"));
+ok("menu basso 3 voci", read("account.js").includes('data-nav="trips"') && read("account.css").includes("grid-template-columns:repeat(3,minmax(0,1fr))"));
 ok("viaggi cartolina foto destinazione senza cache", read("ux-suite.js").includes("function pvCoverFor") && read("ux-suite.js").includes("ghana-collage.webp") && read("ux-suite.js").includes("min-height:300px"));
 ok("cartolina intera toccabile chiude modale", read("ux-suite.js").includes('root.querySelectorAll(".pv-trip-manage-row")') && read("ux-suite.js").includes("closeModal();"));
 ok("tab pillola a capo", read("nuovo-viaggio.js").includes(".pv-nv-bottomnav .pv-nv-sections{display:flex;flex-wrap:wrap"));
@@ -18,4 +18,4 @@ ok("rotazione intatta", read("lib/nuovo-viaggio.mjs").includes("Cambia chiave e 
 ok("inviti intatti", read("lib/nuovo-viaggio.mjs").includes("link personale"));
 ok("dati chiavi non toccate design", !read("account.css").includes("localStorage.removeItem"));
 if(fail) process.exit(1);
-console.log("design uguale bozza 20261228k: 16 controlli");
+console.log("design uguale bozza 20261228l: 16 controlli");

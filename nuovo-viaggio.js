@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261228k";
+  const STAMP = "20261228l";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -52,7 +52,7 @@
   ? window.__pvShared.escapeHtml(v)
   : String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-  const ICON_PATHS={panoramica:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="8" cy="8" r="1.6"/>',itinerario:'<path d="M4 19c5-1 4-7 8-8s3-5 8-6"/><circle cx="4" cy="19" r="2"/><path d="M20 5l-1 4-3-2z"/>',lista:'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',spese:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/>',gruppo:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-4 4-6 6.5-6s5.5 2 6.5 6M16 5a3.5 3.5 0 0 1 0 7M18 14.5c2 .8 3.2 2.6 3.7 5.5"/>',soldi:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.7-1-1.8-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.2 0 2.3-.5 3-1.5M6 10.5h6M6 13.5h6"/>',documenti:'<path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',ricordi:'<rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2.5h5L16 6"/>',strumenti:'<path d="M14.5 6.5a4.5 4.5 0 0 1 6-4l-3 3 1 3 3-1a4.5 4.5 0 0 1-6 4L7 20a2.1 2.1 0 0 1-3-3l8.5-8.5a4.5 4.5 0 0 1 2-2z"/>',cibo:'<path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M6 3v18"/><path d="M20 3c-2 0-3 3-3 6 0 2 1 3 3 3v9"/>',pronty:'<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',mappa:'<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/>'};
+  const ICON_PATHS={panoramica:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="8" cy="8" r="1.6"/>',itinerario:'<path d="M4 19c5-1 4-7 8-8s3-5 8-6"/><circle cx="4" cy="19" r="2"/><path d="M20 5l-1 4-3-2z"/>',lista:'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',spese:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/>',gruppo:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-4 4-6 6.5-6s5.5 2 6.5 6M16 5a3.5 3.5 0 0 1 0 7M18 14.5c2 .8 3.2 2.6 3.7 5.5"/>',soldi:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.7-1-1.8-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.2 0 2.3-.5 3-1.5M6 10.5h6M6 13.5h6"/>',documenti:'<path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',ricordi:'<rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2.5h5L16 6"/>',strumenti:'<path d="M14.5 6.5a4.5 4.5 0 0 1 6-4l-3 3 1 3 3-1a4.5 4.5 0 0 1-6 4L7 20a2.1 2.1 0 0 1-3-3l8.5-8.5a4.5 4.5 0 0 1 2-2z"/>',cibo:'<path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M6 3v18"/><path d="M20 3c-2 0-3 3-3 6 0 2 1 3 3 3v9"/>',pronty:'<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',mappa:'<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/>',altro:'<circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>'};
   const icon=(n)=>`<svg class="pv-nv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${ICON_PATHS[n]||ICON_PATHS.itinerario}</svg>`;
   const initials=(name)=>String(name||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
   const avatar=(name)=>`<span class="pv-nv-avatar" aria-hidden="true">${esc(initials(name))}</span>`;
@@ -63,7 +63,7 @@
 
   const cuscoStickerHtml=(action="wave")=>{const uid=`st-${action}-${Math.random().toString(36).slice(2,7)}`;const img=`./brand/cusco-ghana.svg?v=${STAMP}`;const ARM="94,124 100,110 111,114 118,107 128,113 137,116 146,122 149,132 147,144 155,156 163,171 171,188 175,204 156,215 140,207 132,190 122,174 111,160 99,152 90,142 90,131";const SLEEVE="152,164 170,160 184,170 186,196 180,212 162,218 146,208 138,194 144,178";const HEAD="118,92 140,48 190,34 245,40 288,72 300,122 278,172 232,198 178,200 138,178 120,135";const EARL="110,80 124,30 162,20 192,48 188,92 140,104";const EARR="232,52 262,24 300,36 314,78 292,108 248,96";const BODY="96,175 275,175 282,306 92,306";const clip=(n,pts)=>`<clipPath id="pv-${uid}-${n}"><polygon points="${pts}"/></clipPath>`;const layer=n=>`<image href="${img}" width="384" height="384" clip-path="url(#pv-${uid}-${n})"/>`;const props={map:`<g class="pv-cusco-prop pv-prop-pin"><path d="M292 218c18 0 30 12 30 28 0 22-30 46-30 46s-30-24-30-46c0-16 12-28 30-28z" fill="#e07a3f"/><circle cx="292" cy="247" r="11" fill="#fff"/></g>`,suitcase:`<g class="pv-cusco-prop pv-prop-case"><rect x="246" y="238" width="76" height="58" rx="12" fill="#007d82"/><path d="M268 238v-12a16 16 0 0 1 32 0v12" fill="none" stroke="#07332f" stroke-width="8"/><path d="M246 262h76" stroke="#f4c95d" stroke-width="8"/></g>`,coin:`<g class="pv-cusco-prop pv-prop-coin"><circle cx="294" cy="252" r="30" fill="#f4c95d" stroke="#b85c14" stroke-width="5"/><text x="294" y="265" text-anchor="middle" font-size="34" font-weight="900" fill="#7a3b08">€</text></g>`,camera:`<g class="pv-cusco-prop pv-prop-camera"><rect x="244" y="240" width="82" height="56" rx="12" fill="#07332f"/><circle cx="285" cy="268" r="17" fill="#bfe8e4"/><circle cx="285" cy="268" r="8" fill="#007d82"/><rect x="266" y="228" width="34" height="16" rx="5" fill="#07332f"/></g>`,check:`<g class="pv-cusco-prop pv-prop-check"><circle cx="294" cy="254" r="31" fill="#2e9e62"/><path d="M278 254l12 12 22-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`,think:`<g class="pv-cusco-prop pv-prop-dots"><circle cx="282" cy="70" r="7" fill="#007d82"/><circle cx="304" cy="58" r="9" fill="#e07a3f"/><circle cx="328" cy="42" r="12" fill="#f4c95d"/></g>`,happy:`<g class="pv-cusco-prop pv-prop-spark"><path d="M312 54l6 18 18 6-18 6-6 18-6-18-18-6 18-6z" fill="#e07a3f"/></g>`,point:`<g class="pv-cusco-prop pv-prop-arrow"><path d="M270 112h48M302 92l20 20-20 20" fill="none" stroke="#e07a3f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>`};return `<span class="pv-cusco-sticker" data-action="${action}" aria-hidden="true"><svg viewBox="42 0 306 306" focusable="false" aria-hidden="true"><defs>${clip("arm",ARM)}${clip("head",HEAD)}${clip("earl",EARL)}${clip("earr",EARR)}${clip("body",BODY)}${clip("sleeve",SLEEVE)}<mask id="pv-${uid}-cut"><rect x="42" width="306" height="306" fill="#fff"/><polygon points="${ARM}" fill="#000"/><polygon points="${HEAD}" fill="#000"/><polygon points="${EARL}" fill="#000"/><polygon points="${EARR}" fill="#000"/></mask><clipPath id="pv-${uid}-sil"><polygon points="${ARM}"/><polygon points="${HEAD}"/><polygon points="${EARL}"/><polygon points="${EARR}"/><polygon points="${BODY}"/></clipPath></defs><g class="pv-cusco-body"><image href="${img}" width="384" height="384" clip-path="url(#pv-${uid}-sil)" mask="url(#pv-${uid}-cut)"/><g class="pv-cusco-head"><g class="pv-cusco-ear l">${layer("earl")}</g><g class="pv-cusco-ear r">${layer("earr")}</g>${layer("head")}<ellipse class="pv-cusco-lid" cx="190" cy="133" rx="11" ry="12"/><ellipse class="pv-cusco-lid" cx="239" cy="135" rx="10" ry="11"/></g><g class="pv-cusco-arm">${layer("arm")}</g>${layer("sleeve")}${props[action]||""}</g></svg></span>`;};
 
-  const cuscoBubbleHtml=()=>{if(state.form||state.section==="pronty")return "";const pos=cuscoBubblePos();const inCusco=state.section==="pronty";return `<button type="button" class="pv-nv-cusco pv-nv-cusco-bubble" data-nv="cusco-bubble" data-mood="${cuscoMood()}" aria-label="${inCusco?"Cusco: toccami per salutarmi":"Apri Cusco: Idee, Chiedi e Lingua"}" title="Cusco"${pos?` style="left:${Math.round(pos.left)}px;top:${Math.round(pos.top)}px;right:auto;bottom:auto"`:""}><span class="pv-nv-cusco-ring">${cuscoCharacterHtml("bubble")}<span class="pv-nv-cusco-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pv-nv-cusco-spark" aria-hidden="true">✦</span></span><span class="pv-nv-cusco-name" aria-hidden="true">Cusco</span></button>`;};
+  const cuscoBubbleHtml=()=>{if(state.form||state.section==="pronty"||state.navMoreOpen)return "";const pos=cuscoBubblePos();const inCusco=state.section==="pronty";return `<button type="button" class="pv-nv-cusco pv-nv-cusco-bubble" data-nv="cusco-bubble" data-mood="${cuscoMood()}" aria-label="${inCusco?"Cusco: toccami per salutarmi":"Apri Cusco: Idee, Chiedi e Lingua"}" title="Cusco"${pos?` style="left:${Math.round(pos.left)}px;top:${Math.round(pos.top)}px;right:auto;bottom:auto"`:""}><span class="pv-nv-cusco-ring">${cuscoCharacterHtml("bubble")}<span class="pv-nv-cusco-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pv-nv-cusco-spark" aria-hidden="true">✦</span></span><span class="pv-nv-cusco-name" aria-hidden="true">Cusco</span></button>`;};
 
   function enabled() {
   try {
@@ -291,7 +291,7 @@ html[data-pv-theme="dark"] .pv-nv-details{border-color:rgba(237,245,245,.25)}
 .pv-nv-showall{margin:10px 0}
 .pv-nv-pronty-head{display:flex;gap:14px;align-items:center}
 .pv-nv-pronty-head h3{margin:0}
-/* Cusco personaggio vero (20261228k): si muovono braccio, testa, orecchie e occhi; il pallino resta fermo. */
+/* Cusco personaggio vero (20261228l): si muovono braccio, testa, orecchie e occhi; il pallino resta fermo. */
 .pv-cusco-char{width:100%;height:100%;display:block;background:#fff}
 .pv-cusco-body{transform-box:view-box;transform-origin:195px 300px;animation:pv-cusco-breathe 3.6s ease-in-out infinite}
 .pv-cusco-head{transform-box:view-box;transform-origin:210px 196px;animation:pv-cusco-head-idle 3.6s ease-in-out infinite}
@@ -481,7 +481,7 @@ html[data-pv-theme="dark"] .pv-nv-bottomnav{background:rgba(18,34,30,.9)}
 .pv-nv-inner{padding-inline:16px;padding-bottom:calc(188px + env(safe-area-inset-bottom,0px))}.pv-nv-back{width:44px;height:44px;min-height:44px;background:#07332f!important;border-color:rgba(255,255,255,.55)!important;color:#fff!important;}.pv-nv-sticky .pv-nv-save{background:#07332f!important;border-color:rgba(255,255,255,.55)!important;color:#fff!important;;font-weight:700}.pv-nv-sticky .pv-nv-save[data-state="waiting"]{background:#7a4b00!important;color:#fff!important}.pv-nv-hero{min-height:300px;margin-inline:-16px}.pv-nv-hero :is(h1,h2){font-size:1.85em}.pv-nv-compact{padding-top:calc(62px + env(safe-area-inset-top,0px))}.pv-nv-compact h2{font-size:1.28em}.pv-nv-bottomnav{margin:10px -2px 2px;padding:6px;border-radius:22px;background:var(--bozza-paper)!important;backdrop-filter:none;-webkit-backdrop-filter:none}html[data-pv-theme="dark"] .pv-nv-bottomnav{background:#10201c!important}.pv-nv-bottomnav .pv-nv-sections button{min-height:44px;padding:8px 13px;font-size:.9em}.pv-nv-tre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.pv-nv-tre button{min-height:64px;border-radius:16px;border:1.5px solid var(--bozza-line);background:var(--bozza-card);color:var(--bozza-ink);font-family:inherit;text-align:left;padding:10px 12px;cursor:pointer}.pv-nv-tre strong{display:block}.pv-nv-tre span{display:block;margin-top:3px;color:var(--bozza-muted);font-size:.85em;line-height:1.3}.pv-nv-content{padding-top:8px;scroll-margin-top:calc(76px + env(safe-area-inset-top,0px));scroll-margin-bottom:calc(188px + env(safe-area-inset-bottom,0px))}.pv-nv h1,.pv-nv-h2{font-size:1.28em;margin:16px 2px 9px}.pv-nv :is(.pv-nv-card,.pv-nv-sheet,.pv-nv-check,.pv-nv-phrase,.pv-nv-idea,.pv-nv-stat){border-radius:20px!important;padding:15px 16px}.pv-nv-sheet h3{font-size:1.12em}.pv-nv :is(.pv-nv-btn,button.pv-nv-primary){min-height:50px;padding:11px 16px;border-radius:16px!important}.pv-nv-row :is(button,a){min-height:46px;padding:10px 14px;border-radius:15px!important}.pv-nv-crud{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pv-nv-crud button{flex:0 1 auto;align-self:flex-start;min-height:44px;height:44px;padding:8px 14px;border-radius:14px;background:var(--bozza-card);color:var(--bozza-ink);font-size:.9em}.pv-nv-docrow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:0 0 14px}.pv-nv-docrow>:is(.pv-nv-check,.pv-nv-card,.pv-nv-phrase,.pv-nv-sheet){flex:1 1 100%!important;width:100%;min-width:0;margin:0!important}.pv-nv-docrow>.pv-nv-pin{flex:0 1 auto;align-self:flex-start;width:auto;height:44px;min-height:44px;padding:8px 14px;border-radius:14px;background:var(--bozza-card);color:var(--bozza-ink);border:1.5px solid var(--bozza-line);font-size:.9em;line-height:1.2}.pv-nv-check{gap:11px;min-height:54px}.pv-nv-check .box{width:27px;height:27px;border-radius:8px}.pv-nv-check .t{flex:1;min-width:0;line-height:1.4;overflow-wrap:anywhere}#pv-primary-nav .pv-primary-nav-inner{border-radius:26px!important;background:#fbf7ee!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html[data-pv-theme="dark"] #pv-primary-nav .pv-primary-nav-inner{background:#10201c!important}#pv-primary-nav .pv-primary-nav-inner .pv-nav-item.is-active{background:#0b4f4a!important;color:#fff!important}.pv-nv-avatar{background:#0b4f4a!important;color:#fff!important}.pv-nv-fab{background:#b84a1f!important;bottom:calc(98px + env(safe-area-inset-bottom,0px));min-height:50px;padding:11px 17px;border-radius:16px!important}.pv-nv :is(input,select,textarea){min-height:50px}.pv-nv button[disabled]{opacity:.72;color:var(--bozza-muted)}.pv-nv :is(input,textarea)::placeholder{color:var(--bozza-muted);opacity:1}@media (max-width:380px){.pv-nv-inner{padding-inline:14px}.pv-nv-hero{margin-inline:-14px;min-height:286px}.pv-nv-hero :is(h1,h2){font-size:1.72em}}
 .pv-nv input[type=file]{max-width:100%}
 .pv-nv-vis{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.78em;line-height:1.35;color:#fff;background:#00656a;vertical-align:middle}.pv-nv-vis[data-vis="soloTu"]{background:#8a3d0e}.pv-nv-vis[data-vis="telefono"]{background:#33545c}.pv-nv-scopes{display:grid;gap:8px;margin:10px 0;border:0;padding:0}.pv-nv-scopes legend{font-weight:800;margin-bottom:8px}.pv-nv-scope{display:flex;gap:12px;align-items:flex-start;min-height:52px;padding:12px 14px;border:1.5px solid rgba(20,52,58,.35);border-radius:16px;cursor:pointer;background:#fff;color:#102f36}html[data-pv-theme="dark"] .pv-nv-scope{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.4)}.pv-nv-scope input{width:26px;height:26px;flex:none;accent-color:#007d82;margin-top:2px}.pv-nv-scope small{display:block;font-weight:600;line-height:1.45;margin-top:2px}.pv-nv-scope:has(input:checked){border-color:#007d82;outline:2px solid #007d82}.pv-nv-invite-preview{border:1.5px solid #007d82;border-radius:16px;padding:12px 16px;margin:10px 0;line-height:1.5}.pv-nv-invite-preview ul{margin:4px 0 10px;padding-left:22px}.pv-nv-preview-banner{order:3;border:3px solid #8a3d0e;border-radius:20px;padding:14px 16px;margin:12px 0;background:#fdf0d8;color:#4a2405;line-height:1.5}html[data-pv-theme="dark"] .pv-nv-preview-banner{background:#3d2f10;color:#ffe9bd}
-/* ===== Contrasto riquadri + layout alto (20261228k) =====
+/* ===== Contrasto riquadri + layout alto (20261228l) =====
    Segnalazione iPhone Scuro: barra scura rettangolare in alto (la regola
    scura .pv-nv-sticky vinceva su quella trasparente), riquadri quasi
    uguali allo sfondo in ogni sezione, «+ Spesa» che ingombrava il menu sezioni.
@@ -582,6 +582,58 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
 .pv-nv-note{color:var(--bozza-muted);opacity:1}
 @media (min-width:760px){.pv-nv-inner{max-width:980px}.pv-nv-money{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-nv-scope-legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:380px){.pv-nv-sticky .pv-nv-back{padding-inline:9px}.pv-nv-idea button{width:100%}}
+/* ===== Navigazione senza doppioni (20261228l) =====
+   Mobile: 5 voci principali + Altro (pannello con le secondarie e
+   Cusco). Desktop >=760: tutte le voci complete in riga/wrap, senza
+   tagli. Cusco resta pallino + Altro, mai voce principale mobile. */
+.pv-nv-inner{padding-bottom:calc(198px + env(safe-area-inset-bottom,0px))!important}
+.pv-nv-content{scroll-margin-top:84px;scroll-margin-bottom:calc(212px + env(safe-area-inset-bottom,0px))}
+.pv-nv-sticky{position:sticky;top:0;z-index:80;padding:calc(8px + env(safe-area-inset-top,0px)) 4px 8px;background:var(--bozza-paper)!important;border-radius:0 0 18px 18px;box-shadow:0 8px 20px rgba(7,51,47,.14)!important}
+.pv-nv-compact{padding-top:10px!important}
+.pv-nv-hero{min-height:238px!important}
+.pv-nv-hero-txt{padding-top:20px!important}
+.pv-nv-hero :is(h1,h2){font-size:1.72em!important}
+.pv-nv-hero-actions{display:flex;gap:8px;flex-wrap:nowrap;margin-top:12px}
+.pv-nv-hero-actions button{flex:1 1 0;min-width:0;min-height:48px;padding:10px 8px!important;font-size:.92em!important;white-space:normal}
+.pv-nv-hero-foto{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pv-nv-hero-foto button{min-height:38px!important;padding:6px 11px!important;font-size:.8em!important;opacity:.95}
+.pv-nv-bottomnav{display:block!important;max-width:980px}
+.pv-nv-nav-desktop{display:none!important}
+.pv-nv-nav-mobile{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;overflow:visible!important;padding:1px;mask-image:none!important;-webkit-mask-image:none!important}
+.pv-nv-nav-mobile button{min-width:0!important;min-height:60px;padding:7px 2px!important;flex-direction:column;gap:3px;font-size:.68em!important;line-height:1.12;text-align:center}
+.pv-nv-nav-mobile button span{overflow-wrap:anywhere}
+.pv-nv-nav-mobile .pv-nv-icon{width:20px;height:20px}
+.pv-nv-altro-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:8px 2px 10px;border-bottom:1.5px solid var(--bozza-line);margin-bottom:7px}
+.pv-nv-altro-panel button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:9px 6px;border-radius:18px;border:1.5px solid var(--bozza-line);background:var(--bozza-card-2);color:var(--bozza-ink);font-family:inherit;font-weight:700;font-size:.86em;cursor:pointer}
+.pv-nv-altro-panel button[aria-pressed="true"]{background:var(--bozza-teal);border-color:var(--bozza-teal);color:#fff}
+html[data-pv-theme="dark"] .pv-nv-altro-panel button[aria-pressed="true"]{background:#0e665e;border-color:#7fd1c0}
+.pv-nv-altro-panel .pv-nv-icon{width:21px;height:21px}
+.pv-nv-cibo-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))!important;align-items:start}
+.pv-nv-cibo-img{height:165px!important}
+.pv-nv-member-card{padding:10px 14px!important;margin-bottom:8px!important}
+.pv-nv-member-card .pv-nv-avatar{width:36px;height:36px;font-size:.85em}
+.pv-nv-member-card .pv-nv-crud{margin-top:6px}
+.pv-nv-member-card .pv-nv-crud button{min-height:40px;height:40px;padding:6px 12px}
+.pv-nv-day-empty{padding:2px 10px!important;margin-bottom:4px!important}
+.pv-nv-day-empty .pv-nv-day-head{min-height:28px;gap:8px}
+.pv-nv-day-empty h3{font-size:.98em!important}
+.pv-nv-day-empty .pv-nv-free{font-size:.86em;color:var(--bozza-muted)}
+.pv-nv-idea{align-items:flex-start!important}
+.pv-nv-idea-photo{width:84px;height:84px;flex:none;object-fit:cover;border-radius:14px}
+.pv-nv-idea-desc{display:block;margin-top:4px;line-height:1.45}
+.pv-nv-tre button{text-align:left;font-family:inherit;color:var(--bozza-ink);cursor:pointer}
+.pv-nv-form>.pv-nv-row:has(>button[type="submit"]){position:sticky;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--bozza-card);border:1.5px solid var(--bozza-line);border-radius:18px;padding:8px;margin-top:16px;box-shadow:0 12px 28px rgba(7,51,47,.22)}
+.pv-nv-form>.pv-nv-row:has(>button[type="submit"]) :is(button,a){flex:1 1 auto;justify-content:center}
+.pv-nv-inner:has(.pv-nv-form){padding-bottom:calc(228px + env(safe-area-inset-bottom,0px))!important}
+@media (min-width:760px){
+.pv-nv-nav-mobile,.pv-nv-altro-panel{display:none!important}
+.pv-nv-nav-desktop{display:flex!important;flex-wrap:wrap;gap:7px;overflow:visible!important;padding:1px;mask-image:none!important;-webkit-mask-image:none!important}
+.pv-nv-nav-desktop button{flex:1 1 104px;min-width:0;min-height:48px;padding:9px 13px!important;flex-direction:row;gap:7px;font-size:.92em!important;white-space:normal;text-align:center}
+.pv-nv-hero{min-height:282px!important}
+.pv-nv-cibo-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media (max-width:380px){.pv-nv-nav-mobile button{font-size:.63em!important;padding-inline:1px!important}.pv-nv-hero{min-height:224px!important}}
+
         `;
   }
 
@@ -614,7 +666,7 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   prontyTab: "idee", prontyReturn: "strumenti", prontyIdeas: null, prontyBusy: false,
   prontyError: "", prontySelected: {}, prontyChat: [], prontyChatBusy: false,
   prontyPhrases: null, prontyPhraseBusy: false, prontySituation: "essential",
-  prontyTranslated: "", prontyTranslateError: "", cuscoMood: "greeting", cuscoHello: "", cuscoBubbleDraggedUntil: 0,
+  prontyTranslated: "", prontyTranslateError: "", prontyPhraseNote: "", navMoreOpen: false, cuscoMood: "greeting", cuscoHello: "", cuscoBubbleDraggedUntil: 0,
   ciboLib: null, ciboQuery: "", ciboKind: "", ciboSelected: "", ciboError: "", vacciniLib: null, vacciniError: "", vacciniPreviewDone: {},
   undo: null, highlight: null, highlightPending: false,
   showAll: { expenses: false, transfers: false, documents: false, memories: false, reminders: false },
@@ -959,9 +1011,6 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   <div class="pv-nv-actions">
   ${canEdit() ? `<button type="button" class="pv-nv-primary" data-nv="add">+ Aggiungi tappa</button>
   <button type="button" data-nv="add-booking">+ Prenotazione</button>` : ""}
-  ${state.view === "mappa"
-  ? `<button type="button" data-nv="view-elenco">Elenco tappe</button>`
-  : `<button type="button" data-nv="view-mappa">${icon("mappa")} Mappa</button>`}
   </div>
   ${selected ? sheetHtml(selected, timeline) : ""}
   ${selectedBooking ? bookingSheetHtml(selectedBooking) : ""}
@@ -976,13 +1025,20 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   ${state.section === "pronty" ? prontyHtml(trip) : ""}
   ${state.section === "cibo" ? ciboHtml(trip) : ""}`}
   </div>
-  <p class="pv-nv-note">Stessi dati di sempre, nessuna cancellazione. Qui sotto solo le sezioni del viaggio.</p>
-  <nav class="pv-nv-bottomnav" aria-label="Menù sezioni del viaggio">
-  <div class="pv-nv-sections" aria-label="Sezioni, scorri col dito per altre sezioni" data-nv-tabscroll>
+  <nav class="pv-nv-bottomnav" aria-label="Menu sezioni del viaggio">
+  ${state.navMoreOpen ? `<div class="pv-nv-altro-panel" aria-label="Altre sezioni del viaggio">
+  ${navMore(trip).map(([id,label]) =>
+          `<button type="button" data-nv-section="${id}" aria-pressed="${state.section === id}">${id==="pronty"?`<img class="pv-nv-cusco-nav" src="./brand/cusco-ghana-192.svg?v=${STAMP}" alt="" aria-hidden="true">`:icon(id)}<span>${label}</span></button>`).join("")}
+  </div>` : ""}
+  <div class="pv-nv-sections pv-nv-nav-mobile" data-nv-tabscroll aria-label="Sezioni principali del viaggio">
+  ${navMain().map(([id,label]) =>
+          `<button type="button" data-nv-section="${id}" aria-pressed="${state.section === id}">${icon(id)}<span>${label}</span></button>`).join("")}
+  <button type="button" data-nv="nav-more" aria-expanded="${state.navMoreOpen}" aria-pressed="${state.navMoreOpen || navMore(trip).some(([id]) => id === state.section)}">${icon("altro")}<span>Altro</span></button>
+  </div>
+  <div class="pv-nv-sections pv-nv-nav-desktop" data-nv-tabscroll aria-label="Tutte le sezioni del viaggio">
   ${navOrder(trip).map(([id,label]) =>
           `<button type="button" data-nv-section="${id}" aria-pressed="${state.section === id}">${id==="pronty"?`<img class="pv-nv-cusco-nav" src="./brand/cusco-ghana-192.svg?v=${STAMP}" alt="" aria-hidden="true">`:icon(id)}<span>${label}</span></button>`).join("")}
   </div>
-  <button type="button" class="pv-nv-navmore" data-nv-navmore="1" aria-label="Altre sezioni, scorri il menù">›</button>
   </nav>
   ${cuscoBubbleHtml()}
   </div>`;
@@ -1095,12 +1151,16 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   ${pr.known && pr.pct > 0 ? `<div class="pv-nv-progress" role="progressbar" aria-valuenow="${pr.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso del viaggio"><i style="width:${pr.pct}%"></i></div>` : ""}
   ${nx ? `<p style="margin-top:12px"><strong>Prossima tappa:</strong> ${esc(nx.title)} · ${esc(dayLabel(nx.day))}${nx.time ? ` alle ${esc(nx.time)}` : ""}</p>` : ""}`; })()}
   ${coverCreditHtml(trip)}
-  <div class="pv-nv-row">
-  ${canEdit() && cover.kind !== "scelta" && cover.kind !== "viaggio" ? `<button type="button" data-nv="cover-another" ${state.coverBusy ? "disabled" : ""}>${state.coverBusy ? "Cerco la foto…" : "Cerca un'altra foto"}</button>` : ""}
-  ${canEdit() ? `<button type="button" data-nv="cover">Foto copertina scelta da te</button>
-  <button type="button" data-nv="edit-trip">Modifica viaggio</button>` : ""}
-  ${state.coverError ? `<button type="button" data-nv="cover-retry" ${state.coverBusy ? "disabled" : ""}>Riprova foto</button>` : ""}
+  <div class="pv-nv-hero-actions">
+  ${canEdit() ? `<button type="button" data-nv="edit-trip">Modifica</button>` : ""}
+  <button type="button" data-nv="share-summary">Condividi</button>
+  ${canEdit() ? `<button type="button" data-nv="toggle-archive">${lib.memoriesView(trip).archived ? "Togli dall'archivio" : "Archivia"}</button>` : ""}
   </div>
+  ${canEdit() ? `<div class="pv-nv-hero-foto">
+  <button type="button" data-nv="cover">Foto copertina</button>
+  ${cover.kind !== "scelta" && cover.kind !== "viaggio" ? `<button type="button" data-nv="cover-another" ${state.coverBusy ? "disabled" : ""}>${state.coverBusy ? "Cerco la foto…" : "Altra foto"}</button>` : ""}
+  ${state.coverError ? `<button type="button" data-nv="cover-retry" ${state.coverBusy ? "disabled" : ""}>Riprova foto</button>` : ""}
+  </div>` : ""}
   </div>
   </section>`;
   }
@@ -1161,15 +1221,22 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   if (state.open && !state.form) render();
   }
   }
-  const NAV_LABELS = { panoramica: "Panoramica", itinerario: "Itinerario", spese: "Spese", gruppo: "Gruppo", lista: "Lista", cibo: "Cibo", soldi: "Soldi", documenti: "Documenti", ricordi: "Ricordi", strumenti: "Strumenti", pronty: "Cusco" };
+  const NAV_LABELS = { panoramica: "Panoramica", itinerario: "Itinerario", spese: "Dividi spese", gruppo: "Gruppo", lista: "Lista", cibo: "Cibo", soldi: "Budget", documenti: "Documenti", ricordi: "Ricordi", strumenti: "Strumenti", pronty: "Cusco" };
   const ghanaTrip = (trip) => /\bghana\b|\baccra\b/i.test([trip?.title, trip?.destination, ...(trip?.stops || []).map((s) => s.title || "")].join(" "));
   async function loadCibo() { if (state.ciboLib) return state.ciboLib; try { state.ciboLib = await importExtraLib("cibo-ghana.mjs"); state.ciboError = ""; } catch { state.ciboError = "Lista cibo non caricata ora. Controlla la connessione e tocca Riprova: i tuoi dati sono al sicuro."; } if (state.open && state.section === "cibo") render(); return state.ciboLib; }
   async function loadVaccini(){if(state.vacciniLib)return state.vacciniLib;try{state.vacciniLib=await importExtraLib("vaccini-ghana.mjs");state.vacciniError="";}catch{state.vacciniError="Vaccini Ghana non caricati ora. Controlla la connessione e tocca Riprova: i tuoi dati sono al sicuro.";}if(state.open&&state.section==="lista")render();return state.vacciniLib;}
   const vacciniDone=()=>{if(state.preview)return state.vacciniPreviewDone||{};try{const x=JSON.parse(localStorage.getItem(`pv-vaccini-ghana-v1:${state.auth?.id||"viaggio"}`)||"{}");return x&&typeof x==="object"&&!Array.isArray(x)?x:{};}catch{return{};}};
   function toggleVaccino(id){const next={...vacciniDone(),[id]:!vacciniDone()[id]};if(state.preview)state.vacciniPreviewDone=next;else{try{localStorage.setItem(`pv-vaccini-ghana-v1:${state.auth?.id||"viaggio"}`,JSON.stringify(next));}catch{}}render();}
+  const navMain = () => (lib.NAV_MAIN || ["panoramica", "itinerario", "lista", "spese", "gruppo"])
+    .map((id) => [id, NAV_LABELS[id]]);
+  function navMore(trip) {
+  const ids = [...(lib.NAV_MORE || ["soldi", "documenti", "ricordi", "strumenti", "pronty"])];
+  if (trip && ghanaTrip(trip)) ids.unshift("cibo");
+  return ids.map((id) => [id, NAV_LABELS[id]]);
+  }
   function navOrder(trip) {
-  const ids = [...(lib.NAV_ORDER || lib.PHASE_NAV.prepara)];
-  if (trip && ghanaTrip(trip)) ids.splice(ids.indexOf("lista") + 1, 0, "cibo");
+  // Desktop: tutte le voci complete, Cusco incluso, in riga/wrap.
+  const ids = [...navMain().map(([id]) => id), ...navMore(trip).map(([id]) => id)];
   return ids.map((id) => [id, NAV_LABELS[id]]);
   }
 
@@ -1248,16 +1315,16 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   const link = `https://www.google.com/search?q=${encodeURIComponent(`meteo ${target.place}`)}`;
   if (w) {
   const when = w.fetchedAt ? safeDateTime(w.fetchedAt) : "";
-  return `<section class="pv-nv-sheet" aria-label="Meteo">
-  <h3>Meteo a ${esc(w.place || target.place)}: ${esc(w.label)}, ${w.temp}°</h3>
+  return `<section class="pv-nv-sheet" aria-label="Meteo di oggi">
+  <h3>Meteo di oggi a ${esc(w.place || target.place)}: ${esc(w.label)}, ${w.temp}°</h3>
   <p class="pv-nv-note">Fonte Open-Meteo (gratis, senza chiave)${w.time ? ` · misura ${esc(w.time.replace("T", " alle "))}` : ""}${when ? ` · scaricato ${esc(when)}` : ""}${navigator.onLine === false ? " · senza connessione: è l'ultimo meteo salvato, controlla la data" : ""}.</p>
   ${w.days?.length ? `<p>${w.days.map((d) => `${esc(dayLabel(d.day))}: ${esc(d.label)}${d.min != null && d.max != null ? ` ${d.min}°–${d.max}°` : ""}`).join("<br>")}</p>` : ""}
   <div class="pv-nv-row"><button type="button" data-nv="weather-retry" ${state.weatherBusy ? "disabled" : ""}>${state.weatherBusy ? "Aggiorno…" : "Aggiorna meteo"}</button>
   <a href="${esc(link)}" target="_blank" rel="noopener">Meteo sul web</a></div>
   </section>`;
   }
-  return `<section class="pv-nv-sheet" aria-label="Meteo">
-  <h3>Meteo a ${esc(target.place)}</h3>
+  return `<section class="pv-nv-sheet" aria-label="Meteo di oggi">
+  <h3>Meteo di oggi a ${esc(target.place)}</h3>
   <p>${state.weatherBusy ? "Sto scaricando il meteo vero da Open-Meteo…"
   : state.weatherError || "Meteo non disponibile ora: non invento temperature."}</p>
   <div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="weather-retry" ${state.weatherBusy ? "disabled" : ""}>Riprova</button>
@@ -1345,10 +1412,12 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   else if (!state.prontyIdeas) body = `<p class="pv-nv-note">Tocca «Cerca idee» e ti propongo luoghi veri intorno a ${esc(trip.destination || "la destinazione")}.</p>
   <div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="pronty-retry">Cerca idee</button></div>`;
   else if (!state.prontyIdeas.length) body = `<div class="pv-nv-empty">Nessun luogo trovato qui intorno. Riprova più tardi o aggiungi una tappa a mano in Itinerario.</div>`;
-  else body = `<p class="pv-nv-note">Luoghi veri intorno a <strong>${esc(trip.destination || "")}</strong>, senza città, regioni, voli o aeroporti. Aggiungi solo quelli che vuoi: il giorno lo decidi dopo in Itinerario.</p>
+  else body = `<p class="pv-nv-note">Solo visite intorno a <strong>${esc(trip.destination || "")}</strong>: niente banche, ministeri, strade, uffici, scuole, ospedali o stazioni. Aggiungi solo quelle che vuoi: il giorno lo decidi dopo in Itinerario.</p>
   ${state.prontyIdeas.map((idea) => `<div class="pv-nv-idea" data-already="${idea.already}">
+  ${idea.photo ? `<img class="pv-nv-idea-photo" src="${esc(idea.photo)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
   <span><strong>${esc(idea.title)}</strong>
-  <span class="pv-nv-meta">${esc(idea.kindLabel)} · giorno da decidere${idea.already ? " · già in itinerario" : ""}</span></span>
+  <span class="pv-nv-meta">${esc([idea.kindLabel, idea.distanceLabel, "giorno da decidere", idea.already ? "già in itinerario" : ""].filter(Boolean).join(" · "))}</span>
+  ${idea.description ? `<span class="pv-nv-meta pv-nv-idea-desc">${esc(idea.description)}</span>` : ""}</span>
   ${canEdit() && !idea.already ? `<button type="button" class="pv-nv-primary" data-nv-idea-add="${esc(idea.id)}">+ Aggiungi all'itinerario (Gruppo)</button>` : ""}
   </div>`).join("")}
   <div class="pv-nv-row"><button type="button" data-nv="pronty-retry">Cerca di nuovo</button></div>
@@ -1356,7 +1425,8 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   } else if (tab === "chiedi") {
   const chips = ["Posti da vedere giorno per giorno", "Dove mangiare di tipico?", "Cosa mettere in valigia?", "Consigli pratici per oggi"]
   .map((q) => `<button type="button" class="pv-nv-chip-btn" data-nv-pronty-q="${esc(q)}">${esc(q)}</button>`).join("");
-  body = `<div class="pv-nv-choice">${chips}</div>
+  body = `<div class="pv-nv-row" style="margin:0 0 10px"><button type="button" class="pv-nv-primary" data-nv="cusco-hello">Chiedi un saluto a Cusco</button></div>
+  <div class="pv-nv-choice">${chips}</div>
   ${state.prontyChat.length ? state.prontyChat.map((m) =>
           `<div class="pv-nv-bubble" data-who="${m.role === "user" ? "tu" : "pronty"}">${esc(m.content)}</div>`).join("")
   : `<div class="pv-nv-bubble" data-who="pronty">Ciao! Sono Cusco, dentro il tuo viaggio a ${esc(trip.destination || "destinazione")}. Chiedimi idee, valigia, spese o consigli pratici.</div>`}
@@ -1369,20 +1439,22 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   } else {
   const situations = [["essential", "Essenziali"], ["food", "Ristorante"], ["directions", "Direzioni"], ["emergency", "Emergenza"]]
   .map(([id, label]) => `<button type="button" data-nv-pronty-sit="${id}" aria-pressed="${state.prontySituation === id}">${label}</button>`).join("");
-  const phrases = (state.prontyPhrases || []).filter((f) => f.situation === state.prontySituation);
+  const localBook = lib.PRONTY_PHRASEBOOK[lang.code] || null;
+  const phrases = (state.prontyPhrases || localBook || []).filter((f) => f.situation === state.prontySituation);
   body = `<p class="pv-nv-note">${lang.home
   ? "Sei in Italia: la lingua del posto è l'italiano. Qui sotto trovi frasi utili e la traduzione verso un'altra lingua."
   : `Frasi da dire in <strong>${esc(lang.name)}</strong> a ${esc(trip.destination || "destinazione")}. Tocca «Ascolta» per la pronuncia.`}</p>
   <div class="pv-nv-choice">${situations}</div>
-  ${state.prontyPhraseBusy ? `<p class="pv-nv-note" role="status">Preparo il frasario…</p>`
-  : phrases.length ? phrases.map((f) => `<div class="pv-nv-phrase">
+  ${state.prontyPhraseNote ? `<p class="pv-nv-note" role="status">${esc(state.prontyPhraseNote)}</p>
+  <div class="pv-nv-row"><button type="button" data-nv="pronty-phrases-retry">Riprova traduzioni</button></div>` : ""}
+  ${phrases.length ? phrases.map((f) => `<div class="pv-nv-phrase">
   <strong lang="${esc(lang.code)}">${esc(f.local)}</strong>
   <span class="pv-nv-meta">${esc(f.it)}</span>
   <div class="pv-nv-row"><button type="button" data-nv-pronty-speak="${esc(f.local)}">Ascolta</button>
   <button type="button" data-nv-pronty-copy="${esc(f.local)}">Copia</button></div>
   </div>`).join("")
-  : `<p class="pv-nv-note">Frasario non disponibile ora. Controlla la connessione e tocca Riprova.</p>
-  <div class="pv-nv-row"><button type="button" data-nv="pronty-phrases-retry">Riprova</button></div>`}
+  : `<p class="pv-nv-note">Preparo il frasario… se la rete non risponde, riprovo da solo.</p>
+  <div class="pv-nv-row"><button type="button" data-nv="pronty-phrases-retry">Riprova traduzioni</button></div>`}
   <form class="pv-nv-form" data-nv-pronty-translate>
   <label for="pv-nv-pronty-tr">Come si dice in ${esc(lang.name)}…</label>
   <input id="pv-nv-pronty-tr" name="text" type="text" autocomplete="off" placeholder="Es. Dove posso comprare l'acqua?">
@@ -1407,6 +1479,7 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   }
   function openPronty(tab = "idee", prompt = "") {
   if (state.section !== "pronty") state.prontyReturn = state.section || "strumenti";
+  state.navMoreOpen = false;
   state.section = "pronty";
   state.prontyTab = ["idee", "chiedi", "lingua"].includes(tab) ? tab : "idee";
   state.form = null;
@@ -1443,9 +1516,16 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   let items = [];
   for (const host of ["it.wikipedia.org", "en.wikipedia.org"]) {
   try {
-  const url = `https://${host}/w/api.php?action=query&list=geosearch&gscoord=${center.lat}|${center.lng}&gsradius=10000&gslimit=30&format=json&origin=*`;
+  // Query arricchita: geosearch + foto (pageimages) + estratto +
+  // coordinate in una sola richiesta; il filtro visite e' in lib.
+  const url = `https://${host}/w/api.php?action=query&generator=geosearch&ggscoord=${center.lat}|${center.lng}&ggsradius=10000&ggslimit=30&prop=pageimages|extracts|coordinates&piprop=thumbnail&pithumbsize=400&exintro=1&explaintext=1&exsentences=2&format=json&origin=*`;
   const data = await fetch(url, { signal: AbortSignal.timeout(15000) }).then((r) => r.json());
-  items = data?.query?.geosearch || [];
+  const pages = Object.values(data?.query?.pages || {})
+    .sort((a, b) => (a.index ?? 99) - (b.index ?? 99));
+  items = pages.map((pg) => ({
+  title: pg.title, lat: pg.coordinates?.[0]?.lat, lon: pg.coordinates?.[0]?.lon,
+  kind: "attraction", description: pg.extract || "", photo: pg.thumbnail?.source || "",
+  }));
   if (items.length) break;
   } catch { /* altra lingua */ }
   }
@@ -1456,10 +1536,15 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   if (!res.ok) throw new Error("Ricerca luoghi non disponibile ora. Controlla la connessione e tocca Riprova.");
   items = (Array.isArray(data.elements) ? data.elements : []).map((el) => ({
   title: el.tags?.name || el.tags?.["name:it"] || el.tags?.["name:en"],
-  lat: el.lat, lon: el.lon, kind: el.tags?.tourism || el.tags?.historic || el.tags?.leisure || "luogo",
+  lat: el.lat ?? el.center?.lat, lon: el.lon ?? el.center?.lon,
+  kind: el.tags?.tourism || el.tags?.historic || el.tags?.leisure || el.tags?.amenity || "luogo",
+  description: el.tags?.description || el.tags?.["description:it"] || "",
+  photo: /^https:\/\//i.test(el.tags?.image || "") ? el.tags.image : "",
+  address: [el.tags?.["addr:street"], el.tags?.["addr:housenumber"]].filter(Boolean).join(" "),
   }));
   }
-  state.prontyIdeas = lib.prontyIdeasView(trip, items);
+  state.prontyCenter = center;
+  state.prontyIdeas = lib.prontyIdeasView(trip, items, center);
   state.prontySelected = {}; // nessuna preselezione: sceglie Andrea
   if (!state.prontyIdeas.length) state.prontyError = "Nessun luogo trovato qui intorno. Tocca Riprova o aggiungi una tappa a mano in Itinerario.";
   } catch (err) {
@@ -1508,22 +1593,39 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   const trip = state.data?.trip;
   if (!trip || state.prontyPhraseBusy) return;
   const lang = lib.prontyLanguage(trip.destination || trip.title || "");
-  if (lib.PRONTY_PHRASEBOOK[lang.code]) { state.prontyPhrases = lib.PRONTY_PHRASEBOOK[lang.code]; return; }
+  // Frasario locale (en/fr/es/de/pt/it): subito, anche senza rete.
+  if (lib.PRONTY_PHRASEBOOK[lang.code]) {
+  state.prontyPhrases = lib.PRONTY_PHRASEBOOK[lang.code];
+  state.prontyPhraseNote = "";
+  return;
+  }
   state.prontyPhraseBusy = true;
   if (state.section === "pronty") render();
-  let out = [];
-  for (let attempt = 0; attempt < 2 && !out.length; attempt++) {
-  if (attempt) await new Promise((r) => setTimeout(r, 700));
+  const out = [];
   for (const seed of lib.PRONTY_PHRASE_SEEDS) {
+  let local = "";
+  for (let attempt = 0; attempt < 3 && !local; attempt++) {
+  if (attempt) await new Promise((r) => setTimeout(r, 600 * attempt));
   try {
   const data = await fetch(lib.prontyTranslateUrl(seed.it, lang.pair),
   { signal: AbortSignal.timeout(12000) }).then((r) => r.json());
-  const local = lib.prontyParseTranslation(data);
+  local = lib.prontyParseTranslation(data);
+  } catch { /* retry automatico */ }
+  }
   if (local) out.push({ local, it: seed.it, situation: seed.situation });
-  } catch { /* riprovo una volta da solo */ }
   }
+  if (out.length === lib.PRONTY_PHRASE_SEEDS.length) {
+  state.prontyPhrases = out; state.prontyPhraseNote = "";
+  } else if (out.length) {
+  const have = new Set(out.map((f) => f.it));
+  const fill = lib.PRONTY_PHRASEBOOK.en.filter((f) => !have.has(f.it));
+  state.prontyPhrases = [...out, ...fill];
+  state.prontyPhraseNote = "Alcune frasi sono in inglese per ora: tocca «Riprova traduzioni» quando torna la rete.";
+  } else {
+  // Rete giu': frasi base in inglese, nessun errore bloccante.
+  state.prontyPhrases = lib.PRONTY_PHRASEBOOK.en;
+  state.prontyPhraseNote = "Senza connessione ti mostro le frasi base in inglese: tocca «Riprova traduzioni» quando torna la rete.";
   }
-  state.prontyPhrases = out.length ? out : lib.PRONTY_PHRASEBOOK.en;
   state.prontyPhraseBusy = false;
   if (state.open && state.section === "pronty") render();
   }
@@ -1543,14 +1645,14 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
 
   function appearanceHtml() {
   const dest = document.documentElement.dataset.pvDest || "";
-  return `<h3 class="pv-nv-h2">Aspetto</h3>
+  return `<h3 class="pv-nv-h2" id="pv-nv-tools-aspetto">Aspetto</h3>
   <section class="pv-nv-sheet" aria-label="Aspetto">
   <p><strong>Tema destinazione:</strong> ${dest && dest !== "default"
   ? "attivo per questa destinazione, colori e copertina lo seguono."
   : "segue la destinazione del viaggio quando c'è un tema dedicato."}</p>
   <p><strong>Chiaro o scuro</strong></p>
   <div class="pv-nv-choice" role="group" aria-label="Tema chiaro scuro automatico">
-  ${[["system", "Automatico"], ["light", "Chiaro"], ["dark", "Scuro"]].map(([m, label]) =>
+  ${[["system", "Automatico (segue il dispositivo)"], ["light", "Chiaro"], ["dark", "Scuro"]].map(([m, label]) =>
             `<button type="button" data-nv-theme="${m}" aria-pressed="${themeMode() === m}">${label}</button>`).join("")}
   </div>
   <p><strong>Grandezza del testo</strong></p>
@@ -1604,7 +1706,7 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   <button type="button" data-nv-template="${esc(t.id)}" data-nv-template-mine="${mine ? "1" : ""}">Usa in questo viaggio</button>
   ${mine ? `<button type="button" data-nv-template-del="${esc(t.id)}">Cancella modello</button>` : ""}
   </span>` : ""}</div>`;
-  return `<h3 class="pv-nv-h2">Modelli viaggio</h3>
+  return `<h3 class="pv-nv-h2" id="pv-nv-tools-modelli">Modelli viaggio</h3>
   <p class="pv-nv-note">Usare un modello unisce tappe, lista e voci preventivo a questo viaggio senza cancellare niente: i doppioni vengono saltati e dopo puoi annullare.</p>
   ${lib.BUILTIN_TEMPLATES.map((t) => row(t, false)).join("")}
   <h3 class="pv-nv-h2">I tuoi modelli ${vis("telefono")}</h3>
@@ -1618,15 +1720,15 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   const counts = lib.tripCounts(trip);
   return `<h3 class="pv-nv-h2">Strumenti del viaggio</h3>
   <div class="pv-nv-tre" aria-label="Gruppi di strumenti">
-  <div class="pv-nv-card"><strong>Aspetto</strong><span class="pv-nv-meta">Chiaro, scuro, automatico e testo.</span></div>
-  <div class="pv-nv-card"><strong>Offline e copie</strong><span class="pv-nv-meta">Prepara senza rete e salva copie.</span></div>
-  <div class="pv-nv-card"><strong>Modelli</strong><span class="pv-nv-meta">Riusa un viaggio senza spese e compagni.</span></div>
+  <button type="button" data-nv-tooljump="aspetto"><strong>Aspetto</strong><span>Automatico, chiaro, scuro e testo.</span></button>
+  <button type="button" data-nv-next="documenti"><strong>Offline e copie</strong><span>Prepara senza rete e salva copie.</span></button>
+  <button type="button" data-nv-tooljump="modelli"><strong>Modelli</strong><span>Riusa un viaggio senza spese e compagni.</span></button>
   </div>
   <p class="pv-nv-note"><strong>Dati e condivisione:</strong> qui sotto vedi cosa è Solo tu, Gruppo o Solo questo telefono.</p>
   ${searchHtml(trip)}
   <section class="pv-nv-sheet"><h3>🧭 Esplora</h3>
-  <p>Idee per ${esc(trip.destination || "la destinazione")} dai tuoi dati: ${counts.stops} tappe già in programma. Chiedi a Cusco cosa aggiungere, oppure tocca «Aggiungi all'itinerario (Gruppo)» su un luogo salvato qui sotto: diventa una tappa del gruppo e il luogo salvato resta.</p>
-  <div class="pv-nv-row"><button type="button" data-nv="view-mappa">Vedi sulla mappa</button></div></section>
+  <p>Idee per ${esc(trip.destination || "la destinazione")} dai tuoi dati: ${esc(lib.countLabel(counts.stops, "tappa", "tappe"))} già in programma. Chiedi a Cusco cosa aggiungere, oppure tocca «Aggiungi all'itinerario (Gruppo)» su un luogo salvato qui sotto: diventa una tappa del gruppo e il luogo salvato resta.</p>
+  <div class="pv-nv-row"><button type="button" data-nv-next="itinerario">Apri Itinerario</button></div></section>
   <h3 class="pv-nv-h2">Luoghi salvati ${vis("gruppo")}</h3>
   ${v.places.length ? v.places.map((pl) => `<div class="pv-nv-card${highlightClass("luogo", pl.id)}" role="article"${anchor("luogo", pl.id)}><strong>${esc(pl.title)}</strong>
   ${pl.detail ? `<span class="pv-nv-meta">${esc(pl.detail)}</span>` : ""}
@@ -1648,10 +1750,10 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   ${canEdit() ? `<span class="pv-nv-crud"><button type="button" data-nv-del-personal-note="${esc(n.id)}">Cancella</button></span>` : ""}</section>`).join("") : ""}
   ${accountHtml(trip)}
   <section class="pv-nv-sheet"><h3>Attività del viaggio</h3>
-  <p>${counts.stops} tappe · ${counts.bookings} prenotazioni · ${counts.expenses} spese · ${counts.checklist} voci lista · ${counts.members} compagni. Tutto qui, in un posto solo.</p></section>
+  <p>${esc(lib.countLabel(counts.stops, "tappa", "tappe"))} · ${esc(lib.countLabel(counts.bookings, "prenotazione", "prenotazioni"))} · ${esc(lib.countLabel(counts.expenses, "spesa", "spese"))} · ${esc(lib.countLabel(counts.checklist, "voce lista", "voci lista"))} · ${esc(lib.countLabel(counts.members, "compagno", "compagni"))}. Tutto qui, in un posto solo.</p></section>
   ${templatesHtml(trip)}
   <section class="pv-nv-sheet"><h3>Dati e condivisione</h3>
-  <p>Versione <strong>20261228k</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
+  <p>Versione <strong>20261228l</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
   <p>${vis("telefono")} lista e valigia, budget, documenti e pin personali, prenotazioni e note personali, i tuoi modelli. ${vis("soloTu")} risparmio, assicurazione, promemoria tuoi e consigli reflusso sul cibo: non vengono mandati agli invitati. ${vis("gruppo")} tappe, prenotazioni del viaggio, spese, preventivo, compagni, documenti condivisi, note del viaggio, ricordi, lista cibo in Ghana con consigli generali e vaccini Ghana in Lista.</p>
   <p class="pv-nv-note">I tuoi dati non si cancellano mai senza conferma e anteprima. Se vedi una versione vecchia, chiudi e riapri l'app: non rimuoverla e riaggiungerla.</p>
   </section>
@@ -1762,7 +1864,7 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   const card = (f) => `<article class="pv-nv-card pv-nv-cibo-card" aria-label="${esc(f.name)}">
   <figure class="pv-nv-cibo-fig"><img class="pv-nv-cibo-img" src="${esc(f.img.src)}" alt="${esc(f.img.alt)}" loading="lazy" decoding="async">
   <figcaption class="pv-nv-cibo-credit">Foto: ${esc(f.img.author)} · ${esc(f.img.license)} · <a href="${esc(f.img.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
-  <div class="pv-nv-cibo-body"><span class="pv-nv-kind">${esc(f.kind)}</span> ${vis("gruppo")}
+  <div class="pv-nv-cibo-body"><span class="pv-nv-kind">${esc(f.kind)}</span>
   <h3>${esc(f.name)}</h3><p>${esc(f.desc)}</p>
   <p><strong>Ingredienti:</strong> ${esc((f.ingredients || []).join(", "))}</p>
   <p><strong>Consiglio:</strong> ${esc(f.advice)}</p>
@@ -1783,9 +1885,9 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   ${view.foods.length ? `<div class="pv-nv-cibo-grid">${view.foods.map(card).join("")}</div>`
     : `<div class="pv-nv-empty">${cuscoStickerHtml("happy")}<strong>Nessun cibo trovato.</strong><br>Prova con un ingrediente, es. riso o pesce, oppure tocca «Tutti».<div class="pv-nv-row" style="justify-content:center;margin-top:10px"><button type="button" data-nv="cibo-reset">Mostra tutti i cibi</button></div></div>`}
   <section class="pv-nv-sheet" aria-label="Regole semplici e frasi utili">
-  <h3>Regole semplici là ${vis("gruppo")}</h3>
+  <h3>Regole semplici là</h3>
   <ul>${view.rules.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
-  <h3>Frasi utili ${vis("gruppo")}</h3>
+  <h3>Frasi utili</h3>
   ${view.phrases.map((f) => `<div class="pv-nv-cibo-phrase" style="margin:10px 0"><p style="margin:0"><strong>“${esc(f.en)}”</strong><br><span class="pv-nv-meta">${esc(f.it)}</span></p>
   <span class="pv-nv-row" style="margin:0"><button type="button" data-nv-pronty-speak="${esc(f.en)}">Ascolta</button>
   <button type="button" data-nv-pronty-copy="${esc(f.en)}">Copia</button></span></div>`).join("")}
@@ -1808,13 +1910,13 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   <p>${v.pinnedDocs.length
   ? `Documenti fissati pronti: ${v.pinnedDocs.slice(0, 4).map((d) => esc(d.title)).join(" · ")}`
   : "Nessun documento fissato: fissane uno in Documenti e lo ritrovi qui e in Oggi."}</p>
-  <p class="pv-nv-note">Lista, documenti e soldi sono nelle sezioni qui sopra, sempre nello stesso ordine.</p>
+  <p class="pv-nv-note">Lista, documenti e budget sono nel menu in basso: le voci principali si vedono subito, le altre stanno in «Altro».</p>
   ${remindersHtml(trip)}${ghanaTrip(trip) ? `<div class="pv-nv-row" style="margin-top:12px"><button type="button" class="pv-nv-primary" data-nv-next="cibo">Cibo in Ghana: lista, foto e consigli</button></div>` : ""}`
   : mode === "ricordi" ? `
   <h3>Ricordi dopo il viaggio</h3>
   <p><strong>${auto === "ricordi" ? esc(v.countdown) : "Stai guardando i Ricordi in anticipo: il viaggio non è ancora finito."}</strong></p>
   <p>Hai registrato ${esc(lib.formatEuroCents(stats.spentCents))} di spese, ${stats.counts.stops} tappe e ${mem.memories.length} ${mem.memories.length === 1 ? "ricordo" : "ricordi"}${mem.diary ? ", con il diario scritto" : ""}.</p>
-  <p>${suggestions.length ? suggestions.length === 1 ? "Resta 1 rimborso da sistemare nel gruppo: lo trovi toccabile in Spese." : `Restano ${suggestions.length} rimborsi da sistemare nel gruppo: li trovi toccabili in Spese.` : "Saldi del gruppo in pari: niente da rimborsare."}</p>
+  <p>${suggestions.length ? suggestions.length === 1 ? "Resta 1 rimborso da sistemare nel gruppo: lo trovi toccabile in Dividi spese." : `Restano ${suggestions.length} rimborsi da sistemare nel gruppo: li trovi toccabili in Dividi spese.` : "Saldi del gruppo in pari: niente da rimborsare."}</p>
   <div class="pv-nv-row">
   <button type="button" class="pv-nv-primary" data-nv-next="ricordi">Apri Ricordi e diario</button>
   <button type="button" data-nv-next="spese">Vedi saldi e rimborsi</button>
@@ -1824,7 +1926,7 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   <h3>Utile durante il viaggio</h3>
   ${oggiHtml(trip)}
   <p>${suggestions.length ? `${suggestions.length} ${suggestions.length === 1 ? "rimborso" : "rimborsi"} da sistemare nel gruppo.` : "Saldi del gruppo in pari."}</p>
-  <p class="pv-nv-note">Mappa, documenti e saldi sono nelle sezioni qui sopra; per una spesa usa il pulsante arancione qui sotto.</p>${ghanaTrip(trip) ? `<div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv-next="cibo">Cibo in Ghana: lista, foto e consigli</button></div>` : ""}`;
+  <p class="pv-nv-note">Documenti e saldi sono nel menu in basso (le altre voci stanno in «Altro»); la mappa si apre dallo switch in Itinerario.</p>${ghanaTrip(trip) ? `<div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv-next="cibo">Cibo in Ghana: lista, foto e consigli</button></div>` : ""}`;
   const modeBtn = (id, label, small) =>
       `<button type="button" data-nv-mode="${id}" aria-pressed="${mode === id}">${label}<small>${small}</small></button>`;
   return `<div class="pv-nv-mode" role="group" aria-label="Momento del viaggio">
@@ -1835,7 +1937,7 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   <div class="pv-nv-tre" aria-label="Le tre cose utili adesso">
   <button type="button" data-nv-next="${mode === "ricordi" ? "ricordi" : "lista"}"><strong>${mode === "ricordi" ? "Ricordi" : mode === "durante" ? "Oggi" : "Lista"}</strong><span>${mode === "ricordi" ? `${mem.memories.length} ricordi` : mode === "durante" ? esc(v.countdown) : `${view.done} di ${view.total} fatte`}</span></button>
   <button type="button" data-nv-next="documenti"><strong>Documenti</strong><span>${v.pinnedDocs.length ? `${v.pinnedDocs.length} fissati` : "Nessuno fissato"}</span></button>
-  <button type="button" data-nv-next="spese"><strong>Spese</strong><span>${suggestions.length ? `${suggestions.length} rimborsi` : "Saldi in pari"}</span></button>
+  <button type="button" data-nv-next="spese"><strong>Dividi spese</strong><span>${suggestions.length ? `${suggestions.length} rimborsi` : "Saldi in pari"}</span></button>
   </div>
   ${canEdit() ? `<div class="pv-nv-actions"><button type="button" class="pv-nv-add-expense" data-nv="add-expense">+ Spesa</button></div>` : ""}
   <section class="pv-nv-phase" aria-label="${mode === "prepara" ? "Preparazione prima della partenza" : mode === "ricordi" ? "Ricordi dopo il viaggio" : "Utile durante il viaggio"}">
@@ -1919,8 +2021,13 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   const limit = state.showAllTimeline ? Infinity : 30;
   const daysHtml = visible.map((day) => {
   const items = day.items.filter(() => { shown += 1; return shown <= limit; });
+  if (!day.items.length) return `
+  <section class="pv-nv-day pv-nv-day-empty" data-nv-day="${esc(day.key)}" aria-label="${esc(dayLabel(day.key))}, giorno libero">
+  <div class="pv-nv-day-head"><span class="pv-nv-dot" style="background:${day.color}"></span>
+  <h3>${esc(dayLabel(day.key))}</h3><span class="pv-nv-free">Giorno libero</span></div>
+  </section>`;
   return `
-  <section class="pv-nv-day${day.items.length ? "" : " pv-nv-day-empty"}" data-nv-day="${esc(day.key)}" aria-label="${esc(dayLabel(day.key))}">
+  <section class="pv-nv-day" data-nv-day="${esc(day.key)}" aria-label="${esc(dayLabel(day.key))}">
   <div class="pv-nv-day-head">
   <span class="pv-nv-dot" style="background:${day.color}"></span>
   <h3>${esc(dayLabel(day.key))}</h3>
@@ -1933,7 +2040,7 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   return cardHtml(kind, item, time, day.color) +
   (est ? `<p class="pv-nv-estimate">→ ${esc(nextStop.item.title || "Prossima tappa")}: ${esc(est.label)}.</p>` : "");
   }).join("")
-  : day.items.length ? "" : `<p class="pv-nv-note">Giorno libero: nessuna tappa.</p>`}
+  : ""}
   </section>`;
   }).join("");
   const totalItems = visible.reduce((n, d) => n + d.items.length, 0);
@@ -1982,7 +2089,6 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   <button type="button" data-nv="duplicate-stop">Duplica tappa</button>
   <button type="button" data-nv="up" aria-label="Sposta su">↑ Su</button>
   <button type="button" data-nv="down" aria-label="Sposta giù">↓ Giù</button>` : ""}
-  <button type="button" data-nv="view-mappa">Vedi in mappa</button>
   <button type="button" data-nv="close-sheet">Chiudi scheda</button>
   </div>
   </section>`;
@@ -2262,7 +2368,7 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   : cover.kind === "automatica" ? `foto automatica di ${[cover.city, cover.country].filter(Boolean).join(", ")} da Wikimedia Commons${cover.license ? ` (${cover.license})` : ""}`
   : cover.kind === "viaggio" ? "foto già presente nel viaggio" : "riserva del viaggio";
   return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="cover" aria-label="Foto copertina">
-  <h3>Foto copertina</h3>
+  <h3>Foto copertina scelta da te</h3>
   <p class="pv-nv-note">Cerco sempre io una foto di ${esc(place.label || "città e paese del viaggio")} su Wikimedia Commons, con autore e licenza dichiarati.
   Se incolli il link https di una tua foto, la tua scelta vince su quella automatica.
   ${chosen ? "Ora stai usando la tua foto." : "Ora vedi la foto automatica o la riserva."}
@@ -2322,25 +2428,13 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   return m?.name || m?.username || "Compagno";
   }
   function myMemberId(trip) {
-  const linked = String(state.data?.personalMemberId || "");
-  if (linked && (trip.members || []).some((m) => String(m.id) === linked)) return linked;
-  const personalName = String(state.data?.personalName || "").trim().toLowerCase();
-  if (personalName) {
-  const byName = (trip.members || []).find((m) =>
-  String(m?.name || m?.username || "").trim().toLowerCase() === personalName);
-  if (byName) return String(byName.id);
+  let account = {};
+  try { account = JSON.parse(localStorage.getItem("viavia-account-v1") || "null")?.user || {}; } catch { /* identita' dall'invito */ }
+  if (typeof lib.selfMemberId === "function") {
+  return lib.selfMemberId(trip, { personalMemberId: state.data?.personalMemberId,
+  personalName: state.data?.personalName, account });
   }
-  try {
-  const session = JSON.parse(localStorage.getItem("viavia-account-v1") || "null");
-  const names = [session?.user?.displayName, session?.user?.username]
-  .map((n) => String(n || "").trim().toLowerCase()).filter(Boolean);
-  const mine = (trip.members || []).find((m) =>
-  names.includes(String(m?.name || "").trim().toLowerCase()) ||
-  names.includes(String(m?.username || "").trim().toLowerCase()));
-  return mine ? String(mine.id) : "";
-  } catch {
   return "";
-  }
   }
 
   function bookingSheetHtml(b) {
@@ -2366,7 +2460,7 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   const suggestions = lib.settlementSuggestions(trip);
   const expenses = (trip.expenses || []).slice().reverse();
   const total = expenses.reduce((sum, e) => sum + Math.trunc(Number.isFinite(e.amountCents) ? e.amountCents : Number(e.amount) || 0), 0);
-  return `<h3 class="pv-nv-h2">Spese già fatte ${vis("gruppo")}</h3><p class="pv-nv-note">Qui registri soldi già spesi, saldi e rimborsi. Il preventivo prima di partire sta in <strong>Soldi</strong>.</p>
+  return `<h3 class="pv-nv-h2">Dividi spese ${vis("gruppo")}</h3><p class="pv-nv-note">Qui registri le spese già fatte, i saldi e i rimborsi. Il preventivo prima di partire sta in <strong>Budget</strong>.</p>
   <div class="pv-nv-money">
   <div class="pv-nv-stat"><small>Spese registrate</small><strong>${esc(lib.formatEuroCents(total))}</strong><span class="pv-nv-note">${expenses.length} spese</span></div>
   <div class="pv-nv-stat"><small>Rimborsi da fare</small><strong>${suggestions.length}</strong><span class="pv-nv-note">${suggestions.length ? "vedi sotto chi deve a chi" : "tutti in pari"}</span></div>
@@ -2396,7 +2490,7 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   ${e.receipt ? `<img class="pv-nv-receipt-preview" src="${esc(e.receipt)}" alt="Foto scontrino">` : ""}
   ${crudButtons("expense", e.id)}</div>`;
   }).join("") + showAllButton("expenses", expenses.length, 30, "spese")
-  : `<div class="pv-nv-empty">${cuscoStickerHtml("coin")}<strong>Nessuna spesa ancora.</strong><br>Tocca «+ Spesa» qui sopra in Spese: importo, chi ha pagato, divisione.</div>`}
+  : `<div class="pv-nv-empty">${cuscoStickerHtml("coin")}<strong>Nessuna spesa ancora.</strong><br>Usa «+ Spesa» qui sopra in Dividi spese: importo, chi ha pagato, divisione.</div>`}
   ${(trip.transfers || []).length ? `<h3 class="pv-nv-h2">Rimborsi registrati</h3>` +
   (state.showAll.transfers ? (trip.transfers || []).slice().reverse()
   : (trip.transfers || []).slice().reverse().slice(0, 15)).map((t) =>
@@ -2454,11 +2548,11 @@ html[data-pv-theme="dark"] .pv-nv-crud .pv-nv-danger-quiet{color:#ffb4ab!importa
   const v = balances[String(m.id)] || 0;
   const linkedInvite = (state.invites || []).find((inv) =>
   String(inv.memberId || "") === String(m.id) && !inv.expired);
-  return `<div class="pv-nv-card${highlightClass("compagno", m.id)}" role="article"${anchor("compagno", m.id)}><div class="pv-nv-person">${avatar(m.name || m.username)}<div class="grow"><strong>${esc(m.name || m.username || "Compagno")}${String(m.id) === me ? " (tu)" : ""}</strong>
+  return `<div class="pv-nv-card pv-nv-member-card${highlightClass("compagno", m.id)}" role="article"${anchor("compagno", m.id)}><div class="pv-nv-person">${avatar(m.name || m.username)}<div class="grow"><strong>${esc(m.name || m.username || "Compagno")}${String(m.id) === me ? " (tu)" : ""}</strong>
   <span class="pv-nv-meta">${esc(v > 0 ? `deve ricevere ${lib.formatEuroCents(v)}` : v < 0 ? `deve dare ${lib.formatEuroCents(-v)}` : "in pari")}${linkedInvite ? ` · invito personale collegato (${linkedInvite.role === "editor" ? "può modificare" : "sola lettura e voto"}${linkedInvite.expiresAt ? `, scade il ${safeDate(linkedInvite.expiresAt)}` : ""})` : ""}</span>
   ${canEdit() && isOwner() ? `<span class="pv-nv-crud">
   <button type="button" data-crud="member:edit" data-crud-id="${esc(m.id)}">Rinomina</button>
-  <button type="button" class="pv-nv-danger-quiet" data-crud="member:delete" data-crud-id="${esc(m.id)}">Rimuovi</button>
+  ${String(m.id) === me ? "" : `<button type="button" class="pv-nv-danger-quiet" data-crud="member:delete" data-crud-id="${esc(m.id)}">Rimuovi</button>`}
   </span>` : ""}</div></div></div>`;
   }).join("") || `<div class="pv-nv-empty">Nessun compagno ancora.</div>`}
   <div class="pv-nv-actions">
@@ -2492,14 +2586,14 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   : `<div class="pv-nv-empty">${cuscoStickerHtml("happy")}<strong>Nessuna votazione.</strong><br>Tocca «+ Nuova votazione» qui sopra: la crei e la voti senza uscire dal viaggio.</div>`}${invitesHtml(trip)}`;
   }
 
-  function vacciniGhanaHtml(trip){if(!ghanaTrip(trip))return"";if(!state.vacciniLib){void loadVaccini();return `<section class="pv-nv-sheet" aria-label="Da preparare, vaccini Ghana"><h3>Da preparare · Vaccini Ghana ${vis("gruppo")}</h3>${state.vacciniError?`<p role="alert">${esc(state.vacciniError)}</p><div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="vaccini-retry">Riprova</button></div>`:`<p class="pv-nv-note" role="status">Un attimo, carico le cose da fare per i vaccini…</p>`}</section>`;}return state.vacciniLib.vacciniGhanaHtml(vacciniDone(),{esc,vis});}
+  function vacciniGhanaHtml(trip){if(!ghanaTrip(trip))return"";if(!state.vacciniLib){void loadVaccini();return `<section class="pv-nv-sheet" aria-label="Da preparare, vaccini Ghana"><h3>Da preparare · Vaccini Ghana ${vis("gruppo")}</h3>${state.vacciniError?`<p role="alert">${esc(state.vacciniError)}</p><div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv="vaccini-retry">Riprova</button></div>`:`<p class="pv-nv-note" role="status">Un attimo, carico le cose da fare per i vaccini…</p>`}</section>`;}let gruppoShown=false;const visOnce=(k)=>{if(k!=="gruppo")return vis(k);if(gruppoShown)return "";gruppoShown=true;return vis(k);};return state.vacciniLib.vacciniGhanaHtml(vacciniDone(),{esc,vis:visOnce});}
   function checklistHtml(trip) {
   const view = lib.checklistView(trip);
-  return `${vacciniGhanaHtml(trip)}<h3 class="pv-nv-h2">Lista e valigia ${vis("telefono")}</h3><p class="pv-nv-note">La tua lista resta su questo telefono: il gruppo non la vede e non la spunta.</p>
+  return `${vacciniGhanaHtml(trip)}<h3 class="pv-nv-h2">Lista e valigia ${vis("telefono")}</h3><p class="pv-nv-note">La tua lista resta personale su questo dispositivo: il gruppo non la vede e non la spunta.</p>
   <div class="pv-nv-stat" style="margin-bottom:14px">${cuscoStickerHtml("check")}<small>Preparazione</small>
   <strong>${view.done} di ${view.total} fatte</strong>
   <div class="pv-nv-bar"><i style="width:${view.total ? Math.round((view.done / view.total) * 100) : 0}%"></i></div>
-  <span class="pv-nv-note">Lista personale sul tuo telefono.${view.duplicates ? ` ${view.duplicates} doppioni salvati nascosti in lettura, non cancellati.` : ""}</span></div>
+  <span class="pv-nv-note">Lista personale.${view.duplicates ? ` ${view.duplicates} doppioni salvati nascosti in lettura, non cancellati.` : ""}</span></div>
   <div class="pv-nv-tre" aria-label="Gruppi lista">
   <div class="pv-nv-card"><strong>Da preparare</strong><span class="pv-nv-meta">${view.groups.filter(g=>g.section==="Da preparare").reduce((n,g)=>n+g.items.filter(i=>!i.done).length,0)} da fare</span></div>
   <div class="pv-nv-card"><strong>Valigia</strong><span class="pv-nv-meta">${view.groups.filter(g=>g.section!=="Da preparare").reduce((n,g)=>n+g.items.filter(i=>!i.done).length,0)} da mettere</span></div>
@@ -2511,7 +2605,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   ${g.items.map((item) => `<div class="pv-nv-docrow${highlightClass("lista", item.id)}"${anchor("lista", item.id)}><button type="button" class="pv-nv-check" style="flex:1;margin:0" data-nv-check="${esc(item.id)}" data-done="${item.done}" ${canEdit() ? "" : "disabled"} aria-pressed="${item.done}">
   <span class="box">${item.done ? "✓" : ""}</span><span class="t">${esc(item.title)}${item.due ? ` · entro ${esc(item.due)}` : ""}</span></button>${canEdit() ? `<button type="button" class="pv-nv-pin" data-crud="checklist:edit" data-crud-id="${esc(item.id)}">Modifica</button><button type="button" class="pv-nv-pin" data-nv-delete-check="${esc(item.id)}">Cancella</button>` : ""}</div>`).join("")}`).join("")
   : `<div class="pv-nv-empty">${cuscoStickerHtml("suitcase")}<strong>Lista vuota.</strong><br>Aggiungi la prima cosa da preparare.</div>`}
-  <p class="pv-nv-note">Tocca una voce per spuntarla. Per cancellarla, tocca «Cancella» accanto: chiede conferma.</p>`;
+  <p class="pv-nv-note">Seleziona una voce per spuntarla. Per cancellarla usa «Cancella» accanto: chiede conferma.</p>`;
   }
 
   function preventivoLinesHtml(trip) {
@@ -2526,7 +2620,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   <button type="button" data-crud="preventivo:edit" data-crud-id="${esc(l.id)}">Modifica</button>
   <button type="button" data-crud="preventivo:delete" data-crud-id="${esc(l.id)}">Cancella</button>
   </span>` : ""}</div>`).join("")
-  : `<p class="pv-nv-note">Nessuna voce dettagliata ancora: aggiungi volo, alloggio, cibo e il resto. Il totale si aggiorna da solo e si confronta con le spese reali qui sopra.</p>`}
+  : `<p class="pv-nv-note">Nessuna voce dettagliata ancora: aggiungi volo, alloggio, cibo e il resto. Il totale si aggiorna da solo e si confronta con le spese reali qui in Budget.</p>`}
   </section>`;
   }
   function preventivoLineFormHtml(trip) {
@@ -2557,11 +2651,10 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   const m = lib.moneyView(trip);
   const s = m.savings;
   const pace = lib.savingsPaceView(trip, todayIso());
-  const cats = lib.preventivoCategoriesView(trip);
   const currencies = lib.currenciesView(trip);
   const eur = (v) => esc(lib.formatEuroCents(Math.round(v * 100)));
   const savedPct = s?.goalEur ? Math.min(100, Math.round((s.savedEur / s.goalEur) * 100)) : 0;
-  return `<h3 class="pv-nv-h2">Soldi: preventivo e risparmio</h3><p class="pv-nv-note">Qui prevedi quanto spenderai e segui il risparmio. Le spese già fatte e i rimborsi stanno in <strong>Spese</strong>.</p><div class="pv-nv-scope-legend" aria-label="Chi vede cosa"><span>${vis("gruppo")} preventivo e confronto</span><span>${vis("telefono")} budget su questo telefono</span><span>${vis("soloTu")} risparmio, non mandato agli invitati</span></div>
+  return `<h3 class="pv-nv-h2">Budget: preventivo e risparmio</h3><p class="pv-nv-note">Qui prevedi quanto spenderai e segui il risparmio. Le spese già fatte e i rimborsi stanno in <strong>Dividi spese</strong>.</p><div class="pv-nv-scope-legend" aria-label="Chi vede cosa"><span>${vis("gruppo")} preventivo e confronto</span><span>${vis("telefono")} budget su questo telefono</span><span>${vis("soloTu")} risparmio, non mandato agli invitati</span></div>
   <div class="pv-nv-money">
   <div class="pv-nv-stat"><small>Spese reali registrate</small><strong>${esc(lib.formatEuroCents(m.expensesCents))}</strong></div>
   <div class="pv-nv-stat"><small>${esc(m.capLabel || "Preventivo o budget")}</small><strong>${m.capCents ? esc(lib.formatEuroCents(m.capCents)) : "Non impostato"}</strong></div>
@@ -2572,12 +2665,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   ${m.remainingCents >= 0 ? `Restano <strong>${esc(lib.formatEuroCents(m.remainingCents))}</strong>.` : `Sei oltre di <strong>${esc(lib.formatEuroCents(-m.remainingCents))}</strong>.`}</p>
   ${m.preventivoCents && m.budgetCents ? `<p class="pv-nv-note">Preventivo salvato ${esc(lib.formatEuroCents(m.preventivoCents))} · budget personale ${esc(lib.formatEuroCents(m.budgetCents))}.</p>` : ""}
   </section>` : `<div class="pv-nv-empty">Imposta un budget qui sotto oppure salva un preventivo completo: poi vedrai il confronto con le spese reali.</div>`}
-  ${cats.length ? `<section class="pv-nv-sheet" aria-label="Preventivo salvato per categoria">
-  <h3>Preventivo salvato per categoria</h3>
-  <p class="pv-nv-note">Voci del preventivo già salvato nel viaggio, raggruppate. «Speso» conta solo le spese reali della stessa categoria.</p>
-  ${cats.map((c) => `<p><strong>${esc(c.label)}</strong> · preventivo ${esc(lib.formatEuroCents(c.preventivoCents))} · speso ${esc(lib.formatEuroCents(c.spentCents))} (${c.usedPct}%) · ${c.remainingCents >= 0 ? `restano ${esc(lib.formatEuroCents(c.remainingCents))}` : `oltre di ${esc(lib.formatEuroCents(-c.remainingCents))}`}</p>
-  <div class="pv-nv-bar"><i style="width:${Math.min(100, c.usedPct || 0)}%"></i></div>`).join("")}
-  </section>` : ""}
   ${preventivoLinesHtml(trip)}
   ${currencies.length ? `<section class="pv-nv-sheet" aria-label="Valute delle spese">
   <h3>Valute</h3>
@@ -2637,8 +2724,11 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   }
 
   function themeMode() {
-  const m = readJsonKey("viavia-theme-v1")?.mode;
-  return ["system", "light", "dark"].includes(m) ? m : "system";
+  const saved = readJsonKey("viavia-theme-v1");
+  const raw = String((typeof saved === "string" ? saved : saved?.mode) ||
+    document.documentElement.dataset.pvThemeMode || "system").toLowerCase();
+  if (["system", "auto", "automatico", "automatic"].includes(raw)) return "system";
+  return ["light", "dark"].includes(raw) ? raw : "system";
   }
   function applyThemeMode(mode) {
   const m = ["system", "light", "dark"].includes(mode) ? mode : "system";
@@ -2666,49 +2756,32 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   }
 
   function memoriesHtml(trip) {
-  const stats = lib.tripStats(trip);
   const view = lib.memoriesView(trip);
   const index = readJsonKey("viavia-archive-index-v1");
   const archivedTrips = Array.isArray(index) ? index : [];
-  const maxCat = Math.max(1, ...stats.categories.map((c) => c.cents));
-  const dest = document.documentElement.dataset.pvDest || "";
-  return `<h3 class="pv-nv-h2">Ricordi e numeri</h3>
-  <div class="pv-nv-money">
-  <div class="pv-nv-stat"><small>Spesa registrata</small><strong>${esc(lib.formatEuroCents(stats.spentCents))}</strong><span class="pv-nv-note">${stats.counts.expenses} spese</span></div>
-  <div class="pv-nv-stat"><small>Per persona</small><strong>${esc(lib.formatEuroCents(stats.perPersonCents))}</strong><span class="pv-nv-note">${stats.people} compagni</span></div>
-  <div class="pv-nv-stat"><small>Al giorno</small><strong>${esc(lib.formatEuroCents(stats.perDayCents))}</strong><span class="pv-nv-note">${stats.days} giorni</span></div>
-  <div class="pv-nv-stat"><small>Tappe e prenotazioni</small><strong>${stats.counts.stops} · ${stats.counts.bookings}</strong><span class="pv-nv-note">lista ${stats.checklistDone}/${stats.checklistTotal} fatte</span></div>
-  </div>
-  ${stats.categories.length ? `<section class="pv-nv-sheet" aria-label="Spese per categoria"><h3>Spese per categoria</h3>
-  ${stats.categories.map((c) => `<p>${esc(c.label)} · <strong>${esc(lib.formatEuroCents(c.cents))}</strong></p>
-  <div class="pv-nv-bar"><i style="width:${Math.round((c.cents / maxCat) * 100)}%"></i></div>`).join("")}
-  </section>` : ""}
-  <h3 class="pv-nv-h2">Diario e ricordi ${vis("gruppo")}</h3>
+  return `<h3 class="pv-nv-h2">Diario e ricordi ${vis("gruppo")}</h3>
   ${view.diary ? `<section class="pv-nv-sheet${highlightClass("diario", "diary")}"${anchor("diario", "diary")}><h3>Diario del viaggio</h3><p>${esc(view.diary)}</p>
   ${crudButtons("diary", "diary", { delLabel: "Cancella diario" })}</section>` : ""}
   ${view.memories.length ? (state.showAll.memories ? view.memories : view.memories.slice(0, 40)).map((m) =>
-        `<div class="pv-nv-card${highlightClass("ricordo", m.id)}" role="article"${anchor("ricordo", m.id)}><span class="pv-nv-kind">Ricordo${m.day ? ` · ${esc(dayLabel(m.day))}` : ""}</span> ${vis("gruppo")}
+        `<div class="pv-nv-card${highlightClass("ricordo", m.id)}" role="article"${anchor("ricordo", m.id)}><span class="pv-nv-kind">Ricordo${m.day ? ` \u00b7 ${esc(dayLabel(m.day))}` : ""}</span>
   ${m.photo ? `<img class="pv-nv-memory-photo" src="${esc(m.photo)}" alt="Foto ricordo" loading="lazy" onerror="this.remove()">` : ""}
   <strong>${esc(m.text || "Foto del viaggio")}</strong>
   ${m.photo ? `<span class="pv-nv-meta"><a href="${esc(m.photo)}" target="_blank" rel="noopener">Apri foto</a></span>` : ""}
   ${crudButtons("memory", m.id)}</div>`).join("") +
   showAllButton("memories", view.memories.length, 40, "ricordi")
   : `<div class="pv-nv-empty">${cuscoStickerHtml("camera")}<strong>Nessun ricordo ancora.</strong><br>Aggiungi una nota, una foto dal telefono o il link di una foto: restano nel viaggio di sempre.</div>`}
-  <p class="pv-nv-note">Anteprima riepilogo: contiene titolo, date, tappe, spese totali e ricordi del gruppo. Non contiene lista, budget, risparmio, assicurazione né documenti personali.</p>
+  <p class="pv-nv-note">Anteprima riepilogo: contiene titolo, date, tappe, spese totali e ricordi del gruppo. Non contiene lista, budget, risparmio, assicurazione n\u00e9 documenti personali.</p>
   <div class="pv-nv-actions">
   <button type="button" data-nv="share-summary">Condividi riepilogo</button>
-  ${canEdit() ? `<button type="button" class="pv-nv-primary" data-nv="add-memory">+ Aggiungi ricordo</button>
-  <button type="button" data-nv="toggle-archive">${view.archived ? "Togli dall'archivio" : "Archivia viaggio concluso"}</button>` : ""}
+  ${canEdit() ? `<button type="button" class="pv-nv-primary" data-nv="add-memory">+ Aggiungi ricordo</button>` : ""}
   </div>
-  <p class="pv-nv-note">${view.archived
-  ? "Questo viaggio è archiviato: dati e ricordi restano, puoi toglierlo dall'archivio quando vuoi."
-  : "Archiviare non cancella niente: segna il viaggio come concluso e lo ritrovi qui sotto."}</p>
+  ${view.archived ? `<p class="pv-nv-note">Questo viaggio \u00e8 archiviato: dati e ricordi restano. Per toglierlo dall'archivio usa «Togli dall'archivio» in Panoramica.</p>` : ""}
   <h3 class="pv-nv-h2">Archivio ${vis("telefono")}</h3>
   ${archivedTrips.length ? archivedTrips.slice(0, 20).map((a) =>
         `<div class="pv-nv-card" role="article"><strong>${esc(a.title || "Viaggio")}</strong>
-  <span class="pv-nv-meta">${esc([a.destination, a.start && a.end ? `${a.start} – ${a.end}` : "",
-            `spese ${lib.formatEuroCents(a.spentCents || 0)}`].filter(Boolean).join(" · "))}</span></div>`).join("")
-  : `<div class="pv-nv-empty">Nessun viaggio archiviato su questo telefono.</div>`}
+  <span class="pv-nv-meta">${esc([a.destination, a.start && a.end ? `${a.start} \u2013 ${a.end}` : "",
+            `spese ${lib.formatEuroCents(a.spentCents || 0)}`].filter(Boolean).join(" \u00b7 "))}</span></div>`).join("")
+  : `<div class="pv-nv-empty">Nessun viaggio archiviato su questo dispositivo.</div>`}
 `;
   }
 
@@ -2901,8 +2974,8 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   }
 
   const OFFLINE_FILES = [
-    "index.html", "assets/index-JJ3bX5VS.css", `travel-diary.css?v=${STAMP}`,
-    "assets/index-loadfix-20261120w.js", `assets/nuovo-viaggio-${STAMP}.js?v=${STAMP}`,
+    "index.html", `travel-diary.css?v=${STAMP}`,
+    `assets/nuovo-viaggio-${STAMP}.js?v=${STAMP}`,
     `assets/ux-suite-20261216b.js?v=${STAMP}`, `lib/nuovo-viaggio.mjs?v=${STAMP}`,
     `lib/offline-ghana.mjs?v=${STAMP}`, `lib/vaccini-ghana.mjs?v=${STAMP}`, `lib/sync-state.mjs?v=${STAMP}`,
     `lib/shared-helpers.mjs?v=${STAMP}`, "vendor/leaflet/leaflet.css", "vendor/leaflet/leaflet.js",
@@ -2921,7 +2994,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   detail: `${lib.tripCounts(trip).stops} tappe, ${lib.tripCounts(trip).bookings} prenotazioni, ${lib.tripCounts(trip).expenses} spese sul telefono.` }];
   const suites = await cacheUrls(OFFLINE_FILES.map((f) => new URL(f, location.href).href), "pv-offline-trip-v1");
   checks.push({ label: "Sezioni del viaggio sul telefono", ok: suites.failed === 0, required: true,
-  detail: suites.failed ? `${suites.failed} parti non scaricate: controlla la connessione e tocca Riprova.` : "Itinerario, spese, gruppo, lista, soldi e documenti si aprono senza connessione." });
+  detail: suites.failed ? `${suites.failed} parti non scaricate: controlla la connessione e riprova.` : "Itinerario, Dividi spese, gruppo, lista, Budget e documenti si aprono senza connessione." });
   const pinnedDocs = lib.documentsView(trip).pinned;
   if (pinnedDocs.length) {
   checks.push({ label: "Documenti rapidi fissati", ok: true, required: false,
@@ -3001,7 +3074,6 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   : `Ancora nessuna tappa: intanto vedi la zona di ${esc(trip.destination || "destinazione")}. Aggiungi una tappa e apparirà qui.`}
   La mappa richiede connessione; l'elenco funziona anche senza.</p>
   <div class="pv-nv-actions"><button type="button" data-nv="map-retry">Riprova mappa</button>
-  <button type="button" data-nv="view-elenco">Torna all'elenco</button>
   ${canEdit() ? `<button type="button" class="pv-nv-primary" data-nv="add">+ Aggiungi tappa</button>` : ""}</div>`;
   }
 
@@ -3183,7 +3255,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   state.section = map[section] || "itinerario";
   state.form = null;
   state.notice = section === "preventivo"
-  ? "Preventivo dettagliato e confronto sono qui in Soldi."
+  ? "Preventivo dettagliato e confronto sono qui in Budget."
   : "";
   render(); root.scrollTo({ top: 0 });
   }
@@ -3276,7 +3348,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   await saveWithUndo(next, { stopsDelta: added }, "luogo aggiunto all'itinerario");
   state.notice = "Aggiunto al viaggio: lo trovi in Itinerario.";
   }
-  state.prontyIdeas = lib.prontyIdeasView(state.data.trip, state.prontyIdeas || []);
+  state.prontyIdeas = lib.prontyIdeasView(state.data.trip, state.prontyIdeas || [], state.prontyCenter || null);
   } catch (err) {
   state.error = err?.message || "Aggiunta non riuscita. Tocca Riprova.";
   }
@@ -3352,6 +3424,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   async function act(action, el) {
   state.error = "";
   try {
+  if (action === "nav-more") { state.navMoreOpen = !state.navMoreOpen; return render(); }
   if (action === "close" || action === "close-home") return closeTo(action === "close" ? "trips" : "home");
   if (action === "cibo-retry") { state.ciboError = ""; void loadCibo(); return render(); }
   if (action === "vaccini-retry") { state.vacciniError = ""; void loadVaccini(); return render(); }
@@ -3527,13 +3600,22 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   }
   return;
   }
+  if (action === "cusco-hello") {
+  const dest = state.data?.trip?.destination || "destinazione";
+  state.cuscoMood = "greeting";
+  state.cuscoHello = `Ciao Andrea! Pronto per ${dest}? Io sono qui con te.`;
+  state.prontyChat = [...state.prontyChat, { role: "assistant", content: `Ciao Andrea! Pronto per ${dest}? Scegli Idee, Chiedi o Lingua, oppure scrivimi qui sotto.` }];
+  render();
+  setTimeout(() => { if (state.section === "pronty" && !state.prontyBusy && !state.prontyChatBusy && !state.prontyPhraseBusy) { state.cuscoMood = "idle"; render(); } }, 3200);
+  return;
+  }
   if (action === "pronty") { openPronty("idee"); return; }
   if (action === "pronty-close") {
   state.section = state.prontyReturn || "strumenti";
   state.form = null; state.scrollToContent = true; render(); return;
   }
   if (action === "pronty-retry") { state.prontyIdeas = null; render(); await loadProntyIdeas(); return; }
-  if (action === "pronty-phrases-retry") { state.prontyPhrases = null; render(); await loadProntyPhrases(); return; }
+  if (action === "pronty-phrases-retry") { state.prontyPhrases = null; state.prontyPhraseNote = ""; render(); await loadProntyPhrases(); return; }
   if (action === "pronty-add") {
   if (state.busy) return;
   const selected = Object.keys(state.prontySelected).filter((id) => state.prontySelected[id]);
@@ -3542,11 +3624,11 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   state.data.trip, state.prontyIdeas || [], selected, () => (window.crypto?.randomUUID ? crypto.randomUUID() : `stop-${Date.now().toString(36)}`));
   if (!added) {
   state.notice = "Nessun nuovo luogo da aggiungere: quelli scelti sono già in itinerario.";
-  state.prontyIdeas = lib.prontyIdeasView(state.data.trip, state.prontyIdeas || []);
+  state.prontyIdeas = lib.prontyIdeasView(state.data.trip, state.prontyIdeas || [], state.prontyCenter || null);
   return render();
   }
   await saveWithUndo(next, { stopsDelta: added }, `aggiunti ${added} luoghi all'itinerario`);
-  state.prontyIdeas = lib.prontyIdeasView(state.data.trip, state.prontyIdeas || []);
+  state.prontyIdeas = lib.prontyIdeasView(state.data.trip, state.prontyIdeas || [], state.prontyCenter || null);
   state.prontySelected = {};
   state.notice = `Aggiunti ${added} ${added === 1 ? "luogo" : "luoghi"} all'itinerario${skipped ? `, ${skipped} già presenti saltati` : ""}. Li trovi in Itinerario.`;
   return render();
@@ -3592,7 +3674,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   }
   state.notice = view.archived
   ? "Viaggio tolto dall'archivio: dati e ricordi intatti."
-  : "Viaggio archiviato: dati e ricordi restano, lo ritrovi in Archivio qui sotto.";
+  : "Viaggio archiviato: dati e ricordi restano, lo ritrovi in Archivio in Ricordi.";
   return render();
   }
   if (action === "offline-prep") return await prepareOffline();
@@ -3705,12 +3787,12 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   try { localStorage.setItem(CUSCO_BUBBLE_POS_KEY, JSON.stringify(pos)); } catch { /* posizione solo per questa apertura */ }
   }, { passive: true });
   root.addEventListener("click", (event) => {
-  const el = event.target.closest("[data-nv],[data-nv-section],[data-nv-mode],[data-nv-theme],[data-nv-text],[data-nv-next],[data-nv-booking],[data-nv-stop],[data-nv-check],[data-nv-vote],[data-nv-version],[data-nv-pin],[data-nv-reminder],[data-nv-edit-reminder],[data-nv-edit-phrase],[data-nv-result],[data-nv-delete-check],[data-nv-revoke],[data-nv-pronty-tab],[data-nv-pronty-q],[data-nv-pronty-sit],[data-nv-pronty-speak],[data-nv-pronty-copy],[data-crud],[data-nv-showall],[data-nv-dayjump],[data-nv-geo],[data-nv-geo-pin],[data-nv-settle],[data-nv-place-add],[data-nv-idea-add],[data-nv-template],[data-nv-template-del],[data-nv-doc-open],[data-nv-doc-del-personal],[data-nv-del-personal-booking],[data-nv-del-personal-note],[data-nv-cibo],[data-nv-cibo-kind],[data-nv-vaccino],[data-nv-docjump],[data-nv-navmore]");
+  const el = event.target.closest("[data-nv],[data-nv-section],[data-nv-mode],[data-nv-theme],[data-nv-text],[data-nv-next],[data-nv-booking],[data-nv-stop],[data-nv-check],[data-nv-vote],[data-nv-version],[data-nv-pin],[data-nv-reminder],[data-nv-edit-reminder],[data-nv-edit-phrase],[data-nv-result],[data-nv-delete-check],[data-nv-revoke],[data-nv-pronty-tab],[data-nv-pronty-q],[data-nv-pronty-sit],[data-nv-pronty-speak],[data-nv-pronty-copy],[data-crud],[data-nv-showall],[data-nv-dayjump],[data-nv-geo],[data-nv-geo-pin],[data-nv-settle],[data-nv-place-add],[data-nv-idea-add],[data-nv-template],[data-nv-template-del],[data-nv-doc-open],[data-nv-doc-del-personal],[data-nv-del-personal-booking],[data-nv-del-personal-note],[data-nv-cibo],[data-nv-cibo-kind],[data-nv-vaccino],[data-nv-docjump],[data-nv-tooljump]");
   if (!el || el.disabled) return;
   const d = el.dataset;
   if (!state.form && !["cancel-form","close-sheet"].includes(d.nv)) state.returnScroll = root.scrollTop;
   if (d.nvDocjump) { root.querySelector(`#pv-nv-doc-${d.nvDocjump}`)?.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
-  if (d.nvNavmore) { root.querySelector(".pv-nv-sections")?.scrollBy({ left: 190, behavior: "smooth" }); return; }
+  if (d.nvTooljump) { root.querySelector(`#pv-nv-tools-${d.nvTooljump}`)?.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
   if (d.nvVaccino) { toggleVaccino(d.nvVaccino); return; }
   if (d.nvCibo) { state.ciboSelected = state.ciboSelected === d.nvCibo ? "" : d.nvCibo; render(); return; }
   if (d.nvCiboKind != null) { state.ciboKind = d.nvCiboKind; render(); return; }
@@ -3782,6 +3864,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   return;
   }
   if (d.nvSection) {
+  state.navMoreOpen = false;
   state.section = d.nvSection;
   state.form = null;
   state.error = "";
@@ -3818,6 +3901,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   if (d.nvTheme) { applyThemeMode(d.nvTheme); render(); return; }
   if (d.nvText) { applyTextSize(d.nvText); render(); return; }
   if (d.nvNext) {
+  state.navMoreOpen = false;
   state.section = d.nvNext;
   if (d.nvNext === "lista" && !state.vacciniLib) void loadVaccini();
   state.form = null;
@@ -3938,17 +4022,26 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   const lang = lib.prontyLanguage(state.data?.trip?.destination || "");
   state.prontyTranslateError = "";
   try {
+  const localBase = typeof lib.prontyLocalTranslation === "function"
+  ? lib.prontyLocalTranslation(text, lang.code) : "";
   if (lang.home) { state.prontyTranslated = text; }
+  else if (localBase) { state.prontyTranslated = localBase; }
   else {
+  let out = "";
+  for (let attempt = 0; attempt < 3 && !out; attempt++) {
+  if (attempt) await new Promise((r) => setTimeout(r, 600 * attempt));
+  try {
   const data = await fetch(lib.prontyTranslateUrl(text, lang.pair),
   { signal: AbortSignal.timeout(12000) }).then((r) => r.json());
-  const out = lib.prontyParseTranslation(data);
+  out = lib.prontyParseTranslation(data);
+  } catch { /* retry automatico */ }
+  }
   if (!out) throw new Error("traduzione");
   state.prontyTranslated = out;
   }
   } catch {
   state.prontyTranslated = "";
-  state.prontyTranslateError = "Traduzione non disponibile ora. Controlla la connessione e riprova.";
+  state.prontyTranslateError = "Traduzione non disponibile ora (ho riprovato 3 volte). Le frasi base qui sopra restano disponibili anche senza rete.";
   }
   render();
   })();

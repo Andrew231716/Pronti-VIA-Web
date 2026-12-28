@@ -7,5 +7,5 @@ assert.ok(lib.searchTrip(trip,"passaporto",30,{personalFiles:[{id:"f1",title:"Pa
 assert.equal(lib.prontyIdeasView({stops:[]},[{title:"List of places"},{title:"Mercato"}]).length,1);
 assert.match(nv,/state\.prontySelected = \{\}; \/\/ nessuna preselezione/);
 assert.match(nv,/data-nv-detail/);assert.match(nv,/returnScroll/);
-assert.match(nv,/pv-nv-chip-btn/);assert.match(nv,/attempt < 2/);
+assert.match(nv,/pv-nv-chip-btn/);assert.match(nv,/attempt < 3/);
 console.log("test audit B toccate PASS");

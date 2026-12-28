@@ -78,7 +78,7 @@ body.pv-primary-nav-ready #root .app-shell {
     align-items: center !important;
     gap: 10px !important;
   }
-  /* Full-width CTA only when Sistema is not beside it */
+  /* Full-width CTA only when the theme button is not beside it */
   .section-heading .button:not(.pv-home-nuovo):not(:has(+ #pv-theme-toggle)) {
     width: 100%;
     justify-content: center;
@@ -516,7 +516,7 @@ html[data-pv-theme="dark"] #pv-account-gate .pv-account-error {
 }
 .pv-text-size-opts {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
 .pv-text-size-opts button {
@@ -609,7 +609,7 @@ html[data-pv-theme="dark"] .pv-text-size-opts button.on {
   box-shadow: none;
 }
 
-/* Nuovo viaggio + Sistema share one flex row on home */
+/* Nuovo viaggio + theme button share one flex row on home */
 #root .button.pv-home-nuovo,
 #root .button:has(+ #pv-theme-toggle.pv-theme-toggle--home) {
   flex: 1 1 auto;
@@ -652,7 +652,7 @@ html[data-pv-theme="dark"] #pv-theme-toggle.pv-theme-toggle--home {
   }
 }
 
-/* Primary bottom nav — Inizio · Viaggi · Gruppo · Cusco · Altro */
+/* Primary bottom nav — Inizio · Viaggi · Altro */
 #pv-primary-nav {
   position: fixed;
   z-index: 99995;
@@ -672,7 +672,7 @@ html[data-pv-theme="dark"] #pv-theme-toggle.pv-theme-toggle--home {
   max-width: 560px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2px;
   padding: 6px;
   border-radius: 22px;
@@ -1450,9 +1450,9 @@ body.pv-trip-open #pv-account-chip{display:none!important}
 #root .button.secondary,.pv-ux-sheet .button.secondary{background:var(--bozza-card)!important;color:var(--bozza-ink)!important;border:1.5px solid var(--bozza-line)!important;box-shadow:none}
 #root :is(input,select,textarea),.pv-ux-sheet :is(input,select,textarea),#pv-account-gate input{min-height:52px;border-radius:16px!important;border:1.5px solid var(--bozza-line)!important;background:var(--bozza-card)!important;color:var(--bozza-ink)!important;font-size:1rem;padding:12px 14px;box-sizing:border-box}
 #root :focus-visible,.pv-ux-sheet :focus-visible,#pv-primary-nav :focus-visible,#pv-account-gate :focus-visible{outline:3px solid var(--bozza-gold);outline-offset:2px}
-/* Menu basso bozza: vetro galleggiante, 5 voci, attiva petrolio pieno */
+/* Menu basso bozza: vetro galleggiante, attiva petrolio pieno */
 #pv-primary-nav{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:0;z-index:99996}
-#pv-primary-nav .pv-primary-nav-inner{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px;border-radius:30px;background:var(--bozza-glass);border:1px solid rgba(255,255,255,.5);box-shadow:var(--bozza-shadow);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4)}
+#pv-primary-nav .pv-primary-nav-inner{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:8px;border-radius:30px;background:var(--bozza-glass);border:1px solid rgba(255,255,255,.5);box-shadow:var(--bozza-shadow);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4)}
 #pv-primary-nav .pv-nav-item{min-height:60px;border-radius:22px;padding:6px 2px;gap:2px;color:var(--bozza-muted);font-size:.74rem;font-weight:700}
 #pv-primary-nav .pv-nav-ico{width:26px;height:26px;border-radius:10px;background:transparent!important;box-shadow:none!important}
 #pv-primary-nav .pv-nav-item.is-active{background:var(--bozza-teal)!important;color:#fff!important;box-shadow:0 10px 22px rgba(11,79,74,.35)}
@@ -1501,7 +1501,7 @@ body.pv-primary-nav-ready{padding-bottom:calc(92px + env(safe-area-inset-bottom,
 dialog.pv-trip-push label{display:block;margin:14px 0}
 dialog.pv-trip-push label input{display:block;width:100%;min-height:50px;margin-top:8px;padding:11px 14px;border-radius:14px;box-sizing:border-box}
 
-/* ===== Contrasto riquadri + layout alto (20261228k) =====
+/* ===== Contrasto riquadri + layout alto (20261228l) =====
    Riquadri troppo simili allo sfondo in ogni sezione (Chiaro e Scuro):
    pagina piu profonda, carta distinta, bordo netto. Il «+» in
    «I tuoi viaggi» copriva il sottotitolo: titolo e nota riservano lo
@@ -1529,7 +1529,7 @@ html[data-pv-theme="dark"] #pv-primary-nav .pv-primary-nav-inner{background:var(
 body.pv-more-open #pv-more-panel{box-shadow:0 0 0 100vmax rgba(4,18,15,.55),0 24px 60px rgba(7,51,47,.35)}
 body.pv-more-open :is(#pv-nuova-schermata,#root){pointer-events:none}
 
-/* Tastiera aperta (20261228k): niente menu/pallini in mezzo allo schermo. */
+/* Tastiera aperta (20261228l): niente menu/pallini in mezzo allo schermo. */
 body.pv-keyboard-open #pv-primary-nav,
 body.pv-keyboard-open .pv-nv-cusco-bubble,
 body.pv-keyboard-open #pv-magic-open,
@@ -1538,7 +1538,7 @@ body.pv-keyboard-open #pv-plat-fab {
   display: none !important;
 }
 
-/* ===== Audit A navigazione (20261228k) =====
+/* ===== Audit A navigazione (20261228l) =====
    Una navigazione per contesto: fuori viaggio barra principale,
    dentro viaggio solo sezioni viaggio + Viaggi/Inizio in alto. */
 body.pv-nv-open #pv-primary-nav{display:none!important}
@@ -1564,7 +1564,7 @@ body.pv-nv-open #pv-offline-chip{display:none!important}
 .pv-nv-sticky .pv-nv-back{font-size:.92rem!important;padding:8px 12px!important;height:44px}
 .pv-nv-sticky .pv-nv-back::before{content:none!important}
 
-/* ===== Audit B toccate (20261228k) ===== */
+/* ===== Audit B toccate (20261228l) ===== */
 .pv-nv button,.pv-nv a{min-height:44px}
 .pv-nv .pv-nv-row :is(button,a),.pv-nv .pv-nv-crud :is(button,a){min-width:44px}
 .pv-nv-chip-btn{min-height:44px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--bozza-line);background:var(--bozza-card);color:var(--bozza-ink);font-weight:700;cursor:pointer}
@@ -1575,7 +1575,7 @@ div.pv-nv-card,section.pv-nv-card{cursor:default}
 .pv-nv-idea input[type="checkbox"]{width:26px;height:26px;flex:none}
 .pv-nv-hero .pv-nv-row :is(button,a){min-height:44px!important}
 
-/* ===== Audit C struttura/grafica (20261228k) ===== */
+/* ===== Audit C struttura/grafica (20261228l) ===== */
 .pv-nv-docnav{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
 .pv-nv-docnav::-webkit-scrollbar{display:none}
 .pv-nv-docnav button{flex:none}
@@ -1594,7 +1594,7 @@ div.pv-nv-card,section.pv-nv-card{cursor:default}
   .pv-nv-tre{gap:12px}
 }
 
-/* ===== Interfaccia unica (20261228k) =====
+/* ===== Interfaccia unica (20261228l) =====
    Una intestazione fuori viaggio, vecchia interfaccia mai visibile
    sotto quella nuova, flottanti senza coprire menu e contenuti. */
 body.pv-account-ready #root .topbar{display:none!important}
@@ -1626,4 +1626,69 @@ html[data-pv-theme="dark"] #root .pv-trip-meta,html[data-pv-theme="dark"] #root 
 @media (max-width:560px){.pv-onboard-steps{grid-template-columns:1fr!important}}
 @media (max-width:380px){#pv-account-chip{padding-inline:12px}#pv-account-chip #pv-theme-toggle .pv-theme-toggle-label{display:none}#pv-account-chip #pv-theme-toggle{width:46px;padding:0;justify-content:center}}
 
-#pv-ux-toast{max-width:min(520px,calc(100vw - 24px))!important;width:auto!important;bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+#pv-ux-toast{max-width:min(520px,calc(100vw - 24px))!important;width:auto!important;bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+
+/* ===== Navigazione senza doppioni (20261228l) =====
+   Fuori viaggio: Inizio · Viaggi · Altro nel menu in basso, saluto e
+   tema (Automatico/Chiaro/Scuro) in alto, niente secondo Altro,
+   niente pulsanti galleggianti duplicati. Shell nuova in #root. */
+#pv-primary-nav .pv-primary-nav-inner{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#pv-account-chip-hint{display:none!important}
+#pv-account-chip .pv-account-chip-main{min-width:0}
+#pv-account-chip .pv-account-chip-who{flex:1;min-width:0}
+#pv-account-chip .pv-account-chip-who small,#pv-account-chip .pv-account-chip-where{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pv-account-chip #pv-theme-toggle{flex:none;pointer-events:auto}
+@media (max-width:380px){
+  #pv-account-chip #pv-theme-toggle .pv-theme-toggle-label{display:inline!important}
+  #pv-account-chip #pv-theme-toggle{width:auto;padding:6px 9px;font-size:.72rem}
+  #pv-account-chip .pv-account-chip-where{font-size:.95rem}
+}
+/* Doppioni galleggianti: Preventivo sta in Altro (Soldi nel viaggio),
+   Gruppo sta dentro il viaggio. */
+#pv-plat-fab,.pv-prev-launch{display:none!important}
+/* Shell nuova + padding fondo sopra il menu in basso. */
+body.pv-account-ready #root{padding-top:calc(78px + env(safe-area-inset-top,0px))}
+#root main.app-shell[data-pv-app]{display:grid;gap:14px;max-width:980px;margin-inline:auto;padding:6px 16px 28px;box-sizing:border-box}
+body.pv-primary-nav-ready{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+body.pv-nv-open{padding-bottom:0!important}
+/* Hero Inizio bassa, titolo unico, azioni allineate, contrasto. */
+#root main.app-shell[data-pv-app]>.pv-home-resume{min-height:0!important;max-height:none!important;padding:18px!important;gap:8px!important;margin:0!important}
+#root .pv-home-resume::after{background:linear-gradient(180deg,rgba(6,35,40,.20),rgba(6,35,40,.66) 55%,rgba(6,35,40,.95))!important}
+.pv-home-dest{display:grid;gap:2px}
+.pv-home-place{font-size:.78rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.pv-home-trip-title{margin:0;font-size:clamp(1.45rem,6vw,2rem)!important;line-height:1.1;color:#fff!important;text-shadow:0 2px 16px rgba(0,0,0,.5);overflow-wrap:anywhere}
+.pv-home-dates{margin:0;color:#fff;font-weight:650;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.pv-home-place:empty,.pv-home-trip-title:empty,.pv-home-dates:empty{display:none}
+.pv-home-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pv-home-chips span{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.5);color:#fff;font-size:.8rem;font-weight:800}
+.pv-home-sheet{display:grid;gap:8px}
+#root .pv-home-resume .pv-home-sheet h3{font-size:1.18rem!important;line-height:1.25!important;color:#fff!important}
+#root .pv-home-resume .pv-home-sheet p{font-size:.95rem!important;line-height:1.45!important;color:#fff!important}
+.pv-home-sheet>a.button{width:100%;box-sizing:border-box;justify-content:center;text-align:center}
+.pv-home-actions-row{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;width:100%}
+.pv-home-actions-row :is(button,a){flex:1 1 150px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.pv-home-trips-title{margin:6px 2px 0;font-size:1.25rem;line-height:1.2;color:var(--bozza-ink)}
+.pv-home-trips-title[hidden]{display:none!important}
+/* Avvisi sopra il menu in basso, senza coprirne i pulsanti. */
+#pv-ux-toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;max-width:min(520px,calc(100vw - 24px))!important;width:auto!important}
+#pv-trial-banner{top:calc(64px + env(safe-area-inset-top,0px))}
+/* Tema in Impostazioni: Automatico / Chiaro / Scuro. */
+.pv-theme-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pv-theme-opts button{appearance:none;min-height:48px;padding:8px 6px;border-radius:12px;border:1.5px solid var(--bozza-line);background:var(--bozza-card);color:var(--bozza-ink);font:750 .85rem/1.15 inherit;cursor:pointer}
+.pv-theme-opts button[aria-pressed="true"],.pv-theme-opts button.on{background:var(--bozza-teal);border-color:var(--bozza-teal);color:#fff}
+html[data-pv-theme="dark"] .pv-theme-opts button[aria-pressed="true"],html[data-pv-theme="dark"] .pv-theme-opts button.on{background:#a7f3ea;border-color:#a7f3ea;color:#0b2c2e}
+/* Form nuovo viaggio. */
+.pv-new-trip-form{display:grid;gap:12px}
+.pv-new-trip-form label{display:grid;gap:6px;font-weight:750}
+.pv-new-trip-form input{width:100%;box-sizing:border-box}
+.pv-new-trip-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:380px){.pv-new-trip-dates{grid-template-columns:1fr}}
+.pv-new-trip-hint{margin:0;line-height:1.45}
+.pv-new-trip-error{margin:0;color:#b3261e;font-weight:750}
+html[data-pv-theme="dark"] .pv-new-trip-error{color:#f2b8b5}
+
+/* Navigazione senza doppioni 20261228l: niente tagli ai bordi */
+*,*::before,*::after{box-sizing:border-box}
+#pv-account-chip{max-width:100vw;overflow:hidden}
+#pv-account-chip .pv-account-chip-main{max-width:100%;min-width:0}
+.pv-ux-modal .pv-ux-sheet{width:min(100vw,760px)!important;max-width:100vw!important;margin-inline:auto!important}

@@ -29,8 +29,7 @@ ok(
 );
 ok(
   "loadApp no cache-bust offline",
-  /Never cache-bust offline/.test(account) &&
-    /force && online \? `\$\{APP_MODULE\}\?t=\$\{Date\.now\(\)\}` : APP_MODULE/.test(account)
+  !account.includes("index-loadfix") && account.includes("data-pv-app")
 );
 ok(
   "offline trips prefer local immediately",

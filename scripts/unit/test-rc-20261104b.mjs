@@ -96,16 +96,10 @@ test("permissionForMutation roles change", () => {
   assert.equal(permissionForMutation("DELETE", {}), "delete");
 });
 
-test("SPA bundle no longer hardcodes Salvato per tutti", () => {
-  // Bundle live letto da account.js: le copie storiche sono state
-  // pulite (2026-12-16), il controllo vale sulla SPA davvero caricata.
+test("vecchia SPA non caricata: niente Salvato per tutti nella shell nuova", () => {
   const account = readFileSync("account.js", "utf8");
-  const p = account.match(/assets\/index-loadfix-[\w-]+\.js/)?.[0];
-  assert.equal(existsSync(p), true);
-  const spa = readFileSync(p, "utf8");
-  assert.equal(spa.includes("Salvato per tutti"), false);
-  assert.equal(spa.includes("__pvSaveToast"), true);
-  assert.equal(spa.includes("__pvCreateToast"), true);
+  assert.equal(account.includes("index-loadfix"), false);
+  assert.equal(account.includes("Salvato per tutti"), false);
 });
 
 test("api-shim exposes toast helpers", () => {

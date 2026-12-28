@@ -25,22 +25,19 @@ const ux = readFileSync("ux-suite.js", "utf8");
 const account = readFileSync("account.js", "utf8");
 const index = readFileSync("index.html", "utf8");
 
-test("Hub integrated in primary nav (#pv-hub-nav)", () => {
-  assert.match(account, /id="pv-hub-nav"/);
-  assert.match(account, /pv-primary-nav/);
+test("navigazione principale senza Gruppo/Viaggio duplicati", () => {
+  assert.doesNotMatch(account, /id="pv-hub-nav"|id="pv-nav-trip"/);
   assert.match(account, /data-nav="home"/);
-  assert.match(account, /data-nav="trip"/); // fase 2: Pronty contestuale, niente scheda
-  assert.match(plat, /pv-hub-nav-ready/);
-  assert.match(plat, /body\.pv-hub-nav-ready #pv-plat-fab/);
+  assert.match(account, /data-nav="trips"/);
+  assert.match(account, /data-nav="more"/);
+  assert.match(plat, /Gruppo vive solo dentro il viaggio/);
 });
 
-test("Fallback Hub FAB stays left (not right stack)", () => {
-  assert.match(plat, /#pv-plat-fab \{[\s\S]*?left:\s*max\(12px/);
-  assert.match(plat, /right:\s*auto/);
+test("niente FAB Gruppo duplicato", () => {
+  assert.match(plat, /getElementById\("pv-plat-fab"\)\?\.remove\(\)/);
 });
 
 test("Hub trigger dims while magic sheet open", () => {
-  assert.match(plat, /body\.pv-magic-open #pv-hub-nav/);
   assert.match(magic, /body\.pv-magic-open #pv-plat-fab/);
 });
 

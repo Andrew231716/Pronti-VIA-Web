@@ -49,7 +49,7 @@ test("Hub labels are speakable (Collaborazione / Panoramica)", () => {
   assert.match(plat, /<strong>Gruppo<\/strong>/);
   assert.match(plat, /\["dash", "Panoramica"(?:,\s*"[^"]+")?\]/);
   const account = readFileSync("account.js", "utf8");
-  assert.match(account, /id="pv-hub-nav"/);
+  assert.doesNotMatch(account, /id="pv-hub-nav"|id="pv-nav-trip"/);
   assert.match(ux, /pv-hub-nav|ProntiPlatform/);
   assert.match(ux, /__pvNavHome|__pvNavTrips|__pvNavAi/);
 });

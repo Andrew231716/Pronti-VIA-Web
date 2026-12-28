@@ -22,12 +22,12 @@ const spa = readFileSync(spaPath, "utf8");
 ok(
   "stamp coerenti (index/sw/assets)",
   shellVerCoerente(account) &&
-    spaBundleWired(account) &&
+    !account.includes("index-loadfix") &&
     queryWired("account.js") &&
     assetWired("ux-suite") &&
     assetWired("assicurazione") &&
     cacheVersionata() &&
-    spaBundleWired(account) &&
+    !account.includes("index-loadfix") &&
     assetWired("ux-suite") &&
     assetWired("assicurazione") &&
     existsSync(spaPath) &&

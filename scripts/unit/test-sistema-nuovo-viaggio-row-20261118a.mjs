@@ -17,8 +17,8 @@ const index = readFileSync("index.html", "utf8");
 const sw = readFileSync("sw.js", "utf8");
 
 ok("home sole header helper", /pv-account-chip-main/.test(accountJs) && /pv-theme-toggle--home/.test(accountJs));
-ok("places in sole header", /pv-account-chip-hint/.test(accountJs) && /setMode\("home"\)/.test(accountJs) && /insertAdjacentElement\("beforebegin"/.test(accountJs));
-ok("trip still uses topbar", /setMode\("topbar"\)/.test(accountJs) && /#root \.topbar/.test(accountJs));
+ok("chip unico senza secondo Altro", /pv-account-chip-main/.test(accountJs) && !/id="pv-nav-trip"|id="pv-hub-nav"/.test(accountJs));
+ok("niente vecchia topbar SPA", !accountJs.includes("index-loadfix") && accountJs.includes("data-pv-app"));
 ok("gate still floats", /setMode\("float"\)/.test(accountJs));
 ok("home header css", /body\.pv-account-ready #root \.topbar\{display:none!important\}/.test(accountCss) && /pv-theme-toggle--home/.test(accountCss));
 ok("home toggle static", /pv-theme-toggle--home[\s\S]*position:\s*static/.test(accountCss));

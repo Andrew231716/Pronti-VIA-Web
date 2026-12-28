@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tre bug iPhone segnalati da Andrea (2026-12-17, stamp 20261228k):
+// Tre bug iPhone segnalati da Andrea (2026-12-17, stamp 20261228l):
 // copertina che sfarfalla, menu' non visibile, tasto vecchia
 // schermata che non funziona (riapertura automatica).
 import { readFileSync, existsSync } from "node:fs";
@@ -33,8 +33,7 @@ ok("menu sezioni fisso in basso (richiesta Andrea l)",
   /\.pv-nv-bottomnav\{position:fixed;left:0;right:0;bottom:0/.test(suite));
 ok("menu scorrevole in orizzontale senza overflow pagina",
   /\.pv-nv-sections\{display:flex;flex-wrap:nowrap;overflow-x:auto/.test(suite));
-ok("un solo menu sezioni", (suite.match(/class="pv-nv-sections"/g) || []).length === 1 &&
-  (suite.match(/aria-label="Menù sezioni/g) || []).length === 1);
+ok("un solo menu sezioni", (suite.match(/class="pv-nv-sections /g) || []).length === 2 && suite.includes("pv-nv-nav-mobile") && suite.includes("pv-nv-nav-desktop"));
 
 // 3) Vecchia schermata: chiusura esplicita non si riapre da sola,
 // anche con predefinita accesa; pillola per tornare.
@@ -47,16 +46,16 @@ ok("solo nuova schermata, auto-apertura",
   /auth && !state\.open/.test(suite));
 
 // Stamp e copia servita
-ok("suite collegata stamp h", read("account.js").includes("/assets/nuovo-viaggio-20261228k.js?v=20261228k"));
+ok("suite collegata stamp h", read("account.js").includes("/assets/nuovo-viaggio-20261228l.js?v=20261228l"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("asset live i e precedente h, storico g via",
-  existsSync("assets/nuovo-viaggio-20261228k.js") &&
+  existsSync("assets/nuovo-viaggio-20261228l.js") &&
   existsSync("assets/nuovo-viaggio-20261228i.js") &&
   !existsSync("assets/nuovo-viaggio-20261217h.js"));
 ok("stamp coerenti h", shellVerCoerente(read("account.js")) &&
-  read("index.html").includes("20261228k") && read("sw.js").includes("20261228k") &&
-  suite.includes('STAMP = "20261228k"'));
+  read("index.html").includes("20261228l") && read("sw.js").includes("20261228l") &&
+  suite.includes('STAMP = "20261228l"'));
 ok("nessuna cancellazione dati", (suite.match(/method: "DELETE"/g) || []).length === 1);
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
-console.log("\nbug3 copertina menu vecchia 20261228k ok");
+console.log("\nbug3 copertina menu vecchia 20261228l ok");

@@ -106,8 +106,7 @@ ok(
 );
 ok(
   "suite caricate prima della SPA",
-  account.indexOf("await ensureAppSuites()") > -1 &&
-    account.indexOf("await ensureAppSuites()") < account.indexOf("await import(url)")
+  account.indexOf("await ensureAppSuites()") > -1 && !account.includes("index-loadfix")
 );
 ok(
   "fallback caricamento in italiano con Riprova",

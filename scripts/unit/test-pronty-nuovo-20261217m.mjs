@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pronty nuovo dentro la schermata immersiva (20261228k): niente
+// Pronty nuovo dentro la schermata immersiva (20261228l): niente
 // pannello vecchio, niente barra vecchia, date italiane, duplicati.
 // Fixture generiche, nessun dato personale.
 import { readFileSync, existsSync } from "node:fs";
@@ -50,7 +50,7 @@ ok("risposta locale dai dati veri", /1 tappa/.test(lib.prontyLocalReply(trip, "c
 
 ok("Pronty sezione nuova con Idee Chiedi Lingua e menu basso",
   /function prontyHtml/.test(suite) && /data-nv-pronty-tab/.test(suite) &&
-  lib.NAV_ORDER.includes("pronty") && /pronty: "Cusco"/.test(suite) &&
+  lib.NAV_MORE.includes("pronty") && /pronty: "Cusco"/.test(suite) &&
   /pv-nv-bottomnav/.test(suite));
 ok("niente pannello vecchio dalla nuova schermata",
   !/__pvOpenProntyContextual/.test(suite) && !/prontyReturnBtn/.test(suite) &&
@@ -67,11 +67,11 @@ ok("contrasti Pronty scuro/chiaro, icona Finestra in testata",
 ok("chiudi torna alla sezione precedente",
   /prontyReturn/.test(suite) && /action === "pronty-close"/.test(suite));
 ok("stamp m coerente, copia servita identica, precedente l resta, j via",
-  suite.includes('STAMP = "20261228k"') &&
-  read("assets/nuovo-viaggio-20261228k.js") === suite &&
+  suite.includes('STAMP = "20261228l"') &&
+  read("assets/nuovo-viaggio-20261228l.js") === suite &&
   existsSync("assets/nuovo-viaggio-20261228i.js") &&
   !existsSync("assets/nuovo-viaggio-20261217j.js") &&
   read("assets/magic-extras-20261120s.js") === magic &&
-  read("account.js").includes("nuovo-viaggio-20261228k.js?v=20261228k"));
-console.log(`\npronty nuovo 20261228k ${failed ? "FAIL " + failed : "ok"}`);
+  read("account.js").includes("nuovo-viaggio-20261228l.js?v=20261228l"));
+console.log(`\npronty nuovo 20261228l ${failed ? "FAIL " + failed : "ok"}`);
 process.exit(failed ? 1 : 0);

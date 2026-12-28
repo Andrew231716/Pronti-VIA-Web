@@ -103,14 +103,14 @@ ok("inventario senza mancanti", lib.FUNCTION_INVENTORY.every((f) => !f.missing) 
 for (const needle of ["Preventivo dettagliato", "Cassaforte documenti", "Carica certificato PDF",
   "Solo per me", "Condividi col gruppo", "Anteprima:", "Unisci senza cancellare",
   "Modelli viaggio", "Salva questo viaggio come modello", "Foto dal telefono", "Condividi riepilogo",
-  "File → Download", 'STAMP = "20261228k"']) {
+  "File → Download", 'STAMP = "20261228l"']) {
   ok(`UI ${needle}`, suite.includes(needle) || read("lib/nuovo-viaggio.mjs").includes(needle));
 }
 ok("niente ancora da portare", !suite.includes("Ancora da portare qui"));
-ok("copia servita identica", existsSync("assets/nuovo-viaggio-20261228k.js") &&
-  read("assets/nuovo-viaggio-20261228k.js") === suite &&
+ok("copia servita identica", existsSync("assets/nuovo-viaggio-20261228l.js") &&
+  read("assets/nuovo-viaggio-20261228l.js") === suite &&
   existsSync("assets/nuovo-viaggio-20261228i.js") &&
-  read("account.js").includes("nuovo-viaggio-20261228k.js?v=20261228k"));
+  read("account.js").includes("nuovo-viaggio-20261228l.js?v=20261228l"));
 
 console.log(`\nPacchetto E: ${pass} PASS, ${fail} FAIL`);
 if (fail) process.exit(1);
