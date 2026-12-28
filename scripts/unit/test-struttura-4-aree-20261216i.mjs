@@ -53,7 +53,7 @@ for (const f of FUNCTION_MAP.filter(f => f.kind === "ux")) {
 ok("contesto itinerario idee", prontyContext("itinerary").tab === "idee");
 ok("contesto prenotazioni chiedi", prontyContext("bookings").tab === "chiedi" && /prenotazioni/.test(prontyContext("bookings").prompt));
 ok("contesto lista e gruppo", /valigia/.test(prontyContext("lista").prompt) && /gruppo/.test(prontyContext("hub").prompt));
-ok("pulsante Chiedi a Pronty nelle schermate", /Chiedi a Pronty/.test(ux) && /ensureProntyButton\(resume, "home"\)/.test(ux) && /ensureProntyButton\(panel, "overview"\)/.test(ux) && /data-plat="pronty"/.test(plat));
+ok("pulsante Chiedi a Cusco nelle schermate", /Chiedi a Cusco/.test(ux) && /ensureProntyButton\(resume, "home"\)/.test(ux) && /ensureProntyButton\(panel, "overview"\)/.test(ux) && /data-plat="pronty"/.test(plat));
 ok("apertura contestuale e ritorno fuoco", /__pvOpenProntyContextual/.test(magic) && /prontyReturnFocus/.test(magic));
 
 // Vecchi hash/sezioni

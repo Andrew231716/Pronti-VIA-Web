@@ -636,7 +636,7 @@ body.pv-dest-theme-ready.pv-account-ready::before{
 }
 /*
   Gruppo lives in the primary bottom nav (#pv-hub-nav). Floating FAB is fallback only
-  when the nav is missing (e.g. early boot) — then keep it bottom-left clear of Pronty.
+  when the nav is missing (e.g. early boot) — then keep it bottom-left clear of Cusco.
 */
 #pv-plat-fab {
   position: fixed; z-index: 120100;
@@ -1309,7 +1309,7 @@ input.pv-plat-input, select.pv-plat-input, textarea.pv-plat-input {
           <button type="button" class="pv-plat-btn" data-plat="tab" data-to="polls">Votazioni</button>
           <button type="button" class="pv-plat-btn" data-plat="tab" data-to="access">Inviti</button>
           <button type="button" class="pv-plat-btn" data-plat="goto-section" data-section="expenses" data-phase="trip">Saldi e rimborsi</button>
-          <button type="button" class="pv-plat-btn" data-plat="pronty">✨ Chiedi a Pronty</button>
+          <button type="button" class="pv-plat-btn" data-plat="pronty">✨ Chiedi a Cusco</button>
         </div>
       </div>`;
     const side =

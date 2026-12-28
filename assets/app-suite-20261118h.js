@@ -433,7 +433,7 @@
         padding-bottom:calc(var(--pv-as-dock-h, 42vh) + 24px) !important;
       }
       #pv-as-reopen{display:none!important}
-      /* Stack FABs above dock: Preventivo lower, Pronty one slot higher */
+      /* Stack FABs above dock: Preventivo lower, Cusco one slot higher */
       body.pv-as-dock-open .pv-prev-launch{
         bottom:calc(var(--pv-as-dock-h, 42vh) + 18px)!important;
         right:calc(14px + env(safe-area-inset-right,0px))!important;
@@ -1319,7 +1319,7 @@
         <div class="pv-as-row">
           <details><summary>Solo da preparare</summary><ul data-pack-pending></ul></details>
           <button type="button" class="pv-as-chip" data-gen>Suggerisci da destinazione</button>
-          <button type="button" class="pv-as-chip" data-pronty>Chiedi a Pronty</button>
+          <button type="button" class="pv-as-chip" data-pronty>Chiedi a Cusco</button>
         </div>
         <div class="pv-as-progress" title="Progresso"><span id="pv-as-pack-bar" style="width:0%"></span></div>
         <p class="pv-as-hint" id="pv-as-pack-hint"></p>
@@ -1523,7 +1523,7 @@
     box.className = "pv-as-card pv-as-pronty";
     const saver = Boolean(readJson(DATA_SAVER_KEY, { on: false }).on);
     box.innerHTML = `
-      <strong>Pronty contestuale</strong>
+      <strong>Cusco contestuale</strong>
       <div class="pv-as-row">
         <button type="button" class="pv-as-chip" data-day>Idee per il giorno selezionato</button>
         <button type="button" class="pv-as-chip" data-morning>Prepara una proposta per la mattina</button>
@@ -1542,7 +1542,7 @@
         input.dispatchEvent(new Event("input", { bubbles: true }));
         input.focus();
       }
-      toast("Testo pronto: invia a Pronty", "ok");
+      toast("Testo pronto: invia a Cusco", "ok");
     });
     box.querySelector("[data-morning]")?.addEventListener("click", () => {
       const input = document.querySelector("#pv-chat-input");

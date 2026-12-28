@@ -44,7 +44,7 @@ ok("nessun termine tecnico nelle stringhe visibili", offenders.length === 0, off
 
 // Nomi nuovi presenti dove servono.
 const all = Object.values(sources).join("\n");
-for (const label of ["Gruppo", "Pronty", "Lista partenza", "Copia di sicurezza", "Scarica CSV", "Modello viaggio"]) {
+for (const label of ["Gruppo", "Cusco", "Lista partenza", "Copia di sicurezza", "Scarica CSV", "Modello viaggio"]) {
   ok(`nome semplice presente: ${label}`, all.includes(label));
 }
 
