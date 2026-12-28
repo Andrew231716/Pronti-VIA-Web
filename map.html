@@ -11,9 +11,10 @@
     html,body,#map{margin:0;width:100%;height:100%;font:14px Arial,sans-serif}
     #map{background:#e3eeed}
     .pin{border:2px solid white;border-radius:50%;color:white;font:bold 12px Arial;display:grid;place-items:center;box-shadow:0 2px 5px #153b4750}
-    .pin-label{position:absolute;left:50%;top:100%;transform:translate(-50%,2px);background:#fff;color:#16353b;border:1px solid #c9dbdb;border-radius:6px;padding:1px 5px;font:700 10px Arial;white-space:nowrap;box-shadow:0 1px 3px #153b4730}
+    .pin-label{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-4px);z-index:5;pointer-events:none;background:#fff;color:#16353b;border:1px solid #c9dbdb;border-radius:6px;padding:1px 5px;font:700 10px Arial;white-space:nowrap;box-shadow:0 1px 3px #153b4730}
     .cluster{border:2px solid white;border-radius:50%;background:#007d82;color:#fff;font:bold 12px Arial;display:grid;place-items:center;box-shadow:0 2px 5px #153b4750}
     .leaflet-popup-content{font:14px/1.5 Arial}
+    .leaflet-bar a{width:44px!important;height:44px!important;line-height:44px!important;font-size:22px}
     .fallback{padding:28px 20px;text-align:center;color:#355055;line-height:1.45}
     .fallback a{color:#007d82;font-weight:700}
   </style>
