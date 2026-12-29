@@ -59,11 +59,11 @@ ok("un solo personaggio, etichetta intera, Riduci movimento",
   /prefers-reduced-motion:reduce\)\{\.pv-cusco-body,\.pv-cusco-head,\.pv-cusco-arm/.test(nv) &&
   magic.split("\n").some((l) => l.includes("prefers-reduced-motion:reduce") && l.includes(".pv-cusco-arm") && l.includes("animation:none!important")));
 ok("stamp k, copia servita identica, precedente i ripiego, storico h via",
-  /const STAMP = "20261229a"/.test(nv) &&
-  read("assets/nuovo-viaggio-20261229a.js") === nv &&
+  /const STAMP = "20261229b"/.test(nv) &&
+  read("assets/nuovo-viaggio-20261229b.js") === nv &&
   existsSync("assets/nuovo-viaggio-20261228i.js") &&
   !existsSync("assets/nuovo-viaggio-20261228h.js") &&
-  /cusco-ghana\.svg\?v=20261229a/.test(sw) && /cusco-ghana\.svg\?v=20261229a/.test(magic));
+  /cusco-ghana\.svg\?v=20261229b/.test(sw) && /cusco-ghana\.svg\?v=20261229b/.test(magic));
 ok("dati non cancellati", !/localStorage\.clear|indexedDB\.deleteDatabase/.test(nv));
 console.log(`\nCusco mano attaccata 20261228l ${failed ? "FAIL " + failed : "ok"}`);
 process.exit(failed ? 1 : 0);

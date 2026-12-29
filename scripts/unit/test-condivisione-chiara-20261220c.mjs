@@ -127,10 +127,10 @@ ok("etichette nelle sezioni", (nv.match(/vis\("/g) || []).length >= 20 &&
   nv.includes('vis("telefono")') && nv.includes('vis("soloTu")') && nv.includes('vis("gruppo")'));
 ok("snapshot client senza personali", shim.includes('"savings", "insurance", "prepReminders"') &&
   shim.includes("checklist: []"));
-ok("stamp c, precedente b, storico a via, budget", read("lib/architettura.mjs").includes('STAMP = "20261229a"') &&
-  existsSync("assets/nuovo-viaggio-20261229a.js") && existsSync("assets/nuovo-viaggio-20261228i.js") &&
+ok("stamp c, precedente b, storico a via, budget", read("lib/architettura.mjs").includes('STAMP = "20261229b"') &&
+  existsSync("assets/nuovo-viaggio-20261229b.js") && existsSync("assets/nuovo-viaggio-20261228i.js") &&
   !existsSync("assets/nuovo-viaggio-20261220c.js") &&
-  read("assets/nuovo-viaggio-20261229a.js") === nv && statSync("nuovo-viaggio.js").size < 340000,
+  read("assets/nuovo-viaggio-20261229b.js") === nv && statSync("nuovo-viaggio.js").size < 345000,
   `${statSync("nuovo-viaggio.js").size} byte`);
 console.log(`\ncondivisione chiara 20261228l: ${failed ? `FAIL ${failed}` : "tutto ok"}`);
 if (failed) process.exit(1);

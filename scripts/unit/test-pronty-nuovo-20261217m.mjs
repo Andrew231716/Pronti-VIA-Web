@@ -67,11 +67,11 @@ ok("contrasti Pronty scuro/chiaro, icona Finestra in testata",
 ok("chiudi torna alla sezione precedente",
   /prontyReturn/.test(suite) && /action === "pronty-close"/.test(suite));
 ok("stamp m coerente, copia servita identica, precedente l resta, j via",
-  suite.includes('STAMP = "20261229a"') &&
-  read("assets/nuovo-viaggio-20261229a.js") === suite &&
+  suite.includes('STAMP = "20261229b"') &&
+  read("assets/nuovo-viaggio-20261229b.js") === suite &&
   existsSync("assets/nuovo-viaggio-20261228i.js") &&
   !existsSync("assets/nuovo-viaggio-20261217j.js") &&
   read("assets/magic-extras-20261120s.js") === magic &&
-  read("account.js").includes("nuovo-viaggio-20261229a.js?v=20261229a"));
+  read("account.js").includes("nuovo-viaggio-20261229b.js?v=20261229b"));
 console.log(`\npronty nuovo 20261228l ${failed ? "FAIL " + failed : "ok"}`);
 process.exit(failed ? 1 : 0);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// QA layout iPhone (20261229a): Chrome vero
+// QA layout iPhone (20261229b): Chrome vero
 // 390/360, scuro/chiaro/testo grande, dati generici. Screenshot /tmp/pv-cusco-pallino.
 // Non prova: iPhone reale, tastiera iOS, foglio condivisione iOS.
 import { readFileSync, existsSync, statSync, mkdirSync } from "node:fs";

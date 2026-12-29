@@ -66,7 +66,7 @@ export function assetKeepSet() {
     if (list.length > 1) keep.add(list[list.length - 2][1]);
     // Snapshot GitHub non cancella file: per nuovo-viaggio restano anche
     // le precedenti finche' una cancellazione vera non le rimuove.
-    if (list[0][1].startsWith("nuovo-viaggio-")) list.slice(-4).forEach(([, f]) => keep.add(f));
+    if (list[0][1].startsWith("nuovo-viaggio-")) list.slice(-5).forEach(([, f]) => keep.add(f));
   }
   // 3) File non versionati (foto, icone, event-pdf): restano, tranne la
   //    vecchia copia SPA senza versione, duplicato storico non riferito.

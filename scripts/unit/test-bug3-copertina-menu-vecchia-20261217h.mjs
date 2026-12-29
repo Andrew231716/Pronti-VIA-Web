@@ -46,15 +46,15 @@ ok("solo nuova schermata, auto-apertura",
   /auth && !state\.open/.test(suite));
 
 // Stamp e copia servita
-ok("suite collegata stamp h", read("account.js").includes("/assets/nuovo-viaggio-20261229a.js?v=20261229a"));
+ok("suite collegata stamp h", read("account.js").includes("/assets/nuovo-viaggio-20261229b.js?v=20261229b"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("asset live i e precedente h, storico g via",
-  existsSync("assets/nuovo-viaggio-20261229a.js") &&
+  existsSync("assets/nuovo-viaggio-20261229b.js") &&
   existsSync("assets/nuovo-viaggio-20261228i.js") &&
   !existsSync("assets/nuovo-viaggio-20261217h.js"));
 ok("stamp coerenti h", shellVerCoerente(read("account.js")) &&
-  read("index.html").includes("20261229a") && read("sw.js").includes("20261229a") &&
-  suite.includes('STAMP = "20261229a"'));
+  read("index.html").includes("20261229b") && read("sw.js").includes("20261229b") &&
+  suite.includes('STAMP = "20261229b"'));
 ok("nessuna cancellazione dati", (suite.match(/method: "DELETE"/g) || []).length === 1);
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }

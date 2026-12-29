@@ -133,10 +133,15 @@
         display:flex;align-items:center;justify-content:space-between;gap:8px;
         padding:0 0 8px;font:700 .78rem inherit;color:#007d82;letter-spacing:.02em;text-transform:uppercase
       }
+      #pv-es-portal{background:#efdfc0!important;color:#17302c!important}
+      html[data-pv-theme="dark"] #pv-es-portal{background:#152420!important;color:#eef3ec!important}
+      #pv-es-portal .pv-es-dock-title{color:#0b4f4a!important}
+      html[data-pv-theme="dark"] #pv-es-portal .pv-es-dock-title{color:#7fd1c0!important}
       #pv-es-portal .pv-es-dock-title button{
-        appearance:none;border:0;width:36px;height:36px;border-radius:999px;background:#eef5f5;
-        color:#16353b;font:700 1.2rem/1 inherit;cursor:pointer
+        appearance:none;border:1.5px solid rgba(23,48,44,.55);width:44px;height:44px;border-radius:999px;background:#dde8d2;
+        color:#17302c;font:700 1.2rem/1 inherit;cursor:pointer
       }
+      html[data-pv-theme="dark"] #pv-es-portal .pv-es-dock-title button{background:#21382e;color:#eef3ec;border-color:rgba(238,243,236,.55)}
       .pv-es-bar{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px;align-items:center}
       .pv-es-bar button,.pv-es-chip{
         appearance:none;border:1px solid #c9dbdb;background:#fff;color:#16353b;

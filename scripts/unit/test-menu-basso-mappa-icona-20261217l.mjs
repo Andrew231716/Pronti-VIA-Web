@@ -85,13 +85,13 @@ ok("hero attribuzione una riga discreta, niente scrollbar visibile",
 
 // Stamp e copie servite
 ok("stamp l coerente, copia servita identica, precedente j resta, h via",
-  suite.includes('STAMP = "20261229a"') &&
-  read("assets/nuovo-viaggio-20261229a.js") === suite &&
+  suite.includes('STAMP = "20261229b"') &&
+  read("assets/nuovo-viaggio-20261229b.js") === suite &&
   read("assets/ux-suite-20261216b.js") === ux &&
   existsSync("assets/nuovo-viaggio-20261228i.js") &&
   !existsSync("assets/nuovo-viaggio-20261217h.js") &&
-  account.includes("nuovo-viaggio-20261229a.js?v=20261229a") &&
-  index.includes("20261229a") && read("sw.js").includes("20261229a"));
+  account.includes("nuovo-viaggio-20261229b.js?v=20261229b") &&
+  index.includes("20261229b") && read("sw.js").includes("20261229b"));
 
 
 ok("enhancer vecchi fermi sotto la schermata nuova (niente reload da geocode)",

@@ -7,7 +7,7 @@
   window.__pvUxSuiteBound = true;
 
   const STYLE_ID = "pv-ux-suite-css";
-  const STYLE_VER = "20261229a";
+  const STYLE_VER = "20261229b";
   const ACTIVITY_KEY = "viavia-activity-v1";
   const REVISIONS_KEY = "viavia-trip-revisions-v1";
   const ONBOARD_KEY = "viavia-onboard-v1";
@@ -1224,7 +1224,7 @@
       /* --- Contrasti e lista viaggi (20261228l) ---Causa testi invisibili: in scuro --pv-ink diventa chiaro maschede/fogli restavano bianchi. Qui fondo e testo cambianoinsieme, in scuro e in chiaro, anche con testo grande. */.pv-onboard-brand{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.pv-onboard-brand img{width:52px;height:52px;border-radius:14px;object-fit:cover;flex:none}.pv-onboard-brand p{margin:0;line-height:1.45}.pv-trip-manage-row{flex-wrap:wrap;background:#fff;color:#102f36}.pv-trip-manage-row .pv-trip-thumb-img{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none}.pv-trip-manage-row .grow{flex:1 1 150px}.pv-trip-manage-row strong{color:#102f36;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3}.pv-trip-manage-row span{color:#3a545b;overflow-wrap:anywhere;line-height:1.4}.pv-trip-manage-row .pv-ux-ghost{flex:none;min-width:68px;min-height:48px;padding:12px 16px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;font-weight:800}.pv-trip-manage-row button.danger{width:48px;height:48px;border-radius:14px}.pv-trips-sheet-actions .button{min-height:52px}.pv-empty-state{background:#f7fbfb;color:#102f36}.pv-ux-sheet{color:#102f36}html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-sheet{background:linear-gradient(180deg,#17333a 0%,#10262c 100%);color:#edf5f5;border-top-color:rgba(237,245,245,.2)}html[data-pv-theme="dark"] .pv-ux-sheet h2,html[data-pv-theme="dark"] .pv-ux-sheet h3,html[data-pv-theme="dark"] .pv-ux-sheet strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-ux-sheet p{color:#d7e6e8}html[data-pv-theme="dark"] .pv-onboard-steps > div{background:#1a2d32;border-color:rgba(237,245,245,.18);color:#edf5f5}html[data-pv-theme="dark"] .pv-onboard-steps strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-onboard-steps .pv-onboard-emo{background:#123a3e;border-color:rgba(237,245,245,.2)}html[data-pv-theme="dark"] #pv-ux-modal .pv-trip-manage-row{background:#1a2d32!important;border-color:rgba(237,245,245,.18);color:#edf5f5}html[data-pv-theme="dark"] .pv-trip-manage-row strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-trip-manage-row span{color:#c5d6da}html[data-pv-theme="dark"] .pv-empty-state{background:#1a2d32;color:#edf5f5;border-color:rgba(237,245,245,.3)}html[data-pv-theme="dark"] .pv-empty-state h3{color:#edf5f5}html[data-pv-theme="dark"] .pv-empty-state p{color:#c5d6da}html[data-pv-theme="dark"] .pv-ux-list li,html[data-pv-theme="dark"] .pv-ux-card{background:#1a2d32;border-color:rgba(237,245,245,.16);color:#edf5f5}html[data-pv-theme="dark"] .pv-import-trip-list label,html[data-pv-theme="dark"] .pv-import-file,html[data-pv-theme="dark"] .pv-import-hint{background:#1a2d32;color:#edf5f5}html[data-pv-theme="dark"] .pv-import-trip-list span{color:#c5d6da}html[data-pv-theme="dark"] .pv-home-resume{background:#16282c;color:#edf5f5}html[data-pv-theme="dark"] .pv-home-resume h3{color:#edf5f5}html[data-pv-theme="dark"] .pv-next-action p{color:#c5d6da}html[data-pv-theme="dark"] .recent-trips .pv-trip-card{background:#16282c;color:#edf5f5;border-color:rgba(237,245,245,.16)}html[data-pv-theme="dark"] .recent-trips .pv-trip-card strong{color:#edf5f5}html[data-pv-theme="dark"] .recent-trips .pv-trip-card .pv-trip-meta{color:#c5d6da}html[data-pv-theme="dark"] .recent-trips .pv-home-seg{background:rgba(237,245,245,.12)}html[data-pv-theme="dark"] .recent-trips .pv-home-seg button{color:#d7e6e8}html[data-pv-theme="dark"] .recent-trips .pv-home-seg button.on{background:#edf5f5;color:#0b2c2e}html[data-pv-theme="dark"] .pv-menu-grid button{background:#1a2d32;color:#edf5f5;border-color:rgba(237,245,245,.18)}html[data-pv-theme="dark"] .pv-menu-grid button strong{color:#edf5f5}html[data-pv-theme="dark"] .pv-menu-grid button span{color:#c5d6da}
       /* Pacchetto C sistema visivo */
       .pv-trip-manage-row .pv-trip-cover-img{width:84px;height:84px;border-radius:16px;object-fit:cover}
-      .recent-trips .pv-trip-card .pv-trip-thumb{background-image:url("./brand/pronti-via-icona.svg?v=20261229a");background-size:cover;background-position:center}
+      .recent-trips .pv-trip-card .pv-trip-thumb{background-image:url("./brand/pronti-via-icona.svg?v=20261229b");background-size:cover;background-position:center}
       /* Design immersivo 20261228l: viaggi cartolina, fogli vetro, pulsanti pillola */
       .pv-ux-modal .pv-ux-sheet{border-radius:30px 30px 0 0!important;background:#fbf7ee!important;color:#17302c!important;box-shadow:0 -18px 50px rgba(7,51,47,.28)}
       html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-sheet{background:#0c1715!important;color:#eef3ec!important}
@@ -1280,8 +1280,8 @@
       .pv-home-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
       .pv-home-chips span{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.5);color:#fff;font-size:.8rem;font-weight:800}
       .pv-home-sheet{display:grid;gap:8px}
-      #root .pv-home-resume .pv-home-sheet h3{font-size:1.18rem!important;line-height:1.25!important;color:#fff!important}
-      #root .pv-home-resume .pv-home-sheet p{font-size:.95rem!important;line-height:1.45!important;color:#fff!important}
+      #root .pv-home-resume .pv-home-sheet h3{font-size:1.18rem!important;line-height:1.25!important;color:#17302c!important}
+      #root .pv-home-resume .pv-home-sheet p{font-size:.95rem!important;line-height:1.45!important;color:#3d564d!important}
       .pv-home-sheet>a.button{width:100%;box-sizing:border-box;justify-content:center;text-align:center}
       .pv-home-actions-row{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;width:100%}
       .pv-home-actions-row :is(button,a){flex:1 1 150px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
@@ -1301,6 +1301,53 @@
       .pv-theme-opts button[aria-pressed="true"],.pv-theme-opts button.on{background:#0b4f4a;border-color:#0b4f4a;color:#fff}
       html[data-pv-theme="dark"] .pv-theme-opts button{background:#21382e;border-color:rgba(238,243,236,.45);color:#eef3ec}
       html[data-pv-theme="dark"] .pv-theme-opts button[aria-pressed="true"],html[data-pv-theme="dark"] .pv-theme-opts button.on{background:#a7f3ea;border-color:#a7f3ea;color:#0b2c2e}
+
+/* ===== Contrasto superfici (20261229b) =====
+   Regola: superficie e testo dichiarati insieme. Card/fogli chiari hanno
+   testo scuro in Chiaro E Scuro (mai token bianchi ereditati); sopra foto
+   velo scuro garantito, chip e credito su pillola scura. Misure WCAG:
+   kicker #9a3d16 su crema 5,2:1, scuro #f0a35e su #152420 7,7:1;
+   velo/chip rgba(7,51,47,.78) su foto bianca: bianco 6,9:1. */
+#pv-account-chip .pv-account-chip-who{background:rgba(7,51,47,.86)!important;color:#fff!important;border-radius:16px;padding:7px 12px;text-shadow:none!important}
+#pv-account-chip .pv-account-chip-who :is(small,strong){color:#fff!important;opacity:1!important}
+#pv-account-chip #pv-theme-toggle{background:rgba(7,51,47,.9)!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.7)!important}
+#root .pv-home-resume::after{background:linear-gradient(180deg,rgba(6,35,40,.62),rgba(6,35,40,.85) 55%,rgba(6,35,40,.97))!important}
+#root .pv-home-resume .pv-home-dest :is(.pv-home-place,.pv-home-trip-title,.pv-home-dates){color:#fff!important}
+#root .pv-home-resume .pv-home-place{color:#ffd9a0!important}
+.pv-home-chips span{background:rgba(7,51,47,.78)!important;border:1px solid rgba(255,255,255,.65)!important;color:#fff!important;backdrop-filter:none!important}
+#root .pv-home-resume .pv-home-sheet{background:#efdfc0!important;color:#17302c!important;border:1.5px solid rgba(23,48,44,.45)!important}
+#root .pv-home-resume .pv-home-sheet h3{color:#17302c!important;text-shadow:none!important}
+#root .pv-home-resume .pv-home-sheet p{color:#3d564d!important;text-shadow:none!important;opacity:1!important}
+#root .pv-home-resume .pv-home-sheet .pv-next-kicker{color:#9a3d16!important;text-shadow:none!important}
+#root .pv-home-resume .pv-home-sheet .pv-save-chip{background:transparent!important;color:#0b4f4a!important;opacity:1!important}
+#root .pv-home-resume .pv-home-sheet .pv-home-demo-btn{background:transparent!important;color:#3d564d!important;border:1.5px dashed rgba(23,48,44,.55)!important}
+html[data-pv-theme="dark"] #root .pv-home-resume .pv-home-sheet{background:#152420!important;color:#eef3ec!important;border-color:rgba(238,243,236,.45)!important}
+html[data-pv-theme="dark"] #root .pv-home-resume .pv-home-sheet h3{color:#eef3ec!important}
+html[data-pv-theme="dark"] #root .pv-home-resume .pv-home-sheet p{color:#c9dcd2!important}
+html[data-pv-theme="dark"] #root .pv-home-resume .pv-home-sheet .pv-next-kicker{color:#f0a35e!important}
+html[data-pv-theme="dark"] #root .pv-home-resume .pv-home-sheet .pv-save-chip{color:#7fd1c0!important}
+html[data-pv-theme="dark"] #root .pv-home-resume .pv-home-sheet .pv-home-demo-btn{color:#c9dcd2!important;border-color:rgba(238,243,236,.55)!important}
+.pv-ux-modal .pv-ux-sheet{background:#efdfc0!important;color:#17302c!important}
+.pv-ux-modal .pv-ux-sheet :is(h2,h3,strong){color:#17302c!important}
+.pv-ux-modal .pv-ux-sheet :is(p,span,small){color:#3d564d!important}
+.pv-ux-modal .pv-ux-sheet .pv-trip-manage-row :is(strong,span){color:#fff!important}
+.pv-ux-modal .pv-ux-close{background:#dde8d2!important;color:#17302c!important;border:1.5px solid rgba(23,48,44,.55)!important}
+html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-sheet{background:#07110e!important;color:#eef3ec!important}
+html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-sheet :is(h2,h3,strong){color:#eef3ec!important}
+html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-sheet :is(p,span,small){color:#c9dcd2!important}
+html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-close{background:#21382e!important;color:#eef3ec!important;border-color:rgba(238,243,236,.55)!important}
+#pv-as-portal,#pv-es-portal{background:#efdfc0!important;color:#17302c!important}
+#pv-as-portal .pv-as-dock-title,#pv-es-portal .pv-es-dock-title{color:#0b4f4a!important}
+#pv-as-portal .pv-as-dock-title button,#pv-es-portal .pv-es-dock-title button{background:#dde8d2!important;color:#17302c!important;border:1.5px solid rgba(23,48,44,.55)!important}
+html[data-pv-theme="dark"] #pv-as-portal,html[data-pv-theme="dark"] #pv-es-portal{background:#152420!important;color:#eef3ec!important}
+html[data-pv-theme="dark"] #pv-as-portal .pv-as-dock-title,html[data-pv-theme="dark"] #pv-es-portal .pv-es-dock-title{color:#7fd1c0!important}
+html[data-pv-theme="dark"] #pv-as-portal .pv-as-dock-title button,html[data-pv-theme="dark"] #pv-es-portal .pv-es-dock-title button{background:#21382e!important;color:#eef3ec!important;border-color:rgba(238,243,236,.55)!important}
+.pv-ux-modal .pv-ux-sheet .pv-trip-manage-row .pv-trip-share-badge{background:#dde8d2!important;color:#0b4f4a!important}
+html[data-pv-theme="dark"] .pv-ux-modal .pv-ux-sheet .pv-trip-manage-row .pv-trip-share-badge{background:#1d3a34!important;color:#a7e8dd!important}
+#pv-as-portal .pv-as-card,#pv-es-portal .pv-es-card{background:#fff!important;color:#17302c!important}
+#pv-as-portal .pv-as-card :is(ul,li,strong,p,span,label,small),#pv-es-portal :is(ul,li,strong,p,span,label,small){color:inherit!important}
+html[data-pv-theme="dark"] #pv-as-portal .pv-as-card,html[data-pv-theme="dark"] #pv-es-portal .pv-es-card{background:#21382e!important;color:#eef3ec!important}
+
 
     `;
     style.dataset.pvReady = STYLE_VER;
@@ -4379,23 +4426,23 @@
 
   const OFFLINE_SUITE_FILES = [
     "index.html",
-    "travel-diary.css?v=20261229a",
-    "assets/magic-extras-20261120s.js?v=20261229a",
-    "assets/expense-suite-20261111m.js?v=20261229a",
-    "assets/expense-splitwise-20261111o.js?v=20261229a",
-    "assets/app-suite-20261118h.js?v=20261229a",
-    "assets/preventivo-islanda-20261117e.js?v=20261229a",
-    "assets/ux-suite-20261216b.js?v=20261229a",
-    "assets/assicurazione-20261120w.js?v=20261229a",
-    "assets/pv-platform-20261118c.js?v=20261229a",
-    "assets/destination-theme-20261119u.js?v=20261229a",
+    "travel-diary.css?v=20261229b",
+    "assets/magic-extras-20261120s.js?v=20261229b",
+    "assets/expense-suite-20261111m.js?v=20261229b",
+    "assets/expense-splitwise-20261111o.js?v=20261229b",
+    "assets/app-suite-20261118h.js?v=20261229b",
+    "assets/preventivo-islanda-20261117e.js?v=20261229b",
+    "assets/ux-suite-20261216b.js?v=20261229b",
+    "assets/assicurazione-20261120w.js?v=20261229b",
+    "assets/pv-platform-20261118c.js?v=20261229b",
+    "assets/destination-theme-20261119u.js?v=20261229b",
     "places-suggest.js?v=20261120v",
-    "trip-notifications.js?v=20261229a",
-    "lib/next-action.mjs?v=20261229a",
-    "lib/sync-state.mjs?v=20261229a",
-    "lib/offline-ghana.mjs?v=20261229a",
-    "lib/shared-helpers.mjs?v=20261229a",
-    "lib/structure-4aree.mjs?v=20261229a",
+    "trip-notifications.js?v=20261229b",
+    "lib/next-action.mjs?v=20261229b",
+    "lib/sync-state.mjs?v=20261229b",
+    "lib/offline-ghana.mjs?v=20261229b",
+    "lib/shared-helpers.mjs?v=20261229b",
+    "lib/structure-4aree.mjs?v=20261229b",
     "lib/bugfix-helpers.mjs",
     "vendor/leaflet/leaflet.css",
     "vendor/leaflet/leaflet.js",
@@ -4667,7 +4714,7 @@
     const modal = openModal(
       "Come muoverti in Pronti? VIA!",
       `<div class="pv-onboard-brand">
-        <img src="./brand/pronti-via-icona.svg?v=20261229a" alt="" aria-hidden="true">
+        <img src="./brand/pronti-via-icona.svg?v=20261229b" alt="" aria-hidden="true">
         <p>Fuori da un viaggio il <strong>menu in basso</strong> ha tre voci: <strong>Inizio</strong>, <strong>Viaggi</strong> e <strong>Altro</strong>. Dentro un viaggio parti da <strong>Panoramica</strong>; le altre sezioni sono nel menu in basso del viaggio.</p>
       </div>
       <div class="pv-onboard-steps">

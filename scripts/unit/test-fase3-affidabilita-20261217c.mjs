@@ -102,15 +102,15 @@ ok("ritorno ai Viaggi, niente vecchia", /← Viaggi/.test(suite) && !/Vecchia sc
 
 // Avvio leggero: precache sotto budget esistente, suite non in precache pesante
 const precache = sw.match(/const PRECACHE = \[([\s\S]*?)\];/)?.[1] || "";
-ok("precache senza suite nuova pesante", !precache.includes("nuovo-viaggio-20261229a.js") && precache.includes("lib/nuovo-viaggio.mjs?v=20261229a"));
-ok("suite Fase 3 peso contenuto", statSync("nuovo-viaggio.js").size < 340000 /* Interfaccia unica + mini sticker Cusco decorativi, fuori precache */, `${statSync("nuovo-viaggio.js").size} byte`);
+ok("precache senza suite nuova pesante", !precache.includes("nuovo-viaggio-20261229b.js") && precache.includes("lib/nuovo-viaggio.mjs?v=20261229b"));
+ok("suite Fase 3 peso contenuto", statSync("nuovo-viaggio.js").size < 345000 /* + contrasto hero/sezioni e sticker alfa 20261229b, fuori precache */, `${statSync("nuovo-viaggio.js").size} byte`);
 
 // Copia servita e stamp c
-ok("suite collegata stamp c", account.includes("/assets/nuovo-viaggio-20261229a.js?v=20261229a"));
+ok("suite collegata stamp c", account.includes("/assets/nuovo-viaggio-20261229b.js?v=20261229b"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("suite raggiungibile offline", assetWired("nuovo-viaggio"));
 ok("ux copia identica", assetMirrors("ux-suite", "ux-suite.js"));
-ok("stamp coerenti c", shellVerCoerente(account) && read("index.html").includes("20261229a") && sw.includes("20261229a"));
+ok("stamp coerenti c", shellVerCoerente(account) && read("index.html").includes("20261229b") && sw.includes("20261229b"));
 ok("conteggi fixture intatti", tripCounts(trip).stops === 30 && trip.campoSconosciuto.resta === true);
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }

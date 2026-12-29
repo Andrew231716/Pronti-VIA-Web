@@ -6,9 +6,9 @@ const ok = (name, pass) => { console.log(`${pass ? "ok" : "FAIL"} ${name}`); if 
 const read = (f) => readFileSync(f, "utf8");
 const handler = read("api/recovery-account.mjs");
 const client = read("account.js");
-ok("stamp 20261228l", read("lib/architettura.mjs").includes('STAMP = "20261229a"'));
-ok("asset servito identico", existsSync("assets/nuovo-viaggio-20261229a.js") &&
-  read("assets/nuovo-viaggio-20261229a.js") === read("nuovo-viaggio.js"));
+ok("stamp 20261228l", read("lib/architettura.mjs").includes('STAMP = "20261229b"'));
+ok("asset servito identico", existsSync("assets/nuovo-viaggio-20261229b.js") &&
+  read("assets/nuovo-viaggio-20261229b.js") === read("nuovo-viaggio.js"));
 ok("sessione in record separato", handler.includes("account-sessions-v1:") &&
   handler.includes("async function createSession"));
 ok("login non scrive account", /action === "login"[\s\S]*?createSession\(user\)[\s\S]*?readAccess\(slot\)/.test(handler) &&
