@@ -8,10 +8,10 @@ ok("nav principale 3 voci",account.includes('data-nav="home"')&&account.includes
 ok("vecchia SPA non caricata né precache",!account.includes("index-loadfix")&&!sw.includes("index-loadfix")&&!ux.includes("index-loadfix")&&!nv.includes("index-loadfix"));
 ok("shell nuova e nuovo viaggio",account.includes("data-pv-app")&&ux.includes("__pvOpenNewTrip")&&ux.includes('fetch("/api/trips"'));
 ok("benvenuto chiuso resta chiuso",ux.includes("pvOnboard")&&ux.includes("viavia-onboard-v1"));
-ok("menu viaggio 5+Altro",lib.NAV_MAIN.join(",")==="panoramica,itinerario,lista,spese,gruppo"&&lib.NAV_MORE.includes("soldi")&&lib.NAV_MORE.includes("pronty")&&nv.includes("Dividi spese")&&nv.includes("Budget"));
+ok("menu viaggio 5+Altro",lib.NAV_MAIN.join(",")==="panoramica,itinerario,lista,spese"&&lib.NAV_MORE.includes("gruppo")&&lib.NAV_MORE.includes("soldi")&&lib.NAV_MORE.includes("pronty")&&nv.includes("Dividi spese")&&nv.includes("Budget"));
 ok("frasario locale inglese",lib.PRONTY_PHRASEBOOK.en.length>=13&&lib.PRONTY_PHRASEBOOK.en.some(x=>x.situation==="emergency"));
 const ideas=lib.prontyIdeasView({destination:"Accra, Ghana",stops:[]},[{title:"Banca Centrale",kind:"bank"},{title:"Ministero Turismo",kind:"government"},{title:"Mercato Makola",kind:"marketplace",lat:5.54,lng:-0.2,description:"Mercato vero",image:"https://example.test/m.jpg"}],{lat:5.6,lng:-0.18});
 ok("idee solo visite con dettagli",ideas.length===1&&ideas[0].description&&ideas[0].photo&&ideas[0].distanceKm>0);
 ok("niente Rimuovi per sé",typeof lib.selfMemberId==="function"&&nv.includes("selfMemberId"));
-ok("stamp asset servito",nv.includes('STAMP = "20261228l"')&&existsSync(new URL("../../assets/nuovo-viaggio-20261228l.js",import.meta.url))&&read("assets/nuovo-viaggio-20261228l.js")===nv);
+ok("stamp asset servito",nv.includes('STAMP = "20261229a"')&&existsSync(new URL("../../assets/nuovo-viaggio-20261229a.js",import.meta.url))&&read("assets/nuovo-viaggio-20261229a.js")===nv);
 console.log(`navigazione senza doppioni 20261228l PASS ${n}/${n}`);

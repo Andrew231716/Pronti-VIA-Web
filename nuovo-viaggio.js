@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261228l";
+  const STAMP = "20261229a";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -63,7 +63,7 @@
 
   const cuscoStickerHtml=(action="wave")=>{const uid=`st-${action}-${Math.random().toString(36).slice(2,7)}`;const img=`./brand/cusco-ghana.svg?v=${STAMP}`;const ARM="94,124 100,110 111,114 118,107 128,113 137,116 146,122 149,132 147,144 155,156 163,171 171,188 175,204 156,215 140,207 132,190 122,174 111,160 99,152 90,142 90,131";const SLEEVE="152,164 170,160 184,170 186,196 180,212 162,218 146,208 138,194 144,178";const HEAD="118,92 140,48 190,34 245,40 288,72 300,122 278,172 232,198 178,200 138,178 120,135";const EARL="110,80 124,30 162,20 192,48 188,92 140,104";const EARR="232,52 262,24 300,36 314,78 292,108 248,96";const BODY="96,175 275,175 282,306 92,306";const clip=(n,pts)=>`<clipPath id="pv-${uid}-${n}"><polygon points="${pts}"/></clipPath>`;const layer=n=>`<image href="${img}" width="384" height="384" clip-path="url(#pv-${uid}-${n})"/>`;const props={map:`<g class="pv-cusco-prop pv-prop-pin"><path d="M292 218c18 0 30 12 30 28 0 22-30 46-30 46s-30-24-30-46c0-16 12-28 30-28z" fill="#e07a3f"/><circle cx="292" cy="247" r="11" fill="#fff"/></g>`,suitcase:`<g class="pv-cusco-prop pv-prop-case"><rect x="246" y="238" width="76" height="58" rx="12" fill="#007d82"/><path d="M268 238v-12a16 16 0 0 1 32 0v12" fill="none" stroke="#07332f" stroke-width="8"/><path d="M246 262h76" stroke="#f4c95d" stroke-width="8"/></g>`,coin:`<g class="pv-cusco-prop pv-prop-coin"><circle cx="294" cy="252" r="30" fill="#f4c95d" stroke="#b85c14" stroke-width="5"/><text x="294" y="265" text-anchor="middle" font-size="34" font-weight="900" fill="#7a3b08">€</text></g>`,camera:`<g class="pv-cusco-prop pv-prop-camera"><rect x="244" y="240" width="82" height="56" rx="12" fill="#07332f"/><circle cx="285" cy="268" r="17" fill="#bfe8e4"/><circle cx="285" cy="268" r="8" fill="#007d82"/><rect x="266" y="228" width="34" height="16" rx="5" fill="#07332f"/></g>`,check:`<g class="pv-cusco-prop pv-prop-check"><circle cx="294" cy="254" r="31" fill="#2e9e62"/><path d="M278 254l12 12 22-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`,think:`<g class="pv-cusco-prop pv-prop-dots"><circle cx="282" cy="70" r="7" fill="#007d82"/><circle cx="304" cy="58" r="9" fill="#e07a3f"/><circle cx="328" cy="42" r="12" fill="#f4c95d"/></g>`,happy:`<g class="pv-cusco-prop pv-prop-spark"><path d="M312 54l6 18 18 6-18 6-6 18-6-18-18-6 18-6z" fill="#e07a3f"/></g>`,point:`<g class="pv-cusco-prop pv-prop-arrow"><path d="M270 112h48M302 92l20 20-20 20" fill="none" stroke="#e07a3f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>`};return `<span class="pv-cusco-sticker" data-action="${action}" aria-hidden="true"><svg viewBox="42 0 306 306" focusable="false" aria-hidden="true"><defs>${clip("arm",ARM)}${clip("head",HEAD)}${clip("earl",EARL)}${clip("earr",EARR)}${clip("body",BODY)}${clip("sleeve",SLEEVE)}<mask id="pv-${uid}-cut"><rect x="42" width="306" height="306" fill="#fff"/><polygon points="${ARM}" fill="#000"/><polygon points="${HEAD}" fill="#000"/><polygon points="${EARL}" fill="#000"/><polygon points="${EARR}" fill="#000"/></mask><clipPath id="pv-${uid}-sil"><polygon points="${ARM}"/><polygon points="${HEAD}"/><polygon points="${EARL}"/><polygon points="${EARR}"/><polygon points="${BODY}"/></clipPath></defs><g class="pv-cusco-body"><image href="${img}" width="384" height="384" clip-path="url(#pv-${uid}-sil)" mask="url(#pv-${uid}-cut)"/><g class="pv-cusco-head"><g class="pv-cusco-ear l">${layer("earl")}</g><g class="pv-cusco-ear r">${layer("earr")}</g>${layer("head")}<ellipse class="pv-cusco-lid" cx="190" cy="133" rx="11" ry="12"/><ellipse class="pv-cusco-lid" cx="239" cy="135" rx="10" ry="11"/></g><g class="pv-cusco-arm">${layer("arm")}</g>${layer("sleeve")}${props[action]||""}</g></svg></span>`;};
 
-  const cuscoBubbleHtml=()=>{if(state.form||state.section==="pronty"||state.navMoreOpen)return "";const pos=cuscoBubblePos();const inCusco=state.section==="pronty";return `<button type="button" class="pv-nv-cusco pv-nv-cusco-bubble" data-nv="cusco-bubble" data-mood="${cuscoMood()}" aria-label="${inCusco?"Cusco: toccami per salutarmi":"Apri Cusco: Idee, Chiedi e Lingua"}" title="Cusco"${pos?` style="left:${Math.round(pos.left)}px;top:${Math.round(pos.top)}px;right:auto;bottom:auto"`:""}><span class="pv-nv-cusco-ring">${cuscoCharacterHtml("bubble")}<span class="pv-nv-cusco-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pv-nv-cusco-spark" aria-hidden="true">✦</span></span><span class="pv-nv-cusco-name" aria-hidden="true">Cusco</span></button>`;};
+  const cuscoBubbleHtml=()=>{if(state.form||state.section==="pronty"||state.navMoreOpen)return "";const pos=cuscoBubblePos();const inCusco=state.section==="pronty";return `<button type="button" class="pv-nv-cusco pv-nv-cusco-bubble" data-nv="cusco-bubble" data-mood="${cuscoMood()}" aria-label="${inCusco?"Cusco: toccami per salutarmi":"Apri Cusco: Idee, Chiedi e Lingua"}" title="Cusco"${pos?` style="left:${Math.round(pos.left)}px;top:${Math.round(pos.top)}px;right:auto;bottom:auto"`:""}><span class="pv-nv-cusco-ring">${cuscoCharacterHtml("bubble")}<span class="pv-nv-cusco-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pv-nv-cusco-spark" aria-hidden="true">✦</span></span></button>`;};
 
   function enabled() {
   try {
@@ -633,6 +633,41 @@ html[data-pv-theme="dark"] .pv-nv-altro-panel button[aria-pressed="true"]{backgr
 .pv-nv-cibo-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
 @media (max-width:380px){.pv-nv-nav-mobile button{font-size:.63em!important;padding-inline:1px!important}.pv-nv-hero{min-height:224px!important}}
+/* Layout iPhone 20261229a */
+.pv-nv-nav-mobile{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px}
+.pv-nv-bottomnav .pv-nv-nav-mobile button{display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;min-height:58px;padding:7px 2px!important;font-size:.8em!important;line-height:1.15}
+.pv-nv-nav-mobile button span{white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none}
+.pv-nv-nav-mobile .pv-nv-icon{width:21px;height:21px}
+.pv-nv-altro-panel button span{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.pv-nv-cusco-bubble{width:56px!important;right:max(6px,env(safe-area-inset-right,0px))!important;bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;opacity:.97;transition:transform .25s ease,opacity .25s ease}
+.pv-nv-cusco-ring{width:52px!important;height:52px!important;border-width:2.5px}
+.pv-nv-cusco-name{display:none!important}
+.pv-nv-cusco-bubble.pv-retracted{transform:translateX(20px);opacity:.78}
+.pv-nv-hero{height:clamp(300px,44vh,340px);min-height:300px!important;max-height:340px}
+.pv-nv-hero-txt{padding:16px 64px 14px 18px!important}
+.pv-nv-hero :is(h1,h2){font-size:1.62em!important;overflow-wrap:normal}
+.pv-nv-hero .pv-nv-chips{margin-top:8px}
+.pv-nv-hero .pv-nv-chip{min-height:30px;padding:4px 10px;font-size:.78em;white-space:nowrap}
+.pv-nv-hero .pv-nv-cover-credit{margin-top:7px;font-size:.66em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-nv-hero-menu-btn{position:absolute;top:14px;right:14px;z-index:3;width:48px;height:48px;min-height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);background:rgba(7,51,47,.66);color:#fff;font-size:26px;line-height:1;font-family:inherit;cursor:pointer;backdrop-filter:blur(10px)}
+.pv-nv-hero-menu{position:absolute;top:70px;right:14px;z-index:4;display:grid;gap:6px;width:min(248px,calc(100vw - 44px));padding:10px;border-radius:20px;background:var(--bozza-card);color:var(--bozza-ink);border:1.5px solid var(--bozza-line);box-shadow:0 22px 48px rgba(7,51,47,.38)}
+.pv-nv-hero-menu button{min-height:48px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--bozza-line);background:var(--bozza-card-2);color:var(--bozza-ink);font-family:inherit;font-weight:750;font-size:.95em;text-align:left;cursor:pointer}
+.pv-nv-mode button{min-height:52px;padding:8px 4px!important}
+.pv-nv-mode button span{white-space:nowrap}
+.pv-nv-mode button small{white-space:nowrap;font-size:.78em}
+.pv-nv-sticky{background:var(--bozza-paper)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-pv-theme="dark"] .pv-nv-sticky{background:#0d2026!important}
+.pv-nv-content :is(h2,h3,.pv-nv-h2){scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}
+.pv-nv-dayjump,.pv-nv-docnav{position:relative;scrollbar-width:none}
+.pv-nv-dayjump::after,.pv-nv-docnav::after{content:"›";position:sticky;right:0;flex:none;align-self:center;display:grid;place-items:center;width:28px;height:44px;margin-left:auto;border-radius:999px;background:var(--bozza-card);color:var(--bozza-ink);border:1.5px solid var(--bozza-line);font-size:22px;font-weight:900;pointer-events:none}
+.pv-nv-docnav{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;-webkit-overflow-scrolling:touch}
+.pv-nv-docnav::-webkit-scrollbar{display:none}
+.pv-nv-docnav button{flex:none;min-height:44px;white-space:nowrap}
+.pv-nv-member-card{padding:9px 12px!important}
+.pv-nv-member-card .pv-nv-crud button{min-height:44px;height:44px}
+.pv-nv-tre button{min-height:56px;padding:9px 11px}
+@media (max-width:380px){.pv-nv-nav-mobile button{font-size:.76em!important}.pv-nv-hero{height:300px;min-height:300px!important}.pv-nv-hero :is(h1,h2){font-size:1.5em!important}}
+@media (min-width:760px){.pv-nv-hero{height:340px;max-height:340px}.pv-nv-cusco-bubble{width:60px!important}.pv-nv-cusco-ring{width:56px!important;height:56px!important}}
 
         `;
   }
@@ -666,7 +701,7 @@ html[data-pv-theme="dark"] .pv-nv-altro-panel button[aria-pressed="true"]{backgr
   prontyTab: "idee", prontyReturn: "strumenti", prontyIdeas: null, prontyBusy: false,
   prontyError: "", prontySelected: {}, prontyChat: [], prontyChatBusy: false,
   prontyPhrases: null, prontyPhraseBusy: false, prontySituation: "essential",
-  prontyTranslated: "", prontyTranslateError: "", prontyPhraseNote: "", navMoreOpen: false, cuscoMood: "greeting", cuscoHello: "", cuscoBubbleDraggedUntil: 0,
+  prontyTranslated: "", prontyTranslateError: "", prontyPhraseNote: "", navMoreOpen: false, heroMenuOpen: false, cuscoMood: "greeting", cuscoHello: "", cuscoBubbleDraggedUntil: 0,
   ciboLib: null, ciboQuery: "", ciboKind: "", ciboSelected: "", ciboError: "", vacciniLib: null, vacciniError: "", vacciniPreviewDone: {},
   undo: null, highlight: null, highlightPending: false,
   showAll: { expenses: false, transfers: false, documents: false, memories: false, reminders: false },
@@ -1149,19 +1184,18 @@ html[data-pv-theme="dark"] .pv-nv-altro-panel button[aria-pressed="true"]{backgr
   <span class="pv-nv-chip">${esc(lib.countLabel(counts.stops, "tappa", "tappe"))}</span>
   <span class="pv-nv-chip">${esc(lib.countLabel(counts.bookings, "prenotazione", "prenotazioni"))}</span></div>
   ${pr.known && pr.pct > 0 ? `<div class="pv-nv-progress" role="progressbar" aria-valuenow="${pr.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso del viaggio"><i style="width:${pr.pct}%"></i></div>` : ""}
-  ${nx ? `<p style="margin-top:12px"><strong>Prossima tappa:</strong> ${esc(nx.title)} · ${esc(dayLabel(nx.day))}${nx.time ? ` alle ${esc(nx.time)}` : ""}</p>` : ""}`; })()}
+  `; })()}
   ${coverCreditHtml(trip)}
-  <div class="pv-nv-hero-actions">
-  ${canEdit() ? `<button type="button" data-nv="edit-trip">Modifica</button>` : ""}
-  <button type="button" data-nv="share-summary">Condividi</button>
-  ${canEdit() ? `<button type="button" data-nv="toggle-archive">${lib.memoriesView(trip).archived ? "Togli dall'archivio" : "Archivia"}</button>` : ""}
   </div>
-  ${canEdit() ? `<div class="pv-nv-hero-foto">
-  <button type="button" data-nv="cover">Foto copertina</button>
-  ${cover.kind !== "scelta" && cover.kind !== "viaggio" ? `<button type="button" data-nv="cover-another" ${state.coverBusy ? "disabled" : ""}>${state.coverBusy ? "Cerco la foto…" : "Altra foto"}</button>` : ""}
-  ${state.coverError ? `<button type="button" data-nv="cover-retry" ${state.coverBusy ? "disabled" : ""}>Riprova foto</button>` : ""}
+  <button type="button" class="pv-nv-hero-menu-btn" data-nv="hero-menu" aria-expanded="${state.heroMenuOpen}" aria-haspopup="true" aria-label="Azioni viaggio: modifica, condividi, archivia, foto">⋯</button>
+  ${state.heroMenuOpen ? `<div class="pv-nv-hero-menu" role="menu" aria-label="Azioni viaggio">
+  ${canEdit() ? `<button type="button" role="menuitem" data-nv="edit-trip">Modifica viaggio</button>` : ""}
+  <button type="button" role="menuitem" data-nv="share-summary">Condividi riepilogo</button>
+  ${canEdit() ? `<button type="button" role="menuitem" data-nv="toggle-archive">${lib.memoriesView(trip).archived ? "Togli dall'archivio" : "Archivia viaggio"}</button>
+  <button type="button" role="menuitem" data-nv="cover">Foto copertina</button>
+  ${cover.kind !== "scelta" && cover.kind !== "viaggio" ? `<button type="button" role="menuitem" data-nv="cover-another" ${state.coverBusy ? "disabled" : ""}>${state.coverBusy ? "Cerco la foto…" : "Altra foto"}</button>` : ""}
+  ${state.coverError ? `<button type="button" role="menuitem" data-nv="cover-retry" ${state.coverBusy ? "disabled" : ""}>Riprova foto</button>` : ""}` : ""}
   </div>` : ""}
-  </div>
   </section>`;
   }
   async function loadCover({ force = false } = {}) {
@@ -1171,10 +1205,10 @@ html[data-pv-theme="dark"] .pv-nv-altro-panel button[aria-pressed="true"]{backgr
   if (!place.queries.length) return;
   const base = lib.coverForTrip(trip, null);
   if (!force && (base.kind === "scelta" || base.kind === "viaggio")) return;
-  const cacheKey = `pv-cover:${state.auth?.id || ""}:${place.key}`;
+  const cacheKey = `pv-cover-v2:${state.auth?.id || ""}:${place.key}`;
   const cached = readJsonKey(cacheKey);
-  if (cached?.cover && cached.placeKey === place.key) {
-  state.coverAuto = cached.cover;
+  if (cached?.cover && cached.placeKey === place.key && lib.validAutoCover(cached.cover, place)) {
+  state.coverAuto = lib.validAutoCover(cached.cover, place);
   state.coverAlternatives = Array.isArray(cached.alternatives) ? cached.alternatives : [];
   state.coverPlaceKey = place.key;
   if (!force) { if (state.open && !state.form) render(); return; }
@@ -1214,7 +1248,7 @@ html[data-pv-theme="dark"] .pv-nv-altro-panel button[aria-pressed="true"]{backgr
   } catch { /* resta a schermo */ }
   } catch {
   if (!state.coverAuto) {
-  state.coverError = `Non ho trovato ora una foto sicura di ${place.label}: vedi la riserva, tocca Riprova foto.`;
+  state.coverError = "Foto automatica non trovata ora: tocca ⋯ e Riprova foto.";
   }
   } finally {
   state.coverBusy = false;
@@ -1222,21 +1256,22 @@ html[data-pv-theme="dark"] .pv-nv-altro-panel button[aria-pressed="true"]{backgr
   }
   }
   const NAV_LABELS = { panoramica: "Panoramica", itinerario: "Itinerario", spese: "Dividi spese", gruppo: "Gruppo", lista: "Lista", cibo: "Cibo", soldi: "Budget", documenti: "Documenti", ricordi: "Ricordi", strumenti: "Strumenti", pronty: "Cusco" };
+  const NAV_LABELS_MOBILE = { panoramica: "Home", itinerario: "Piano", lista: "Lista", spese: "Spese" };
   const ghanaTrip = (trip) => /\bghana\b|\baccra\b/i.test([trip?.title, trip?.destination, ...(trip?.stops || []).map((s) => s.title || "")].join(" "));
   async function loadCibo() { if (state.ciboLib) return state.ciboLib; try { state.ciboLib = await importExtraLib("cibo-ghana.mjs"); state.ciboError = ""; } catch { state.ciboError = "Lista cibo non caricata ora. Controlla la connessione e tocca Riprova: i tuoi dati sono al sicuro."; } if (state.open && state.section === "cibo") render(); return state.ciboLib; }
   async function loadVaccini(){if(state.vacciniLib)return state.vacciniLib;try{state.vacciniLib=await importExtraLib("vaccini-ghana.mjs");state.vacciniError="";}catch{state.vacciniError="Vaccini Ghana non caricati ora. Controlla la connessione e tocca Riprova: i tuoi dati sono al sicuro.";}if(state.open&&state.section==="lista")render();return state.vacciniLib;}
   const vacciniDone=()=>{if(state.preview)return state.vacciniPreviewDone||{};try{const x=JSON.parse(localStorage.getItem(`pv-vaccini-ghana-v1:${state.auth?.id||"viaggio"}`)||"{}");return x&&typeof x==="object"&&!Array.isArray(x)?x:{};}catch{return{};}};
   function toggleVaccino(id){const next={...vacciniDone(),[id]:!vacciniDone()[id]};if(state.preview)state.vacciniPreviewDone=next;else{try{localStorage.setItem(`pv-vaccini-ghana-v1:${state.auth?.id||"viaggio"}`,JSON.stringify(next));}catch{}}render();}
-  const navMain = () => (lib.NAV_MAIN || ["panoramica", "itinerario", "lista", "spese", "gruppo"])
-    .map((id) => [id, NAV_LABELS[id]]);
+  const navMain = () => (lib.NAV_MAIN || ["panoramica", "itinerario", "lista", "spese"])
+    .map((id) => [id, NAV_LABELS_MOBILE[id] || NAV_LABELS[id]]);
   function navMore(trip) {
-  const ids = [...(lib.NAV_MORE || ["soldi", "documenti", "ricordi", "strumenti", "pronty"])];
+  const ids = [...(lib.NAV_MORE || ["gruppo", "soldi", "documenti", "ricordi", "strumenti", "pronty"])];
   if (trip && ghanaTrip(trip)) ids.unshift("cibo");
   return ids.map((id) => [id, NAV_LABELS[id]]);
   }
   function navOrder(trip) {
   // Desktop: tutte le voci complete, Cusco incluso, in riga/wrap.
-  const ids = [...navMain().map(([id]) => id), ...navMore(trip).map(([id]) => id)];
+  const ids = [...(lib.NAV_MAIN || ["panoramica", "itinerario", "lista", "spese"]), ...navMore(trip).map(([id]) => id)];
   return ids.map((id) => [id, NAV_LABELS[id]]);
   }
 
@@ -1753,7 +1788,7 @@ html[data-pv-theme="dark"] .pv-nv-altro-panel button[aria-pressed="true"]{backgr
   <p>${esc(lib.countLabel(counts.stops, "tappa", "tappe"))} · ${esc(lib.countLabel(counts.bookings, "prenotazione", "prenotazioni"))} · ${esc(lib.countLabel(counts.expenses, "spesa", "spese"))} · ${esc(lib.countLabel(counts.checklist, "voce lista", "voci lista"))} · ${esc(lib.countLabel(counts.members, "compagno", "compagni"))}. Tutto qui, in un posto solo.</p></section>
   ${templatesHtml(trip)}
   <section class="pv-nv-sheet"><h3>Dati e condivisione</h3>
-  <p>Versione <strong>20261228l</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
+  <p>Versione <strong>20261229a</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
   <p>${vis("telefono")} lista e valigia, budget, documenti e pin personali, prenotazioni e note personali, i tuoi modelli. ${vis("soloTu")} risparmio, assicurazione, promemoria tuoi e consigli reflusso sul cibo: non vengono mandati agli invitati. ${vis("gruppo")} tappe, prenotazioni del viaggio, spese, preventivo, compagni, documenti condivisi, note del viaggio, ricordi, lista cibo in Ghana con consigli generali e vaccini Ghana in Lista.</p>
   <p class="pv-nv-note">I tuoi dati non si cancellano mai senza conferma e anteprima. Se vedi una versione vecchia, chiudi e riapri l'app: non rimuoverla e riaggiungerla.</p>
   </section>
@@ -1875,7 +1910,7 @@ html[data-pv-theme="dark"] .pv-nv-altro-panel button[aria-pressed="true"]{backgr
   <button type="button" data-nv-pronty-copy="Not spicy, please">Copia</button></span></div>` : ""}
   </div></article>`;
   return `<h3 class="pv-nv-h2">Cibo in Ghana ${vis("gruppo")}</h3>
-  <p class="pv-nv-note">Lista, foto, descrizioni e consigli generali sono per tutto il gruppo.${personal ? ` I consigli per il tuo reflusso sono ${vis("soloTu")}: gli invitati non li vedono.` : ""} La ricerca è nel catalogo salvato nell'app e funziona anche senza connessione; le foto si caricano quando c'è rete.</p>
+  <p class="pv-nv-note">Consigli generali ${vis("gruppo")}${personal ? ` · reflusso ${vis("soloTu")}` : ""}. Ricerca offline nel catalogo.</p>
   <div class="pv-nv-search" role="search"><label class="pv-nv-note" for="pv-nv-cibo-input"><strong>Cerca un cibo</strong> per nome o ingrediente, es. riso, platano, pesce</label>
   <input id="pv-nv-cibo-input" type="search" autocomplete="off" placeholder="Es. jollof, arachidi, platano…" value="${esc(state.ciboQuery)}" data-nv-cibo-search></div>
   <div class="pv-nv-cibo-chips" role="group" aria-label="Tipo di cibo">
@@ -1928,10 +1963,10 @@ html[data-pv-theme="dark"] .pv-nv-altro-panel button[aria-pressed="true"]{backgr
   <p>${suggestions.length ? `${suggestions.length} ${suggestions.length === 1 ? "rimborso" : "rimborsi"} da sistemare nel gruppo.` : "Saldi del gruppo in pari."}</p>
   <p class="pv-nv-note">Documenti e saldi sono nel menu in basso (le altre voci stanno in «Altro»); la mappa si apre dallo switch in Itinerario.</p>${ghanaTrip(trip) ? `<div class="pv-nv-row"><button type="button" class="pv-nv-primary" data-nv-next="cibo">Cibo in Ghana: lista, foto e consigli</button></div>` : ""}`;
   const modeBtn = (id, label, small) =>
-      `<button type="button" data-nv-mode="${id}" aria-pressed="${mode === id}">${label}<small>${small}</small></button>`;
+      `<button type="button" data-nv-mode="${id}" aria-pressed="${mode === id}"><span>${label}</span>${mode === id ? `<small>${small}</small>` : ""}</button>`;
   return `<div class="pv-nv-mode" role="group" aria-label="Momento del viaggio">
-  ${modeBtn("prepara", "Prima di partire", "Preparazione")}
-  ${modeBtn("durante", "Durante il viaggio", "Oggi vero")}
+  ${modeBtn("prepara", "Prima", "Preparazione")}
+  ${modeBtn("durante", "Durante", "Oggi vero")}
   ${modeBtn("ricordi", "Ricordi", "Dopo il viaggio")}
   </div>
   <div class="pv-nv-tre" aria-label="Le tre cose utili adesso">
@@ -3425,6 +3460,8 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   state.error = "";
   try {
   if (action === "nav-more") { state.navMoreOpen = !state.navMoreOpen; return render(); }
+  if (action === "hero-menu") { state.heroMenuOpen = !state.heroMenuOpen; return render(); }
+  if (["edit-trip", "share-summary", "toggle-archive", "cover", "cover-another", "cover-retry"].includes(action)) state.heroMenuOpen = false;
   if (action === "close" || action === "close-home") return closeTo(action === "close" ? "trips" : "home");
   if (action === "cibo-retry") { state.ciboError = ""; void loadCibo(); return render(); }
   if (action === "vaccini-retry") { state.vacciniError = ""; void loadVaccini(); return render(); }
@@ -3721,6 +3758,16 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   function bind() {
   if (bound || !root) return;
   bound = true;
+  let cuscoRetractTimer = 0;
+  const onCuscoScroll = () => {
+  const bubble = root?.querySelector(".pv-nv-cusco-bubble");
+  if (!bubble || bubble.classList.contains("pv-dragging")) return;
+  bubble.classList.add("pv-retracted");
+  clearTimeout(cuscoRetractTimer);
+  cuscoRetractTimer = setTimeout(() => bubble.classList.remove("pv-retracted"), 900);
+  };
+  window.addEventListener("scroll", onCuscoScroll, { passive: true });
+  root.addEventListener("scroll", onCuscoScroll, { passive: true, capture: true });
   root.addEventListener("error", (event) => { const im = event.target.closest?.(".pv-nv-cibo-img"); if (im) im.style.display = "none"; }, true);
   root.addEventListener("pointerdown", (event) => {
   const el = event.target.closest("button, a");

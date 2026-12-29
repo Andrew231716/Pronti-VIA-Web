@@ -9,5 +9,5 @@ ok("ricerca conteggio e evidenzia", nv.includes("tocca per andare alla voce, la 
 ok("Oggi tre schede", nv.includes("pv-nv-tre") && nv.includes("Le tre cose utili adesso"));
 ok("Mostra tutte presente", nv.includes("Mostra tutte"));
 ok("menu basso 5 voci account", readFileSync("account.js","utf8").includes("pv-primary-nav"));
-ok("stamp d precedente c storico b via budget", readFileSync("lib/architettura.mjs","utf8").includes('STAMP = "20261228l"') && existsSync("assets/nuovo-viaggio-20261228l.js") && existsSync("assets/nuovo-viaggio-20261228i.js") && !existsSync("assets/nuovo-viaggio-20261220c.js") && readFileSync("assets/nuovo-viaggio-20261228l.js","utf8")===nv && statSync("nuovo-viaggio.js").size<340000);
+ok("stamp d precedente c storico b via budget", readFileSync("lib/architettura.mjs","utf8").includes('STAMP = "20261229a"') && existsSync("assets/nuovo-viaggio-20261229a.js") && existsSync("assets/nuovo-viaggio-20261228i.js") && !existsSync("assets/nuovo-viaggio-20261220c.js") && readFileSync("assets/nuovo-viaggio-20261229a.js","utf8")===nv && statSync("nuovo-viaggio.js").size<340000);
 console.log(`\nnavigazione semplice 20261228l: ${failed?`FAIL ${failed}`:"tutto ok"}`); process.exit(failed?1:0);

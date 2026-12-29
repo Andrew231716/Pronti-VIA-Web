@@ -6,7 +6,7 @@ import { isAllowedOrigin, corsHeadersFor } from "../../lib/cors.mjs";
 const account = readFileSync("account.js", "utf8");
 let failed = 0;
 const ok = (name, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${name}`); if (!cond) failed++; };
-ok("stamp 20261228l", readFileSync("lib/architettura.mjs", "utf8").includes('STAMP = "20261228l"'));
+ok("stamp 20261228l", readFileSync("lib/architettura.mjs", "utf8").includes('STAMP = "20261229a"'));
 ok("recovery stessa origine su Vercel", account.includes('suVercel\n      ? `/api/recovery-account${query}`'));
 ok("email stessa origine su Vercel", account.includes('suVercel\n      ? "/api/email-recovery"'));
 ok("niente recovery assoluta incondizionata", !account.includes('fetch(`https://pronti-via.vercel.app/api/recovery-account'));

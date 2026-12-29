@@ -94,7 +94,7 @@ ok("font valido niente zoom iOS", !/px inherit/.test(suite));
 ok("solo schermata nuova", !/Vecchia schermata|Prova nuova schermata/.test(suite) && /sei dentro il viaggio/.test(suite));
 ok("copia servita identica stamp e", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("stamp coerenti e", shellVerCoerente(read("account.js")) &&
-  read("index.html").includes("20261228l") && read("sw.js").includes("20261228l"));
+  read("index.html").includes("20261229a") && read("sw.js").includes("20261229a"));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
 console.log("\naudit nuova schermata 20261228l ok");
