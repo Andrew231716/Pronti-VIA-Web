@@ -3,7 +3,7 @@
   if (window.__pvNuovoViaggioBound) return;
   window.__pvNuovoViaggioBound = true;
 
-  const STAMP = "20261229b";
+  const STAMP = "20261229c";
   const KEY = "pv-nuova-esperienza-v1";
   const DEFAULT_KEY = "pv-nuova-predefinita-v1";
   const STYLE_ID = "pv-nv-css";
@@ -291,7 +291,7 @@ html[data-pv-theme="dark"] .pv-nv-details{border-color:rgba(237,245,245,.25)}
 .pv-nv-showall{margin:10px 0}
 .pv-nv-pronty-head{display:flex;gap:14px;align-items:center}
 .pv-nv-pronty-head h3{margin:0}
-/* Cusco personaggio vero (20261228l, alfa reale 20261229b): sorgente scontornata trasparente, strati braccio/testa/orecchie mascherati dall'alfa (niente poligoni bianchi), corpo senza rettangolo; perno manica 160,190 e manica ferma sopra il giunto invariati. */
+/* Cusco personaggio vero (20261228l, alfa reale 20261229c): sorgente scontornata trasparente, strati braccio/testa/orecchie mascherati dall'alfa (niente poligoni bianchi), corpo senza rettangolo; perno manica 160,190 e manica ferma sopra il giunto invariati. */
 .pv-cusco-char{width:100%;height:100%;display:block;background:#fff}
 .pv-cusco-body{transform-box:view-box;transform-origin:195px 300px;animation:pv-cusco-breathe 3.6s ease-in-out infinite}
 .pv-cusco-head{transform-box:view-box;transform-origin:210px 196px;animation:pv-cusco-head-idle 3.6s ease-in-out infinite}
@@ -633,7 +633,7 @@ html[data-pv-theme="dark"] .pv-nv-altro-panel button[aria-pressed="true"]{backgr
 .pv-nv-cibo-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
 @media (max-width:380px){.pv-nv-nav-mobile button{font-size:.63em!important;padding-inline:1px!important}.pv-nv-hero{min-height:224px!important}}
-/* Layout iPhone 20261229b */
+/* Layout iPhone 20261229c */
 .pv-nv-nav-mobile{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px}
 .pv-nv-bottomnav .pv-nv-nav-mobile button{display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;min-height:58px;padding:7px 2px!important;font-size:.8em!important;line-height:1.15}
 .pv-nv-nav-mobile button span{white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none}
@@ -669,7 +669,7 @@ html[data-pv-theme="dark"] .pv-nv-sticky{background:#0d2026!important}
 @media (max-width:380px){.pv-nv-nav-mobile button{font-size:.76em!important}.pv-nv-hero{height:300px;min-height:300px!important}.pv-nv-hero :is(h1,h2){font-size:1.5em!important}}
 @media (min-width:760px){.pv-nv-hero{height:340px;max-height:340px}.pv-nv-cusco-bubble{width:60px!important}.pv-nv-cusco-ring{width:56px!important;height:56px!important}}
 
-/* ===== Contrasto hero/sezioni + sticker alfa (20261229b) =====
+/* ===== Contrasto hero/sezioni + sticker alfa (20261229c) =====
    Hero: velo scuro sempre dietro titolo/date/credito anche in Chiaro
    (mai velo crema con testo bianco); chip glass opache .78 e credito
    su pillola scura .85: su foto bianca bianco 6,9:1 / 8,7:1. */
@@ -692,6 +692,112 @@ html[data-pv-theme="dark"] .pv-nv a:not(.pv-nv-btn){color:#7fd1c0}
 .pv-nv-cusco-ring{background:var(--bozza-card,#fff)!important;border-color:var(--bozza-teal,#0b4f4a)!important;box-shadow:0 16px 36px rgba(7,51,47,.42)!important}
 .pv-nv-cusco-nav{background:transparent!important}
 .pv-nv-bubble[data-who="pronty"]::before{background:var(--bozza-card,#fff) url("./brand/cusco-ghana-192.svg") center/cover!important;border-color:var(--bozza-teal,#0b4f4a)!important}
+
+/* ===== Semplice + colori con significato (20261229c) =====
+   Petrolio navigazione/principali, arancione importante ora,
+   verde completato/salvato/entrata, rosso tenue cancella,
+   blu info/meteo/link, viola Cusco/idee. Solo attiva piena. */
+.pv-nv{--pv-c-petrol:#0b5a52;--pv-c-orange:#b45309;--pv-c-green:#177245;--pv-c-red:#b3261e;--pv-c-blue:#175cd3;--pv-c-violet:#6d28a8;--pv-c-grey:#52665f}
+html[data-pv-theme="dark"] .pv-nv{--pv-c-petrol:#2dd4bf;--pv-c-orange:#f5a65b;--pv-c-green:#5fd598;--pv-c-red:#ff9d94;--pv-c-blue:#8ab8ff;--pv-c-violet:#cfa6ff;--pv-c-grey:#a9beb6}
+/* barre e menu compatti: niente contenuti coperti */
+.pv-nv-sticky{gap:7px!important;padding-top:calc(5px + env(safe-area-inset-top,0px))!important;padding-bottom:5px!important}
+.pv-nv-brand{width:28px!important;height:28px!important;border-radius:8px!important}
+.pv-nv-sticky .pv-nv-back{min-height:44px!important;padding:7px 12px!important;font-size:.86em!important}
+.pv-nv-sticky .pv-nv-save{padding:6px 10px!important;font-size:.74em!important}
+.pv-nv-bottomnav{padding-top:6px!important}
+.pv-nv-bottomnav .pv-nv-nav-mobile button{min-height:52px!important;padding:5px 2px!important;font-size:.78em!important;gap:2px!important}
+.pv-nv-nav-mobile .pv-nv-icon{width:20px!important;height:20px!important}
+.pv-nv-inner{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))!important}
+.pv-nv-inner:has(.pv-nv-form){padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+.pv-nv-content :is(h2,h3,.pv-nv-h2){scroll-margin-top:calc(76px + env(safe-area-inset-top,0px))!important}
+/* icone menu colorate, solo attiva piena */
+.pv-nv-bottomnav button[data-nv-section="panoramica"] .pv-nv-icon{color:var(--pv-c-petrol)}
+.pv-nv-bottomnav button[data-nv-section="itinerario"] .pv-nv-icon{color:var(--pv-c-blue)}
+.pv-nv-bottomnav button[data-nv-section="lista"] .pv-nv-icon{color:var(--pv-c-green)}
+.pv-nv-bottomnav button[data-nv-section="spese"] .pv-nv-icon{color:var(--pv-c-orange)}
+.pv-nv-bottomnav button[data-nv-section="cibo"] .pv-nv-icon{color:var(--pv-c-orange)}
+.pv-nv-bottomnav button[data-nv-section="gruppo"] .pv-nv-icon{color:var(--pv-c-blue)}
+.pv-nv-bottomnav button[data-nv-section="soldi"] .pv-nv-icon{color:var(--pv-c-green)}
+.pv-nv-bottomnav button[data-nv-section="documenti"] .pv-nv-icon{color:var(--pv-c-blue)}
+.pv-nv-bottomnav button[data-nv-section="ricordi"] .pv-nv-icon{color:var(--pv-c-red)}
+.pv-nv-bottomnav button[data-nv-section="strumenti"] .pv-nv-icon{color:var(--pv-c-grey)}
+.pv-nv-bottomnav button[data-nv="nav-more"] .pv-nv-icon{color:var(--pv-c-grey)}
+.pv-nv-bottomnav button[aria-pressed="true"]{background:#0b5a52!important;border-color:#0b5a52!important;color:#fff!important}
+html[data-pv-theme="dark"] .pv-nv-bottomnav button[aria-pressed="true"]{background:#0e665e!important;border-color:#7fd1c0!important;color:#fff!important}
+.pv-nv-bottomnav button[aria-pressed="true"] .pv-nv-icon{color:#fff!important}
+.pv-nv-bottomnav button[data-nv="nav-more"].pv-nv-open{outline:2.5px solid var(--pv-c-petrol);outline-offset:-2.5px}
+.pv-nv-altro-panel button[data-nv-section="pronty"]{grid-column:1/-1;flex-direction:row!important;min-height:52px!important;color:var(--pv-c-violet)}
+.pv-nv-altro-panel button[data-nv-section="pronty"][aria-pressed="true"]{color:#fff!important}
+/* azioni per significato */
+.pv-nv .pv-nv-primary{background:#0b5a52!important;border-color:#0b5a52!important;color:#fff!important}
+.pv-nv .pv-nv-add-expense,.pv-nv [aria-label="Prossima cosa da fare"] .pv-nv-primary{background:#b45309!important;border-color:#b45309!important;color:#fff!important}
+.pv-nv button[data-crud$=":delete"],.pv-nv button[data-nv="delete-booking"],.pv-nv button[data-nv-delete-check],.pv-nv button[data-nv-doc-del-personal],.pv-nv button[data-nv-del-personal-booking],.pv-nv button[data-nv-del-personal-note],.pv-nv .pv-nv-danger-quiet{background:#fdecec!important;border-color:#e5a49e!important;color:#8c1d18!important}
+html[data-pv-theme="dark"] .pv-nv button[data-crud$=":delete"],html[data-pv-theme="dark"] .pv-nv button[data-nv="delete-booking"],html[data-pv-theme="dark"] .pv-nv button[data-nv-delete-check],html[data-pv-theme="dark"] .pv-nv button[data-nv-doc-del-personal],html[data-pv-theme="dark"] .pv-nv .pv-nv-danger-quiet{background:#3d1717!important;border-color:#8c4a44!important;color:#ffb4ab!important}
+.pv-nv a:not(.pv-nv-btn){color:var(--pv-c-blue)!important}
+.pv-nv-save[data-state="online"]{background:#dcf2e4!important;color:#0e5c34!important}
+html[data-pv-theme="dark"] .pv-nv-save[data-state="online"]{background:#123a26!important;color:#7fe0ab!important}
+.pv-nv-check[data-done="true"] .box{background:#177245!important;border-color:#177245!important;color:#fff!important}
+.pv-nv-check .box{border-color:var(--pv-c-green)!important;color:var(--pv-c-green)!important}
+/* card importanti con accento, secondarie neutre */
+.pv-nv [aria-label="Prossima cosa da fare"]{border-left:7px solid #b45309!important}
+.pv-nv [aria-label="Meteo di oggi"]{border-left:7px solid var(--pv-c-blue)!important;padding:14px 16px!important}
+.pv-nv [aria-label="Meteo di oggi"] h3{font-size:1.08em!important}
+.pv-nv-savings{border-left:7px solid #177245!important}
+.pv-nv-savings .pv-nv-bar{height:18px!important}
+.pv-nv-savings .pv-nv-bar i{background:linear-gradient(90deg,#177245,#2e9e62)!important}
+.pv-nv .pv-nv-bar{height:14px}
+.pv-nv-phase{border-left:7px solid var(--pv-c-petrol)}
+.pv-nv [aria-label^="Cusco"],.pv-nv .pv-nv-pronty-head h3{color:var(--pv-c-violet)}
+/* indice sezione + torna su */
+.pv-nv-index{position:sticky;top:calc(54px + env(safe-area-inset-top,0px));z-index:55;display:flex;gap:6px;overflow-x:auto;padding:7px 2px;margin:2px -2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:var(--bozza-paper,#eef4f4)}
+html[data-pv-theme="dark"] .pv-nv-index{background:#0d2026}
+.pv-nv-index::-webkit-scrollbar{display:none}
+.pv-nv-index button{flex:none;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--bozza-line,rgba(20,52,58,.25));background:var(--bozza-card,#fff);color:var(--bozza-ink,#102f36);font-family:inherit;font-weight:750;font-size:.86em;cursor:pointer;white-space:nowrap}
+.pv-nv-index button[aria-current="true"]{background:#0b5a52;border-color:#0b5a52;color:#fff}
+html[data-pv-theme="dark"] .pv-nv-index button{background:#16282c;color:#edf5f5}
+html[data-pv-theme="dark"] .pv-nv-index button[aria-current="true"]{background:#0e665e;border-color:#7fd1c0;color:#fff}
+.pv-nv-topsu{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:99991;min-height:48px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--bozza-line,rgba(20,52,58,.3));background:var(--bozza-card,#fff);color:var(--bozza-ink,#102f36);font-family:inherit;font-weight:800;font-size:.9em;box-shadow:0 12px 30px rgba(7,51,47,.3);cursor:pointer}
+html[data-pv-theme="dark"] .pv-nv-topsu{background:#16282c;color:#edf5f5}
+.pv-nv-topsu[hidden]{display:none!important}
+body.pv-keyboard-open .pv-nv-topsu{display:none!important}
+/* tastiera: menu e bubble via, form raggiungibile, Salva una volta sola */
+body.pv-keyboard-open .pv-nv-bottomnav{display:none!important}
+body.pv-keyboard-open .pv-nv-inner{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))!important}
+.pv-nv-form>.pv-nv-row:has(>button[type="submit"]){position:static!important;box-shadow:none!important}
+.pv-nv-form{overflow:hidden}
+.pv-nv-form :is(input,select,textarea){max-width:100%!important;min-width:0}
+.pv-nv-form input[type="date"],.pv-nv-form input[type="time"]{-webkit-appearance:none;appearance:none;text-align:left}
+.pv-nv :focus-visible{outline:2.5px solid var(--pv-c-petrol)!important;outline-offset:2px!important}
+.pv-nv-form :is(input,select,textarea):focus{outline:2.5px solid var(--pv-c-petrol)!important;outline-offset:1px!important;border-color:var(--pv-c-petrol)!important}
+/* bubble piu' piccola, non copre */
+.pv-nv-cusco-bubble{width:50px!important;bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+.pv-nv-cusco-ring{width:46px!important;height:46px!important}
+.pv-nv-cusco-bubble.pv-retracted{transform:translateX(26px);opacity:.72}
+/* hero menu compatto con chiusura, fasi non coperte */
+.pv-nv-hero-menu{width:min(224px,calc(100vw - 40px))!important;top:66px!important}
+.pv-nv-hero-menu button{min-height:44px!important;padding:9px 13px!important}
+.pv-nv-hero-menu .pv-nv-hero-close{justify-content:center;text-align:center;font-weight:850}
+.pv-nv-mode button{min-height:50px!important}
+/* Piano: giorni liberi raggruppati, linea pulita, copia evento */
+.pv-nv-free-run{display:flex;align-items:center;gap:9px;padding:9px 12px;margin:0 0 8px;border:1.5px dashed var(--bozza-line,rgba(20,52,58,.3));border-radius:14px;color:var(--bozza-muted,#33545c);font-size:.92em}
+html[data-pv-theme="dark"] .pv-nv-free-run{color:#c9dcd2}
+.pv-nv-free-run strong{color:inherit}
+.pv-nv-tl::before{left:60px!important;opacity:.55}
+.pv-nv-tl-time{position:relative;z-index:1;background:var(--bozza-paper,#eef4f4);padding:14px 4px 4px!important;border-radius:8px}
+html[data-pv-theme="dark"] .pv-nv-tl-time{background:#0d2026}
+.pv-nv-copy-btn{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;min-height:44px;border-radius:50%;border:1.5px solid var(--bozza-line,rgba(20,52,58,.3));background:var(--bozza-card,#fff);color:var(--pv-c-petrol);font-size:20px;font-weight:900;font-family:inherit;cursor:pointer;display:grid;place-items:center}
+html[data-pv-theme="dark"] .pv-nv-copy-btn{background:#16282c}
+.pv-nv-tl .pv-nv-card{padding-right:58px!important}
+.pv-nv-copy-summary{border-left:7px solid var(--pv-c-blue);padding:10px 14px;border-radius:14px;background:var(--bozza-card-2,rgba(20,52,58,.06));margin-bottom:6px;line-height:1.5}
+/* blocchi richiudibili */
+.pv-nv-fold{border:1.5px solid var(--bozza-line,rgba(20,52,58,.2));border-radius:16px;padding:4px 14px;margin:12px 0}
+.pv-nv-fold>summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:850;cursor:pointer;list-style:none}
+.pv-nv-fold>summary::-webkit-details-marker{display:none}
+.pv-nv-fold>summary::after{content:"›";font-size:24px;line-height:1;transform:rotate(90deg);color:var(--pv-c-petrol)}
+.pv-nv-fold[open]>summary::after{transform:rotate(-90deg)}
+.pv-nv-fold .pv-nv-fold-sum{font-weight:600;font-size:.88em;color:var(--bozza-muted,#33545c)}
+html[data-pv-theme="dark"] .pv-nv-fold .pv-nv-fold-sum{color:#c9dcd2}
+@media (min-width:760px){.pv-nv-index{top:calc(58px + env(safe-area-inset-top,0px))}.pv-nv-bottomnav .pv-nv-nav-desktop button{min-height:48px}}
 
         `;
   }
@@ -748,6 +854,109 @@ html[data-pv-theme="dark"] .pv-nv a:not(.pv-nv-btn){color:#7fd1c0}
   } catch {
   return "Senza giorno";
   }
+  }
+  function dayLabelFull(key) {
+  if (!key) return "Senza giorno";
+  try {
+  return new Intl.DateTimeFormat("it-IT", {
+  weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+  }).format(new Date(`${key}T12:00:00Z`));
+  } catch { return dayLabel(key); }
+  }
+  const capName = (name) => {
+  const s = String(name || "").trim();
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+  };
+  // Indice compatto della sezione (20261229c): vedi subito cosa c'e'
+  // sotto, tocchi e vai li'. Le voci senza bersaglio spariscono.
+  const SECTION_INDEX = {
+  panoramica: [["prossima","Prossima cosa"],["fasi","Prima · Durante · Ricordi"],["preparazione","Preparazione"],["promemoria","Promemoria"],["meteo","Meteo"]],
+  itinerario: [["giorni","Giorni"],["eventi","Eventi"],["mappa","Mappa"]],
+  lista: [["vaccini","Vaccini Ghana"],["preparazione","Preparazione"],["dafare","Da preparare"],["valigia","Valigia"]],
+  spese: [["riepilogo","Riepilogo"],["saldi","Saldi"],["chideve","Chi deve a chi"],["ultime","Ultime spese"],["rimborsi","Rimborsi"]],
+  gruppo: [["compagni","Compagni"],["votazioni","Votazioni"],["inviti","Inviti"]],
+  soldi: [["riepilogo","Riepilogo"],["preventivo","Preventivo"],["valute","Valute"],["risparmio","Risparmio"],["movimenti","Movimenti"]],
+  documenti: [["fissati","Fissati"],["assicurazione","Assicurazione"],["cassaforte","Cassaforte"],["offline","Offline e copie"],["frasi","Frasi utili"]],
+  ricordi: [["diario","Diario"],["ricordi","Ricordi"],["archivio","Archivio"]],
+  strumenti: [["cerca","Cerca"],["esplora","Esplora"],["luoghi","Luoghi salvati"],["note","Note"],["account","Account"],["modelli","Modelli"],["dati","Dati"]],
+  cibo: [["cerca","Cerca"],["cibi","Cibi"],["regole","Regole e frasi"]],
+  };
+  function sectionIndexHtml(trip) {
+  if (state.form) return "";
+  let items = SECTION_INDEX[state.section] || [];
+  if (state.section === "lista" && !ghanaTrip(trip)) items = items.filter(([k]) => k !== "vaccini");
+  if (state.section === "panoramica" && !state.nextAction) items = items.filter(([k]) => k !== "prossima");
+  if (items.length < 2) return "";
+  return `<nav class="pv-nv-index" aria-label="In questa sezione: vai a">${items.map(([k,label]) =>
+  `<button type="button" data-nv-index="${k}">${label}</button>`).join("")}</nav>`;
+  }
+  function tagIndexTargets() {
+  const content = root?.querySelector(".pv-nv-content");
+  if (!content) return;
+  const heads = [...content.querySelectorAll("h2,h3,.pv-nv-h2")];
+  const find = (re) => heads.find((h) => !h.dataset.nvIdx && re.test((h.textContent || "").trim()));
+  const tag = (key, el) => { if (el && !el.dataset.nvIdx && !content.querySelector(`[data-nv-idx="${key}"]`)) el.dataset.nvIdx = key; };
+  tag("prossima", content.querySelector('[aria-label="Prossima cosa da fare"]'));
+  tag("fasi", content.querySelector(".pv-nv-mode"));
+  tag("preparazione", find(/Preparazione prima|Utile durante|Ricordi dopo|^Preparazione/));
+  tag("promemoria", find(/Promemoria e scadenze/));
+  tag("meteo", content.querySelector('[aria-label="Meteo di oggi"]'));
+  tag("giorni", content.querySelector(".pv-nv-dayjump"));
+  tag("eventi", content.querySelector(".pv-nv-day:not(.pv-nv-free-run)") || content.querySelector(".pv-nv-empty"));
+  tag("mappa", content.querySelector(".pv-nv-switch"));
+  tag("vaccini", find(/Vaccini Ghana/));
+  tag("dafare", find(/^Da preparare(?! · Vaccini)/));
+  tag("valigia", find(/Valigia/));
+  tag("riepilogo", find(/^Dividi spese/));
+  tag("saldi", find(/^Saldi/));
+  tag("chideve", find(/Chi deve a chi/));
+  tag("ultime", find(/Ultime spese/));
+  tag("rimborsi", find(/Rimborsi registrati/));
+  tag("compagni", find(/^Compagni/));
+  tag("votazioni", find(/^Votazioni/));
+  tag("inviti", find(/Inviti|Chi puo|Chi può/));
+  tag("preventivo", find(/Preventivo dettagliato/));
+  tag("valute", find(/^Valute/));
+  tag("risparmio", find(/^Risparmio/));
+  tag("movimenti", content.querySelector(".pv-nv-savings") || find(/Movimenti per settimana/));
+  tag("fissati", content.querySelector("#pv-nv-doc-fissati"));
+  tag("assicurazione", content.querySelector("#pv-nv-doc-assicurazione"));
+  tag("cassaforte", content.querySelector("#pv-nv-doc-cassaforte"));
+  tag("offline", content.querySelector("#pv-nv-doc-offline"));
+  tag("frasi", find(/Frasi utili/));
+  tag("diario", find(/Diario e ricordi|Diario del viaggio/));
+  tag("ricordi", find(/^Ricordi/));
+  tag("archivio", find(/^Archivio/));
+  tag("cerca", content.querySelector(".pv-nv-search"));
+  tag("esplora", find(/Esplora/));
+  tag("luoghi", find(/Luoghi salvati/));
+  tag("note", find(/Note del viaggio/));
+  tag("account", find(/Account e impostazioni/));
+  tag("modelli", content.querySelector("#pv-nv-tools-modelli") || find(/Modelli viaggio/));
+  tag("dati", find(/Dati e condivisione/));
+  tag("cibi", content.querySelector(".pv-nv-cibo-grid") || find(/Cibo in Ghana/));
+  tag("regole", find(/Regole semplici/));
+  root.querySelectorAll("[data-nv-index]").forEach((btn) => {
+  if (!content.querySelector(`[data-nv-idx="${btn.dataset.nvIndex}"]`)) btn.remove();
+  });
+  const nav = root.querySelector(".pv-nv-index");
+  if (nav && nav.children.length < 2) nav.remove();
+  syncIndexSpy();
+  }
+  function syncIndexSpy() {
+  if (!root) return;
+  const topsu = root.querySelector(".pv-nv-topsu");
+  if (topsu) topsu.hidden = !(Math.max(root.scrollTop || 0, window.scrollY || 0) > 350);
+  const btns = [...root.querySelectorAll("[data-nv-index]")];
+  if (!btns.length) return;
+  if (Date.now() < (state.indexLockUntil || 0)) return;
+  const line = root.getBoundingClientRect().top + 175;
+  let current = btns[0];
+  for (const btn of btns) {
+  const target = root.querySelector(`[data-nv-idx="${btn.dataset.nvIndex}"]`);
+  if (target && target.getBoundingClientRect().top <= line) current = btn;
+  }
+  btns.forEach((b) => b.setAttribute("aria-current", String(b === current)));
   }
   function datesLabel(trip) {
   const fmt = (d) => {
@@ -1060,6 +1269,7 @@ html[data-pv-theme="dark"] .pv-nv a:not(.pv-nv-btn){color:#7fd1c0}
   ${conflictHtml()}
   ${queueHtml()}
   <div class="pv-nv-content" id="pv-nv-content">
+  ${sectionIndexHtml(trip)}
   ${state.form ? anyFormHtml(trip) : `
   ${isHome ? `${nextActionHtml(trip)}${phaseHtml(trip)}` : ""}
   ${state.section === "itinerario" ? `
@@ -1092,7 +1302,7 @@ html[data-pv-theme="dark"] .pv-nv a:not(.pv-nv-btn){color:#7fd1c0}
   <div class="pv-nv-sections pv-nv-nav-mobile" data-nv-tabscroll aria-label="Sezioni principali del viaggio">
   ${navMain().map(([id,label]) =>
           `<button type="button" data-nv-section="${id}" aria-pressed="${state.section === id}">${icon(id)}<span>${label}</span></button>`).join("")}
-  <button type="button" data-nv="nav-more" aria-expanded="${state.navMoreOpen}" aria-pressed="${state.navMoreOpen || navMore(trip).some(([id]) => id === state.section)}">${icon("altro")}<span>Altro</span></button>
+  <button type="button" data-nv="nav-more" class="${state.navMoreOpen ? "pv-nv-open" : ""}" aria-expanded="${state.navMoreOpen}" aria-pressed="${navMore(trip).some(([id]) => id === state.section)}">${icon("altro")}<span>Altro</span></button>
   </div>
   <div class="pv-nv-sections pv-nv-nav-desktop" data-nv-tabscroll aria-label="Tutte le sezioni del viaggio">
   ${navOrder(trip).map(([id,label]) =>
@@ -1100,8 +1310,10 @@ html[data-pv-theme="dark"] .pv-nv a:not(.pv-nv-btn){color:#7fd1c0}
   </div>
   </nav>
   ${cuscoBubbleHtml()}
+  <button type="button" class="pv-nv-topsu" data-nv="torna-su" hidden>↑ Torna su</button>
   </div>`;
   restoreBubble();
+  tagIndexTargets();
   restoreCover();
   restoreMap();
   bind();
@@ -1213,6 +1425,7 @@ html[data-pv-theme="dark"] .pv-nv a:not(.pv-nv-btn){color:#7fd1c0}
   </div>
   <button type="button" class="pv-nv-hero-menu-btn" data-nv="hero-menu" aria-expanded="${state.heroMenuOpen}" aria-haspopup="true" aria-label="Azioni viaggio: modifica, condividi, archivia, foto">⋯</button>
   ${state.heroMenuOpen ? `<div class="pv-nv-hero-menu" role="menu" aria-label="Azioni viaggio">
+  <button type="button" class="pv-nv-hero-close" data-nv="hero-menu-close">Chiudi ✕</button>
   ${canEdit() ? `<button type="button" role="menuitem" data-nv="edit-trip">Modifica viaggio</button>` : ""}
   <button type="button" role="menuitem" data-nv="share-summary">Condividi riepilogo</button>
   ${canEdit() ? `<button type="button" role="menuitem" data-nv="toggle-archive">${lib.memoriesView(trip).archived ? "Togli dall'archivio" : "Archivia viaggio"}</button>
@@ -1376,8 +1589,11 @@ html[data-pv-theme="dark"] .pv-nv a:not(.pv-nv-btn){color:#7fd1c0}
   const when = w.fetchedAt ? safeDateTime(w.fetchedAt) : "";
   return `<section class="pv-nv-sheet" aria-label="Meteo di oggi">
   <h3>Meteo di oggi a ${esc(w.place || target.place)}: ${esc(w.label)}, ${w.temp}°</h3>
+  ${w.days?.length ? `<p>${esc(dayLabel(w.days[0].day))}: ${esc(w.days[0].label)}${w.days[0].min != null && w.days[0].max != null ? ` ${w.days[0].min}°–${w.days[0].max}°` : ""}</p>` : ""}
+  <details class="pv-nv-fold"><summary>Dettagli meteo <span class="pv-nv-fold-sum">fonte e prossimi giorni</span></summary>
   <p class="pv-nv-note">Fonte Open-Meteo (gratis, senza chiave)${w.time ? ` · misura ${esc(w.time.replace("T", " alle "))}` : ""}${when ? ` · scaricato ${esc(when)}` : ""}${navigator.onLine === false ? " · senza connessione: è l'ultimo meteo salvato, controlla la data" : ""}.</p>
   ${w.days?.length ? `<p>${w.days.map((d) => `${esc(dayLabel(d.day))}: ${esc(d.label)}${d.min != null && d.max != null ? ` ${d.min}°–${d.max}°` : ""}`).join("<br>")}</p>` : ""}
+  </details>
   <div class="pv-nv-row"><button type="button" data-nv="weather-retry" ${state.weatherBusy ? "disabled" : ""}>${state.weatherBusy ? "Aggiorno…" : "Aggiorna meteo"}</button>
   <a href="${esc(link)}" target="_blank" rel="noopener">Meteo sul web</a></div>
   </section>`;
@@ -1812,7 +2028,7 @@ html[data-pv-theme="dark"] .pv-nv a:not(.pv-nv-btn){color:#7fd1c0}
   <p>${esc(lib.countLabel(counts.stops, "tappa", "tappe"))} · ${esc(lib.countLabel(counts.bookings, "prenotazione", "prenotazioni"))} · ${esc(lib.countLabel(counts.expenses, "spesa", "spese"))} · ${esc(lib.countLabel(counts.checklist, "voce lista", "voci lista"))} · ${esc(lib.countLabel(counts.members, "compagno", "compagni"))}. Tutto qui, in un posto solo.</p></section>
   ${templatesHtml(trip)}
   <section class="pv-nv-sheet"><h3>Dati e condivisione</h3>
-  <p>Versione <strong>20261229b</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
+  <p>Versione <strong>20261229c</strong>. Sito principale: <strong>Vercel</strong>; GitHub Pages è lo specchio con la stessa versione; Netlify tiene le funzioni server e la sua pagina può restare indietro.</p>
   <p>${vis("telefono")} lista e valigia, budget, documenti e pin personali, prenotazioni e note personali, i tuoi modelli. ${vis("soloTu")} risparmio, assicurazione, promemoria tuoi e consigli reflusso sul cibo: non vengono mandati agli invitati. ${vis("gruppo")} tappe, prenotazioni del viaggio, spese, preventivo, compagni, documenti condivisi, note del viaggio, ricordi, lista cibo in Ghana con consigli generali e vaccini Ghana in Lista.</p>
   <p class="pv-nv-note">I tuoi dati non si cancellano mai senza conferma e anteprima. Se vedi una versione vecchia, chiudi e riapri l'app: non rimuoverla e riaggiungerla.</p>
   </section>
@@ -2078,13 +2294,25 @@ html[data-pv-theme="dark"] .pv-nv a:not(.pv-nv-btn){color:#7fd1c0}
   </div>` : "";
   let shown = 0;
   const limit = state.showAllTimeline ? Infinity : 30;
-  const daysHtml = visible.map((day) => {
+  // Giorni liberi consecutivi raggruppati in una riga sola (20261229c)
+  const grouped = [];
+  for (const day of visible) {
+  const last = grouped[grouped.length - 1];
+  if (!day.items.length && last?.freeRun) last.freeRun.push(day);
+  else if (!day.items.length) grouped.push({ freeRun: [day] });
+  else grouped.push(day);
+  }
+  const daysHtml = grouped.map((day) => {
+  if (day.freeRun) {
+  const run = day.freeRun;
+  const label = run.length === 1
+  ? `${dayLabel(run[0].key)} · Giorno libero`
+  : `${dayLabel(run[0].key)} – ${dayLabel(run[run.length - 1].key)} · ${run.length} giorni liberi`;
+  return `<div class="pv-nv-free-run" data-nv-day="${esc(run[0].key)}" aria-label="${esc(label)}">
+  <span class="pv-nv-dot" style="background:${run[0].color}"></span><strong>${esc(label)}</strong>
+  ${run.slice(1).map((d) => `<span data-nv-day="${esc(d.key)}" hidden></span>`).join("")}</div>`;
+  }
   const items = day.items.filter(() => { shown += 1; return shown <= limit; });
-  if (!day.items.length) return `
-  <section class="pv-nv-day pv-nv-day-empty" data-nv-day="${esc(day.key)}" aria-label="${esc(dayLabel(day.key))}, giorno libero">
-  <div class="pv-nv-day-head"><span class="pv-nv-dot" style="background:${day.color}"></span>
-  <h3>${esc(dayLabel(day.key))}</h3><span class="pv-nv-free">Giorno libero</span></div>
-  </section>`;
   return `
   <section class="pv-nv-day" data-nv-day="${esc(day.key)}" aria-label="${esc(dayLabel(day.key))}">
   <div class="pv-nv-day-head">
@@ -2110,22 +2338,22 @@ html[data-pv-theme="dark"] .pv-nv a:not(.pv-nv-btn){color:#7fd1c0}
   function cardHtml(kind, item, time, color) {
   if (kind === "booking") {
   const title = item.title || item.name || [item.from, item.to].filter(Boolean).join(" → ") || item.type || "Prenotazione";
-  const meta = [time, item.type, item.address || item.location, item.reference || item.confirmation]
+  const meta = [item.type && item.type !== "Altro" ? item.type : "", item.address || item.location, item.reference || item.confirmation]
   .filter(Boolean).join(" · ");
   return `<div class="pv-nv-tl"><span class="pv-nv-tl-time">${esc(time || "—")}</span><button type="button" class="pv-nv-card${highlightClass("prenotazione", item.id)}" data-kind="booking" style="border-left-color:${color}" data-nv-booking="${esc(item.id)}"${anchor("prenotazione", item.id)} aria-label="Apri prenotazione ${esc(title)}">
-  <span class="pv-nv-kind">Prenotazione · ${esc(item.type || "Altro")}</span> ${vis("gruppo")}
+  <span class="pv-nv-kind">Prenotazione${item.type && item.type !== "Altro" ? ` · ${esc(item.type)}` : ""}</span> ${vis("gruppo")}
   <strong>${esc(title)}</strong>
   ${meta ? `<span class="pv-nv-meta">${esc(meta)}</span>` : ""}
-  </button></div>`;
+  </button>${canEdit() ? `<button type="button" class="pv-nv-copy-btn" data-nv-copy="booking:${esc(item.id)}" aria-label="Copia ${esc(title)} in un altro giorno" title="Copia in un altro giorno">⋯</button>` : ""}</div>`;
   }
   const photo = lib.stopPhoto(item);
-  const meta = [time, item.category, item.address, lib.stopHours(item)].filter(Boolean).join(" · ");
+  const meta = [item.category && item.category !== "Altro" ? item.category : "", item.address, lib.stopHours(item)].filter(Boolean).join(" · ");
   return `<div class="pv-nv-tl"><span class="pv-nv-tl-time">${esc(time || "—")}</span><button type="button" class="pv-nv-card${highlightClass("tappa", item.id)}" style="border-left-color:${color}" data-nv-stop="${esc(item.id)}"${anchor("tappa", item.id)} aria-label="Apri tappa ${esc(item.title || "Tappa")}">
   ${photo ? `<img class="pv-nv-thumb" src="${esc(photo)}" alt="" loading="lazy">` : ""}
-  <span class="pv-nv-kind">Tappa</span> ${vis("gruppo")}
+  <span class="pv-nv-kind">Tappa${item.category && item.category !== "Altro" ? ` · ${esc(item.category)}` : ""}</span> ${vis("gruppo")}
   <strong>${esc(item.title || "Tappa")}</strong>
   ${meta ? `<span class="pv-nv-meta">${esc(meta)}</span>` : ""}
-  </button></div>`;
+  </button>${canEdit() ? `<button type="button" class="pv-nv-copy-btn" data-nv-copy="stop:${esc(item.id)}" aria-label="Copia ${esc(item.title || "tappa")} in un altro giorno" title="Copia in un altro giorno">⋯</button>` : ""}</div>`;
   }
 
   function sheetHtml(stop, timeline) {
@@ -2145,7 +2373,7 @@ html[data-pv-theme="dark"] .pv-nv a:not(.pv-nv-btn){color:#7fd1c0}
   ${point ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(point)}" target="_blank" rel="noopener">Indicazioni</a>` : ""}
   ${canEdit() ? `<button type="button" data-nv="edit">Modifica</button>
   <button type="button" data-crud="stop:delete" data-crud-id="${esc(stop.id)}">Cancella tappa</button>
-  <button type="button" data-nv="duplicate-stop">Duplica tappa</button>
+  <button type="button" data-nv-copy="stop:${esc(stop.id)}">⋯ Copia in un altro giorno</button>
   <button type="button" data-nv="up" aria-label="Sposta su">↑ Su</button>
   <button type="button" data-nv="down" aria-label="Sposta giù">↓ Giù</button>` : ""}
   <button type="button" data-nv="close-sheet">Chiudi scheda</button>
@@ -2176,7 +2404,38 @@ html[data-pv-theme="dark"] .pv-nv a:not(.pv-nv-btn){color:#7fd1c0}
   if (kind === "preventivo-line") return preventivoLineFormHtml(trip);
   if (kind === "document-file") return documentFileFormHtml(trip);
   if (kind === "template") return templateFormHtml(trip);
+  if (kind === "copy-event") return copyEventFormHtml(trip);
   return formHtml(trip);
+  }
+
+  function copyEventFormHtml(trip) {
+  const isBooking = state.form.copyKind === "booking";
+  const item = isBooking
+  ? (trip.bookings || []).find((b) => String(b.id) === String(state.form.id))
+  : (trip.stops || []).find((s) => String(s.id) === String(state.form.id));
+  if (!item) return `<section class="pv-nv-sheet"><h3>Evento non trovato</h3><p>Ricarica e riprova: niente è stato copiato.</p><div class="pv-nv-row"><button type="button" data-nv="cancel-form">Chiudi</button></div></section>`;
+  const days = lib.tripDayList(trip);
+  const fromDay = isBooking ? lib.bookingDayKey(item) : lib.stopDayKey(item, days);
+  const title = item.title || item.name || (isBooking ? "Prenotazione" : "Tappa");
+  const place = item.address || item.location || "";
+  const photo = isBooking ? "" : lib.stopPhoto(item);
+  const nextDay = days.find((d) => d > fromDay) || fromDay || days[0] || todayIso();
+  return `<form class="pv-nv-sheet pv-nv-form" data-nv-form data-kind="copy-event" aria-label="Copia evento in un altro giorno">
+  <h3>Copia in un altro giorno</h3>
+  <div class="pv-nv-copy-summary"><strong>${esc(title)}</strong> ${vis("gruppo")}<br>
+  <span class="pv-nv-note">${esc([fromDay ? `ora: ${dayLabelFull(fromDay)}` : "ora: senza giorno", lib.itemTime(item) && `alle ${lib.itemTime(item)}`, place, photo ? "con foto" : "", item.notes ? "con note" : ""].filter(Boolean).join(" · "))}. L'originale resta intatto.</span></div>
+  <label for="pv-nv-copy-day">Giorno della copia</label>
+  ${days.length ? `<select id="pv-nv-copy-day" name="day">${days.map((d) =>
+  `<option value="${d}" ${d === nextDay ? "selected" : ""}>${esc(dayLabelFull(d))}${d === fromDay ? " (stesso giorno)" : ""}</option>`).join("")}</select>`
+  : `<input id="pv-nv-copy-day" name="day" type="date" required value="${esc(nextDay)}">`}
+  <label for="pv-nv-copy-time">Ora della copia (se la sai)</label>
+  <input id="pv-nv-copy-time" name="time" type="time" value="${esc(lib.itemTime(item))}">
+  <div class="pv-nv-row">
+  <button type="submit" class="pv-nv-primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Salvo…" : "Salva copia"}</button>
+  <button type="button" data-nv="cancel-form">Annulla</button>
+  </div>
+  <p class="pv-nv-note">La copia ha lo stesso titolo, luogo, foto e note, ed è Gruppo come l'originale. Dopo aver salvato puoi annullare con «Annulla» qui sopra.</p>
+  </form>`;
   }
 
   function bookingFormHtml(trip) {
@@ -2257,7 +2516,7 @@ html[data-pv-theme="dark"] .pv-nv a:not(.pv-nv-btn){color:#7fd1c0}
   <input id="pv-nv-e-title" name="title" maxlength="120" placeholder="Se vuoto uso la categoria" value="${esc(editing ? tag.title : "")}">
   <label for="pv-nv-e-payer">Chi ha pagato?</label>
   <select id="pv-nv-e-payer" name="payer">${(trip.members || []).map((m) =>
-        `<option value="${esc(m.id)}" ${String(m.id) === payer ? "selected" : ""}>${esc(m.name || m.username || "Compagno")}</option>`).join("")}</select>
+        `<option value="${esc(m.id)}" ${String(m.id) === payer ? "selected" : ""}>${esc(capName(m.name || m.username || "Compagno"))}</option>`).join("")}</select>
   <label for="pv-nv-e-category">Categoria</label>
   <select id="pv-nv-e-category" name="category">${categories.map((c) =>
         `<option value="${esc(c)}" ${c === category ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
@@ -2484,7 +2743,7 @@ html[data-pv-theme="dark"] .pv-nv a:not(.pv-nv-btn){color:#7fd1c0}
 
   function memberName(trip, id) {
   const m = (trip.members || []).find((x) => String(x.id) === String(id));
-  return m?.name || m?.username || "Compagno";
+  return capName(m?.name || m?.username || "Compagno");
   }
   function myMemberId(trip) {
   let account = {};
@@ -2507,6 +2766,7 @@ html[data-pv-theme="dark"] .pv-nv a:not(.pv-nv-btn){color:#7fd1c0}
   <div class="pv-nv-row">
   ${b.url && /^https?:\/\//i.test(b.url) ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">Apri prenotazione</a>` : ""}
   ${canEdit() ? `<button type="button" class="pv-nv-primary" data-nv="edit-booking">Modifica prenotazione</button>
+  <button type="button" data-nv-copy="booking:${esc(b.id)}">⋯ Copia in un altro giorno</button>
   <button type="button" data-nv="delete-booking">Cancella prenotazione</button>` : ""}
   <button type="button" data-nv="close-booking">Chiudi scheda</button>
   </div>
@@ -2532,7 +2792,7 @@ html[data-pv-theme="dark"] .pv-nv a:not(.pv-nv-btn){color:#7fd1c0}
   ${(trip.members || []).map((m) => {
   const v = balances[String(m.id)] || 0;
   const label = v > 0 ? `deve ricevere ${lib.formatEuroCents(v)}` : v < 0 ? `deve dare ${lib.formatEuroCents(-v)}` : "in pari";
-  return `<div class="pv-nv-card" role="article"><div class="pv-nv-person">${avatar(m.name || m.username)}<div class="grow"><strong>${esc(m.name || m.username || "Compagno")}</strong><span class="pv-nv-meta">${esc(label)}</span></div></div></div>`;
+  return `<div class="pv-nv-card" role="article"><div class="pv-nv-person">${avatar(m.name || m.username)}<div class="grow"><strong>${esc(capName(m.name || m.username || "Compagno"))}</strong><span class="pv-nv-meta">${esc(label)}</span></div></div></div>`;
   }).join("") || `<div class="pv-nv-empty">Nessun compagno ancora.</div>`}
   ${suggestions.length ? `<h3 class="pv-nv-h2">Chi deve a chi</h3>
   <p class="pv-nv-note">${canEdit() ? "Tocca un rimborso per registrarlo già compilato: controlli e salvi." : "Sola lettura: vedi chi deve a chi, senza registrare rimborsi."}</p>` + suggestions.map((t) =>
@@ -2544,7 +2804,7 @@ html[data-pv-theme="dark"] .pv-nv a:not(.pv-nv-btn){color:#7fd1c0}
   const cents = Math.trunc(Number.isFinite(e.amountCents) ? e.amountCents : Number(e.amount) || 0);
   return `<div class="pv-nv-card${highlightClass("spesa", e.id)}" role="article"${anchor("spesa", e.id)}><span class="pv-nv-kind">${esc(e.category || "Spesa")}</span> ${vis("gruppo")}
   <strong>${esc(e.title || "Spesa")} · ${esc(lib.formatEuroCents(cents))}</strong>
-  <span class="pv-nv-meta">${esc([e.date, `pagato da ${memberName(trip, e.payer || e.paidBy)}`,
+  <span class="pv-nv-meta">${esc([e.date ? dayLabelFull(e.date) : "", `pagato da ${memberName(trip, e.payer || e.paidBy)}`,
   (e.shares || []).length ? `diviso tra ${e.shares.length}` : "", e.notes || ""].filter(Boolean).join(" · "))}</span>
   ${e.receipt ? `<img class="pv-nv-receipt-preview" src="${esc(e.receipt)}" alt="Foto scontrino">` : ""}
   ${crudButtons("expense", e.id)}</div>`;
@@ -2672,13 +2932,13 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   return `<section class="pv-nv-sheet" aria-label="Preventivo dettagliato">
   <h3>Preventivo dettagliato ${vis("gruppo")}</h3>
   <p>Totale <strong>${esc(lib.formatEuroCents(v.groupCents))}</strong> · ${esc(lib.formatEuroCents(v.perPersonCents))} a persona (${v.travelers} ${v.travelers === 1 ? "persona" : "persone"}) · ${esc(lib.formatEuroCents(v.perDayPpCents))} al giorno a persona${v.scenario ? ` · scenario ${esc(v.scenario)}` : ""}.</p>
-  ${v.lines.length ? v.lines.map((l) => `<div class="pv-nv-card" role="article">
+  ${v.lines.length ? `<details class="pv-nv-fold" ${v.lines.length <= 3 ? "open" : ""}><summary>Voci del preventivo <span class="pv-nv-fold-sum">${v.lines.length} voci, tocca per vedere</span></summary>` + v.lines.map((l) => `<div class="pv-nv-card" role="article">
   <strong>${esc(l.title)}</strong>
   <span class="pv-nv-meta">${esc(l.category)} · ${String(l.qty).replace(".", ",")} × ${esc(lib.formatEuroCents(l.unitCents))} = <strong>${esc(lib.formatEuroCents(l.totalCents))}</strong>${l.status ? ` · ${esc(l.status)}` : ""}</span>
   ${canEdit() ? `<span class="pv-nv-crud">
   <button type="button" data-crud="preventivo:edit" data-crud-id="${esc(l.id)}">Modifica</button>
   <button type="button" data-crud="preventivo:delete" data-crud-id="${esc(l.id)}">Cancella</button>
-  </span>` : ""}</div>`).join("")
+  </span>` : ""}</div>`).join("") + `</details>`
   : `<p class="pv-nv-note">Nessuna voce dettagliata ancora: aggiungi volo, alloggio, cibo e il resto. Il totale si aggiorna da solo e si confronta con le spese reali qui in Budget.</p>`}
   </section>`;
   }
@@ -2735,17 +2995,19 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   ${canEdit() ? `<button type="button" class="pv-nv-primary" data-nv="add-preventivo-line">+ Voce preventivo</button>` : ""}
   </div>
   <h3 class="pv-nv-h2">Risparmio ${vis("soloTu")}</h3>
-  ${s ? `<section class="pv-nv-sheet"><h3>${eur(s.savedEur)} su ${eur(s.goalEur)}</h3>
+  ${s ? `<section class="pv-nv-sheet pv-nv-savings"><h3>${eur(s.savedEur)} su ${eur(s.goalEur)}</h3>
   <div class="pv-nv-bar"><i style="width:${savedPct}%"></i></div>
-  <p>${savedPct}% dell'obiettivo${s.deadline ? ` · entro ${esc(dayLabel(s.deadline))}` : ""}. Importo scritto da te, nessun collegamento alla banca.</p>
+  <p>${savedPct}% dell'obiettivo${s.deadline ? ` · entro ${esc(dayLabelFull(s.deadline))}` : ""}. Importo scritto da te, nessun collegamento alla banca.</p>
   ${pace?.reached ? `<p><strong>Obiettivo raggiunto.</strong> Complimenti: il resto è margine.</p>`
   : pace ? `<p>Mancano <strong>${eur(pace.remainingEur)}</strong>${pace.weeksLeft ? ` in ${pace.weeksLeft} ${pace.weeksLeft === 1 ? "settimana" : "settimane"}: servono circa <strong>${eur(pace.perWeekNeededEur)} a settimana</strong>` : ""}.</p>
   ${pace.pacePerWeekEur != null ? `<p>Il tuo ritmo vero, dai movimenti registrati nelle ultime 4 settimane: <strong>${eur(pace.pacePerWeekEur)} a settimana</strong>${pace.perWeekNeededEur ? (pace.pacePerWeekEur >= pace.perWeekNeededEur ? " · sei in linea con l'obiettivo." : " · sotto il ritmo che serve: aggiungi qualcosa o sposta la scadenza.") : "."}</p>`
   : `<p class="pv-nv-note">Registra i movimenti settimanali qui sotto e vedrai il tuo ritmo vero, non una stima inventata.</p>`}` : ""}
-  ${pace?.weekly?.length ? `<h3 style="margin-top:16px">Movimenti per settimana</h3>
-  ${pace.weekly.map((w) => `<p>Settimana del ${esc(dayLabel(w.weekStart))}: <strong>${w.totalEur >= 0 ? "+" : "−"}${eur(Math.abs(w.totalEur))}</strong> in ${esc(lib.countLabel(w.count, "movimento", "movimenti"))}</p>`).join("")}` : ""}
+  ${(pace?.weekly?.length || pace?.movements?.length) ? `<details class="pv-nv-fold"><summary>Movimenti <span class="pv-nv-fold-sum">${pace.movements?.length || 0} registrati, tocca per vedere</span></summary>
+  ${pace?.weekly?.length ? `<h3 style="margin-top:10px">Movimenti per settimana</h3>
+  ${pace.weekly.map((w) => `<p>Settimana del ${esc(dayLabelFull(w.weekStart))}: <strong>${w.totalEur >= 0 ? "+" : "−"}${eur(Math.abs(w.totalEur))}</strong> in ${esc(lib.countLabel(w.count, "movimento", "movimenti"))}</p>`).join("")}` : ""}
   ${pace?.movements?.length ? `<h3 style="margin-top:16px">Ultimi movimenti</h3>
-  ${pace.movements.slice(0, 10).map((mv) => `<p>${esc(dayLabel(mv.date))}: <strong>${mv.amountEur >= 0 ? "+" : "−"}${eur(Math.abs(mv.amountEur))}</strong>${mv.note ? ` · ${esc(mv.note)}` : ""}</p>`).join("")}` : ""}
+  ${pace.movements.slice(0, 10).map((mv) => `<p>${esc(dayLabelFull(mv.date))}: <strong>${mv.amountEur >= 0 ? "+" : "−"}${eur(Math.abs(mv.amountEur))}</strong>${mv.note ? ` · ${esc(mv.note)}` : ""}</p>`).join("")}` : ""}
+  </details>` : ""}
   ${canEdit() ? `<div class="pv-nv-row">
   <button type="button" class="pv-nv-primary" data-nv="add-savings-movement">+ Movimento settimanale</button>
   <button type="button" data-nv="edit-savings">Aggiorna obiettivo</button></div>` : ""}
@@ -2923,8 +3185,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   </span></div>
   </div>`;
   };
-  return `<nav class="pv-nv-docnav" aria-label="Parti dei Documenti">${[["fissati","Fissati"],["assicurazione","Assicurazione"],["cassaforte","Cassaforte"],["offline","Offline e copie"],["frasi","Frasi utili"]].map(([id,label])=>`<button type="button" class="pv-nv-chip-btn" data-nv-docjump="${id}">${label}</button>`).join("")}</nav>
-  <h3 class="pv-nv-h2" id="pv-nv-doc-fissati">Documenti rapidi fissati</h3>
+  return `  <h3 class="pv-nv-h2" id="pv-nv-doc-fissati">Documenti rapidi fissati</h3>
   ${view.pinned.length ? view.pinned.map(docRow).join("")
   : `<p class="pv-nv-note">Nessun documento fissato. Tocca «Fissa in cima» su un documento qui sotto: resterà in cima e sarà dichiarato nella preparazione senza connessione.</p>`}
   ${state.preview ? "" : `<h3 class="pv-nv-h2" id="pv-nv-doc-assicurazione">Assicurazione ${vis("soloTu")}</h3><p class="pv-nv-note">Polizza e certificato personale non vengono mandati agli invitati. Se condividi un file col gruppo, lo vedrà: scegli tu nel caricamento.</p>
@@ -3628,13 +3889,12 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   root.querySelector(".pv-nv-sheet")?.scrollIntoView({ block: "center" });
   return;
   }
+  if (action === "torna-su") { root.scrollTo({ top: 0, behavior: "smooth" }); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  if (action === "hero-menu-close") { state.heroMenuOpen = false; return render(); }
   if (action === "duplicate-stop") {
-  if (!canEdit() || state.busy) return;
-  const { trip: next, stop } = lib.duplicateStop(state.data.trip, state.selectedId,
-  window.crypto?.randomUUID ? crypto.randomUUID() : `stop-${Date.now().toString(36)}`);
-  await saveWithUndo(next, { stopsDelta: 1 }, `tappa duplicata: «${stop.title}»`);
-  state.selectedId = String(stop.id);
-  state.notice = `Tappa duplicata come «${stop.title}»: modifica giorno e ora se serve. L'originale è intatta.`;
+  if (!canEdit()) return;
+  state.formScroll = true;
+  state.form = { kind: "copy-event", mode: "add", copyKind: "stop", id: state.selectedId };
   return render();
   }
   if (action === "notify-on") {
@@ -3784,6 +4044,7 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   bound = true;
   let cuscoRetractTimer = 0;
   const onCuscoScroll = () => {
+  syncIndexSpy();
   const bubble = root?.querySelector(".pv-nv-cusco-bubble");
   if (!bubble || bubble.classList.contains("pv-dragging")) return;
   bubble.classList.add("pv-retracted");
@@ -3858,10 +4119,26 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   try { localStorage.setItem(CUSCO_BUBBLE_POS_KEY, JSON.stringify(pos)); } catch { /* posizione solo per questa apertura */ }
   }, { passive: true });
   root.addEventListener("click", (event) => {
-  const el = event.target.closest("[data-nv],[data-nv-section],[data-nv-mode],[data-nv-theme],[data-nv-text],[data-nv-next],[data-nv-booking],[data-nv-stop],[data-nv-check],[data-nv-vote],[data-nv-version],[data-nv-pin],[data-nv-reminder],[data-nv-edit-reminder],[data-nv-edit-phrase],[data-nv-result],[data-nv-delete-check],[data-nv-revoke],[data-nv-pronty-tab],[data-nv-pronty-q],[data-nv-pronty-sit],[data-nv-pronty-speak],[data-nv-pronty-copy],[data-crud],[data-nv-showall],[data-nv-dayjump],[data-nv-geo],[data-nv-geo-pin],[data-nv-settle],[data-nv-place-add],[data-nv-idea-add],[data-nv-template],[data-nv-template-del],[data-nv-doc-open],[data-nv-doc-del-personal],[data-nv-del-personal-booking],[data-nv-del-personal-note],[data-nv-cibo],[data-nv-cibo-kind],[data-nv-vaccino],[data-nv-docjump],[data-nv-tooljump]");
+  const el = event.target.closest("[data-nv],[data-nv-section],[data-nv-mode],[data-nv-theme],[data-nv-text],[data-nv-next],[data-nv-booking],[data-nv-stop],[data-nv-check],[data-nv-vote],[data-nv-version],[data-nv-pin],[data-nv-reminder],[data-nv-edit-reminder],[data-nv-edit-phrase],[data-nv-result],[data-nv-delete-check],[data-nv-revoke],[data-nv-pronty-tab],[data-nv-pronty-q],[data-nv-pronty-sit],[data-nv-pronty-speak],[data-nv-pronty-copy],[data-crud],[data-nv-showall],[data-nv-dayjump],[data-nv-geo],[data-nv-geo-pin],[data-nv-settle],[data-nv-place-add],[data-nv-idea-add],[data-nv-template],[data-nv-template-del],[data-nv-doc-open],[data-nv-doc-del-personal],[data-nv-del-personal-booking],[data-nv-del-personal-note],[data-nv-cibo],[data-nv-cibo-kind],[data-nv-vaccino],[data-nv-docjump],[data-nv-tooljump],[data-nv-index],[data-nv-copy]");
   if (!el || el.disabled) return;
   const d = el.dataset;
   if (!state.form && !["cancel-form","close-sheet"].includes(d.nv)) state.returnScroll = root.scrollTop;
+  if (d.nvIndex) {
+  const target = root.querySelector(`[data-nv-idx="${d.nvIndex}"]`);
+  state.indexLockUntil = Date.now() + 1400;
+  if (target) target.scrollIntoView({ block: "start", behavior: "smooth" });
+  root.querySelectorAll("[data-nv-index]").forEach((b) => b.setAttribute("aria-current", String(b === el)));
+  return;
+  }
+  if (d.nvCopy) {
+  if (!canEdit()) return;
+  const [copyKind, copyId] = String(d.nvCopy).split(/:(.+)/).filter(Boolean);
+  state.formScroll = true;
+  state.form = { kind: "copy-event", mode: "add", copyKind, id: copyId };
+  state.section = "itinerario";
+  render();
+  return;
+  }
   if (d.nvDocjump) { root.querySelector(`#pv-nv-doc-${d.nvDocjump}`)?.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
   if (d.nvTooljump) { root.querySelector(`#pv-nv-tools-${d.nvTooljump}`)?.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
   if (d.nvVaccino) { toggleVaccino(d.nvVaccino); return; }
@@ -4548,7 +4825,26 @@ return `<div class="pv-nv-vote">${btn}<div class="pv-nv-votebar" role="progressb
   if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Salvo…"; }
   try {
   const trip = state.data.trip;
-  if (kind === "booking") {
+  if (kind === "copy-event") {
+  const day = String(get("day") || "");
+  const time = get("time");
+  if (state.form.copyKind === "booking") {
+  const { trip: next, booking } = lib.copyBookingToDay(trip, state.form.id, newId("book"), day, time);
+  await saveWithUndo(next, { bookingsDelta: 1 }, `prenotazione copiata il ${dayLabelFull(day)}`);
+  state.selectedBookingId = String(booking.id);
+  state.selectedId = "";
+  state.notice = `Copiata «${booking.title || "Prenotazione"}» il ${dayLabelFull(day)}${time ? ` alle ${time}` : ""}. L'originale è intatta: se hai sbagliato, tocca Annulla qui sopra.`;
+  } else {
+  const { trip: next, stop } = lib.copyStopToDay(trip, state.form.id, newId("stop"), day, time);
+  await saveWithUndo(next, { stopsDelta: 1 }, `evento copiato il ${dayLabelFull(day)}`);
+  state.selectedId = String(stop.id);
+  state.selectedBookingId = "";
+  state.notice = `Copiato «${stop.title || "Evento"}» il ${dayLabelFull(day)}${time ? ` alle ${time}` : ""}. L'originale è intatto: se hai sbagliato, tocca Annulla qui sopra.`;
+  }
+  state.section = "itinerario";
+  state.view = "elenco";
+  state.showAllTimeline = true;
+  } else if (kind === "booking") {
   const input = { title: get("title"), type: get("type"), date: get("date"), time: get("time"),
   checkOut: get("checkOut"), address: get("address"), reference: get("reference"),
   url: get("url"), notes: get("notes") };

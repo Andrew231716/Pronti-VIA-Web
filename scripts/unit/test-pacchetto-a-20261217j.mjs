@@ -63,11 +63,11 @@ ok("codice 6 caratteri rimosso dalla UX", !/makeInviteCode/.test(ux) && /non si 
 ok("landing personale dichiara permesso", existsSync("invito-personale.html") &&
   /potrai leggere il viaggio e votare/.test(read("invito-personale.html")) &&
   /potrai modificare il viaggio/.test(read("invito-personale.html")));
-ok("copie servite identiche", read("assets/nuovo-viaggio-20261229b.js") === suite &&
+ok("copie servite identiche", read("assets/nuovo-viaggio-20261229c.js") === suite &&
   read("assets/api-shim-20261119f.js") === shim && read("assets/ux-suite-20261216b.js") === ux &&
   read("assets/pv-platform-20261118c.js") === read("pv-platform.js"));
-ok("stamp j coerente", suite.includes('STAMP = "20261229b"') && read("index.html").includes("20261229b") &&
-  read("sw.js").includes("20261229b") && read("account.js").includes("nuovo-viaggio-20261229b.js?v=20261229b"));
+ok("stamp j coerente", suite.includes('STAMP = "20261229c"') && read("index.html").includes("20261229c") &&
+  read("sw.js").includes("20261229c") && read("account.js").includes("nuovo-viaggio-20261229c.js?v=20261229c"));
 
 // Backend simulato: inviti, voto viewer, revoca, scadenza, share pubblico
 const dir = mkdtempSync(join(tmpdir(), "pv-pacchetto-a-"));

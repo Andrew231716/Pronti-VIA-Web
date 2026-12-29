@@ -13,5 +13,5 @@ ok("frasario locale inglese",lib.PRONTY_PHRASEBOOK.en.length>=13&&lib.PRONTY_PHR
 const ideas=lib.prontyIdeasView({destination:"Accra, Ghana",stops:[]},[{title:"Banca Centrale",kind:"bank"},{title:"Ministero Turismo",kind:"government"},{title:"Mercato Makola",kind:"marketplace",lat:5.54,lng:-0.2,description:"Mercato vero",image:"https://example.test/m.jpg"}],{lat:5.6,lng:-0.18});
 ok("idee solo visite con dettagli",ideas.length===1&&ideas[0].description&&ideas[0].photo&&ideas[0].distanceKm>0);
 ok("niente Rimuovi per sé",typeof lib.selfMemberId==="function"&&nv.includes("selfMemberId"));
-ok("stamp asset servito",nv.includes('STAMP = "20261229b"')&&existsSync(new URL("../../assets/nuovo-viaggio-20261229b.js",import.meta.url))&&read("assets/nuovo-viaggio-20261229b.js")===nv);
+ok("stamp asset servito",nv.includes('STAMP = "20261229c"')&&existsSync(new URL("../../assets/nuovo-viaggio-20261229c.js",import.meta.url))&&read("assets/nuovo-viaggio-20261229c.js")===nv);
 console.log(`navigazione senza doppioni 20261228l PASS ${n}/${n}`);

@@ -217,12 +217,12 @@ ok("CRUD presente per ogni voce richiesta",
    'data-crud="checklist:edit"'].every((x) => suite.includes(x)) &&
   /edit-trip/.test(suite));
 ok("stamp n coerente, copia servita identica, precedente m resta, l via",
-  suite.includes('STAMP = "20261229b"') &&
-  read("assets/nuovo-viaggio-20261229b.js") === suite &&
+  suite.includes('STAMP = "20261229c"') &&
+  read("assets/nuovo-viaggio-20261229c.js") === suite &&
   existsSync("assets/nuovo-viaggio-20261228i.js") &&
   !existsSync("assets/nuovo-viaggio-20261217l.js") &&
-  read("account.js").includes("nuovo-viaggio-20261229b.js?v=20261229b") &&
-  read("index.html").includes("20261229b") && read("sw.js").includes("20261229b"));
+  read("account.js").includes("nuovo-viaggio-20261229c.js?v=20261229c") &&
+  read("index.html").includes("20261229c") && read("sw.js").includes("20261229c"));
 
 console.log(`\npacchetto B 20261228l ${failed ? "FAIL " + failed : "ok"}`);
 process.exit(failed ? 1 : 0);

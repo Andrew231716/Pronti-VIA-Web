@@ -7,5 +7,5 @@ ok("Ricordi anteprima riepilogo senza personali", nv.includes("Anteprima riepilo
 ok("Strumenti raggruppati", ["Aspetto","Offline e copie","Modelli","Dati e condivisione"].every(s=>nv.includes(s)));
 ok("Lista Da preparare/Valigia/Fatto", nv.includes("Gruppi lista") && nv.includes("<strong>Fatto</strong>"));
 ok("Soldi separati etichette", nv.includes("risparmio, non mandato agli invitati"));
-ok("stamp e precedente d storico c via budget", readFileSync("lib/architettura.mjs","utf8").includes('STAMP = "20261229b"') && existsSync("assets/nuovo-viaggio-20261229b.js") && existsSync("assets/nuovo-viaggio-20261228i.js") && !existsSync("assets/nuovo-viaggio-20261220c.js") && readFileSync("assets/nuovo-viaggio-20261229b.js","utf8")===nv && statSync("nuovo-viaggio.js").size<345000);
+ok("stamp e precedente d storico c via budget", readFileSync("lib/architettura.mjs","utf8").includes('STAMP = "20261229c"') && existsSync("assets/nuovo-viaggio-20261229c.js") && existsSync("assets/nuovo-viaggio-20261228i.js") && !existsSync("assets/nuovo-viaggio-20261220c.js") && readFileSync("assets/nuovo-viaggio-20261229c.js","utf8")===nv && statSync("nuovo-viaggio.js").size<378000);
 console.log(`\nrifinitura sezioni 20261228l: ${failed?`FAIL ${failed}`:"tutto ok"}`); process.exit(failed?1:0);

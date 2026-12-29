@@ -116,10 +116,10 @@ ok("SW cache foto copertina offline", /pv-cover-images-v1/.test(sw) && /thumb\.w
 ok("prepara/durante, solo nuova", /Preparazione prima della partenza/.test(suite) &&
   /Utile durante il viaggio/.test(suite) && !/Vecchia schermata/.test(suite));
 ok("copia servita identica stamp g", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js") &&
-  existsSync("assets/nuovo-viaggio-20261229b.js"));
+  existsSync("assets/nuovo-viaggio-20261229c.js"));
 ok("stamp coerenti g", shellVerCoerente(read("account.js")) &&
-  read("index.html").includes("20261229b") && sw.includes("20261229b") &&
-  suite.includes('STAMP = "20261229b"'));
+  read("index.html").includes("20261229c") && sw.includes("20261229c") &&
+  suite.includes('STAMP = "20261229c"'));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
 console.log("\ncopertina automatica 20261228l ok");

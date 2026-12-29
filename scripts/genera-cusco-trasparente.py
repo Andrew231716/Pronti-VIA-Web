@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scontorna Cusco Ghana: da sfondo bianco opaco ad alfa reale (20261229b).
+"""Scontorna Cusco Ghana: da sfondo bianco opaco ad alfa reale (20261229c).
 
 Legge il WebP incorporato in brand/cusco-ghana.svg (sorgente 384x384),
 toglie lo sfondo bianco e l'ombra a terra con flood-fill dal bordo sui
