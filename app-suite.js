@@ -386,7 +386,8 @@
       }
       .pv-as-chip.on,.pv-as-bar button.primary{background:#007d82;border-color:#007d82;color:#fff}
       .pv-as-hint{margin:0;font-size:.78rem;color:#5b7076;line-height:1.35}
-      .pv-as-card{margin:10px 0;padding:12px 14px;border:1px solid #d9e7e7;border-radius:14px;background:#fff;display:grid;gap:8px}
+      .pv-as-card{margin:10px 0;padding:12px 14px;border:1px solid #d9e7e7;border-radius:14px;background:#fff;color:#17302c;display:grid;gap:8px}
+      html[data-pv-theme="dark"] .pv-as-card{background:#21382e;color:#eef3ec;border-color:rgba(238,243,236,.35)}
       .pv-as-progress{height:8px;border-radius:999px;background:#e7f0f0;overflow:hidden}
       .pv-as-progress > span{display:block;height:100%;background:#007d82}
       .pv-as-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#eef6f6;color:#3c5c62;font-size:.72rem;font-weight:700}
@@ -422,9 +423,14 @@
         display:flex;align-items:center;justify-content:space-between;gap:8px;
         padding:10px 14px 0;font:700 .78rem inherit;color:#007d82;letter-spacing:.02em;text-transform:uppercase
       }
+      #pv-as-portal{background:#efdfc0!important;color:#17302c!important}
+      html[data-pv-theme="dark"] #pv-as-portal{background:#152420!important;color:#eef3ec!important}
+      #pv-as-portal .pv-as-dock-title{color:#0b4f4a!important}
+      html[data-pv-theme="dark"] #pv-as-portal .pv-as-dock-title{color:#7fd1c0!important}
       #pv-as-portal .pv-as-dock-title button{
-        appearance:none;border:0;background:#eef5f5;border-radius:999px;width:32px;height:32px;cursor:pointer;font:700 1rem inherit
+        appearance:none;border:1.5px solid rgba(23,48,44,.55);background:#dde8d2;color:#17302c;border-radius:999px;width:44px;height:44px;cursor:pointer;font:700 1rem inherit
       }
+      html[data-pv-theme="dark"] #pv-as-portal .pv-as-dock-title button{background:#21382e;color:#eef3ec;border-color:rgba(238,243,236,.55)}
       #pv-as-portal[hidden]{display:none !important}
       body.pv-as-dock-open{
         scroll-padding-bottom:calc(var(--pv-as-dock-h, 42vh) + 16px);

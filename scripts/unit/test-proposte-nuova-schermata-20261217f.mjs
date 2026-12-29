@@ -149,8 +149,8 @@ ok("prepara/durante mantenute", /Preparazione prima della partenza/.test(suite) 
 ok("solo schermata nuova", !/Vecchia schermata/.test(suite) && /← Viaggi/.test(suite));
 ok("copia servita identica stamp f", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("stamp coerenti f", shellVerCoerente(read("account.js")) &&
-  read("index.html").includes("20261229a") && read("sw.js").includes("20261229a") &&
-  suite.includes('STAMP = "20261229a"'));
+  read("index.html").includes("20261229b") && read("sw.js").includes("20261229b") &&
+  suite.includes('STAMP = "20261229b"'));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
 console.log("\nproposte nuova schermata 20261228l ok");

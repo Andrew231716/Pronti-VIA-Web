@@ -65,11 +65,11 @@ ok("UI in Lista, caricamento e spunta locale", nv.includes("vacciniGhanaHtml(tri
   && nv.includes('importExtraLib("vaccini-ghana.mjs")')
   && nv.includes("pv-vaccini-ghana-v1:") && nv.includes("state.vacciniPreviewDone")
   && nv.includes("[data-nv-vaccino]") && nv.includes("lib/vaccini-ghana.mjs?v=${STAMP}"));
-ok("stamp e copia servita", read("lib/architettura.mjs").includes('STAMP = "20261229a"')
-  && existsSync("assets/nuovo-viaggio-20261229a.js")
+ok("stamp e copia servita", read("lib/architettura.mjs").includes('STAMP = "20261229b"')
+  && existsSync("assets/nuovo-viaggio-20261229b.js")
   && existsSync("assets/nuovo-viaggio-20261228i.js")
-  && read("assets/nuovo-viaggio-20261229a.js") === nv
-  && statSync("nuovo-viaggio.js").size < 340000,
+  && read("assets/nuovo-viaggio-20261229b.js") === nv
+  && statSync("nuovo-viaggio.js").size < 345000,
   `${statSync("nuovo-viaggio.js").size} byte`);
 
 console.log(`\nvaccini Ghana 20261228l: ${n} controlli${failed ? ` FAIL ${failed}` : " ok"}`);

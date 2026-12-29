@@ -70,9 +70,9 @@ ok("reflusso solo proprietario in schermata", nv.includes("const personal = isOw
   && nv.includes("Per il tuo reflusso") && nv.includes('vis("soloTu")'));
 ok("foto lazy alt credito fallback", nv.includes('loading="lazy"') && nv.includes("Wikimedia Commons")
   && nv.includes('closest?.(".pv-nv-cibo-img")'));
-ok("stamp e copia servita", read("lib/architettura.mjs").includes('STAMP = "20261229a"')
-  && existsSync("assets/nuovo-viaggio-20261229a.js")
-  && read("assets/nuovo-viaggio-20261229a.js") === nv
+ok("stamp e copia servita", read("lib/architettura.mjs").includes('STAMP = "20261229b"')
+  && existsSync("assets/nuovo-viaggio-20261229b.js")
+  && read("assets/nuovo-viaggio-20261229b.js") === nv
   && existsSync("assets/nuovo-viaggio-20261228i.js"));
 ok("loader ripiego root se asset manca", read("account.js").includes('"/nuovo-viaggio.js"') && read("account.js").includes("Ripiego copia servita"));
 ok("guard copia servita in npm test", JSON.parse(read("package.json")).scripts.test.includes("build-servita.mjs --check"));
