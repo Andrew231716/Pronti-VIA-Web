@@ -28,5 +28,5 @@ ok("Viaggi senza Chiudi duplicato", !ux.includes(">Chiudi</button>") || ux.inclu
 ok("sticker decorativi senza sfondo", nv.includes("pv-cusco-sticker") && nv.includes("background:transparent") && nv.includes('aria-hidden="true"') && nv.includes("pointer-events:none"));
 ok("sticker azioni diverse", ["map","suitcase","coin","camera","happy","point","think"].every(a=>nv.includes(`cuscoStickerHtml("${a}")`)));
 ok("sticker Riduci movimento fermi", nv.includes(".pv-cusco-sticker *{animation:none!important}"));
-ok("stamp e asset servito", nv.includes("20261228l") && existsSync(new URL("../../assets/nuovo-viaggio-20261228l.js",import.meta.url)));
+ok("stamp e asset servito", nv.includes("20261229a") && existsSync(new URL("../../assets/nuovo-viaggio-20261229a.js",import.meta.url)));
 console.log(`test interfaccia unica 20261228l PASS ${n}/${n}`);

@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import * as lib from "../../lib/nuovo-viaggio.mjs";
+const nv = readFileSync(new URL("../../nuovo-viaggio.js", import.meta.url), "utf8");
+let n=0; const ok=(name,cond)=>{assert.ok(cond,name);n++;console.log("OK",name);};
+ok("menu mobile 4+Altro=5, Gruppo in Altro", lib.NAV_MAIN.join(",")==="panoramica,itinerario,lista,spese" && lib.NAV_MORE[0]==="gruppo");
+ok("etichette corte Home Piano Lista Spese", /panoramica: "Home", itinerario: "Piano", lista: "Lista", spese: "Spese"/.test(nv));
+ok("menu 5 colonne parole intere", /pv-nv-nav-mobile\{grid-template-columns:repeat\(5/.test(nv) && /pv-nv-nav-mobile button span\{white-space:nowrap;overflow-wrap:normal/.test(nv));
+ok("bubble piccola senza nome ritraibile", /pv-nv-cusco-bubble\{width:56px/.test(nv) && /pv-retracted\{transform:translateX\(20px\)/.test(nv) && !/pv-nv-cusco-name[^<]*>Cusco</.test(nv));
+ok("hero 300-340 menu azioni", /pv-nv-hero\{height:clamp\(300px,44vh,340px\)/.test(nv) && nv.includes('data-nv="hero-menu"') && nv.includes('class="pv-nv-hero-menu"'));
+ok("fasi brevi descrizione solo attiva", nv.includes('modeBtn("prepara", "Prima"') && nv.includes('mode === id ? `<small>'));
+const place=lib.coverPlace({destination:"Accra, Ghana"});
+const page=(title)=>({title:`File:${title}.jpg`,index:1,imageinfo:[{mime:"image/jpeg",width:1600,height:1000,thumburl:`https://upload.wikimedia.org/${title.replaceAll(" ","-")}.jpg`,descriptionurl:"https://commons.wikimedia.org/wiki/File:X",extmetadata:{LicenseShortName:{value:"CC BY"},Artist:{value:"A"}}}]});
+ok("copertina cibo esclusa", lib.parseCommonsCovers({query:{pages:{1:page("Ghana food rice dish Accra")}}},place).length===0);
+ok("copertina skyline preferita", lib.parseCommonsCovers({query:{pages:{1:page("Accra Ghana"),2:page("Accra Ghana skyline")}}},place)[0].title.includes("skyline"));
+ok("cache copertina vecchia invalidata", lib.validAutoCover({src:"https://upload.wikimedia.org/x.jpg",title:"Accra Ghana food",placeKey:place.key},place)===null);
+console.log(`layout-iphone: ${n} PASS`);

@@ -49,11 +49,11 @@ ok("altro e menu contrastati", css.includes("#pv-more-panel .pv-more-item{backgr
 
 // Stamp e copia servita
 ok("stamp g precedente f e storico e via budget",
-  read("lib/architettura.mjs").includes('STAMP = "20261228l"') &&
-  existsSync("assets/nuovo-viaggio-20261228l.js") &&
+  read("lib/architettura.mjs").includes('STAMP = "20261229a"') &&
+  existsSync("assets/nuovo-viaggio-20261229a.js") &&
   existsSync("assets/nuovo-viaggio-20261228i.js") &&
   !existsSync("assets/nuovo-viaggio-20261220e.js") &&
-  read("assets/nuovo-viaggio-20261228l.js") === nv &&
+  read("assets/nuovo-viaggio-20261229a.js") === nv &&
   statSync("nuovo-viaggio.js").size < 340000);
 console.log(`\ncontrasto layout preventivo 20261228l: ${failed ? `FAIL ${failed}` : "tutto ok"}`);
 process.exit(failed ? 1 : 0);

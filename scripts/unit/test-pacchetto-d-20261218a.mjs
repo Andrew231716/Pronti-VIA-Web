@@ -158,11 +158,11 @@ ok("UI Aggiungi al viaggio luogo e Pronty",
 ok("viewer senza azioni D", suite.includes("Sola lettura: vedi chi deve a chi") &&
   (suite.match(/if \(!canEdit\(\)/g) || []).length >= 5);
 ok("copia servita identica stamp 20261228l",
-  existsSync("assets/nuovo-viaggio-20261228l.js") &&
-  read("assets/nuovo-viaggio-20261228l.js") === suite &&
-  suite.includes('STAMP = "20261228l"') &&
-  read("account.js").includes("nuovo-viaggio-20261228l.js?v=20261228l") &&
-  read("index.html").includes("20261228l") && read("sw.js").includes("20261228l"));
+  existsSync("assets/nuovo-viaggio-20261229a.js") &&
+  read("assets/nuovo-viaggio-20261229a.js") === suite &&
+  suite.includes('STAMP = "20261229a"') &&
+  read("account.js").includes("nuovo-viaggio-20261229a.js?v=20261229a") &&
+  read("index.html").includes("20261229a") && read("sw.js").includes("20261229a"));
 ok("ux servita identica", read("assets/ux-suite-20261216b.js") === read("ux-suite.js"));
 
 console.log(`\npacchetto D 20261228l ${failed ? "FAIL " + failed : "ok"}`);
