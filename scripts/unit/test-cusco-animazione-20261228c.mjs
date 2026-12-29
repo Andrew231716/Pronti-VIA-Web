@@ -15,7 +15,7 @@ ok("stati saluto pensa felice sul personaggio", /\[data-mood="greeting"\] \.pv-c
 ok("etichetta intera dentro il pulsante, non assoluta tagliata", /\.pv-nv-cusco-name\{position:relative;z-index:2;margin-top:-11px/.test(nv) && !/\.pv-nv-cusco-name\{position:absolute/.test(nv) && !/\.pv-cusco-name\{position:absolute/.test(magic));
 ok("tastiera: visualViewport e nascondimento menu/pallini", /visualViewport/.test(acc) && /pv-keyboard-open/.test(acc) && /body\.pv-keyboard-open #pv-primary-nav/.test(css) && /body\.pv-keyboard-open \.pv-nv-cusco-bubble/.test(nv));
 ok("reduced motion ferma ogni parte", /prefers-reduced-motion:reduce\)\{\.pv-cusco-body,\.pv-cusco-head,\.pv-cusco-arm,\.pv-cusco-ear,\.pv-cusco-lid/.test(nv));
-ok("stamp e copia servita con precedente ripiego", /const STAMP = "20261229b"/.test(nv) && read("assets/nuovo-viaggio-20261229b.js")===nv && existsSync("assets/nuovo-viaggio-20261228i.js"));
-ok("offline avatar stamp nuovo", /cusco-ghana\.svg\?v=20261229b/.test(sw));
+ok("stamp e copia servita con precedente ripiego", /const STAMP = "20261229c"/.test(nv) && read("assets/nuovo-viaggio-20261229c.js")===nv && existsSync("assets/nuovo-viaggio-20261228i.js"));
+ok("offline avatar stamp nuovo", /cusco-ghana\.svg\?v=20261229c/.test(sw));
 ok("dati non cancellati", !/localStorage\.clear|indexedDB\.deleteDatabase/.test(nv));
 console.log(`\nCusco animazione vera 20261228l ${failed?"FAIL "+failed:"ok"}`); process.exit(failed?1:0);

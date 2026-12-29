@@ -131,11 +131,11 @@ ok("errori modulo senza perdere testo", /form\.prepend\(box\)/.test(suite) && /R
 ok("ritorno ai Viaggi, niente vecchia", /← Viaggi/.test(suite) && !/Vecchia schermata/.test(suite));
 
 // Copia servita e stamp
-ok("suite collegata stamp b", account.includes("/assets/nuovo-viaggio-20261229b.js?v=20261229b"));
+ok("suite collegata stamp b", account.includes("/assets/nuovo-viaggio-20261229c.js?v=20261229c"));
 ok("copia assets identica", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("suite raggiungibile offline", assetWired("nuovo-viaggio"));
-ok("lib precache stamp b", sw.includes("lib/nuovo-viaggio.mjs?v=20261229b"));
-ok("stamp coerenti b", shellVerCoerente(account) && read("index.html").includes("20261229b") && sw.includes("20261229b"));
+ok("lib precache stamp b", sw.includes("lib/nuovo-viaggio.mjs?v=20261229c"));
+ok("stamp coerenti b", shellVerCoerente(account) && read("index.html").includes("20261229c") && sw.includes("20261229c"));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }
 console.log("\nTutti i controlli Fase 2 superati.");

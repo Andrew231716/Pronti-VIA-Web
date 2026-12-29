@@ -15,8 +15,8 @@ ok("nodo pallino preservato tra render per animazione continua", /restoreBubble/
 ok("Cusco una volta in sezione Cusco: testa, niente pallino", /pv-nv-cusco-head/.test(nv) && /state\.section==="pronty"\|\|state\.navMoreOpen\)return ""/.test(nv));
 ok("form aperto niente pallino sopra pulsanti essenziali", /if\(state\.form\|\|state\.section==="pronty"\|\|state\.navMoreOpen\)return ""/.test(nv));
 ok("reduced motion ferma personaggio", /prefers-reduced-motion:reduce\)\{\.pv-cusco-body,\.pv-cusco-head,\.pv-cusco-arm/.test(nv) && /pv-cusco-blink/.test(magic));
-ok("vecchio ingresso flottante allineato a pallino", /pv-cusco-ring/.test(magic) && /pv-cusco-name/.test(magic) && /cusco-ghana\.svg\?v=20261229b/.test(magic));
-ok("stamp e copia servita", /const STAMP = "20261229b"/.test(nv) && read("assets/nuovo-viaggio-20261229b.js")===nv && existsSync("assets/nuovo-viaggio-20261228i.js"));
-ok("offline avatar stamp nuovo", /cusco-ghana\.svg\?v=20261229b/.test(sw) && /cusco-ghana-192\.svg\?v=20261229b/.test(sw));
+ok("vecchio ingresso flottante allineato a pallino", /pv-cusco-ring/.test(magic) && /pv-cusco-name/.test(magic) && /cusco-ghana\.svg\?v=20261229c/.test(magic));
+ok("stamp e copia servita", /const STAMP = "20261229c"/.test(nv) && read("assets/nuovo-viaggio-20261229c.js")===nv && existsSync("assets/nuovo-viaggio-20261228i.js"));
+ok("offline avatar stamp nuovo", /cusco-ghana\.svg\?v=20261229c/.test(sw) && /cusco-ghana-192\.svg\?v=20261229c/.test(sw));
 ok("dati non cancellati", !/localStorage\.clear|indexedDB\.deleteDatabase/.test(nv));
 console.log(`\nCusco pallino 20261228l ${failed?"FAIL "+failed:"ok"}`); process.exit(failed?1:0);

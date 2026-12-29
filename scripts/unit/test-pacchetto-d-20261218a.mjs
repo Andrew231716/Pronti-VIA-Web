@@ -142,7 +142,7 @@ ok("UI Oggi vero e Ricordi", suite.includes("Oggi vero") && suite.includes("Rico
 ok("UI avvisi onesti a app chiusa", suite.includes("A app chiusa iPhone non garantisce"));
 ok("UI salta a oggi/giorno e stime", suite.includes("Salta a oggi") && suite.includes("pv-nv-estimate") &&
   suite.includes("estimateBetweenStops"));
-ok("UI duplica e pin da confermare", suite.includes("Duplica tappa") &&
+ok("UI copia altro giorno e pin da confermare", suite.includes("Copia in un altro giorno") && suite.includes("copyStopToDay") &&
   suite.includes("Cerca il luogo sulla mappa") && suite.includes("Conferma questo pin") &&
   suite.includes("Pin confermato da te"));
 ok("UI saldi toccabili verso rimborso", suite.includes("data-nv-settle") &&
@@ -158,11 +158,11 @@ ok("UI Aggiungi al viaggio luogo e Pronty",
 ok("viewer senza azioni D", suite.includes("Sola lettura: vedi chi deve a chi") &&
   (suite.match(/if \(!canEdit\(\)/g) || []).length >= 5);
 ok("copia servita identica stamp 20261228l",
-  existsSync("assets/nuovo-viaggio-20261229b.js") &&
-  read("assets/nuovo-viaggio-20261229b.js") === suite &&
-  suite.includes('STAMP = "20261229b"') &&
-  read("account.js").includes("nuovo-viaggio-20261229b.js?v=20261229b") &&
-  read("index.html").includes("20261229b") && read("sw.js").includes("20261229b"));
+  existsSync("assets/nuovo-viaggio-20261229c.js") &&
+  read("assets/nuovo-viaggio-20261229c.js") === suite &&
+  suite.includes('STAMP = "20261229c"') &&
+  read("account.js").includes("nuovo-viaggio-20261229c.js?v=20261229c") &&
+  read("index.html").includes("20261229c") && read("sw.js").includes("20261229c"));
 ok("ux servita identica", read("assets/ux-suite-20261216b.js") === read("ux-suite.js"));
 
 console.log(`\npacchetto D 20261228l ${failed ? "FAIL " + failed : "ok"}`);

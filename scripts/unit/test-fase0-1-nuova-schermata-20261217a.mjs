@@ -102,11 +102,11 @@ ok("import lib robusto da assets", /libImportCandidates\("nuovo-viaggio\.mjs"/.t
 ok("lista personale non svuotata da checklist vuota", /Array\.isArray\(next\.checklist\) && next\.checklist\.length/.test(read("api-shim.js")) && read("api-shim.js") === read("assets/api-shim-20261119f.js"));
 
 // Collegamento e copia servita
-ok("suite collegata in account core", account.includes("/assets/nuovo-viaggio-20261229b.js?v=20261229b"));
+ok("suite collegata in account core", account.includes("/assets/nuovo-viaggio-20261229c.js?v=20261229c"));
 ok("copia assets identica al sorgente", assetMirrors("nuovo-viaggio", "nuovo-viaggio.js"));
 ok("suite raggiungibile offline", assetWired("nuovo-viaggio"));
-ok("lib in precache", sw.includes("lib/nuovo-viaggio.mjs?v=20261229b"));
-ok("stamp coerenti", shellVerCoerente(account) && read("index.html").includes("20261229b") && sw.includes("20261229b"));
+ok("lib in precache", sw.includes("lib/nuovo-viaggio.mjs?v=20261229c"));
+ok("stamp coerenti", shellVerCoerente(account) && read("index.html").includes("20261229c") && sw.includes("20261229c"));
 ok("niente polling fitto nuovo", !/setInterval\([^,]+,\s*[0-9]{1,3}\)/.test(suite));
 
 if (failed) { console.log(`\n${failed} FAIL`); process.exit(1); }

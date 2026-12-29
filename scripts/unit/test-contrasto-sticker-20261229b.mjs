@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Contrasto superfici + sticker Cusco alfa reale (20261229b).
+// Contrasto superfici + sticker Cusco alfa reale (20261229c).
 // Audit 29/12: saluto/titoli bianchi su crema 1,06-1,31:1, hero Chiaro
 // velo crema testo bianco, foglio I tuoi viaggi quasi-bianco su bianco,
 // X bianca su chiaro, sticker con alone bianco strutturale (poligoni su
@@ -27,7 +27,7 @@ ok("misure: velo/chip .78 e credito .85 su foto bianca, bianco >=4,5",
   ratio([255, 255, 255], veil(0.78)) >= 4.5 && ratio([255, 255, 255], veil(0.85)) >= 4.5 &&
   ratio(hex("ffd9a0"), veil(0.78)) >= 4.5 && ratio(hex("ffd9a0"), veil(0.85)) >= 4.5);
 ok("Inizio: saluto su pillola scura, tema .9, sheet crema/scura con testo suo",
-  [account, diary, ux].every((s) => s.includes("Contrasto superfici (20261229b)") &&
+  [account, diary, ux].every((s) => s.includes("Contrasto superfici (20261229c)") &&
     s.includes(".pv-account-chip-who{background:rgba(7,51,47,.86)") &&
     s.includes("#pv-theme-toggle{background:rgba(7,51,47,.9)") &&
     s.includes(".pv-home-sheet{background:#efdfc0!important;color:#17302c!important") &&
@@ -75,10 +75,10 @@ ok("bubble/sticker: fondo trasparente o carta tema, ombra solo scura morbida",
   nv.includes(".pv-nv-cusco-ring{background:var(--bozza-card,#fff)!important") &&
   magic.includes(".pv-cusco-char{width:100%;height:100%;display:block;background:transparent}"));
 ok("stamp b, copia servita identica, precedente a ripiego",
-  nv.includes('const STAMP = "20261229b"') &&
-  read("assets/nuovo-viaggio-20261229b.js") === nv &&
+  nv.includes('const STAMP = "20261229c"') &&
+  read("assets/nuovo-viaggio-20261229c.js") === nv &&
   existsSync("assets/nuovo-viaggio-20261229a.js") &&
-  sw.includes("cusco-ghana.svg?v=20261229b"));
+  sw.includes("cusco-ghana.svg?v=20261229c"));
 ok("dati non cancellati", !/localStorage\.clear|indexedDB\.deleteDatabase/.test(nv));
-console.log(`\nContrasto+sticker 20261229b ${failed ? "FAIL " + failed : "ok"}`);
+console.log(`\nContrasto+sticker 20261229c ${failed ? "FAIL " + failed : "ok"}`);
 process.exit(failed ? 1 : 0);

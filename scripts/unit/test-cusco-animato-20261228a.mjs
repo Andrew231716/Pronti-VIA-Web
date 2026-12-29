@@ -17,7 +17,7 @@ ok("Idee Chiedi Lingua intatte", ["Idee","Chiedi","Lingua"].every(x=>nv.includes
 ok("ingressi contestuali Cusco", /Chiedi a Cusco/.test(ux) && /Chiedi a Cusco/.test(app) && /Chiedi a Cusco/.test(plat) && /__pvOpenProntyContextual/.test(magic));
 ok("vecchio pannello avatar Cusco", /AI_NAME = "Cusco"/.test(magic) && /cusco-ghana\.svg/.test(magic) && !/pvProntyGlow/.test(magic));
 ok("nessun Pronty visibile nelle sorgenti principali", ![nv,lib,magic,ux,app,plat].some(s=>/\bPronty\b/.test(s)));
-ok("offline avatar in precache", /cusco-ghana\.svg\?v=20261229b/.test(sw) && /cusco-ghana-192\.svg\?v=20261229b/.test(sw));
-ok("copia servita identica e precedenti ripiego", read("assets/nuovo-viaggio-20261229b.js")===nv && existsSync("assets/nuovo-viaggio-20261228i.js") && !existsSync("assets/nuovo-viaggio-20261225a.js"));
+ok("offline avatar in precache", /cusco-ghana\.svg\?v=20261229c/.test(sw) && /cusco-ghana-192\.svg\?v=20261229c/.test(sw));
+ok("copia servita identica e precedenti ripiego", read("assets/nuovo-viaggio-20261229c.js")===nv && existsSync("assets/nuovo-viaggio-20261228i.js") && !existsSync("assets/nuovo-viaggio-20261225a.js"));
 ok("nuove note firmate Cusco, dati vecchi non riscritti", /Suggerito da Cusco/.test(lib) && !/localStorage\.clear|indexedDB\.deleteDatabase/.test(nv));
 console.log(`\nCusco animato 20261228l ${failed?"FAIL "+failed:"ok"}`); process.exit(failed?1:0);
